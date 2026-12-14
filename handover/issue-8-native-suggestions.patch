@@ -1,0 +1,637 @@
+diff --git a/src/lib/suggestionDraft.ts b/src/lib/suggestionDraft.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/suggestionDraft.ts
+@@ -0,0 +1,39 @@
++/* Client-side draft validation only; the existing bot remains authoritative. */
++export type SuggestionKind = 'resource' | 'mcq-explanation';
++export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, string>) {
++  const line=(key: string,max: number,min=0)=>{
++    const value=(input[key]??"").replace(/\s+/gu," ").trim();
++    if(value.length<min||value.length>max)throw Error("Check "+key.replace(/_/g," ")+".");
++    return value;
++  };
++  const credit=line("credit",40,1);
++  if(!["Don't credit me","The name below","My GitHub username"].includes(credit))throw Error("Choose a credit option.");
++  const name=credit==="The name below"?line("name",40,1):"";
++  if(input.checks!=="yes")throw Error("Confirm the required check.");
++  let title;
++  const fields: string[][]=[];
++  const prefill: Record<string, string>={};
++  if(kind==="resource"){
++    const subject=line("subject",20,1),points=line("points",300,1),url=line("url",500,1),label=line("title",120,1),type=line("type",40,1),creator=line("creator",80,1),time=line("time",8),why=line("why",600,10);
++    if(!["Physics","Chemistry","Biology","Maths"].includes(subject))throw Error("Choose a subject.");
++    if(!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(url))throw Error("Enter the original http(s) link.");
++    if(!["Video","Lecture or playlist","Notes or revision sheet","Worked examples","Interactive or simulation","Something else"].includes(type))throw Error("Choose a resource type.");
++    if(time&&!/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(time))throw Error("Use a time like 2:15 or 1:02:15.");
++    title="Resource: "+label;
++    fields.push(["Subject",subject],["Spec points",points],["Link",url],["Title",label],["Type",type],["Made by",creator],["Start at",time],["Why it's good",why],["Checks","[x] Links to the creator's original work."]);
++    Object.assign(prefill,{subject,points,url,creator,time,why});
++  }else if(kind==="mcq-explanation"){
++    const paper=line("paper",32,1).toUpperCase(),part=line("part",40,1).toLowerCase(),idea=line("idea",300),right=line("right",700,20);
++    if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(paper))throw Error("Enter a paper code such as WPH11_2019_01.");
++    if(!/^\d+(?:\([a-z]+\))*$/.test(part))throw Error("Enter a question or part like 3 or 12(b)(i).");
++    const wrong=["A","B","C","D"].map(L=>[L,line("wrong_"+L,500)]);
++    const count=wrong.filter(([,value])=>!!value).length;
++    if(count<1||count>3)throw Error("Explain at least one wrong option and leave the correct option empty.");
++    title="MCQ explanation: "+paper+" "+part;
++    fields.push(["Paper",paper],["Question or part",part],["The key idea",idea],["Why the answer is right",right],...wrong.map(([L,value])=>["Why "+L+" is wrong",value]),["Checks","[x] Wrote it myself and checked the mark scheme."]);
++    Object.assign(prefill,{paper,part,idea,right},Object.fromEntries(wrong.map(([L,value])=>["wrong_"+L,value])));
++  }else throw Error("Unknown contribution type.");
++  fields.push(["Credit",credit],["Name to show",name]);
++  if(name)Object.assign(prefill,{name});
++  return {title,prefill,text:fields.map(([label,value])=>label+": "+(value||"(blank)")).join("\n\n")};
++}
+diff --git a/scripts/test-suggestion-draft.mjs b/scripts/test-suggestion-draft.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/test-suggestion-draft.mjs
+@@ -0,0 +1,321 @@
++import assert from 'node:assert/strict';
++import { readFile } from 'node:fs/promises';
++import ts from 'typescript';
++const source=await readFile(new URL('../src/lib/suggestionDraft.ts',import.meta.url),'utf8');
++const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
++const {makeSuggestionDraft}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
++const cases=[
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    true
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    true
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "javascript:alert(1)",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://bad host",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "short",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "other",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "two minutes",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "History",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "Synthetic resource",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": ""
++    },
++    false
++  ],
++  [
++    "resource",
++    {
++      "subject": "Physics",
++      "points": "1.1-1.12",
++      "url": "https://example.org/notes",
++      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
++      "type": "Notes or revision sheet",
++      "creator": "Example creator",
++      "time": "",
++      "why": "Clear synthetic description for tests.",
++      "checks": "yes",
++      "credit": "Don't credit me",
++      "name": "Ignored"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "INVALID",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "short",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "x",
++      "wrong_C": "x",
++      "wrong_D": "x",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
++    },
++    false
++  ],
++  [
++    "mcq-explanation",
++    {
++      "paper": "wph11_2020_01",
++      "part": "2(b)(i)",
++      "idea": "Synthetic idea",
++      "right": "Synthetic explanation for regression tests.",
++      "wrong_A": "Synthetic wrong option",
++      "wrong_B": "",
++      "wrong_C": "",
++      "wrong_D": "",
++      "checks": "yes",
++      "credit": "The name below",
++      "name": "Tester"
++    },
++    true
++  ]
++];
++for(const [kind,input,ok] of cases) {
++  if(ok) assert.ok(makeSuggestionDraft(kind,input).text);
++  else assert.throws(()=>makeSuggestionDraft(kind,input));
++}
++assert.equal(makeSuggestionDraft('resource',cases[0][1]).prefill.name,undefined);
++assert.match(makeSuggestionDraft('mcq-explanation',cases[1][1]).text,/WPH11_2020_01/);
++console.log('PASS: 20 suggestion draft cases');
+diff --git a/src/styles/contribution-dialog.css b/src/styles/contribution-dialog.css
+new file mode 100644
+--- /dev/null
++++ b/src/styles/contribution-dialog.css
+@@ -0,0 +1,31 @@
++.correction-dialog {
++  box-sizing: border-box; color: var(--ink); background: var(--solid, var(--surf)); border: 1px solid var(--rim);
++  border-radius: 18px; width: min(520px, calc(100% - 28px)); max-height: min(86dvh, 760px);
++  padding: 20px; margin: auto; overflow-y: auto; overscroll-behavior: contain; font: inherit;
++}
++.correction-dialog:not([open]), .correction-dialog [hidden] { display: none !important; }
++.correction-dialog::backdrop { background: color-mix(in srgb, var(--ink) 30%, transparent); }
++.correction-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
++.correction-head h2 { margin: 0; }
++.correction-context { color: var(--accent); margin: 10px 0; overflow-wrap: anywhere; }
++.correction-dialog form, .correction-dialog section { display: grid; gap: 14px; }
++.correction-dialog label { display: grid; gap: 6px; font-weight: 600; }
++.correction-dialog :is(input,select,textarea) {
++  box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 10px;
++  border-radius: 10px; border: 1px solid var(--rim); background: var(--surf); color: var(--ink); font: inherit;
++}
++.correction-dialog textarea { resize: vertical; }
++.correction-dialog small, .correction-note { color: var(--muted); font-size: .9em; font-weight: 400; margin: 0; }
++.correction-dialog :is(input,select,textarea,button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
++.correction-primary { width: 100%; min-height: 44px; justify-content: center; }
++.correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
++.correction-dialog section { border-top: 1px solid var(--rim); padding-top: 16px; margin-top: 12px; }
++@media (max-width: 760px) {
++  .correction-dialog { width: 100%; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0;
++    padding: 18px 18px max(18px, env(safe-area-inset-bottom)); }
++  .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
++}
++@media print { .correction-dialog { display: none !important; } }
++.correction-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
++.correction-dialog .suggestion-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
++.correction-dialog .suggestion-check input { width: 20px; min-width: 20px; min-height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+diff --git a/src/components/papers/SuggestionDialog.astro b/src/components/papers/SuggestionDialog.astro
+new file mode 100644
+--- /dev/null
++++ b/src/components/papers/SuggestionDialog.astro
+@@ -0,0 +1,145 @@
++---
++/* Shared resource and MCQ suggestion drafts; leave original links as no-JS fallback. */
++import '../../styles/contribution-dialog.css';
++---
++<dialog id="suggestion-dialog" class="correction-dialog" aria-labelledby="suggestion-title">
++  <header class="correction-head">
++    <h2 id="suggestion-title">Suggest a contribution</h2>
++    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
++  </header>
++  <p class="correction-note" data-mode></p>
++  <form data-form>
++    <fieldset data-kind="resource" hidden disabled>
++      <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
++      <label>Spec points<input name="points" maxlength="300" required placeholder="1.1–1.12 or WPH14" /><small>Use a topic's spec codes or the unit code for a whole unit.</small></label>
++      <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
++      <label>Title<input name="title" maxlength="120" required /></label>
++      <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
++      <label>Made by<input name="creator" maxlength="80" required /></label>
++      <label>Start at<input name="time" maxlength="8" placeholder="2:15 (optional)" /></label>
++      <label>Why it's good<textarea name="why" rows="3" minlength="10" maxlength="600" required></textarea></label>
++      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
++    </fieldset>
++    <fieldset data-kind="mcq-explanation" hidden disabled>
++      <label>Paper<input name="paper" required maxlength="32" placeholder="WPH11_2019_01" /></label>
++      <label>Question or part<input name="part" required maxlength="40" placeholder="3" /></label>
++      <label>The key idea<input name="idea" maxlength="300" placeholder="Optional" /></label>
++      <label>Why the answer is right<textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
++      <p class="correction-note">Explain at least one wrong option. Leave the correct option empty.</p>
++      {['A','B','C','D'].map(letter => <label>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
++      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote this myself and checked it against the published mark scheme.</label>
++    </fieldset>
++    <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select></label>
++    <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
++    <p class="correction-note">Nothing goes live without review. Do not include personal information.</p>
++    <button class="btn primary correction-primary" type="submit">Review draft</button>
++    <p role="status" data-status class="correction-note"></p>
++  </form>
++  <section data-result hidden aria-label="Review your draft">
++    <h3>Review your draft</h3>
++    <label>Draft to copy<textarea data-draft rows="8" readonly></textarea></label>
++    <p class="correction-note" data-next></p>
++    <div class="correction-actions">
++      <button type="button" class="btn" data-copy>Copy draft</button>
++      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
++    </div>
++  </section>
++</dialog>
++
++<script>
++  import { SITE, REPO } from '../../lib/contribute';
++  import { makeSuggestionDraft, type SuggestionKind } from '../../lib/suggestionDraft';
++  const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
++  if (dialog && typeof dialog.showModal === 'function') {
++    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
++    const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
++    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
++    const name = form.elements.namedItem('name') as HTMLInputElement;
++    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
++    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
++    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
++    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
++    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
++    const preview = location.origin !== new URL(SITE).origin;
++    let kind: SuggestionKind = 'resource';
++    let trigger: HTMLAnchorElement | null = null;
++    let base = '';
++    function update() {
++      const named = credit.value === 'The name below';
++      dialog!.querySelector<HTMLElement>('[data-name-field]')!.hidden = !named;
++      name.disabled = !named;
++      name.required = named;
++      result.hidden = true;
++      proceed.hidden = true;
++      proceed.removeAttribute('href');
++      status.textContent = '';
++    }
++    document.addEventListener('click', event => {
++      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
++      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
++      if (!link) return;
++      let url: URL;
++      try { url = new URL(link.href); } catch { return; }
++      if (url.origin + url.pathname !== REPO + '/issues/new') return;
++      const template = url.searchParams.get('template');
++      if (template !== 'resource.yml' && template !== 'mcq-explanation.yml') return;
++      event.preventDefault();
++      kind = template === 'resource.yml' ? 'resource' : 'mcq-explanation';
++      trigger = link;
++      base = link.href;
++      form.reset();
++      for (const group of groups) {
++        const active = group.dataset.kind === kind;
++        group.hidden = !active;
++        group.disabled = !active;
++        if (active) for (const key of (kind === 'resource' ? ['subject','points'] : ['paper','part'])) {
++          const control = group.querySelector<HTMLInputElement | HTMLSelectElement>('[name="'+key+'"]');
++          if (control) control.value = url.searchParams.get(key) || '';
++        }
++      }
++      dialog.querySelector<HTMLElement>('#suggestion-title')!.textContent = kind === 'resource' ? 'Suggest a resource' : 'Explain an MCQ';
++      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
++      draft.value = '';
++      update();
++      dialog.showModal();
++      groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea')?.focus();
++    });
++    form.addEventListener('input', update);
++    form.addEventListener('change', update);
++    form.addEventListener('submit', event => {
++      event.preventDefault();
++      try {
++        const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
++        if (kind === 'resource') {
++          const link = new URL(fields.url);
++          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Enter a public http(s) link without credentials.');
++        }
++        const d = makeSuggestionDraft(kind, fields);
++        draft.value = d.text;
++        result.hidden = false;
++        if (preview) {
++          next.textContent = 'This is a test draft. No issue has been created or sent.';
++        } else {
++          const url = new URL(base);
++          url.searchParams.set('title',d.title);
++          for (const [key,value] of Object.entries(d.prefill)) {
++            if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
++          }
++          const long = url.href.length > 6500;
++          proceed.href = long ? base : url.href;
++          proceed.hidden = false;
++          next.textContent = (long ? 'This draft is too long to prefill. ' : '') + 'Copy the draft, then verify all fields on GitHub. Select the type (for resources), credit and confirmation checkbox there. Nothing is submitted until you press Create.';
++        }
++        draft.focus();
++      } catch(error) {
++        status.textContent = error instanceof Error ? error.message : 'Check your draft.';
++      }
++    });
++    dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
++    dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
++    dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
++      try { await navigator.clipboard.writeText(draft.value); next.textContent='Draft copied. Verify the selections before submitting on GitHub.'; }
++      catch {draft.focus();draft.select();next.textContent='Select and copy the draft manually.';}
++    });
++  }
++</script>
+diff --git a/src/components/papers/CorrectionDialog.astro b/src/components/papers/CorrectionDialog.astro
+--- a/src/components/papers/CorrectionDialog.astro
++++ b/src/components/papers/CorrectionDialog.astro
+@@ -1,4 +1,5 @@
+ ---
+-/* One native dialog per paper, shared by both layouts. The existing link remains a no-JS fallback. */
++/* One native dialog per paper, shared by both layouts. The existing link remains a no-JS fallback. */
++import '../../styles/contribution-dialog.css';
+ ---
+ <dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
+@@ -152,32 +153,2 @@
+ </script>
+ 
+-<style>
+-  .correction-dialog {
+-    box-sizing: border-box; color: var(--ink); background: var(--solid, var(--surf)); border: 1px solid var(--rim);
+-    border-radius: 18px; width: min(520px, calc(100% - 28px)); max-height: min(86dvh, 760px);
+-    padding: 20px; margin: auto; overflow-y: auto; overscroll-behavior: contain; font: inherit;
+-  }
+-  .correction-dialog:not([open]), .correction-dialog [hidden] { display: none !important; }
+-  .correction-dialog::backdrop { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+-  .correction-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+-  .correction-head h2 { margin: 0; }
+-  .correction-context { color: var(--accent); margin: 10px 0; overflow-wrap: anywhere; }
+-  .correction-dialog form, .correction-dialog section { display: grid; gap: 14px; }
+-  .correction-dialog label { display: grid; gap: 6px; font-weight: 600; }
+-  .correction-dialog :is(input,select,textarea) {
+-    box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 10px;
+-    border-radius: 10px; border: 1px solid var(--rim); background: var(--surf); color: var(--ink); font: inherit;
+-  }
+-  .correction-dialog textarea { resize: vertical; }
+-  .correction-dialog small, .correction-note { color: var(--muted); font-size: .9em; font-weight: 400; margin: 0; }
+-  .correction-dialog :is(input,select,textarea,button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+-  .correction-primary { width: 100%; min-height: 44px; justify-content: center; }
+-  .correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+-  .correction-dialog section { border-top: 1px solid var(--rim); padding-top: 16px; margin-top: 12px; }
+-  @media (max-width: 760px) {
+-    .correction-dialog { width: 100%; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0;
+-      padding: 18px 18px max(18px, env(safe-area-inset-bottom)); }
+-    .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
+-  }
+-  @media print { .correction-dialog { display: none !important; } }
+-</style>
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -7,5 +7,6 @@
+ import ThemePicker from '../components/ui/ThemePicker.svelte';
+ import PerfPicker from '../components/ui/PerfPicker.svelte';
+-import Kernel from '../components/kernel/Kernel.svelte';
++import Kernel from '../components/kernel/Kernel.svelte';
++import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
+ import CommandPalette from '../components/ui/CommandPalette.svelte';
+ import DataBooklet from '../components/ui/DataBooklet.svelte';
+@@ -119,5 +120,6 @@
+     ))}
+   </nav>
+-  <Kernel client:load />
++  <Kernel client:load />
++  <SuggestionDialog />
+   <script>
+     import { glint } from '../lib/motion';
+diff --git a/src/layouts/Shell.astro b/src/layouts/Shell.astro
+--- a/src/layouts/Shell.astro
++++ b/src/layouts/Shell.astro
+@@ -20,5 +20,6 @@
+ import '../styles/flat.css';
+ import PerfPicker from '../components/ui/PerfPicker.svelte';
+-import Kernel from '../components/kernel/Kernel.svelte';
++import Kernel from '../components/kernel/Kernel.svelte';
++import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
+ import CommandPalette from '../components/ui/CommandPalette.svelte';
+ import DataBooklet from '../components/ui/DataBooklet.svelte';
+@@ -166,5 +167,6 @@
+     ))}
+   </nav>
+-  <Kernel client:load />
++  <Kernel client:load />
++  <SuggestionDialog />
+   <script>
+     import { glint } from '../lib/motion';
