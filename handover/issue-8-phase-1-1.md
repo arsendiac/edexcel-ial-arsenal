@@ -1,0 +1,11 @@
+# Issue #8 — Phase 1.1: compact mobile headers and navigation accessibility
+
+Base: 0962ed9516d5194e73539127ff4c6c5cf571cc05
+Target: existing fork branch issue-8/native-correction in /workspace/issue-8-native-correction.
+Fetch this handover branch from origin; extract handover/issue-8-phase-1-1.patch to a temporary file outside the worktree using git show. Never merge the handover branch. Verify HEAD and remote branch match the base and the working tree is clean. Run git apply --check then apply. Preserve the existing dependencies and original checkout.
+
+Changes: phone-only question header grouping, marks and repeat badges below the title, 44px icon-only controls, hidden redundant flat top subject tabs, accessible navigation names in Base and Shell. Desktop grouping uses display:contents to preserve original flex layout. Extend existing axe gate to the flat home and sample paper; no disabled accessibility rules. No change to contribution submission, Kernel logic, registry, pipeline or dependencies.
+
+Validation: git diff --check; node scripts/test-correction-draft.mjs; pnpm run build (includes diagnostics and axe). Use the existing installed dependencies and previously working memory/environment settings, not a fresh install unless required. If full build fails, report exact failing selectors and whether new or unrelated; do not disable checks. If browser tools are available, verify both paper routes at 320, 390, 430 and 1440px, phone surface, light/dark, 150% text size, repeat badges, pending questions, copy popover, Ask Kernel and correction sheet; check top search/settings/booklet fully visible, no horizontal overflow; tablet and desktop top tabs retained. Never submit test issues. Report what was actually tested and what remains for iPhone. If browser unavailable, report that. If patch applies and diagnostics, draft tests and static generation pass, push only the existing feature branch for isolated preview; no upstream PR or merge until full validation. Stop/report unexpected regressions, no substantial fixes.
+
+Authoring checks: 8 unique source anchors verified at the exact commit; header action attributes and labels checked. No Astro compiler, browser or axe execution in authoring runtime; target validation required. Full build status unknown.
