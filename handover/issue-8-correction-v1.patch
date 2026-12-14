@@ -1,0 +1,273 @@
+diff --git a/src/components/papers/PaperQuestions.astro b/src/components/papers/PaperQuestions.astro
+--- a/src/components/papers/PaperQuestions.astro
++++ b/src/components/papers/PaperQuestions.astro
+@@ -13,7 +13,8 @@
+ import { fixUrl } from '../../lib/contribute';
+ import { kindsOf } from '../../lib/papers/paperView';
+ import PartAnswer from './PartAnswer.svelte';
+-import ArticlePanel from './ArticlePanel.svelte';
++import ArticlePanel from './ArticlePanel.svelte';
++import CorrectionDialog from './CorrectionDialog.astro';
+ 
+ interface Props {
+   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
+@@ -78,7 +79,7 @@
+             if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
+             return null; })()}
+           {isPublished(q) && <span class="kx-ask-pair"><button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button><AskElsewhere /></span>}
+-          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix (opens GitHub)" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
++          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
+         </div>
+         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
+         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
+@@ -157,7 +158,8 @@
+         )}
+       </li>
+     ))}
+-  </ol>
++  </ol>
++  <CorrectionDialog />
+ 
+ <script>
+   import { carousel } from '../../lib/ui/jumpCarousel';
+diff --git a/src/lib/correctionDraft.ts b/src/lib/correctionDraft.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/correctionDraft.ts
+@@ -0,0 +1,28 @@
++/* Keep the draft client-side. GitHub dropdown choices are included in the text for confirmation, not assumed prefilled. */
++export interface CorrectionInput {
++  part: string; what: string; answer: string; topics: string; details: string; credit: string; name: string;
++}
++export function makeCorrectionDraft(base: string, input: CorrectionInput) {
++  const types = ["The MCQ answer is wrong", "The topic tags are wrong", "A picture is cut off, missing or wrong", "The mark scheme doesn't match the question", "Something else"];
++  const credits = ["My GitHub username", "The name below", "Don't credit me"];
++  const details = input.details.trim();
++  const topics = input.what === types[1] ? input.topics.trim() : "";
++  const answer = input.what === types[0] ? input.answer : "";
++  const name = input.credit === credits[1] ? input.name.trim() : "";
++  if (!types.includes(input.what) || !credits.includes(input.credit) || !details || !input.part || details.length > 1000 || topics.length > 160 || name.length > 60) throw new Error("Check the required fields.");
++  if (input.what === types[0] && !/^[A-D]$/.test(answer)) throw new Error("Choose the corrected MCQ answer.");
++  if (input.what === types[1] && !topics) throw new Error("Enter the corrected topic codes.");
++  if (input.credit === credits[1] && !name) throw new Error("Enter the name to credit.");
++  const url = new URL(base);
++  if (url.origin !== "https://github.com" || url.pathname !== "/TheCodeHeist/edexcel-ial-arsenal/issues/new" || url.searchParams.get("template") !== "correction.yml") throw new Error("Invalid correction form.");
++  const paper = url.searchParams.get("paper") || "";
++  const page = url.searchParams.get("page") || "";
++  const note = ["Correction type: " + input.what, answer && "Correct MCQ answer: " + answer, topics && "Correct topics: " + topics, "Credit: " + input.credit, name && "Name: " + name].filter(Boolean).join("\n") + "\n\n" + details;
++  url.searchParams.set("part", input.part);
++  url.searchParams.set("title", "Fix: " + paper + " " + input.part);
++  url.searchParams.set("details", note);
++  for (const [key, value] of [["topics", topics], ["name", name]]) {
++    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
++  }
++  return { text: "Paper: " + paper + "\nQuestion or part: " + input.part + "\nPage: " + page + "\n\n" + note, url: url.toString() };
++}
+diff --git a/src/components/papers/CorrectionDialog.astro b/src/components/papers/CorrectionDialog.astro
+new file mode 100644
+--- /dev/null
++++ b/src/components/papers/CorrectionDialog.astro
+@@ -0,0 +1,183 @@
++---
++/* One native dialog per paper, shared by both layouts. The existing link remains a no-JS fallback. */
++---
++<dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
++  <header class="correction-head">
++    <h2 id="correction-title">Suggest a correction</h2>
++    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
++  </header>
++  <p class="correction-context" data-context></p>
++  <form data-form>
++    <p class="correction-note">Tell us what needs fixing. Nothing goes live without review.</p>
++    <label data-part-field>Question or part<select name="part" required></select></label>
++    <label>What's wrong?
++      <select name="what" required>
++        <option value="">Choose a correction</option>
++        <option>The MCQ answer is wrong</option>
++        <option>The topic tags are wrong</option>
++        <option>A picture is cut off, missing or wrong</option>
++        <option>The mark scheme doesn't match the question</option>
++        <option>Something else</option>
++      </select>
++    </label>
++    <label data-answer-field hidden>Correct MCQ answer
++      <select name="answer" disabled><option value="">Choose the answer</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
++    </label>
++    <label data-topics-field hidden>Correct topics
++      <input name="topics" maxlength="160" placeholder="Spec point codes, separated by commas" disabled />
++      <small>List every spec point the part should have.</small>
++    </label>
++    <label>Tell us more
++      <textarea name="details" rows="4" maxlength="1000" required placeholder="What's wrong, and how do you know?"></textarea>
++      <small>Include a link to supporting evidence if useful. Don't include personal information.</small>
++    </label>
++    <label>Credit
++      <select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select>
++    </label>
++    <label data-name-field hidden>Name to show
++      <input name="name" maxlength="60" placeholder="A first name or nickname" disabled />
++    </label>
++    <p class="correction-note" data-mode></p>
++    <button class="btn primary correction-primary" type="submit">Review draft</button>
++    <p role="status" data-status class="correction-note"></p>
++  </form>
++  <section data-result hidden aria-label="Review your draft">
++    <h3>Review your draft</h3>
++    <label>Draft to copy<textarea data-draft rows="7" readonly></textarea></label>
++    <p class="correction-note" data-next></p>
++    <div class="correction-actions">
++      <button class="btn" type="button" data-copy>Copy draft</button>
++      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
++    </div>
++  </section>
++</dialog>
++
++<script>
++  import { SITE } from '../../lib/contribute';
++  import { makeCorrectionDraft } from '../../lib/correctionDraft';
++  const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
++  if (dialog && typeof dialog.showModal === 'function') {
++    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
++    const part = form.elements.namedItem('part') as HTMLSelectElement;
++    const what = form.elements.namedItem('what') as HTMLSelectElement;
++    const answer = form.elements.namedItem('answer') as HTMLSelectElement;
++    const topics = form.elements.namedItem('topics') as HTMLInputElement;
++    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
++    const name = form.elements.namedItem('name') as HTMLInputElement;
++    const details = form.elements.namedItem('details') as HTMLTextAreaElement;
++    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
++    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
++    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
++    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
++    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
++    const preview = location.origin !== new URL(SITE).origin;
++    let base = '';
++    let trigger: HTMLAnchorElement | null = null;
++    function field(selector: string, control: HTMLInputElement | HTMLSelectElement, on: boolean) {
++      dialog!.querySelector<HTMLElement>(selector)!.hidden = !on;
++      control.disabled = !on;
++      control.required = on;
++    }
++    function update() {
++      const mcq = part.selectedOptions[0]?.dataset.mcq === 'true';
++      what.options[1].disabled = !mcq;
++      if (!mcq && what.selectedIndex === 1) what.value = '';
++      field('[data-answer-field]', answer, what.selectedIndex === 1);
++      field('[data-topics-field]', topics, what.selectedIndex === 2);
++      field('[data-name-field]', name, credit.selectedIndex === 1);
++      result.hidden = true;
++      proceed.removeAttribute('href');
++      status.textContent = '';
++    }
++    document.addEventListener('click', (event) => {
++      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
++      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-correction-parts]');
++      if (!link || dialog.open) return;
++      let parts: { label: string; mcq: boolean }[];
++      try { parts = JSON.parse(link.dataset.correctionParts || '[]'); } catch { return; }
++      if (!Array.isArray(parts) || !parts.length) return;
++      event.preventDefault();
++      base = link.href;
++      trigger = link;
++      form.reset();
++      part.replaceChildren();
++      for (const p of parts) {
++        const option = new Option(p.label, p.label);
++        option.dataset.mcq = String(p.mcq);
++        part.add(option);
++      }
++      const u = new URL(base);
++      part.value = u.searchParams.get('part') || parts[0].label;
++      if (!part.value) part.selectedIndex = 0;
++      dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = parts.length === 1;
++      dialog.querySelector<HTMLElement>('[data-context]')!.textContent = (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
++      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
++        ? 'Test preview: drafts stay in this page. Nothing is sent to GitHub.'
++        : 'You will review and submit your suggestion on GitHub. A free GitHub account is needed for now.';
++      draft.value = '';
++      proceed.hidden = true;
++      update();
++      dialog.showModal();
++      what.focus();
++    });
++    form.addEventListener('input', update);
++    form.addEventListener('change', update);
++    form.addEventListener('submit', (event) => {
++      event.preventDefault();
++      try {
++        const d = makeCorrectionDraft(base, { part: part.value, what: what.value, answer: answer.value,
++          topics: topics.value, details: details.value, credit: credit.value, name: name.value });
++        draft.value = d.text;
++        result.hidden = false;
++        proceed.hidden = preview;
++        if (!preview) {
++          proceed.href = d.url.length <= 6500 ? d.url : base;
++          next.textContent = (d.url.length > 6500 ? 'Copy the draft first; this draft is too long to prefill. ' : '') +
++            'On GitHub, confirm the correction type, answer (if needed) and credit. You can attach evidence there. Nothing is submitted until you press Create.';
++        } else {
++          next.textContent = 'This is a test draft. No issue has been created or sent.';
++        }
++        draft.focus();
++      } catch (error) {
++        status.textContent = error instanceof Error ? error.message : 'Check your draft and try again.';
++      }
++    });
++    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
++    dialog.addEventListener('close', () => { trigger?.focus({ preventScroll: true }); trigger = null; });
++    dialog.querySelector('[data-copy]')!.addEventListener('click', async () => {
++      try { await navigator.clipboard.writeText(draft.value); next.textContent = 'Draft copied.'; }
++      catch { draft.focus(); draft.select(); next.textContent = 'Select and copy the draft manually.'; }
++    });
++  }
++</script>
++
++<style>
++  .correction-dialog {
++    box-sizing: border-box; color: var(--ink); background: var(--solid, var(--surf)); border: 1px solid var(--rim);
++    border-radius: 18px; width: min(520px, calc(100% - 28px)); max-height: min(86dvh, 760px);
++    padding: 20px; margin: auto; overflow-y: auto; overscroll-behavior: contain; font: inherit;
++  }
++  .correction-dialog:not([open]), .correction-dialog [hidden] { display: none !important; }
++  .correction-dialog::backdrop { background: color-mix(in srgb, var(--ink) 30%, transparent); }
++  .correction-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
++  .correction-head h2 { margin: 0; }
++  .correction-context { color: var(--accent); margin: 10px 0; overflow-wrap: anywhere; }
++  .correction-dialog form, .correction-dialog section { display: grid; gap: 14px; }
++  .correction-dialog label { display: grid; gap: 6px; font-weight: 600; }
++  .correction-dialog :is(input,select,textarea) {
++    box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; padding: 10px;
++    border-radius: 10px; border: 1px solid var(--rim); background: var(--surf); color: var(--ink); font: inherit;
++  }
++  .correction-dialog textarea { resize: vertical; }
++  .correction-dialog small, .correction-note { color: var(--muted); font-size: .9em; font-weight: 400; margin: 0; }
++  .correction-dialog :is(input,select,textarea,button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
++  .correction-primary { width: 100%; min-height: 44px; justify-content: center; }
++  .correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
++  .correction-dialog section { border-top: 1px solid var(--rim); padding-top: 16px; margin-top: 12px; }
++  @media (max-width: 760px) {
++    .correction-dialog { width: 100%; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0;
++      padding: 18px 18px max(18px, env(safe-area-inset-bottom)); }
++    .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
++  }
++  @media print { .correction-dialog { display: none !important; } }
++</style>
+diff --git a/scripts/test-correction-draft.mjs b/scripts/test-correction-draft.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/test-correction-draft.mjs
+@@ -0,0 +1,15 @@
++import assert from 'node:assert/strict';
++import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
++const base = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=correction.yml&paper=WPH11_2020_01&part=2';
++const data = {part:'2', what:'The MCQ answer is wrong', answer:'B', topics:'stale', details:'Evidence & + # ✓', credit:"Don't credit me", name:'stale'};
++const draft = makeCorrectionDraft(base, data);
++const url = new URL(draft.url);
++assert.equal(url.searchParams.get('paper'), 'WPH11_2020_01');
++assert.ok(url.searchParams.get('details').includes(data.details));
++assert.ok(!url.searchParams.has('topics'));
++assert.ok(!url.searchParams.has('name'));
++assert.ok(draft.text.includes('Correct MCQ answer: B'));
++assert.equal(new URL(makeCorrectionDraft(base, {...data, part:'2(b)(i)', what:'The topic tags are wrong', topics:'106, 107', credit:'The name below', name:'Tester'}).url).searchParams.get('part'), '2(b)(i)');
++for (const bad of [{...data,answer:''},{...data,details:' '},{...data,what:'The topic tags are wrong',topics:''},{...data,credit:'The name below',name:''}]) assert.throws(() => makeCorrectionDraft(base,bad));
++assert.throws(() => makeCorrectionDraft('https://example.com',data));
++console.log('11 correction draft checks passed');
