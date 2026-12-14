@@ -1,0 +1,138 @@
+diff --git a/src/components/papers/PaperQuestions.astro b/src/components/papers/PaperQuestions.astro
+--- a/src/components/papers/PaperQuestions.astro
++++ b/src/components/papers/PaperQuestions.astro
+@@ -70,17 +70,23 @@
+   <ol class="questions">
+     {p.questions.map((q) => (
+       <li class="qcard panel" id={`q${q.number}`} data-resume-anchor={q.number} data-kinds={kindsOf(q).join(' ')}>
+-        <div class="qhead">
+-          <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
+-          <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
+-          {(() => { const x = seen.get(q.number); const t = topPart(q);
+-            if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
+-            if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
+-            if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
+-            return null; })()}
+-          {isPublished(q) && <span class="kx-ask-pair"><button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button><AskElsewhere /></span>}
+-          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
+-        </div>
++        <div class="qhead paper-qhead">
++          <div class="qhead-info">
++            <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
++            <div class="qhead-meta">
++              <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
++              {(() => { const x = seen.get(q.number); const t = topPart(q);
++                if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
++                if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
++                if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
++                return null; })()}
++            </div>
++          </div>
++          {isPublished(q) && <div class="qhead-actions">
++            <span class="kx-ask-pair"><button type="button" class="btn kx-ask" aria-label="Ask Kernel" title="Ask Kernel" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg><span class="qhead-kernel-label">Ask Kernel</span></button><AskElsewhere /></span>
++            <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>
++          </div>}
++        </div>
+         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
+         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
+           <p class="seen-twin">The same question is on this series' other paper:{' '}
+diff --git a/src/styles/papers.css b/src/styles/papers.css
+--- a/src/styles/papers.css
++++ b/src/styles/papers.css
+@@ -267,7 +267,23 @@
+ :root[data-surface="phone"] .kx-ask{min-height:34px;padding:5px 10px;font-size:12px}
+ :root[data-surface="phone"] .kx-else .btn{min-height:34px}
+ :root[data-surface="phone"] .qhead .suggest{min-height:34px;padding:5px 9px}
+-:root[data-surface="phone"] .qhead .suggest span{display:none}
++:root[data-surface="phone"] .qhead .suggest span{display:none}
++
++/* Keep the desktop header's existing flex items; group only the paper header on phones. */
++.paper-qhead .qhead-info,.paper-qhead .qhead-meta,.paper-qhead .qhead-actions{display:contents}
++:root[data-surface="phone"] .paper-qhead{gap:6px;align-items:center;justify-content:space-between}
++:root[data-surface="phone"] .paper-qhead .qhead-info{display:flex;flex:1 1 100px;min-width:0;flex-direction:column;gap:5px}
++:root[data-surface="phone"] .paper-qhead h3{white-space:normal;overflow-wrap:anywhere}
++:root[data-surface="phone"] .paper-qhead .qhead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
++:root[data-surface="phone"] .paper-qhead .seen-badge{max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
++:root[data-surface="phone"] .paper-qhead .qhead-actions{display:flex;align-items:center;flex:none;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap}
++:root[data-surface="phone"] .paper-qhead .kx-ask-pair{margin-left:0;gap:6px}
++:root[data-surface="phone"] .paper-qhead .qhead-kernel-label{display:none}
++:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest){
++  box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;justify-content:center;flex:none
++}
++:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest)>svg{width:18px;height:18px;flex:none}
++@media print{ .paper-qhead .qhead-actions{display:none !important} }
+ 
+ :root[data-surface="tablet"] .q-jump{
+   position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;
+diff --git a/src/styles/flat.css b/src/styles/flat.css
+--- a/src/styles/flat.css
++++ b/src/styles/flat.css
+@@ -696,8 +696,9 @@
+ :root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+ :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
+ :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
+-:root[data-surface="phone"] .flat .bar-nav,
+-:root[data-surface="phone"] .flat .bar-r{gap:2px}
++/* The bottom subject tabs already handle navigation on phones. Keep the toolbar controls in view. */
++:root[data-surface="phone"] .flat .bar-nav{display:none}
++:root[data-surface="phone"] .flat .bar-r{gap:2px}
+ :root[data-surface="phone"] .flat .masthead{display:none}
+ :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
+ :root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -83,7 +83,7 @@
+       </div>
+       <nav class="tabs" aria-label="Subjects">
+         {tabs.map((t) => (
+-          <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++          <a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>
+             {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+             <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
+           </a>
+@@ -106,7 +106,7 @@
+   </div>
+   <nav class="app-tabbar" aria-label="App navigation">
+     {tabs.map((t) => (
+-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++      <a href={t.href} aria-label={t.short === t.name ? t.name : `${t.short} (${t.name})`} aria-current={tab === t.id ? 'page' : undefined}>
+         <span class="app-tab-i" aria-hidden="true">
+           {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+diff --git a/src/layouts/Shell.astro b/src/layouts/Shell.astro
+--- a/src/layouts/Shell.astro
++++ b/src/layouts/Shell.astro
+@@ -112,7 +112,7 @@
+       {!masthead && (
+         <nav class="tabs bar-nav" aria-label="Subjects">
+           {tabs.map((t) => (
+-            <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++            <a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>
+               {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+               <span class="lg" style={`view-transition-name:tab-${t.id}`}>{t.name}</span><span class="sm">{t.short}</span>
+             </a>
+@@ -153,7 +153,7 @@
+ 
+   <nav class="app-tabbar" aria-label="App navigation">
+     {tabs.map((t) => (
+-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++      <a href={t.href} aria-label={t.short === t.name ? t.name : `${t.short} (${t.name})`} aria-current={tab === t.id ? 'page' : undefined}>
+         <span class="app-tab-i" aria-hidden="true">
+           {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+diff --git a/scripts/a11y-check.mjs b/scripts/a11y-check.mjs
+--- a/scripts/a11y-check.mjs
++++ b/scripts/a11y-check.mjs
+@@ -89,7 +89,10 @@
+     path.join(dist, 'accessibility/index.html'),
+   ];
+   const samplePaper = findSamplePaper();
+-  if (samplePaper) pages.push(samplePaper);
++  if (samplePaper) pages.push(samplePaper);
++  // The flat shell has its own navigation markup and shares the paper header with the live layout.
++  pages.push(path.join(dist, 'next/index.html'));
++  if (samplePaper) pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
+ 
+   const failures = [];
+   for (const file of pages) {
