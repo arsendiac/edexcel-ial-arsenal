@@ -90,6 +90,9 @@ async function checkPages() {
   ];
   const samplePaper = findSamplePaper();
   if (samplePaper) pages.push(samplePaper);
+  // The flat shell has its own navigation markup and shares the paper header with the live layout.
+  pages.push(path.join(dist, 'next/index.html'));
+  if (samplePaper) pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
 
   const failures = [];
   for (const file of pages) {

@@ -696,7 +696,8 @@
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
-:root[data-surface="phone"] .flat .bar-nav,
+/* The bottom subject tabs already handle navigation on phones. Keep the toolbar controls in view. */
+:root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
