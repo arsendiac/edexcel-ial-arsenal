@@ -34,27 +34,38 @@ const API = 'https://api.github.com';
 // Read-only smoke test. Never creates an issue or returns credentials.
 export async function checkAuth(env, fetcher = fetch) {
   let stage = 'private-key', token;
-  const call = (path, credential, method='GET', body) => fetcher(API+path, {
-    method, redirect:'error', headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+credential,'User-Agent':'Arsenal-Contributions-Test','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},
-    ...(body?{body:JSON.stringify(body)}:{}), signal:AbortSignal.timeout(10000)
-  });
+  const call = async (path, credential, method='GET', body) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      return await fetcher(API+path, {
+        method, redirect:'error', headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+credential,'User-Agent':'Arsenal-Contributions-Test','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},
+        ...(body?{body:JSON.stringify(body)}:{}), signal:controller.signal
+      });
+    } catch {
+      throw new Error(controller.signal.aborted ? 'request_timeout' : 'request_failed');
+    } finally { clearTimeout(timer); }
+  };
+  const readJson = async response => {
+    try { return await response.json(); } catch { throw new Error('invalid_api_response'); }
+  };
   try {
     const jwt = await appJwt(env.GITHUB_PRIVATE_KEY);
     stage = 'installation-token';
     const response = await call('/app/installations/'+INSTALLATION_ID+'/access_tokens',jwt,'POST',{repositories:['arsenal-contributions-sandbox'],permissions:{issues:'read'}});
     if (!response.ok) return {ok:false,stage,status:response.status};
-    const info = await response.json();
+    const info = await readJson(response);
     token = info.token;
     if (typeof token !== 'string' || info.permissions?.issues !== 'read' || Object.entries(info.permissions).some(([k,v])=>!['issues','metadata'].includes(k)||v!=='read')) return {ok:false,stage:'token-scope'};
     stage = 'repository-access';
     const repos = await call('/installation/repositories?per_page=2',token);
     if (!repos.ok) return {ok:false,stage,status:repos.status};
-    const data = await repos.json();
+    const data = await readJson(repos);
     if (data.total_count !== 1 || data.repositories?.length !== 1 || data.repositories[0].full_name !== REPO || data.repositories[0].private !== true) return {ok:false,stage:'repository-scope'};
     return {ok:true,mode:'read-only',repository:REPO,submitted:false};
   } catch(error) {
     const reason = error instanceof Error && ['secret_missing','pem_format','pem_encoding','key_import','key_type','jwt_sign'].includes(error.message) ? error.message : 'unexpected';
-    return stage === 'private-key' ? {ok:false,stage,reason} : {ok:false,stage};
+    return stage === 'private-key' ? {ok:false,stage,reason} : {ok:false,stage,reason: ['request_timeout','request_failed','invalid_api_response'].includes(error?.message) ? error.message : 'unexpected'};
   }
   finally { if (typeof token === 'string') { try { await call('/installation/token',token,'DELETE'); } catch {} } }
 }
