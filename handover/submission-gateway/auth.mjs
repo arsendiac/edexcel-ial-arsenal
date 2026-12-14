@@ -8,10 +8,18 @@ const API = 'https://api.github.com';
 const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
 
 export function appJwt(pem, now = Math.floor(Date.now() / 1000)) {
-  const key = createPrivateKey(pem.trim());
-  if (key.asymmetricKeyType !== 'rsa') throw new Error('Expected RSA private key');
+  if (typeof pem !== 'string' || !pem.trim()) throw new Error('secret_missing');
+  const match = /^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----([\s\S]+)-----END \1-----$/.exec(pem.trim());
+  if (!match) throw new Error('pem_format');
+  const base64 = match[2].replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64) || base64.length % 4 !== 0) throw new Error('pem_encoding');
+  const normalized = '-----BEGIN '+match[1]+'-----\n'+base64.match(/.{1,64}/g).join('\n')+'\n-----END '+match[1]+'-----\n';
+  let key;
+  try { key = createPrivateKey(normalized); } catch { throw new Error('key_import'); }
+  if (key.asymmetricKeyType !== 'rsa') throw new Error('key_type');
   const data = encode({alg:'RS256',typ:'JWT'}) + '.' + encode({iat:now-60,exp:now+480,iss:APP_ID});
-  return data + '.' + sign('RSA-SHA256', Buffer.from(data), key).toString('base64url');
+  try { return data + '.' + sign('RSA-SHA256', Buffer.from(data), key).toString('base64url'); }
+  catch { throw new Error('jwt_sign'); }
 }
 
 // Read-only smoke test. Never creates an issue or returns credentials.
@@ -35,6 +43,9 @@ export async function checkAuth(env, fetcher = fetch) {
     const data = await repos.json();
     if (data.total_count !== 1 || data.repositories?.length !== 1 || data.repositories[0].full_name !== REPO || data.repositories[0].private !== true) return {ok:false,stage:'repository-scope'};
     return {ok:true,mode:'read-only',repository:REPO,submitted:false};
-  } catch { return {ok:false,stage}; }
+  } catch(error) {
+    const reason = error instanceof Error && ['secret_missing','pem_format','pem_encoding','key_import','key_type','jwt_sign'].includes(error.message) ? error.message : 'unexpected';
+    return stage === 'private-key' ? {ok:false,stage,reason} : {ok:false,stage};
+  }
   finally { if (typeof token === 'string') { try { await call('/installation/token',token,'DELETE'); } catch {} } }
 }
