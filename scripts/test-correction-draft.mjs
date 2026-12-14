@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
+const base = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=correction.yml&paper=WPH11_2020_01&part=2';
+const data = {part:'2', what:'The MCQ answer is wrong', answer:'B', topics:'stale', details:'Evidence & + # ✓', credit:"Don't credit me", name:'stale'};
+const draft = makeCorrectionDraft(base, data);
+const url = new URL(draft.url);
+assert.equal(url.searchParams.get('paper'), 'WPH11_2020_01');
+assert.ok(url.searchParams.get('details').includes(data.details));
+assert.ok(!url.searchParams.has('topics'));
+assert.ok(!url.searchParams.has('name'));
+assert.ok(draft.text.includes('Correct MCQ answer: B'));
+assert.equal(new URL(makeCorrectionDraft(base, {...data, part:'2(b)(i)', what:'The topic tags are wrong', topics:'106, 107', credit:'The name below', name:'Tester'}).url).searchParams.get('part'), '2(b)(i)');
+for (const bad of [{...data,answer:''},{...data,details:' '},{...data,what:'The topic tags are wrong',topics:''},{...data,credit:'The name below',name:''}]) assert.throws(() => makeCorrectionDraft(base,bad));
+assert.throws(() => makeCorrectionDraft('https://example.com',data));
+console.log('11 correction draft checks passed');
