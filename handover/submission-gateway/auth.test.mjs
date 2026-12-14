@@ -5,12 +5,12 @@ const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
 const pem=privateKey.export({type:'pkcs1',format:'pem'});
 const pkcs8=privateKey.export({type:'pkcs8',format:'pem'});
 for(const key of [pem,pkcs8]) {
- const [h,p,s]=appJwt(key,1000).split('.');
+ const [h,p,s]=(await appJwt(key,1000)).split('.');
  assert.deepEqual(JSON.parse(Buffer.from(h,'base64url')),{alg:'RS256',typ:'JWT'});
  assert.deepEqual(JSON.parse(Buffer.from(p,'base64url')),{iat:940,exp:1480,iss:'6222423'});
  assert.ok(verify('RSA-SHA256',Buffer.from(h+'.'+p),publicKey,Buffer.from(s,'base64url')));
 }
-assert.throws(()=>appJwt('invalid'));
+await assert.rejects(appJwt('invalid'),/pem_format/);
 const env={GITHUB_PRIVATE_KEY:pem};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status});
 const calls=[];
@@ -32,4 +32,4 @@ console.log('PASS: both PEM formats, RSA verification, JWT claims, read-only sco
 assert.deepEqual(await checkAuth({},mock),{ok:false,stage:'private-key',reason:'secret_missing'});
 assert.deepEqual(await checkAuth({GITHUB_PRIVATE_KEY:'-----BEGIN RSA PRIVATE KEY-----\n!!!\n-----END RSA PRIVATE KEY-----'},mock),{ok:false,stage:'private-key',reason:'pem_encoding'});
 assert.deepEqual(await checkAuth({GITHUB_PRIVATE_KEY:'-----BEGIN RSA PRIVATE KEY-----\nAAAA\n-----END RSA PRIVATE KEY-----'},mock),{ok:false,stage:'private-key',reason:'key_import'});
-assert.ok(appJwt(pem.replace(/\n/g,' '),1000));
+assert.ok(await appJwt(pem.replace(/\n/g,' '),1000));
