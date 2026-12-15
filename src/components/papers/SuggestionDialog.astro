@@ -58,6 +58,13 @@ import '../../styles/contribution-dialog.css';
       <button type="button" class="btn" data-copy>Copy draft</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
+    <div data-sandbox-submit hidden class="sandbox-submit">
+      <p class="correction-note">Private test queue only. Do not include personal information.</p>
+      <button type="button" class="btn" data-sandbox-start>Verify security challenge</button>
+      <div data-sandbox-challenge></div>
+      <button type="button" class="btn primary" data-sandbox-send hidden disabled>Send test contribution</button>
+      <p role="status" aria-live="polite" class="correction-note" data-sandbox-status></p>
+    </div>
   </section>
   </div>
   <template data-question-template>
@@ -86,9 +93,12 @@ import '../../styles/contribution-dialog.css';
   import { SITE, REPO } from '../../lib/contribute';
   import { makeSuggestionDraft, type SuggestionKind, type RecallQuestion } from '../../lib/suggestionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { suggestionPayload } from '../../lib/sandboxSubmission.mjs';
+  import { mountSandboxSubmission } from '../../lib/sandboxSubmissionUI.mjs';
   const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
   if (dialog && typeof dialog.showModal === 'function') {
     const motion = createContributionMotion(dialog);
+    const sandbox = mountSandboxSubmission(dialog, import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true');
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
     const creditGroup = form.querySelector<HTMLFieldSetElement>('[data-credit]')!;
@@ -148,6 +158,7 @@ import '../../styles/contribution-dialog.css';
     let trigger: HTMLAnchorElement | null = null;
     let base = '';
     function update() {
+      sandbox.reset();
       creditGroup.hidden = kind === 'feedback';
       creditGroup.disabled = kind === 'feedback';
       const named = kind !== 'feedback' && credit.value === 'The name below';
@@ -175,6 +186,8 @@ import '../../styles/contribution-dialog.css';
       trigger = link;
       base = link.href;
       form.reset();
+      const githubCredit = [...credit.options].find(option=>option.value === 'My GitHub username');
+      if (githubCredit) githubCredit.disabled = sandbox.allowed;
       recallList.replaceChildren();
       if (kind === 'recall') addQuestion();
       const contextKeys = {resource:['subject','points'], 'mcq-explanation':['paper','part'], recall:['resource'], feedback:['page']};
@@ -188,7 +201,7 @@ import '../../styles/contribution-dialog.css';
         }
       }
       dialog.querySelector<HTMLElement>('[data-dialog-title]')!.textContent = {resource:'Suggest a resource','mcq-explanation':'Explain an MCQ',recall:'Write recall questions',feedback:'Feedback, bugs and ideas'}[kind];
-      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
+      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = sandbox.allowed ? 'Private sandbox test: review and verify before sending. Nothing is published.' : preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
       draft.value = '';
       update();
       motion.open(link, groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea'));
@@ -197,6 +210,7 @@ import '../../styles/contribution-dialog.css';
     form.addEventListener('change', update);
     form.addEventListener('submit', event => {
       event.preventDefault();
+      sandbox.reset();
       try {
         const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
         if (kind === 'resource') {
@@ -208,11 +222,13 @@ import '../../styles/contribution-dialog.css';
           const link = new URL(linkValue.trim());
           if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without credentials.');
         }
-        const d = makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
+        const questions = kind === 'recall' ? readQuestions() : [];
+        const d = makeSuggestionDraft(kind, fields, questions);
+        const payload = sandbox.allowed ? suggestionPayload(kind, fields, questions) : null;
         draft.value = d.text;
         result.hidden = false;
         if (preview) {
-          next.textContent = 'This is a test draft. No issue has been created or sent.';
+          next.textContent = sandbox.allowed ? 'Review the draft before using the private test queue below.' : 'This is a test draft. No issue has been created or sent.';
         } else {
           const url = new URL(base);
           url.searchParams.set('title',d.title);
@@ -224,6 +240,7 @@ import '../../styles/contribution-dialog.css';
           proceed.hidden = false;
           next.textContent = (long ? 'This draft is too long to prefill. ' : '') + (kind === 'feedback' ? 'Copy the draft and confirm the feedback type and details on GitHub.' : 'Copy the draft and verify every field, including the credit and confirmation checkbox, on GitHub.') + ' Nothing is submitted until you press Create.';
         }
+        if (payload) void sandbox.prepare(kind, payload);
         draft.focus();
       } catch(error) {
         status.textContent = error instanceof Error ? error.message : 'Check your draft.';
@@ -232,7 +249,7 @@ import '../../styles/contribution-dialog.css';
     dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
     dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
     dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
-      try { await navigator.clipboard.writeText(draft.value); next.textContent=preview ? 'Draft copied. Nothing has been submitted.' : 'Draft copied. Verify the selections before submitting on GitHub.'; }
+      try { await navigator.clipboard.writeText(draft.value); next.textContent=sandbox.allowed ? 'Draft copied. See the sandbox receipt status below.' : preview ? 'Draft copied. Nothing has been submitted.' : 'Draft copied. Verify the selections before submitting on GitHub.'; }
       catch {draft.focus();draft.select();next.textContent='Select and copy the draft manually.';}
     });
   }

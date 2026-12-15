@@ -37,6 +37,8 @@ export default defineConfig({
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)
           'https://www.geogebra.org', 'https://cdn.geogebra.org', // the Graph lab (geogebra.ts)
           'https://cdn.jsdelivr.net', // transformers.js for on-device voice typing (voice.ts)
+          // Only the explicitly enabled sandbox build loads Turnstile.
+          ...(process.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true' ? ['https://challenges.cloudflare.com'] : []),
           // the two inline handlers: the font stylesheet's load swap (layouts) and the paper page's "Browse papers"
           { resource: "'unsafe-hashes'", kind: 'attribute' },
         ],
