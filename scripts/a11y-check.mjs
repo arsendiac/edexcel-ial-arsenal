@@ -141,10 +141,24 @@ async function checkPages() {
   return failures;
 }
 
+function checkPhoneNavigationSource() {
+  const css = fs.readFileSync(path.join(ROOT, 'src/styles/flat.css'), 'utf8');
+  const shell = fs.readFileSync(path.join(ROOT, 'src/layouts/Shell.astro'), 'utf8');
+  const errors = [];
+  if (!/:root\[data-surface="phone"\]\s+\.flat\s+\.bar-nav\s*\{\s*display\s*:\s*none\s*;?\s*\}/.test(css)) {
+    errors.push('Flat phone layout must hide redundant top subject navigation.');
+  }
+  if (!shell.includes('class="app-tabbar"') || !shell.includes('<PerfPicker client:load />') ||
+      !shell.includes('<CommandPalette client:load />') || !shell.includes('<DataBooklet client:load />')) {
+    errors.push('Flat shell must retain bottom navigation and header tools.');
+  }
+  return errors;
+}
+
 const paletteFails = checkPalettes();
 const pageFails = await checkPages();
 const contextFails = checkContributionContext(ROOT);
-const all = [...paletteFails, ...pageFails, ...contextFails];
+const all = [...paletteFails, ...pageFails, ...contextFails, ...checkPhoneNavigationSource()];
 
 if (all.length) {
   console.error('\na11y check failed:');

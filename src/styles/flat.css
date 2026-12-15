@@ -512,7 +512,13 @@
 :root:not([data-explorer]) .flat .pq-top{display:flex;position:sticky;top:58px;z-index:30;align-items:center;gap:6px;margin:0 0 12px;padding:5px;
   border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--canvas) 90%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-:root[data-surface="phone"] .flat .pq-top{top:54px}
+:root[data-surface="phone"] .flat .pq-top{top:var(--pq-sticky-top,54px)}
+.flat .pq-which-count{display:none}
+:root[data-surface="phone"] .flat .pq-which-full{display:none}
+:root[data-surface="phone"] .flat .pq-which-count{display:block}
+:root[data-surface="phone"] .flat .pq-top :is(.pq-nb,.pq-which){height:44px}
+:root[data-surface="phone"] .flat .pq-top .pq-nb{width:44px}
+:root[data-surface="phone"]:not([data-explorer]) .flat:has(.pq-top[data-ready="true"]) .pq-pager{display:none}
 /* on a phone the dropdown reaches down past the tab bar, which it covers while open */
 :root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
 .flat .pq-nb{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
@@ -775,8 +781,11 @@
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat.on-contribute .canvas{border-radius:0;border-top:0}
 :root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat.on-contribute .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
-:root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
-:root[data-surface="phone"] .flat .bar-nav,
+:root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px;min-width:0;flex:1 1 auto}
+:root[data-surface="phone"] .flat .bar-word{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-surface="phone"] .flat .bar-r{flex:none}
+/* The bottom subject tabs already handle navigation on phones. Keep the toolbar controls in view. */
+:root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
 :root[data-surface="phone"] .flat .masthead{display:none}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
@@ -860,7 +869,10 @@
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
 /* the bottom tab bar: solid, with a hairline, no glass */
 :root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  padding-block:3px calc(3px + env(safe-area-inset-bottom,0px))}
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar a{min-height:44px;padding-block:2px}
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar .app-tab-i{height:24px}
 
 /* tablets keep the desktop layout with a slimmer frame */
 :root[data-ui="flat"][data-surface="tablet"]{--gap:8px}

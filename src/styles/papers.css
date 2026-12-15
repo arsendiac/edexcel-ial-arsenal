@@ -269,6 +269,22 @@ img.crop{display:block;max-width:100%;height:auto;border-radius:4px;background:#
 :root[data-surface="phone"] .qhead .suggest{min-height:34px;padding:5px 9px}
 :root[data-surface="phone"] .qhead .suggest span{display:none}
 
+/* Keep the desktop header's existing flex items; group only the paper header on phones. */
+.paper-qhead .qhead-info,.paper-qhead .qhead-meta,.paper-qhead .qhead-actions{display:contents}
+:root[data-surface="phone"] .paper-qhead{gap:6px;align-items:center;justify-content:space-between}
+:root[data-surface="phone"] .paper-qhead .qhead-info{display:flex;flex:1 1 100px;min-width:0;flex-direction:column;gap:5px}
+:root[data-surface="phone"] .paper-qhead h3{white-space:normal;overflow-wrap:anywhere}
+:root[data-surface="phone"] .paper-qhead .qhead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+:root[data-surface="phone"] .paper-qhead .seen-badge{max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+:root[data-surface="phone"] .paper-qhead .qhead-actions{display:flex;align-items:center;flex:none;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap}
+:root[data-surface="phone"] .paper-qhead .kx-ask-pair{margin-left:0;gap:6px}
+:root[data-surface="phone"] .paper-qhead .qhead-kernel-label{display:none}
+:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest){
+  box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;justify-content:center;flex:none
+}
+:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest)>svg{width:18px;height:18px;flex:none}
+@media print{ .paper-qhead .qhead-actions{display:none !important} }
+
 :root[data-surface="tablet"] .q-jump{
   position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;
 }

@@ -163,8 +163,14 @@ const browse = s.units.map((u) => {
       const now = getComputedStyle(canvas).overflowY === 'auto';
       if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
     };
-    const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
-    new ResizeObserver(place).observe(canvas);
+    const bar = document.querySelector<HTMLElement>('.flat .bar');
+    const place = () => {
+      root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
+      if (bar) root.style.setProperty('--pq-sticky-top', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    };
+    const sizeObserver = new ResizeObserver(place);
+    sizeObserver.observe(canvas);
+    if (bar) sizeObserver.observe(bar);
     addEventListener('resize', () => { fit(); place(); });
     // the surface is worked out a frame after a resize, so a window maximised from phone size refits then
     onSurface(() => { fit(); place(); });
