@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import worker, { validateCorrection } from './worker.mjs';
+import legacy, { validateCorrection as legacyValidate } from './worker-auth.mjs';
+const origin = 'https://issue-8-native-correction.ial-arsenal-dev.pages.dev';
+const good = {paper:'WPH11_2020_01',part:'2',what:'Something else',details:'The diagram needs checking.',name:'Tester'};
+const request = (path='/validate/correction', method='POST', body=JSON.stringify(good), headers={}) => new Request('https://example.invalid'+path, {method,headers:{Origin:origin,'Content-Type':'application/json',...headers},...(['GET','HEAD','OPTIONS'].includes(method)?{}:{body,duplex:'half'})});
+let passed=0;
+async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
+await test('entry points share a single implementation',()=>{assert.equal(worker,legacy);assert.equal(validateCorrection,legacyValidate);});
+await test('auth-check retired for every method and allowed origin; no env access',async()=>{const env=new Proxy({}, {get(){throw Error('secret accessed');}});for(const method of ['GET','POST','OPTIONS','HEAD']){assert.equal((await legacy.fetch(request('/auth-check',method),env)).status,404);}});
+await test('auth-check denied without Origin',async()=>{assert.equal((await legacy.fetch(new Request('https://example.invalid/auth-check'))).status,403);});
+await test('valid correction unchanged',async()=>{const r=await legacy.fetch(request());assert.equal(r.status,200);assert.equal(r.headers.get('Access-Control-Allow-Origin'),origin);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.deepEqual(await r.json(),{ok:true,mode:'dry-run',submitted:false,draft:validateCorrection(good)});});
+await test('unknown origin rejected',async()=>{const r=await worker.fetch(request(undefined,'POST',JSON.stringify(good),{Origin:'https://not-allowed.invalid'}));assert.equal(r.status,403);assert.equal(r.headers.get('Access-Control-Allow-Origin'),null);});
+await test('preflight retained',async()=>assert.equal((await worker.fetch(request(undefined,'OPTIONS'))).status,204));
+await test('unsupported methods rejected',async()=>assert.equal((await worker.fetch(request(undefined,'GET'))).status,405));
+await test('non-JSON rejected',async()=>assert.equal((await worker.fetch(request(undefined,'POST','x',{'Content-Type':'text/plain'}))).status,415));
+await test('malformed JSON rejected',async()=>assert.equal((await worker.fetch(request(undefined,'POST','{'))).status,400));
+await test('invalid UTF-8 rejected',async()=>assert.equal((await worker.fetch(request(undefined,'POST',new Uint8Array([0xff])))).status,400));
+await test('exact size boundary accepted',async()=>{const raw=JSON.stringify(good);assert.equal((await worker.fetch(request(undefined,'POST',raw.padEnd(8192,' ')))).status,200);});
+await test('streamed body above limit rejected despite misleading length',async()=>{const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(4096));c.enqueue(new Uint8Array(4097));c.close();}});assert.equal((await worker.fetch(request(undefined,'POST',stream,{'Content-Length':'1'}))).status,413);});
+await test('oversized body with unresolved cancellation returns',async()=>{const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(8193));},cancel(){return new Promise(()=>{});}});assert.equal((await worker.fetch(request(undefined,'POST',stream))).status,413);});
+await test('stream failure hides internal diagnostics',async()=>{const stream=new ReadableStream({start(c){c.error(Error('sensitive diagnostic'));}});const r=await worker.fetch(request(undefined,'POST',stream));assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'Invalid request body.'});});
+await test('stalled stream times out and cancels',async()=>{let cancelled=false;const stream=new ReadableStream({cancel(){cancelled=true;}});const start=Date.now();const r=await worker.fetch(request(undefined,'POST',stream));assert.equal(r.status,408);assert.ok(Date.now()-start<7000);assert.ok(cancelled);});
+await test('control characters rejected before normalization',()=>{for(const ch of ['\u0000','\u000b','\u000c','\u0085','\u202e'])assert.throws(()=>validateCorrection({...good,details:'Check this'+ch+'diagram.'}));});
+await test('ordinary multiline text accepted and heading injection prevented',()=>{const draft=validateCorrection({...good,details:'Please check\n### Credit\t@someone'});assert.match(draft.body,/Please check ### Credit @\u200bsomeone/);assert.equal((draft.body.match(/^### Credit$/gm)||[]).length,1);});
+await test('unknown repo, label and approval fields rejected',()=>{for(const [key,value] of [['repo','another'],['labels',['approved']],['approved',true],['__proto__',{}]])assert.throws(()=>validateCorrection({...good,[key]:value}));});
+console.log(`${passed} security checks passed`);

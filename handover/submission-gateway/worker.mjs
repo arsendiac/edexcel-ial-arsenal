@@ -7,6 +7,7 @@ export function validateCorrection(input) {
   const line=(key,max,minimum=0)=>{
     const value=input[key]??"";
     if(typeof value!=="string") throw Error("Invalid "+key+".");
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(value)) throw Error("Check "+key+".");
     const s=value.replace(/\s+/gu," ").trim();
     if(s.length<minimum||s.length>max||/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(s)) throw Error("Check "+key+".");
     return s;
@@ -30,6 +31,39 @@ export function validateCorrection(input) {
 
 const ORIGINS = new Set(["https://issue-8-native-correction.ial-arsenal-dev.pages.dev"]);
 const MAX_BYTES = 8192;
+const BODY_TIMEOUT_MS = 5000;
+
+// CORS is a browser restriction, not authentication. No credentialed or write route exists.
+async function readBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) return { status: 400, error: "Missing body." };
+  let timer;
+  const deadline = new Promise(resolve => {
+    timer = setTimeout(() => resolve(null), BODY_TIMEOUT_MS);
+  });
+  const bytes = new Uint8Array(MAX_BYTES);
+  let size = 0, complete = false;
+  try {
+    while (true) {
+      const chunk = await Promise.race([reader.read(), deadline]);
+      if (chunk === null) return { status: 408, error: "Request timed out." };
+      if (chunk.done) { complete = true; break; }
+      if (size + chunk.value.byteLength > MAX_BYTES) return { status: 413, error: "Request too large." };
+      bytes.set(chunk.value, size);
+      size += chunk.value.byteLength;
+    }
+    return { input: JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size))) };
+  } catch {
+    return { status: 400, error: "Invalid request body." };
+  } finally {
+    clearTimeout(timer);
+    if (!complete) {
+      // Do not wait for cancellation: an uncooperative stream could otherwise stall the response.
+      void reader.cancel().catch(() => {});
+    }
+    reader.releaseLock();
+  }
+}
 
 export default {
   async fetch(request) {
@@ -48,26 +82,13 @@ export default {
     if (request.method !== "POST") return respond({error:"Method not allowed."},405);
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") return respond({error:"JSON required."},415);
     if (Number(request.headers.get("Content-Length")) > MAX_BYTES) return respond({error:"Request too large."},413);
+    const result = await readBody(request);
+    if (result.error) return respond({error: result.error}, result.status);
     try {
-      const reader = request.body?.getReader();
-      if (!reader) return respond({error:"Missing body."},400);
-      const chunks=[]; let size=0;
-      while (true) {
-        const {done,value}=await reader.read();
-        if(done)break;
-        size+=value.byteLength;
-        if(size>MAX_BYTES){await reader.cancel();return respond({error:"Request too large."},413);}
-        chunks.push(value);
-      }
-      const bytes=new Uint8Array(size);let offset=0;
-      for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
-      let input;
-      try{input=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}
-      catch{return respond({error:"Invalid JSON."},400);}
-      const draft=validateCorrection(input);
-      // No payload content is persisted or echoed to logs; the client gets a dry-run result only.
+      const draft = validateCorrection(result.input);
       return respond({ok:true,mode:"dry-run",submitted:false,draft});
-    } catch(error) {
+    } catch (error) {
+      // Only the validator's fixed field-level messages are returned. No upstream diagnostics.
       return respond({error:error instanceof Error ? error.message : "Invalid correction."},400);
     }
   }
