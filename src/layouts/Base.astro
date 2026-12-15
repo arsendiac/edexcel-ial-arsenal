@@ -9,8 +9,6 @@ import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
-import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
-import Logo from '../components/ui/Logo.astro';
 import { SUBJECTS, type SubjectId } from '../data/subjects';
 
 export interface Stat { label: string; value: string | number }
@@ -42,10 +40,10 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -75,7 +73,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     <header class="top">
       <div class="brand">
         <p class="eyebrow">Edexcel International A Level · Sciences &amp; Maths</p>
-        <h1><a href="/"><Logo class="logo" size={44} /><span><span class="d">E</span>dexcel IAL Arsenal</span></a></h1>
+        <h1><a href="/"><img class="logo" src="/brand/ial-arsenal-logo-colorful.svg" width="44" height="44" alt="" /><span><span class="d">E</span>dexcel IAL Arsenal</span></a></h1>
       </div>
       <div class="top-tools">
         <CommandPalette client:load />
@@ -121,7 +119,6 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     ))}
   </nav>
   <Kernel client:load />
-  <LayoutPrompt client:load />
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
