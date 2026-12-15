@@ -1,0 +1,43 @@
+---
+/* Real subject/unit data, but only these isolated overview pages use client routing. */
+import SpaLabShell from '../../../layouts/SpaLabShell.astro';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../data/paperSubjects';
+import { papersFor, papersForUnit } from '../../../lib/papers/registry';
+export function getStaticPaths() {
+  return [
+    {params:{view:'home'},props:{subject:null}},
+    ...NEXT_SUBJECTS.map(subject=>({params:{view:subject.id},props:{subject}})),
+  ];
+}
+const {subject} = Astro.props as {subject:PaperSubject|null};
+const prefix='/next/spa-lab/';
+---
+<SpaLabShell title={subject?.name ?? 'Home'} active={subject?.id ?? 'home'}>
+  {subject ? (
+    <>
+      <h1>{subject.name}</h1>
+      <p>{subject.blurb}</p>
+      <p>{papersFor(subject.id).length} past papers</p>
+      <div class="lab-units">
+        {subject.units.map(unit=><a class="panel lab-unit" href={`/next/${subject.id}/papers/#${unit.code}`} data-astro-reload>
+          <small>{unit.code}</small><b>{unit.title}</b><span>{papersForUnit(subject.id,unit.code).length} papers</span>
+        </a>)}
+      </div>
+      <p><a class="btn" href={`/next/${subject.id}/`} data-astro-reload>Open the full subject page</a></p>
+    </>
+  ) : (
+    <>
+      <h1>Choose a subject</h1>
+      <p>Compare page changes, settings and the floating Kernel window across these test routes.</p>
+      <div class="lab-units">
+        {NEXT_SUBJECTS.map(s=><a class="panel lab-unit" href={prefix+s.id+'/'}><small>{s.glyph}</small><b>{s.name}</b><span>{papersFor(s.id).length} papers</span></a>)}
+      </div>
+    </>
+  )}
+</SpaLabShell>
+<style>
+  .lab-units { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:12px; margin:20px 0; }
+  .lab-unit { display:grid; gap:8px; padding:18px; color:var(--ink); text-decoration:none; }
+  .lab-unit small,.lab-unit span { color:var(--muted); }
+  .lab-unit:hover { border-color:var(--accent); }
+</style>
