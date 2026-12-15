@@ -1,6 +1,6 @@
 .correction-dialog {
   box-sizing: border-box; color: var(--ink); background: var(--solid, var(--surf)); border: 1px solid var(--rim);
-  border-radius: 20px; width: min(600px, calc(100% - 28px)); max-width: calc(100% - 28px); max-height: min(86dvh, 820px);
+  border-radius: 20px; width: 60vw; height: 60dvh; max-width: calc(100% - 28px); max-height: 60dvh;
   padding: 0; margin: auto; overflow: hidden; font: inherit; box-shadow: 0 20px 70px rgb(0 0 0 / .22);
   transform-origin: top left;
 }
@@ -31,7 +31,7 @@
 .correction-head [data-dialog-icon] { display: inline-flex; color: var(--accent); flex: none; }
 .correction-head [data-dialog-icon] svg { display: block; width: 25px; height: 25px; }
 .correction-head .modal-x { flex: none; min-width: 44px; min-height: 44px; }
-.correction-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable; padding: 0 20px 20px; }
+.correction-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable; padding: 0 20px 20px; }
 .correction-body > .correction-note { margin-bottom: 12px; }
 .correction-context { color: var(--accent); margin: 10px 0; overflow-wrap: anywhere; }
 .correction-dialog form, .correction-dialog section { display: grid; gap: 14px; }
@@ -46,8 +46,8 @@
 .correction-primary { width: 100%; min-height: 44px; justify-content: center; }
 .correction-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .correction-dialog section { border-top: 1px solid var(--rim); padding-top: 16px; margin-top: 12px; }
-@media (max-width: 760px) {
-  .correction-dialog { width: 100%; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0; }
+@media (max-width: 760px), (pointer: coarse) and (orientation: portrait) {
+  .correction-dialog { width: 100%; height: auto; max-width: none; max-height: 90dvh; margin: auto auto 0; border-radius: 20px 20px 0 0; }
   .correction-head { padding: 14px 18px 10px; }
   .correction-body { padding: 0 18px max(18px, env(safe-area-inset-bottom)); }
   .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
@@ -56,3 +56,27 @@
 .correction-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 14px; }
 .correction-dialog .suggestion-check { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
 .correction-dialog .suggestion-check input { width: 20px; min-width: 20px; min-height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+
+/* A phone rotated sideways is not a desktop merely because it exceeds 760px.
+   Keep short desktop windows on the desktop rule unless very narrow. */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse),
+       (orientation: landscape) and (max-width: 760px) {
+  .correction-dialog {
+    width: 80vw; height: auto; max-width: calc(100% - 16px); max-height: 90dvh;
+    margin: auto; border-radius: 20px;
+  }
+  .correction-head { padding: 8px 16px 6px; }
+  .correction-body { padding: 0 max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .correction-dialog :is(input,select,textarea) { font-size: max(16px, 1em); }
+}
+@media (orientation: landscape) and (min-width: 620px) and (max-height: 600px) and (pointer: coarse),
+       (orientation: landscape) and (min-width: 620px) and (max-width: 760px) {
+  #correction-dialog form, #suggestion-dialog form, #suggestion-dialog form > fieldset[data-kind],
+  #suggestion-dialog form > fieldset[data-credit] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  #suggestion-dialog form > fieldset, #correction-dialog form > :not(label),
+  #suggestion-dialog form > :not(fieldset),
+  #correction-dialog form > label:has(textarea),
+  #suggestion-dialog form > fieldset[data-kind] > :not(label),
+  #suggestion-dialog form > fieldset[data-kind] > label:has(textarea),
+  #suggestion-dialog form > fieldset[data-kind] > .suggestion-check { grid-column: 1 / -1; }
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const css=await readFile(new URL('../src/styles/contribution-dialog.css',import.meta.url),'utf8');
+assert.match(css,/width: 60vw; height: 60dvh;[^\n]*max-height: 60dvh/);
+assert.match(css,/width: 100%; height: auto; max-width: none; max-height: 90dvh/);
+assert.match(css,/width: 80vw; height: auto;[^\n]*max-height: 90dvh/);
+assert.match(css,/\(max-height: 600px\) and \(pointer: coarse\)/);
+assert.match(css,/grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+assert.match(css,/\.correction-body \{ flex: 1; min-height: 0; overflow-y: auto/);
+assert.match(css,/\.correction-dialog \[hidden\] \{ display: none !important/);
+assert.match(css,/border-radius: 20px 20px 0 0/);
+console.log('8 contribution sizing source assertions passed; browser layout still requires validation');
