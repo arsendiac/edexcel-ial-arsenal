@@ -43,7 +43,7 @@
 .flat .canvas{position:relative;z-index:1;display:flex;flex-direction:column;min-height:calc(100dvh - var(--gap) * 2);
   background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
-:root[data-contrib-banner="off"] .flat{padding-top:var(--gap)}
+:root[data-contrib-banner="off"] .flat,.flat.on-contribute{padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
 .flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
@@ -772,8 +772,8 @@
 :root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
 :root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
 :root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat.on-contribute .canvas{border-radius:0;border-top:0}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat.on-contribute .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
 :root[data-surface="phone"] .flat .bar-nav,

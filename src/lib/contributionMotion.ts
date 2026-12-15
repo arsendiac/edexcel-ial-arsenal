@@ -57,6 +57,11 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
   }
   function close() {
     if (!dialog.open || closing) return;
+    // Preserve the in-flight opening frame when dismissed before the entrance finishes.
+    const current = active && view?.getComputedStyle ? view.getComputedStyle(dialog) : null;
+    const startTransform = current?.transform || 'none';
+    const startOpacity = current ? Number(current.opacity) : 1;
+    const bodyOpacity = body && bodyAnimation && view?.getComputedStyle ? Number(view.getComputedStyle(body).opacity) : 1;
     clear();
     if (!canAnimate()) { dialog.close(); return; }
     closing = true;
@@ -64,8 +69,9 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
     dialog.dataset.contribMotion = 'closing';
     const finish = () => { clear(); if (dialog.open) dialog.close(); closing = false; };
     try {
-      active = dialog.animate([{transform:'none',opacity:1},{transform:to || 'translateY(12px)',opacity:to ? .65 : 0}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
-      if (body && to) bodyAnimation = body.animate([{opacity:1},{opacity:0,offset:.55},{opacity:0}],{duration:260,fill:'both'});
+      active = dialog.animate([{transform:startTransform,opacity:startOpacity},{transform:to || 'translateY(12px)',opacity:0}],{duration:180,easing:'cubic-bezier(.25,.65,.35,1)',fill:'both'});
+      // Fade the form early instead of animating an expensive blur over its fields.
+      if (body && to) bodyAnimation = body.animate([{opacity:bodyOpacity},{opacity:0,offset:.32},{opacity:0}],{duration:180,fill:'both'});
       active.onfinish = finish;
       active.oncancel = finish;
     } catch { finish(); }

@@ -1,0 +1,11 @@
+---
+/* Preview route only: Shell retains its existing noindex metadata. */
+import Shell from '../../layouts/Shell.astro';
+import ContributionGuide from '../../components/contribute/ContributionGuide.astro';
+import { contributionGuideData, CONTRIBUTION_DESCRIPTION } from '../../lib/contributionGuide';
+
+const { people, stats } = contributionGuideData();
+---
+<Shell title="Contribute" description={CONTRIBUTION_DESCRIPTION} stats={stats}>
+  <ContributionGuide people={people} flat />
+</Shell>

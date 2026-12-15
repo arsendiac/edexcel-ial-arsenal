@@ -43,6 +43,8 @@ const { title, description, tab, stats = [], masthead = false, hue, resume } = A
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
+const contributionHref = `${PREVIEW}contribute/`;
+const onContribute = /^\/next\/contribute\/?$/.test(Astro.url.pathname);
 // No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
 const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>';
 const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW, icon: HOME_ICON },
@@ -88,18 +90,20 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
        appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
   <link rel="expect" href="#site-foot" blocking="render" />
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue, 'on-contribute': onContribute }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
 
+  {!onContribute && (
   <aside class="contrib-banner" aria-label="Help improve the site">
     <div class="cb-in">
       <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
-      <a class="cb-link" href="/contribute/">How to help <span aria-hidden="true">→</span></a>
+      <a class="cb-link" href={contributionHref}>How to help <span aria-hidden="true">→</span></a>
       <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
     </div>
   </aside>
+  )}
 
   <!-- a page's own side window, beside the canvas (the paper page's question tree) -->
   <slot name="side" />
@@ -148,7 +152,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
           <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
           <p class="foot-by">Made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a></p>
         </div>
-        <nav aria-label="Site"><a href="/about/">About</a><a href="/accessibility/">Accessibility</a><a href="/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Site"><a href="/about/">About</a><a href="/accessibility/">Accessibility</a><a href={contributionHref} aria-current={onContribute ? 'page' : undefined}>Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
       </div>
       <p class="foot-legal">By students, for students · Open source · Not affiliated with Pearson Edexcel</p>
     </footer>
