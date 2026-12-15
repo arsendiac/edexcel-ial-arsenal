@@ -26,8 +26,6 @@ const all = papersFor(s.id).length;
 const perUnit = Object.fromEntries(units.map((u) => [u.code, papersForUnit(s.id, u.code).length]));
 
 // Everything the past-paper library does for this subject, most used first. Icons are 24px line drawings.
-// Only Resources still opens the live page; every other study tool opens its redesigned view.
-const P = `/papers/${s.id}`;
 const study = [
   { href: `/next/${s.id}/papers/`, name: 'Past papers', hint: 'Every paper, question by question, with mark schemes', n: all,
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>' },
@@ -39,7 +37,7 @@ const study = [
     icon: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>' },
   { href: `/next/${s.id}/insights/`, name: 'Insights', hint: 'What comes up, and what hasn’t lately',
     icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
-  { href: `${P}/resources/`, name: 'Resources', hint: 'Videos and notes picked by students',
+  { href: `/next/${s.id}/resources/`, name: 'Resources', hint: 'Videos and notes picked by students',
     icon: '<path d="m10 8 6 4-6 4z"/><rect x="2" y="4" width="20" height="16" rx="3"/>' },
 ];
 ---
@@ -51,7 +49,7 @@ const study = [
 >
   <section class="s-head" aria-labelledby="s-h">
     <div class="s-id">
-      <span class="s-glyph" aria-hidden="true">{s.glyph}</span>
+      <span class="s-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} /></span>
       <p class="s-eyebrow">{codes} · {units.length} units</p>
       <h1 id="s-h">{s.name}</h1>
       <p class="lede">{s.blurb}</p>
