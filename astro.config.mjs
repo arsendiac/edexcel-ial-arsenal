@@ -3,14 +3,20 @@ import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 
 // Config runs in Node, but the site type-check does not include Node ambient types.
-const runtime = /** @type {typeof globalThis & { process?: { env?: { PUBLIC_CONTRIBUTION_SANDBOX?: string } } }} */ (globalThis);
-const sandboxEnabled = runtime.process?.env?.PUBLIC_CONTRIBUTION_SANDBOX === 'true';
+const runtime = /** @type {typeof globalThis & { process?: { env?: { PUBLIC_CONTRIBUTION_SANDBOX?: string; CF_PAGES?: string; CF_PAGES_BRANCH?: string } } }} */ (globalThis);
+const env = runtime.process?.env;
+// Hosted opt-in is restricted to the dedicated sandbox branch. Local opt-in stays explicit.
+const sandboxEnabled = env?.CF_PAGES === '1'
+  ? env.CF_PAGES_BRANCH === 'issue-8/contributions-only' && env.PUBLIC_CONTRIBUTION_SANDBOX !== 'false'
+  : env?.PUBLIC_CONTRIBUTION_SANDBOX === 'true';
 
 // Static site: every page is pre-rendered at build time into dist/.
 // Standalone simulations in public/ are copied as-is.
 export default defineConfig({
   site: 'https://ial-arsenal.thecodeheist.is-a.dev',
   integrations: [svelte()],
+  // Use one decision for client code and CSP, including on the hosted test branch.
+  vite: { define: { 'import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX': JSON.stringify(sandboxEnabled ? 'true' : 'false') } },
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   /* Content Security Policy, written into each page as a <meta> tag. Its job is to stop a script that slipped into
