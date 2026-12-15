@@ -621,6 +621,8 @@
 .flat .pp-head>h1{animation-delay:.06s}
 .flat .pp-head>.lede{animation-delay:.12s}
 .flat .bloom{animation:flat-fade 1.4s ease-out backwards}
+/* With navigation snapshots disabled on phones, do not fade the new shell in from invisible. */
+:root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
 .flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
