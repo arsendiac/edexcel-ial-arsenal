@@ -1,6 +1,10 @@
 <p align="center">
   <a href="https://ial-arsenal.thecodeheist.is-a.dev">
-    <img src="assets/readme-banner.svg" width="100%" alt="Edexcel IAL Arsenal: by students, for students, making study reachable to all">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner2-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner2-light.svg">
+      <img src="assets/readme-banner2-light.svg" width="100%" alt="Edexcel IAL Arsenal: by students, for students, making study reachable to all">
+    </picture>
   </a>
 </p>
 
@@ -246,7 +250,7 @@ The code is released under the [MIT Licence](LICENSE), so you can use it, remix 
 ---
 
 <p align="center">
-  <img src="assets/ial-arsenal-logo-colorful.svg" width="64" alt=""><br><br>
+  <img src="assets/ial-arsenal-logo2-colorful.svg" width="64" alt=""><br><br>
   <b>Crafted with love, stubborn passion and one big dream 💜</b><br>
   by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a> (TheCodeHeist)
 </p>
