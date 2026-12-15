@@ -1,0 +1,79 @@
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -84,7 +84,7 @@
+       </div>
+       <nav class="tabs" aria-label="Subjects">
+         {tabs.map((t) => (
+-          <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++          <a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>
+             {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+             <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
+           </a>
+@@ -107,7 +107,7 @@
+   </div>
+   <nav class="app-tabbar" aria-label="App navigation">
+     {tabs.map((t) => (
+-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++      <a href={t.href} aria-label={t.short === t.name ? t.name : `${t.short} (${t.name})`} aria-current={tab === t.id ? 'page' : undefined}>
+         <span class="app-tab-i" aria-hidden="true">
+           {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+diff --git a/src/layouts/Shell.astro b/src/layouts/Shell.astro
+--- a/src/layouts/Shell.astro
++++ b/src/layouts/Shell.astro
+@@ -113,7 +113,7 @@
+       {!masthead && (
+         <nav class="tabs bar-nav" aria-label="Subjects">
+           {tabs.map((t) => (
+-            <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++            <a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>
+               {tab === t.id && <span class="ind" aria-hidden="true"></span>}
+               <span class="lg" style={`view-transition-name:tab-${t.id}`}>{t.name}</span><span class="sm">{t.short}</span>
+             </a>
+@@ -154,7 +154,7 @@
+ 
+   <nav class="app-tabbar" aria-label="App navigation">
+     {tabs.map((t) => (
+-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
++      <a href={t.href} aria-label={t.short === t.name ? t.name : `${t.short} (${t.name})`} aria-current={tab === t.id ? 'page' : undefined}>
+         <span class="app-tab-i" aria-hidden="true">
+           {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+diff --git a/scripts/a11y-check.mjs b/scripts/a11y-check.mjs
+--- a/scripts/a11y-check.mjs
++++ b/scripts/a11y-check.mjs
+@@ -86,10 +86,14 @@
+     path.join(dist, 'physics/index.html'),
+     path.join(dist, 'physics/star-lab/index.html'),
+     path.join(dist, 'papers/physics/index.html'),
+-    path.join(dist, 'accessibility/index.html'),
+-  ];
+-  const samplePaper = findSamplePaper();
+-  if (samplePaper) pages.push(samplePaper);
++    path.join(dist, 'accessibility/index.html'),
++    path.join(dist, 'contribute/index.html'),
++  ];
++  const samplePaper = findSamplePaper();
++  if (samplePaper) pages.push(samplePaper);
++  // Check both navigation layouts and the shared contribution dialogs.
++  pages.push(path.join(dist, 'next/index.html'));
++  if (samplePaper) pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
+ 
+   const failures = [];
+   for (const file of pages) {
+diff --git a/src/pages/contribute.astro b/src/pages/contribute.astro
+--- a/src/pages/contribute.astro
++++ b/src/pages/contribute.astro
+@@ -99,7 +99,10 @@
+ </Base>
+ 
+ <style>
+-  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
++  /* Use the available panel width without overriding relaxed reading mode. */
++  .contrib { margin-inline: auto; }
++  :global(:root:not([data-spacing="relaxed"])) .contrib { max-width: none; }
++  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin: 10px 0; }
+   .contrib-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--rim); border-radius: 12px;
+     color: inherit; text-decoration: none; transition: border-color .15s; }
+   .contrib-card:hover { border-color: var(--accent); }
