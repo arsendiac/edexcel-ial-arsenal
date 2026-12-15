@@ -1,0 +1,54 @@
+---
+/* The redesigned About page (flat shell), at /next/about/ while the redesign is in Beta alongside Classic /about/. */
+import Shell from '../../layouts/Shell.astro';
+import Logo from '../../components/ui/Logo.astro';
+---
+<Shell
+  title="About"
+  description="What Edexcel IAL Arsenal is, who it is for, and how it works."
+>
+  <section class="pp-head" aria-labelledby="about-h">
+    <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>
+    <h1 id="about-h">About</h1>
+    <p class="lede">Free study tools and a checked past-paper library for Edexcel IAL sciences and maths, built by students.</p>
+  </section>
+
+  <section class="sec">
+    <article class="panel prose flat-prose">
+      <div class="about-brand">
+        <Logo size={68} label="Edexcel IAL Arsenal logo" />
+        <p>Edexcel IAL Arsenal is a growing set of free study tools and past papers for students taking Pearson Edexcel International A Levels in Chemistry, Physics, Biology and Mathematics. Each lab covers part of the specification you would otherwise have to memorise from a page: you run the reactions, test yourself and see what changes.</p>
+      </div>
+
+      <h2>What you’ll find</h2>
+      <ul>
+        <li><b>Past papers</b>: every current-spec paper split question by question with mark schemes, topic practice, timed mocks, a searchable question bank, insights and student-picked resources.</li>
+        <li><b>Simulations</b>: virtual benches and labs where you try things and see the result.</li>
+        <li><b>Drills &amp; references</b>: short self-tests with a running score, plus the facts and data booklets you need laid out for quick checking.</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>Everything runs in your browser. There are no accounts. Your theme, scores, written answers and progress stay on this device only, and can be exported as a backup file from Settings.</p>
+
+      <h2>Accuracy</h2>
+      <p>Content follows the current Edexcel IAL specifications and spellings (sulfur, aluminium, colourless), and past-paper keys come straight from Pearson’s mark schemes.</p>
+
+      <h2>Who makes it</h2>
+      <p>Edexcel IAL Arsenal is made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a> (TheCodeHeist on GitHub), an Edexcel IAL student who took Chemistry and Physics. It started as the kind of practice he wanted while revising, and it’s built for the students taking these papers now.</p>
+
+      <h2>Biology, and helping out</h2>
+      <p>Biology has its full past-paper library, topic pages, mocks, question bank and insights, while interactive Biology labs wait for a maintainer who took Biology to check them. If that’s you and you’d like to co-maintain it, you’re welcome: the project is open source on <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal">GitHub</a>. Fixes and new tools for Chemistry, Physics and Maths are welcome too.</p>
+      <p>You don’t need to code to help. Spotted a wrong answer, or know a video that explains a topic well? Use the <b>Suggest</b> buttons on the papers, topic and resource pages. <a href="/next/contribute/">How contributing works</a>.</p>
+
+      <h2>Not affiliated</h2>
+      <p>This is an independent project. It is not produced, endorsed or checked by Pearson Edexcel. Use it alongside the official specification, past papers and mark schemes, not instead of them.</p>
+    </article>
+  </section>
+</Shell>
+
+<style>
+  .about-brand { display: flex; gap: 18px; align-items: center; margin-bottom: 14px; }
+  .about-brand :global(:is(img, svg)) { flex: none; }
+  .about-brand p { margin: 0; }
+  @media (max-width: 560px) { .about-brand { flex-direction: column; align-items: flex-start; gap: 12px; } }
+</style>

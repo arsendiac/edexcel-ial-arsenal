@@ -1,0 +1,118 @@
+---
+/* The redesigned Contribute guide (flat shell), at /next/contribute/ while the redesign is in Beta. */
+import Shell from '../../layouts/Shell.astro';
+import { REPO, suggestUrl } from '../../lib/contribute';
+import { contributors } from '../../lib/papers/registry';
+
+const rows = contributors();
+const people = [...rows.reduce((m, c) => {
+  const k = c.github ? `gh:${c.github.toLowerCase()}` : `n:${c.name}`;
+  const p = m.get(k) ?? { name: c.name, github: c.github, n: 0 };
+  p.n++; m.set(k, p); return m;
+}, new Map<string, { name: string; github?: string; n: number }>()).values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+---
+<Shell
+  title="Contribute"
+  description="Help improve Edexcel IAL Arsenal: fix a mistake, explain an MCQ or share a good video or notes. No coding needed."
+  stats={[{ label: 'Live suggestions', value: rows.length }, { label: 'Contributors', value: people.length }]}
+>
+  <section class="pp-head" aria-labelledby="contrib-h">
+    <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>
+    <h1 id="contrib-h">Contribute</h1>
+    <p class="lede">Spot a mistake, explain an MCQ, or share a video or notes that made a topic click — no coding needed.</p>
+  </section>
+
+  <section class="sec">
+    <article class="panel prose flat-prose contrib">
+      <h2>What you can suggest</h2>
+      <div class="contrib-grid">
+        <a class="contrib-card" href={suggestUrl('correction')} target="_blank" rel="noopener">
+          <b>Fix a mistake <span aria-hidden="true">↗</span></b>
+          <span>A wrong MCQ answer, wrong topic tags, a cut-off picture, or a mark scheme that doesn’t match.</span>
+          <small>On a paper: <em>Suggest a fix</em> on each question</small>
+        </a>
+        <a class="contrib-card" href={suggestUrl('mcq-explanation')} target="_blank" rel="noopener">
+          <b>Explain an MCQ <span aria-hidden="true">↗</span></b>
+          <span>Why the answer is right and why each wrong option is wrong, in plain words. Students who pick a wrong answer see it.</span>
+          <small>After checking an MCQ: <em>Explain it for others</em></small>
+        </a>
+        <a class="contrib-card" href={suggestUrl('resource')} target="_blank" rel="noopener">
+          <b>Share a resource <span aria-hidden="true">↗</span></b>
+          <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
+          <small>On a topic or resources page: <em>Suggest a resource</em></small>
+        </a>
+        <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
+          <b>Write recall questions <span aria-hidden="true">↗</span></b>
+          <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
+          <small>Under a resource: <em>Add questions to check yourself</em></small>
+        </a>
+        <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
+          <b>Feedback, bugs and ideas <span aria-hidden="true">↗</span></b>
+          <span>Something broken or confusing, or something you’d like the site to do.</span>
+          <small>Any time</small>
+        </a>
+      </div>
+      <p>The buttons on the site fill in the paper, question or topic for you, so you only add what you know.</p>
+
+      <h2>How it works</h2>
+      <ol class="contrib-steps">
+        <li><b>Press a Suggest button.</b> A short form opens on GitHub, the site where the Arsenal’s code and data live.</li>
+        <li><b>Sign in to GitHub.</b> An account is free and takes a minute. It keeps spam out, and you’ll get a notification when your suggestion moves on.</li>
+        <li><b>Fill in the rest and press Create.</b> Your suggestion is posted as an “issue”: a public page where people can see it and talk about it.</li>
+        <li><b>A bot replies within a minute or two.</b> It shows exactly what would change on the site, or tells you what to fix. To fix something, edit your post (the <b>···</b> menu, then <b>Edit</b>) and the bot checks it again.</li>
+        <li><b>A maintainer reviews it.</b> If it’s right, they approve it and the change is made for you. It goes live with the next site update, and the issue is closed.</li>
+      </ol>
+      <p>The labels on your issue show where it is:</p>
+      <ul class="contrib-labels">
+        <li><span class="lbl warn">needs-changes</span> the bot found something to fix</li>
+        <li><span class="lbl">needs-review</span> waiting for a maintainer</li>
+        <li><span class="lbl">manual-fix</span> a maintainer has to make this change by hand (pictures and mark schemes)</li>
+        <li><span class="lbl good">pr-open</span> approved: the change is ready and goes live when it’s merged</li>
+      </ul>
+
+      <h2>A few ground rules</h2>
+      <ul>
+        <li><b>Check it.</b> Compare with the mark scheme before suggesting an answer or explanation. A wrong explanation is worse than none.</li>
+        <li><b>Link, don’t copy.</b> Share links to videos and notes made and shared by their creators. Don’t upload other people’s work.</li>
+        <li><b>Plain words.</b> Write for a student who’s stuck: short sentences, one idea at a time.</li>
+        <li><b>One thing per suggestion.</b> Two mistakes on one paper? Send two suggestions.</li>
+        <li><b>Be kind.</b> Everyone here is studying too.</li>
+      </ul>
+
+      <h2>Credit</h2>
+      <p>When you suggest something you choose how you’re thanked: by your GitHub username, by a name you type (a first name or nickname is fine), or not at all. Your name appears next to what you added and in the list below.</p>
+
+      <h2>Thank you</h2>
+      {people.length ? (
+        <ul class="contrib-people">
+          {people.map((p) => <li>{p.github ? <a href={`https://github.com/${p.github}`} rel="noopener">{p.name}</a> : p.name}<small>{p.n} suggestion{p.n === 1 ? '' : 's'}</small></li>)}
+        </ul>
+      ) : (
+        <p>No one yet: your suggestion could be the first.</p>
+      )}
+
+      <h2>For coders</h2>
+      <p>Want to change the code, or help with the paper pipeline? Start with <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> on GitHub.</p>
+    </article>
+  </section>
+</Shell>
+
+<style>
+  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+  .contrib-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--hair); border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--wash) 50%, var(--card)); color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .contrib-card:hover { border-color: var(--accent); background: var(--card-hover); }
+  .contrib-card b { font-size: 15px; }
+  .contrib-card span { font-size: 13.8px; }
+  .contrib-card small { margin-top: auto; font-size: 12px; color: var(--muted); }
+  .contrib-steps li { margin-bottom: 6px; }
+  .contrib-labels { list-style: none; padding: 0; }
+  .contrib-labels li { margin-bottom: 5px; }
+  .lbl { display: inline-block; min-width: 114px; margin-right: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hair);
+    font: 600 11.5px/1.6 var(--f-mono); text-align: center; }
+  .lbl.warn { color: var(--bad); }
+  .lbl.good { color: var(--good); }
+  .contrib-people { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .contrib-people li { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border: 1px solid var(--hair); border-radius: 999px; }
+  .contrib-people small { color: var(--muted); font-size: 11.5px; }
+</style>

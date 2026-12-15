@@ -78,6 +78,10 @@ usually after the alternative was tried. Add a short entry when you make a new d
   address across each page of the mock and question-bank papers and mark schemes, drawn over the scans at low
   opacity so the questions stay readable. A printed page passed around still says where it came from and that it was
   free. The Kernel hand-off PDF (sent to another AI, not printed) has none, so nothing gets in the AI's way.
+- **Every PDF cover has a QR code to its page on the site** (2026-12-14), in the foot beside the credit: the mock's
+  link (its seed and options, so the same questions) or the question-bank selection's link. A printed paper often
+  travels without its mark scheme; the code leads back to it. Drawn as vector squares with `uqr` (MIT, no
+  dependencies, loaded only when a PDF is made).
 - **PaperLords is the primary source but its robots.txt blocks AI agents**, so only the owner runs its scraper and
   downloader. PMT is fine for anyone. PaperLords sometimes links the wrong PDF, so every file is checked against
   its own cover (`verify.py`) before cutting.

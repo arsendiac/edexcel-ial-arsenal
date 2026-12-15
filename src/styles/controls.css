@@ -185,7 +185,9 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-group{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 .pp-lbl{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pp-seg{padding:2px}
-.pp-seg button{padding:4px 9px;font-size:12px}
+.pp-seg button{padding:4px 9px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.pp-beta{padding:2px 5px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:700 9.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.seg button[aria-pressed="true"] .pp-beta{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .pp-hint{margin:0 4px 8px;font:500 11px/1.35 var(--f-body);color:var(--muted)}
 .pp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .pp-reset{border:0;background:none;padding:4px 6px;border-radius:var(--r-sm);cursor:pointer;

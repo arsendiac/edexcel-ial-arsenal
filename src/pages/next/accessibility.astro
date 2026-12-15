@@ -1,0 +1,50 @@
+---
+/* The redesigned Accessibility statement (flat shell), at /next/accessibility/ while the redesign is in Beta. */
+import Shell from '../../layouts/Shell.astro';
+---
+<Shell
+  title="Accessibility"
+  description="What accessibility features Edexcel IAL Arsenal supports, known gaps, and how to report a problem."
+>
+  <section class="pp-head" aria-labelledby="a11y-h">
+    <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>
+    <h1 id="a11y-h">Accessibility</h1>
+    <p class="lede">Built so every student can read the papers, run the labs and revise comfortably.</p>
+  </section>
+
+  <section class="sec">
+    <article class="panel prose flat-prose">
+      <p>Edexcel IAL Arsenal is free study software built by students, for students. Everyone revising for International A Levels should be able to read the papers, run the labs and use the tools comfortably, whether you rely on high contrast, larger text, a dyslexia-friendly font, reduced motion, a keyboard or a screen reader.</p>
+      <p><button type="button" class="btn primary" id="open-a11y-btn">Open Accessibility settings</button></p>
+
+      <h2>What is supported</h2>
+      <ul>
+        <li><b>High-contrast themes (WCAG AAA)</b>: High Contrast Light and High Contrast Dark meet at least 7:1 contrast for text, with solid surfaces and strong borders. Every other palette meets WCAG AA (4.5:1) for text.</li>
+        <li><b>OS preferences</b>: the site follows your device’s light/dark mode, <code>prefers-contrast: more</code>, <code>prefers-reduced-motion: reduce</code>, <code>prefers-reduced-transparency: reduce</code>, and Windows High Contrast (<code>forced-colors</code>).</li>
+        <li><b>Colour-blind mode</b>: switches right/wrong feedback and multi-series charts to an Okabe–Ito blue/orange palette and pairs right/wrong states with ✓ / ✕ markers.</li>
+        <li><b>Text &amp; reading</b>: scale text from 90% to 150%, switch to the Atkinson Hyperlegible font, turn on relaxed letter/line spacing with shorter line length, or use the horizontal reading guide ruler.</li>
+        <li><b>Motion &amp; transparency</b>: turn off all animations, 3D auto-rotation and glass blur from Accessibility settings or Eco mode.</li>
+        <li><b>Keyboard</b>: every page starts with a “Skip to content” link, uses a high-contrast focus ring, traps focus safely inside dialogs, and lists shortcuts when you press <kbd>?</kbd>. Press <kbd>Ctrl+K</kbd> (or <kbd>⌘K</kbd>) to jump anywhere, including Accessibility settings.</li>
+        <li><b>Screen readers</b>: past-paper question images carry alt text from the extracted question text, with a “Read questions as text” toggle to show that text on the page. Maths rendered by KaTeX includes MathML, lab status bars and Kernel replies use <code>aria-live</code> regions, and charts include accessible tables.</li>
+        <li><b>Saved locally</b>: all accessibility choices stay in your browser and are included when you download a progress backup file.</li>
+      </ul>
+
+      <h2>Known gaps</h2>
+      <p>We would rather tell you honestly where things are still rough:</p>
+      <ul>
+        <li><b>Extracted past-paper text</b> comes straight from Pearson’s PDFs, so fractions, indices and diagrams can look plain or miss visual details. The printed paper crop is always shown alongside it.</li>
+        <li><b>Interactive canvases</b>: some 2D lab canvases (such as dragging wires in Circuit Builder or plotting points in Graph Lab) are easier with a pointer than a keyboard. All 3D views support arrow keys to rotate, <code>+</code> / <code>−</code> to zoom, and <code>R</code> to reset.</li>
+        <li><b>Community videos</b>: external videos suggested by students are hosted on YouTube or other sites; we ask contributors to prefer videos with captions, but we do not control third-party players.</li>
+      </ul>
+
+      <h2>Report an accessibility problem</h2>
+      <p>If something is hard to read, stuck on keyboard, or announced badly by your screen reader, please tell us. Open an issue on <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new">GitHub</a> (label it <code>accessibility</code> if you can) with the page address and what happened. You don’t need to know any code.</p>
+    </article>
+  </section>
+</Shell>
+
+<script>
+  document.getElementById('open-a11y-btn')?.addEventListener('click', () => {
+    setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-a11y')), 0);
+  });
+</script>

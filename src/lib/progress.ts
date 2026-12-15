@@ -119,7 +119,7 @@ export function importArsenalData(jsonText: string): { ok: boolean; count: numbe
 
 export function clearAllProgress() {
   try {
-    const keep = new Set(['arsenal-palette', 'arsenal-mode', 'arsenal-perf', 'arsenal-a11y']);
+    const keep = new Set(['arsenal-palette', 'arsenal-mode', 'arsenal-perf', 'arsenal-a11y', 'arsenal-surface', 'arsenal-layout']);
     const toRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);

@@ -253,7 +253,7 @@
     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
   </svg>
   <!-- the redesign's bar shows this label; elsewhere it stays hidden (controls.css) -->
-  <span class="db-lbl" aria-hidden="true">Formula and Data booklet</span>
+  <span class="db-lbl" aria-hidden="true">Formula &amp; Data booklet</span>
 </button>
 
 {#snippet formula(plain: string, parts: string[])}

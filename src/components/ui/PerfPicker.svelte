@@ -11,6 +11,7 @@
     type A11ySettings, type FontPref, type SpacingPref,
   } from '../../lib/a11y';
   import { indicator } from '../../lib/motion';
+  import { initLayout, onLayout, getLayout, setLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import ProgressModal from './ProgressModal.svelte';
   import KeyboardHelp from './KeyboardHelp.svelte';
 
@@ -18,6 +19,7 @@
   let p = $state<PerfState | null>(null);
   let sf = $state<SurfaceState | null>(null);
   let a = $state<A11ySettings | null>(null);
+  let ly = $state<LayoutChoice>('classic');
   let open = $state(false);
   let host: HTMLElement;
   let a11yHeading = $state<HTMLElement>();
@@ -110,19 +112,38 @@
     a11yHeading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
+  function pickLayout(next: LayoutChoice) {
+    if (ly === next && document.documentElement.hasAttribute('data-ui') === (next === 'next')) {
+      if (!setLayout(next, { navigate: false })) {
+        announce('Could not save layout preference in browser storage');
+      }
+      return;
+    }
+    const ok = setLayout(next);
+    if (!ok) {
+      if (getLayout() !== next) announce('Layout switch cancelled or browser storage unavailable');
+      return;
+    }
+    open = false;
+    announce(next === 'next' ? 'Switching to new redesign (Beta)' : 'Switching to classic layout');
+  }
+
   onMount(() => {
     initTheme();
     initPerf();
     initSurface();
     initA11y();
+    initLayout();
     t = getTheme();
     p = getPerf();
     sf = getSurface();
     a = getA11y();
+    ly = getLayout();
     const offT = onTheme((s) => (t = s));
     const offP = onPerf((s) => (p = s));
     const offS = onSurface((s) => (sf = s));
     const offA = onA11y((s) => (a = s));
+    const offL = onLayout((s) => (ly = s));
     const close = (e: Event) => { if (!host.contains(e.target as Node)) open = false; };
     const otherPop = (e: Event) => { if ((e as CustomEvent).detail !== host) open = false; };
     const onOpenSettings = () => {
@@ -140,6 +161,7 @@
       offP();
       offS();
       offA();
+      offL();
       document.removeEventListener('click', close);
       window.removeEventListener('arsenal-pop', otherPop);
       window.removeEventListener('arsenal-settings', onOpenSettings);
@@ -171,6 +193,23 @@
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div class="perf-scrim" onclick={() => (open = false)}></div>
     <div class="perf-pop" role="dialog" aria-modal="true" aria-label="Settings and accessibility" tabindex="-1" use:focusTrap={() => (open = false)}>
+      <div class="tp-h">
+        <b>Site design</b>
+        <b class="tp-note">{ly === 'next' ? 'New · Beta' : 'Classic'}</b>
+      </div>
+
+      <div class="pp-group" style="margin-top:0;margin-bottom:4px">
+        <span class="pp-lbl">Layout</span>
+        <div class="seg pp-seg" role="group" aria-label="Site design layout" use:indicator>
+          <button type="button" aria-pressed={ly === 'classic'} onclick={() => pickLayout('classic')}>Classic</button>
+          <button type="button" aria-pressed={ly === 'next'} onclick={() => pickLayout('next')}>
+            New <span class="pp-beta">Beta</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pp-sep" aria-hidden="true"></div>
+
       <div class="tp-h">
         <b>Theme</b>
         <b class="tp-note">{t.name} · {t.variant}</b>
@@ -293,7 +332,7 @@
 
       <div class="pp-a11y-links">
         <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-shortcuts')); }}>Keyboard shortcuts (?)</button>
-        <a class="pp-reset" href="/accessibility/">Accessibility statement</a>
+        <a class="pp-reset" href={mapHrefToLayout('/accessibility/', ly)}>Accessibility statement</a>
       </div>
 
       <div class="pp-sep" aria-hidden="true"></div>
@@ -361,8 +400,8 @@
 
       {#if sf}
         <div class="pp-group">
-          <span class="pp-lbl">Layout</span>
-          <div class="seg pp-seg" role="group" aria-label="Interface layout" use:indicator>
+          <span class="pp-lbl">Screen</span>
+          <div class="seg pp-seg" role="group" aria-label="Screen mode" use:indicator>
             {#each SURFACE_OPTS as [val, label]}
               <button type="button" aria-pressed={sf.pref === val} onclick={() => setSurfacePref(val)}>{label}</button>
             {/each}

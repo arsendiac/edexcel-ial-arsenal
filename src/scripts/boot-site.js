@@ -1,6 +1,28 @@
-/* Before first paint: restore palette, mode, perf, accessibility, and surface (phone/tablet/desktop, respecting Desktop Mode). */
+/* Before first paint: route to the chosen layout ('classic' vs 'next' Beta) when saved, and restore palette, mode, perf, accessibility, and surface (phone/tablet/desktop, respecting Desktop Mode). */
 (function () {
   var r = document.documentElement, g = function (k, d) { try { var v = localStorage.getItem('arsenal-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var ly = g('layout', null), isFlat = r.getAttribute('data-ui') === 'flat', p = (location.pathname || '/').replace(/\/{2,}/g, '/');
+  if ((ly === 'next' || ly === 'classic') && !/\.json$/i.test(p)) {
+    var ws = function (s) { return s.slice(-1) === '/' ? s : s + '/'; }, to = null, fh = '', m;
+    if (ly === 'next' && !isFlat && p !== '/next' && p.indexOf('/next/') !== 0) {
+      if (p === '/' || p === '') to = '/next/';
+      else if ((m = /^\/(about|accessibility|contribute)\/?$/.exec(p))) to = '/next/' + m[1] + '/';
+      else if ((m = /^\/(chemistry|physics|maths)\/?$/.exec(p))) to = '/next/' + m[1] + '/';
+      else if (/^\/papers\/?$/.test(p)) { to = '/next/'; fh = '#subjects-h'; }
+      else if ((m = /^\/papers\/(chemistry|physics|biology|maths)\/?$/.exec(p))) to = '/next/' + m[1] + '/papers/';
+      else if ((m = /^\/papers\/(chemistry|physics|biology|maths)\/(topics|mock|bank|insights|resources)(\/.*)?$/.exec(p))) to = ws('/next/' + m[1] + '/' + m[2] + (m[3] || '/'));
+      else if ((m = /^\/papers\/(chemistry|physics|biology|maths)\/([^/]+)\/?$/.exec(p))) to = '/next/' + m[1] + '/papers/' + m[2] + '/';
+    } else if (ly === 'classic' && (isFlat || p === '/next' || p.indexOf('/next/') === 0)) {
+      if (/^\/next\/?$/.test(p)) to = '/';
+      else if ((m = /^\/next\/(about|accessibility|contribute)\/?$/.exec(p))) to = '/' + m[1] + '/';
+      else if (/^\/next\/biology\/?$/.test(p)) to = '/papers/biology/';
+      else if ((m = /^\/next\/(chemistry|physics|maths)\/?$/.exec(p))) to = '/' + m[1] + '/';
+      else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/papers\/?$/.exec(p))) to = '/papers/' + m[1] + '/';
+      else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/papers\/([^/]+)\/?$/.exec(p))) to = '/papers/' + m[1] + '/' + m[2] + '/';
+      else if ((m = /^\/next\/(chemistry|physics|biology|maths)\/(topics|mock|bank|insights|resources)(\/.*)?$/.exec(p))) to = ws('/papers/' + m[1] + '/' + m[2] + (m[3] || '/'));
+    }
+    if (to && to !== p) { try { r.style.visibility = 'hidden'; location.replace(to + location.search + (location.hash || fh)); return; } catch (e) { r.style.visibility = ''; } }
+  }
   var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
