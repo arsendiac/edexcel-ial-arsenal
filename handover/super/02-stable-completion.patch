@@ -1,0 +1,584 @@
+diff --git a/src/components/papers/CorrectionDialog.astro b/src/components/papers/CorrectionDialog.astro
+--- a/src/components/papers/CorrectionDialog.astro
++++ b/src/components/papers/CorrectionDialog.astro
+@@ -1,138 +1,156 @@
+ ---
+-/* One native dialog per paper, shared by both layouts. The existing link remains a no-JS fallback. */
+-import '../../styles/contribution-dialog.css';
+----
+-<dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
+-  <header class="correction-head">
+-    <h2 id="correction-title">Suggest a correction</h2>
+-    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+-  </header>
+-  <p class="correction-context" data-context></p>
+-  <form data-form>
+-    <p class="correction-note">Tell us what needs fixing. Nothing goes live without review.</p>
+-    <label data-part-field>Question or part<select name="part" required></select></label>
+-    <label>What's wrong?
+-      <select name="what" required>
+-        <option value="">Choose a correction</option>
+-        <option>The MCQ answer is wrong</option>
+-        <option>The topic tags are wrong</option>
+-        <option>A picture is cut off, missing or wrong</option>
+-        <option>The mark scheme doesn't match the question</option>
+-        <option>Something else</option>
+-      </select>
+-    </label>
+-    <label data-answer-field hidden>Correct MCQ answer
+-      <select name="answer" disabled><option value="">Choose the answer</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+-    </label>
+-    <label data-topics-field hidden>Correct topics
+-      <input name="topics" maxlength="160" placeholder="Spec point codes, separated by commas" disabled />
+-      <small>List every spec point the part should have.</small>
+-    </label>
+-    <label>Tell us more
+-      <textarea name="details" rows="4" maxlength="1000" required placeholder="What's wrong, and how do you know?"></textarea>
+-      <small>Include a link to supporting evidence if useful. Don't include personal information.</small>
+-    </label>
+-    <label>Credit
+-      <select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select>
+-    </label>
+-    <label data-name-field hidden>Name to show
+-      <input name="name" maxlength="60" placeholder="A first name or nickname" disabled />
+-    </label>
+-    <p class="correction-note" data-mode></p>
+-    <button class="btn primary correction-primary" type="submit">Review draft</button>
+-    <p role="status" data-status class="correction-note"></p>
+-  </form>
+-  <section data-result hidden aria-label="Review your draft">
+-    <h3>Review your draft</h3>
+-    <label>Draft to copy<textarea data-draft rows="7" readonly></textarea></label>
+-    <p class="correction-note" data-next></p>
+-    <div class="correction-actions">
+-      <button class="btn" type="button" data-copy>Copy draft</button>
+-      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
+-    </div>
+-  </section>
+-</dialog>
+-
+-<script>
+-  import { SITE } from '../../lib/contribute';
+-  import { makeCorrectionDraft } from '../../lib/correctionDraft';
+-  const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
+-  if (dialog && typeof dialog.showModal === 'function') {
+-    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
+-    const part = form.elements.namedItem('part') as HTMLSelectElement;
+-    const what = form.elements.namedItem('what') as HTMLSelectElement;
+-    const answer = form.elements.namedItem('answer') as HTMLSelectElement;
+-    const topics = form.elements.namedItem('topics') as HTMLInputElement;
+-    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
+-    const name = form.elements.namedItem('name') as HTMLInputElement;
+-    const details = form.elements.namedItem('details') as HTMLTextAreaElement;
+-    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
+-    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
+-    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
+-    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
+-    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
+-    const preview = location.origin !== new URL(SITE).origin;
+-    let base = '';
+-    let trigger: HTMLAnchorElement | null = null;
+-    function field(selector: string, control: HTMLInputElement | HTMLSelectElement, on: boolean) {
+-      dialog!.querySelector<HTMLElement>(selector)!.hidden = !on;
+-      control.disabled = !on;
+-      control.required = on;
+-    }
+-    function update() {
+-      const mcq = part.selectedOptions[0]?.dataset.mcq === 'true';
+-      what.options[1].disabled = !mcq;
+-      if (!mcq && what.selectedIndex === 1) what.value = '';
+-      field('[data-answer-field]', answer, what.selectedIndex === 1);
+-      field('[data-topics-field]', topics, what.selectedIndex === 2);
+-      field('[data-name-field]', name, credit.selectedIndex === 1);
+-      result.hidden = true;
+-      proceed.removeAttribute('href');
+-      status.textContent = '';
+-    }
+-    document.addEventListener('click', (event) => {
+-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+-      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-correction-parts]');
+-      if (!link || dialog.open) return;
+-      let parts: { label: string; mcq: boolean }[];
+-      try { parts = JSON.parse(link.dataset.correctionParts || '[]'); } catch { return; }
+-      if (!Array.isArray(parts) || !parts.length) return;
+-      event.preventDefault();
+-      base = link.href;
+-      trigger = link;
+-      form.reset();
+-      part.replaceChildren();
+-      for (const p of parts) {
+-        const option = new Option(p.label, p.label);
+-        option.dataset.mcq = String(p.mcq);
+-        part.add(option);
+-      }
+-      const u = new URL(base);
+-      part.value = u.searchParams.get('part') || parts[0].label;
+-      if (!part.value) part.selectedIndex = 0;
+-      dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = parts.length === 1;
+-      dialog.querySelector<HTMLElement>('[data-context]')!.textContent = (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
+-      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
+-        ? 'Test preview: drafts stay in this page. Nothing is sent to GitHub.'
+-        : 'You will review and submit your suggestion on GitHub. A free GitHub account is needed for now.';
+-      draft.value = '';
+-      proceed.hidden = true;
+-      update();
+-      dialog.showModal();
+-      what.focus();
+-    });
+-    form.addEventListener('input', update);
+-    form.addEventListener('change', update);
+-    form.addEventListener('submit', (event) => {
+-      event.preventDefault();
+-      try {
+-        const d = makeCorrectionDraft(base, { part: part.value, what: what.value, answer: answer.value,
+-          topics: topics.value, details: details.value, credit: credit.value, name: name.value });
+-        draft.value = d.text;
+-        result.hidden = false;
+-        proceed.hidden = preview;
+-        if (!preview) {
+-          proceed.href = d.url.length <= 6500 ? d.url : base;
++/* One native correction dialog on a paper or the contribution guide; the original links are the no-JS fallback. */
++import '../../styles/contribution-dialog.css';
++---
++<dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
++  <header class="correction-head">
++    <h2 id="correction-title">Suggest a correction</h2>
++    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
++  </header>
++  <p class="correction-context" data-context></p>
++  <form data-form>
++    <p class="correction-note">Tell us what needs fixing. Nothing goes live without review.</p>
++    <label data-paper-field hidden>Paper<input name="paper" maxlength="32" placeholder="WPH11_2019_01" disabled /></label>
++    <label data-free-part-field hidden>Question or part<input name="freePart" maxlength="40" placeholder="3 or 12(b)(i)" disabled /></label>
++    <label data-part-field>Question or part<select name="part" required></select></label>
++    <label>What's wrong?
++      <select name="what" required>
++        <option value="">Choose a correction</option>
++        <option>The MCQ answer is wrong</option>
++        <option>The topic tags are wrong</option>
++        <option>A picture is cut off, missing or wrong</option>
++        <option>The mark scheme doesn't match the question</option>
++        <option>Something else</option>
++      </select>
++    </label>
++    <label data-answer-field hidden>Correct MCQ answer
++      <select name="answer" disabled><option value="">Choose the answer</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
++    </label>
++    <label data-topics-field hidden>Correct topics
++      <input name="topics" maxlength="160" placeholder="Spec point codes, separated by commas" disabled />
++      <small>List every spec point the part should have.</small>
++    </label>
++    <label>Tell us more
++      <textarea name="details" rows="4" maxlength="1000" required placeholder="What's wrong, and how do you know?"></textarea>
++      <small>Include a link to supporting evidence if useful. Don't include personal information.</small>
++    </label>
++    <label>Credit
++      <select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select>
++    </label>
++    <label data-name-field hidden>Name to show
++      <input name="name" maxlength="60" placeholder="A first name or nickname" disabled />
++    </label>
++    <p class="correction-note" data-mode></p>
++    <button class="btn primary correction-primary" type="submit">Review draft</button>
++    <p role="status" data-status class="correction-note"></p>
++  </form>
++  <section data-result hidden aria-label="Review your draft">
++    <h3>Review your draft</h3>
++    <label>Draft to copy<textarea data-draft rows="7" readonly></textarea></label>
++    <p class="correction-note" data-next></p>
++    <div class="correction-actions">
++      <button class="btn" type="button" data-copy>Copy draft</button>
++      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
++    </div>
++  </section>
++</dialog>
++
++<script>
++  import { SITE, fixUrl } from '../../lib/contribute';
++  import { makeCorrectionDraft, normalizeCorrectionContext } from '../../lib/correctionDraft';
++  const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
++  if (dialog && typeof dialog.showModal === 'function') {
++    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
++    const part = form.elements.namedItem('part') as HTMLSelectElement;
++    const paper = form.elements.namedItem('paper') as HTMLInputElement;
++    const freePart = form.elements.namedItem('freePart') as HTMLInputElement;
++    const what = form.elements.namedItem('what') as HTMLSelectElement;
++    const answer = form.elements.namedItem('answer') as HTMLSelectElement;
++    const topics = form.elements.namedItem('topics') as HTMLInputElement;
++    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
++    const name = form.elements.namedItem('name') as HTMLInputElement;
++    const details = form.elements.namedItem('details') as HTMLTextAreaElement;
++    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
++    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
++    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
++    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
++    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
++    const preview = location.origin !== new URL(SITE).origin;
++    let base = '';
++    let general = false;
++    let trigger: HTMLAnchorElement | null = null;
++    function field(selector: string, control: HTMLInputElement | HTMLSelectElement, on: boolean) {
++      dialog!.querySelector<HTMLElement>(selector)!.hidden = !on;
++      control.disabled = !on;
++      control.required = on;
++    }
++    function update() {
++      const mcq = general || part.selectedOptions[0]?.dataset.mcq === 'true';
++      what.options[1].disabled = !mcq;
++      if (!mcq && what.selectedIndex === 1) what.value = '';
++      field('[data-answer-field]', answer, what.selectedIndex === 1);
++      field('[data-topics-field]', topics, what.selectedIndex === 2);
++      field('[data-name-field]', name, credit.selectedIndex === 1);
++      result.hidden = true;
++      proceed.hidden = true;
++      proceed.removeAttribute('href');
++      status.textContent = '';
++    }
++    document.addEventListener('click', (event) => {
++      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
++      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-correction-parts],a[data-correction-general]') : null;
++      if (!link || dialog.open) return;
++      const manual = link.hasAttribute('data-correction-general');
++      let parts: { label: string; mcq: boolean }[] = [];
++      if (!manual) {
++        try { parts = JSON.parse(link.dataset.correctionParts || '[]'); } catch { return; }
++        if (!Array.isArray(parts) || !parts.length) return;
++      }
++      general = manual;
++      event.preventDefault();
++      base = link.href;
++      trigger = link;
++      form.reset();
++      part.replaceChildren();
++      for (const p of parts) {
++        const option = new Option(p.label, p.label);
++        option.dataset.mcq = String(p.mcq);
++        part.add(option);
++      }
++      const u = new URL(base);
++      field('[data-paper-field]', paper, general);
++      field('[data-free-part-field]', freePart, general);
++      part.disabled = general;
++      part.required = !general;
++      if (!general) {
++        part.value = u.searchParams.get('part') || parts[0].label;
++        if (!part.value) part.selectedIndex = 0;
++      }
++      dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = general || parts.length === 1;
++      dialog.querySelector<HTMLElement>('[data-context]')!.textContent = general ? 'Enter the paper and question you want to correct.' : (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
++      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
++        ? 'Test preview: drafts stay in this page. Nothing is sent to GitHub.'
++        : 'You will review and submit your suggestion on GitHub. A free GitHub account is needed for now.';
++      draft.value = '';
++      proceed.hidden = true;
++      update();
++      dialog.showModal();
++      (general ? paper : what).focus();
++    });
++    form.addEventListener('input', update);
++    form.addEventListener('change', update);
++    form.addEventListener('submit', (event) => {
++      event.preventDefault();
++      try {
++        const context = general ? normalizeCorrectionContext(paper.value, freePart.value) : null;
++        const draftBase = context ? fixUrl(context.paper, context.part, context.question) : base;
++        const d = makeCorrectionDraft(draftBase, { part: context?.part ?? part.value, what: what.value, answer: answer.value,
++          topics: topics.value, details: details.value, credit: credit.value, name: name.value });
++        draft.value = d.text;
++        result.hidden = false;
++        proceed.hidden = preview;
++        if (!preview) {
++          proceed.href = d.url.length <= 6500 ? d.url : draftBase;
+           next.textContent = (d.url.length > 6500 ? 'Copy the draft first; this draft is too long to prefill. ' : '') +
+             'On GitHub, confirm the correction type, answer (if needed) and credit. You can attach evidence there. Nothing is submitted until you press Create.';
+         } else {
+diff --git a/src/lib/correctionDraft.ts b/src/lib/correctionDraft.ts
+--- a/src/lib/correctionDraft.ts
++++ b/src/lib/correctionDraft.ts
+@@ -26,3 +26,10 @@
+   }
+   return { text: "Paper: " + paper + "\nQuestion or part: " + input.part + "\nPage: " + page + "\n\n" + note, url: url.toString() };
+ }
++
++export function normalizeCorrectionContext(paper: string,part: string) {
++ const id=paper.trim().toUpperCase(),label=part.trim().toLowerCase();
++ if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(id))throw Error("Enter a paper code such as WPH11_2019_01.");
++ if(!/^[1-9]\d{0,2}(?:\([a-z]{1,6}\))*$/.test(label))throw Error("Enter a question or part such as 3 or 12(b)(i).");
++ return {paper:id,part:label,question:Number(label.match(/^\d+/)![0])};
++}
+diff --git a/scripts/test-correction-draft.mjs b/scripts/test-correction-draft.mjs
+--- a/scripts/test-correction-draft.mjs
++++ b/scripts/test-correction-draft.mjs
+@@ -1,15 +1,21 @@
+ import assert from 'node:assert/strict';
+-import { makeCorrectionDraft } from '../src/lib/correctionDraft.ts';
+-const base = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=correction.yml&paper=WPH11_2020_01&part=2';
+-const data = {part:'2', what:'The MCQ answer is wrong', answer:'B', topics:'stale', details:'Evidence & + # ✓', credit:"Don't credit me", name:'stale'};
+-const draft = makeCorrectionDraft(base, data);
+-const url = new URL(draft.url);
+-assert.equal(url.searchParams.get('paper'), 'WPH11_2020_01');
+-assert.ok(url.searchParams.get('details').includes(data.details));
+-assert.ok(!url.searchParams.has('topics'));
+-assert.ok(!url.searchParams.has('name'));
+-assert.ok(draft.text.includes('Correct MCQ answer: B'));
+-assert.equal(new URL(makeCorrectionDraft(base, {...data, part:'2(b)(i)', what:'The topic tags are wrong', topics:'106, 107', credit:'The name below', name:'Tester'}).url).searchParams.get('part'), '2(b)(i)');
+-for (const bad of [{...data,answer:''},{...data,details:' '},{...data,what:'The topic tags are wrong',topics:''},{...data,credit:'The name below',name:''}]) assert.throws(() => makeCorrectionDraft(base,bad));
+-assert.throws(() => makeCorrectionDraft('https://example.com',data));
+-console.log('11 correction draft checks passed');
++import { makeCorrectionDraft, normalizeCorrectionContext } from '../src/lib/correctionDraft.ts';
++const base = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=correction.yml&paper=WPH11_2020_01&part=2';
++const data = {part:'2', what:'The MCQ answer is wrong', answer:'B', topics:'stale', details:'Evidence & + # ✓', credit:"Don't credit me", name:'stale'};
++const draft = makeCorrectionDraft(base, data);
++const url = new URL(draft.url);
++assert.equal(url.searchParams.get('paper'), 'WPH11_2020_01');
++assert.ok(url.searchParams.get('details').includes(data.details));
++assert.ok(!url.searchParams.has('topics'));
++assert.ok(!url.searchParams.has('name'));
++assert.ok(draft.text.includes('Correct MCQ answer: B'));
++assert.equal(new URL(makeCorrectionDraft(base, {...data, part:'2(b)(i)', what:'The topic tags are wrong', topics:'106, 107', credit:'The name below', name:'Tester'}).url).searchParams.get('part'), '2(b)(i)');
++for (const bad of [{...data,answer:''},{...data,details:' '},{...data,what:'The topic tags are wrong',topics:''},{...data,credit:'The name below',name:''}]) assert.throws(() => makeCorrectionDraft(base,bad));
++assert.throws(() => makeCorrectionDraft('https://example.com',data));
++const contexts = [["wph11_2020_01"," 2 ",true],[" WCH14_2025_10_A ","12(B)(I)",true],["WBI11_2020_01","1",true],["bad","1",false],["WPH11_2020_01","",false],["WPH11_2020_01","0",false],["WPH11_2020_01","2\nQ: injected",false],["WPH11_2020_01","2(b)(i)",true],["WPH11_2020_01","1000",false]];
++for (const [paper,part,ok] of contexts) {
++  if (ok) assert.ok(normalizeCorrectionContext(paper,part));
++  else assert.throws(()=>normalizeCorrectionContext(paper,part));
++}
++assert.deepEqual(normalizeCorrectionContext(' wch14_2025_10_a ','12(B)(I)'),{paper:'WCH14_2025_10_A',part:'12(b)(i)',question:12});
++console.log('21 correction draft checks passed');
+diff --git a/src/pages/contribute.astro b/src/pages/contribute.astro
+--- a/src/pages/contribute.astro
++++ b/src/pages/contribute.astro
+@@ -2,100 +2,102 @@
+ /* The contributor guide for everyone (no coding needed): what you can suggest, where the buttons are, what happens
+    after, and who has helped. The technical side is CONTRIBUTING.md in the repo. */
+ import Base from '../layouts/Base.astro';
+-import { REPO, suggestUrl } from '../lib/contribute';
+-import { contributors } from '../lib/papers/registry';
+-
+-const rows = contributors();
+-/* one line per person: their name, profile and how many suggestions went live */
+-const people = [...rows.reduce((m, c) => {
+-  const k = c.github ? `gh:${c.github.toLowerCase()}` : `n:${c.name}`;
+-  const p = m.get(k) ?? { name: c.name, github: c.github, n: 0 };
+-  p.n++; m.set(k, p); return m;
+-}, new Map<string, { name: string; github?: string; n: number }>()).values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+----
+-<Base
+-  title="Contribute"
+-  description="Help improve Edexcel IAL Arsenal: fix a mistake, explain an MCQ or share a good video or notes. No coding needed."
+-  status={{ label: 'Contribute', hint: 'By students, for students.' }}
+-  stats={[{ label: 'Live suggestions', value: rows.length }, { label: 'Contributors', value: people.length }]}
+->
+-  <article class="panel prose rise contrib">
+-    <p class="eyebrow">Contribute</p>
+-    <h2>Help make the Arsenal better</h2>
+-    <p>This site is built by students, for students. If you spot a mistake, know why an MCQ's answer is right, or
+-      found a video that finally made a topic click, you can add it for everyone. You don't need to know any code.</p>
+-
+-    <h3>What you can suggest</h3>
+-    <div class="contrib-grid">
+-      <a class="contrib-card" href={suggestUrl('correction')} target="_blank" rel="noopener">
+-        <b>Fix a mistake</b>
+-        <span>A wrong MCQ answer, wrong topic tags, a cut-off picture, or a mark scheme that doesn't match.</span>
+-        <small>On a paper: <em>Suggest a fix</em> on each question</small>
+-      </a>
+-      <a class="contrib-card" href={suggestUrl('mcq-explanation')} target="_blank" rel="noopener">
+-        <b>Explain an MCQ</b>
+-        <span>Why the answer is right and why each wrong option is wrong, in plain words. Students who pick a wrong answer see it.</span>
+-        <small>After checking an MCQ: <em>Explain it for others</em></small>
+-      </a>
+-      <a class="contrib-card" href={suggestUrl('resource')} target="_blank" rel="noopener">
+-        <b>Share a resource</b>
+-        <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
+-        <small>On a topic page: <em>Suggest a resource</em></small>
+-      </a>
+-      <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
+-        <b>Write recall questions</b>
+-        <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
+-        <small>Under a resource: <em>Add questions to check yourself</em></small>
+-      </a>
+-      <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
+-        <b>Feedback, bugs and ideas</b>
+-        <span>Something broken or confusing, or something you'd like the site to do.</span>
+-        <small>Any time</small>
+-      </a>
+-    </div>
+-    <p>The buttons on the site fill in the paper, question or topic for you, so you only add what you know.</p>
+-
+-    <h3>How it works</h3>
+-    <ol class="contrib-steps">
+-      <li><b>Press a Suggest button.</b> Fill in the draft on the site when available. The general correction link and no-JavaScript fallback still open the original GitHub form.</li>
+-      <li><b>Sign in to GitHub.</b> An account is free and takes a minute. It keeps spam out, and you'll get a notification when your suggestion moves on.</li>
+-      <li><b>Review and press Create on GitHub.</b> Check the fields and required selections, then submit. Your suggestion becomes an "issue": a public page where people can see it and talk about it.</li>
+-      <li><b>Content contributions are checked by a bot.</b> It shows what would change or tells you what to fix. Edit your post to ask the bot to check again. Feedback and bug reports go to the maintainers directly.</li>
+-      <li><b>A maintainer reviews it.</b> If it's right, they approve it and the change is made for you. It goes live with the next site update, and the issue is closed.</li>
+-    </ol>
+-    <p>The labels on your issue show where it is:</p>
+-    <ul class="contrib-labels">
+-      <li><span class="lbl warn">needs-changes</span> the bot found something to fix</li>
+-      <li><span class="lbl">needs-review</span> waiting for a maintainer</li>
+-      <li><span class="lbl">manual-fix</span> a maintainer has to make this change by hand (pictures and mark schemes)</li>
+-      <li><span class="lbl good">pr-open</span> approved: the change is ready and goes live when it's merged</li>
+-    </ul>
+-
+-    <h3>A few ground rules</h3>
+-    <ul>
+-      <li><b>Check it.</b> Compare with the mark scheme before suggesting an answer or explanation. A wrong explanation is worse than none.</li>
+-      <li><b>Link, don't copy.</b> Share links to videos and notes made and shared by their creators. Don't upload other people's work.</li>
+-      <li><b>Plain words.</b> Write for a student who's stuck: short sentences, one idea at a time.</li>
+-      <li><b>One thing per suggestion.</b> Two mistakes on one paper? Send two suggestions.</li>
+-      <li><b>Be kind.</b> Everyone here is studying too.</li>
+-    </ul>
+-
+-    <h3>Credit</h3>
+-    <p>When you suggest something you choose how you're thanked: by your GitHub username, by a name you type (a first
+-      name or nickname is fine), or not at all. Your name appears next to what you added and in the list below.</p>
+-
+-    <h3>Thank you</h3>
+-    {people.length ? (
+-      <ul class="contrib-people">
+-        {people.map((p) => <li>{p.github ? <a href={`https://github.com/${p.github}`} rel="noopener">{p.name}</a> : p.name}<small>{p.n} suggestion{p.n === 1 ? '' : 's'}</small></li>)}
+-      </ul>
+-    ) : (
+-      <p>No one yet: your suggestion could be the first.</p>
+-    )}
+-
+-    <h3>For coders</h3>
+-    <p>Want to change the code, or help with the paper pipeline? Start with <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> on GitHub.</p>
+-  </article>
++import CorrectionDialog from '../components/papers/CorrectionDialog.astro';
++import { REPO, suggestUrl } from '../lib/contribute';
++import { contributors } from '../lib/papers/registry';
++
++const rows = contributors();
++/* one line per person: their name, profile and how many suggestions went live */
++const people = [...rows.reduce((m, c) => {
++  const k = c.github ? `gh:${c.github.toLowerCase()}` : `n:${c.name}`;
++  const p = m.get(k) ?? { name: c.name, github: c.github, n: 0 };
++  p.n++; m.set(k, p); return m;
++}, new Map<string, { name: string; github?: string; n: number }>()).values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
++---
++<Base
++  title="Contribute"
++  description="Help improve Edexcel IAL Arsenal: fix a mistake, explain an MCQ or share a good video or notes. No coding needed."
++  status={{ label: 'Contribute', hint: 'By students, for students.' }}
++  stats={[{ label: 'Live suggestions', value: rows.length }, { label: 'Contributors', value: people.length }]}
++>
++  <article class="panel prose rise contrib">
++    <p class="eyebrow">Contribute</p>
++    <h2>Help make the Arsenal better</h2>
++    <p>This site is built by students, for students. If you spot a mistake, know why an MCQ's answer is right, or
++      found a video that finally made a topic click, you can add it for everyone. You don't need to know any code.</p>
++
++    <h3>What you can suggest</h3>
++    <div class="contrib-grid">
++      <a class="contrib-card" href={suggestUrl('correction')} target="_blank" rel="noopener" data-correction-general>
++        <b>Fix a mistake</b>
++        <span>A wrong MCQ answer, wrong topic tags, a cut-off picture, or a mark scheme that doesn't match.</span>
++        <small>On a paper: <em>Suggest a fix</em> on each question</small>
++      </a>
++      <a class="contrib-card" href={suggestUrl('mcq-explanation')} target="_blank" rel="noopener">
++        <b>Explain an MCQ</b>
++        <span>Why the answer is right and why each wrong option is wrong, in plain words. Students who pick a wrong answer see it.</span>
++        <small>After checking an MCQ: <em>Explain it for others</em></small>
++      </a>
++      <a class="contrib-card" href={suggestUrl('resource')} target="_blank" rel="noopener">
++        <b>Share a resource</b>
++        <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
++        <small>On a topic page: <em>Suggest a resource</em></small>
++      </a>
++      <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
++        <b>Write recall questions</b>
++        <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
++        <small>Under a resource: <em>Add questions to check yourself</em></small>
++      </a>
++      <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
++        <b>Feedback, bugs and ideas</b>
++        <span>Something broken or confusing, or something you'd like the site to do.</span>
++        <small>Any time</small>
++      </a>
++    </div>
++    <p>The buttons on the site fill in the paper, question or topic for you, so you only add what you know.</p>
++
++    <h3>How it works</h3>
++    <ol class="contrib-steps">
++      <li><b>Press a Suggest button.</b> Fill in the draft on the site. Without JavaScript, the buttons open the original GitHub forms.</li>
++      <li><b>Sign in to GitHub.</b> An account is free and takes a minute. It keeps spam out, and you'll get a notification when your suggestion moves on.</li>
++      <li><b>Review and press Create on GitHub.</b> Check the fields and required selections, then submit. Your suggestion becomes an "issue": a public page where people can see it and talk about it.</li>
++      <li><b>Content contributions are checked by a bot.</b> It shows what would change or tells you what to fix. Edit your post to ask the bot to check again. Feedback and bug reports go to the maintainers directly.</li>
++      <li><b>A maintainer reviews it.</b> If it's right, they approve it and the change is made for you. It goes live with the next site update, and the issue is closed.</li>
++    </ol>
++    <p>The labels on your issue show where it is:</p>
++    <ul class="contrib-labels">
++      <li><span class="lbl warn">needs-changes</span> the bot found something to fix</li>
++      <li><span class="lbl">needs-review</span> waiting for a maintainer</li>
++      <li><span class="lbl">manual-fix</span> a maintainer has to make this change by hand (pictures and mark schemes)</li>
++      <li><span class="lbl good">pr-open</span> approved: the change is ready and goes live when it's merged</li>
++    </ul>
++
++    <h3>A few ground rules</h3>
++    <ul>
++      <li><b>Check it.</b> Compare with the mark scheme before suggesting an answer or explanation. A wrong explanation is worse than none.</li>
++      <li><b>Link, don't copy.</b> Share links to videos and notes made and shared by their creators. Don't upload other people's work.</li>
++      <li><b>Plain words.</b> Write for a student who's stuck: short sentences, one idea at a time.</li>
++      <li><b>One thing per suggestion.</b> Two mistakes on one paper? Send two suggestions.</li>
++      <li><b>Be kind.</b> Everyone here is studying too.</li>
++    </ul>
++
++    <h3>Credit</h3>
++    <p>When you suggest something you choose how you're thanked: by your GitHub username, by a name you type (a first
++      name or nickname is fine), or not at all. Your name appears next to what you added and in the list below.</p>
++
++    <h3>Thank you</h3>
++    {people.length ? (
++      <ul class="contrib-people">
++        {people.map((p) => <li>{p.github ? <a href={`https://github.com/${p.github}`} rel="noopener">{p.name}</a> : p.name}<small>{p.n} suggestion{p.n === 1 ? '' : 's'}</small></li>)}
++      </ul>
++    ) : (
++      <p>No one yet: your suggestion could be the first.</p>
++    )}
++
++    <h3>For coders</h3>
++    <p>Want to change the code, or help with the paper pipeline? Start with <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> on GitHub.</p>
++  </article>
++  <CorrectionDialog />
+ </Base>
+ 
+ <style>
+diff --git a/src/components/papers/SuggestionDialog.astro b/src/components/papers/SuggestionDialog.astro
+--- a/src/components/papers/SuggestionDialog.astro
++++ b/src/components/papers/SuggestionDialog.astro
+@@ -129,7 +129,8 @@
+       if (!button || questionCards().length <= 1) return;
+       button.closest('[data-question]')?.remove();
+       update();
+-      addButton.focus();
++      if (!addButton.disabled) addButton.focus();
++      else questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
+     });
+     const credit = form.elements.namedItem('credit') as HTMLSelectElement;
+     const name = form.elements.namedItem('name') as HTMLInputElement;
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -40,7 +40,7 @@
+ | Hand-off to the student's own Claude/ChatGPT/Gemini when Kernel can't answer, and `/llms.txt` for AI assistants | Built; copies the chat (as one picture with the question and mark scheme when there is one) | |
+ | "Copy for Claude, ChatGPT or Gemini" button beside every "Ask Kernel" (papers, topics, MCQ "why", Mechanics, Stats and Graph Labs, the phone lab menu): one picture with the prompt, question and mark scheme; a PDF (Share / Save) for long questions; text for labs | Built. Tested in a local browser with the clipboard stubbed; pasting into the real apps and Share on a phone still to check | |
+ | MCQ explanations (`mcq-why/`) | Pilot live on two papers (WPH11 and WCH11 June 2023). Scale-up to ~2,900 MCQs **on hold** until the owner says go (it runs on their AI quota). Plan in [maintaining.md](maintaining.md#mcq-explanations). | #4 |
+-| Community contributions (issue forms → bot → PR) | Live since 2026-12-09. **Keep #8 open** until the first real suggestion goes through end to end. | #8 |
++| Community contributions (issue forms → bot → PR) | Live since 2026-12-09. Fork preview work adds browser-native drafts for all five forms, preserving the existing GitHub review pipeline. Not merged upstream; full device acceptance and first real end-to-end suggestion still pending. **Keep #8 open.** | #8 |
+ | Difficulty ratings | Not started. Would be a new contribution kind (see CONTRIBUTING "Changing a form"). | #5 |
+ | Topic resources ("Learn it" box) | Built: "Learn it" box on topic pages, a Resources page per subject (`/papers/<s>/resources/`), Kernel's `find_resources`, "Learn it" links after lost marks, weekly dead-link check. **No resources yet**: seeding needs real suggestions from students and testers. Videos play on the page; Drive files and frameable PDFs preview. Whole-unit guides take a unit code. Recall questions ("Check yourself") via the `recall` form. Helpful/broken votes not built. | #6 |
+ | Accessibility (high-contrast themes, settings panel, keyboard & screen-reader support, automated checks) | Built: WCAG AAA High Contrast Light & Dark palettes, WCAG AA contrast fixes across all existing palettes, `prefers-contrast: more` & `forced-colors` support, Okabe–Ito colour-blind mode, Accessibility settings panel (text size 90–150%, Atkinson Hyperlegible dyslexia font, relaxed spacing, reading guide, read-as-text, reduce motion/transparency; persisted in `arsenal-a11y` and included in backups), focus traps, `?` keyboard shortcuts help, 3D keyboard orbit/zoom/reset, past-paper alt text & read-as-text view, HR diagram data table, Kernel `aria-live` log, `/accessibility/` statement, and `scripts/a11y-check.mjs` (`axe-core` + contrast check) in `pnpm run build`. Manual NVDA/VoiceOver/Windows High Contrast pass still to run on a real device. | #65 |
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -35,7 +35,7 @@
+ | `resource.yml` | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
+ | `feedback.yml` | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
+ 
+-The site's buttons build their URLs in `src/lib/contribute.ts`. GitHub fills a form's `input` and `textarea`
++The site's buttons build their URLs in `src/lib/contribute.ts`. The fork's native contribution dialogs use these same forms: the draft is prepared in the browser, then the contributor verifies the selections on GitHub and submits it. On noncanonical preview origins, the enhanced dialogs offer draft review and copying only; original no-JavaScript and modifier-click links remain GitHub links. GitHub fills a form's `input` and `textarea`
+ fields from query parameters named after their `id`s, so the paper, part, topic and page arrive filled in.
+ Dropdowns can't be prefilled that way, which is why paper, part and subject are text inputs.
+ 
