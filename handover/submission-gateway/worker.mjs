@@ -1,4 +1,5 @@
 import { admit, verifyChallenge } from './abuse.mjs';
+import { suggestionKinds, validateSuggestion } from './suggestions.mjs';
 /* Phase 2 isolated validation prototype. It NEVER creates an issue, stores a submission or calls GitHub.
    Keep this endpoint separate from the production gateway until anti-abuse and App authorization are reviewed. */
 export function validateCorrection(input) {
@@ -30,26 +31,26 @@ export function validateCorrection(input) {
   return {title:"Fix: "+paper+" "+part,body:fields.map(([key,value])=>"### "+key+"\n\n"+(safe(value)||"_No response_")).join("\n\n")+"\n",labels:["contribution","correction"]};
 }
 
-const ORIGINS = new Set(["https://issue-8-native-correction.ial-arsenal-dev.pages.dev"]);
+const ORIGINS = new Set(["https://issue-8-native-correction.ial-arsenal-dev.pages.dev","https://issue-8-contributions-only.ial-arsenal-dev.pages.dev"]);
 const MAX_BYTES = 8192;
 const BODY_TIMEOUT_MS = 5000;
 
 // CORS is a browser restriction, not authentication. No credentialed or write route exists.
-async function readBody(request) {
+async function readBody(request, maxBytes = MAX_BYTES) {
   const reader = request.body?.getReader();
   if (!reader) return { status: 400, error: "Missing body." };
   let timer;
   const deadline = new Promise(resolve => {
     timer = setTimeout(() => resolve(null), BODY_TIMEOUT_MS);
   });
-  const bytes = new Uint8Array(MAX_BYTES);
+  const bytes = new Uint8Array(maxBytes);
   let size = 0, complete = false;
   try {
     while (true) {
       const chunk = await Promise.race([reader.read(), deadline]);
       if (chunk === null) return { status: 408, error: "Request timed out." };
       if (chunk.done) { complete = true; break; }
-      if (size + chunk.value.byteLength > MAX_BYTES) return { status: 413, error: "Request too large." };
+      if (size + chunk.value.byteLength > maxBytes) return { status: 413, error: "Request too large." };
       bytes.set(chunk.value, size);
       size += chunk.value.byteLength;
     }
@@ -73,7 +74,10 @@ export function createWorker(fetcher = fetch) {
     const respond = (data,status=200) => new Response(JSON.stringify(data),{status,headers});
     if (!ORIGINS.has(origin)) return respond({error:"Origin not allowed."},403);
     headers["Access-Control-Allow-Origin"]=origin;
-    if (new URL(request.url).pathname !== "/validate/correction") return respond({error:"Not found."},404);
+    const match = /^\/validate\/([a-z-]+)$/.exec(new URL(request.url).pathname);
+    const kind = match?.[1];
+    if (kind !== "correction" && !suggestionKinds.includes(kind)) return respond({error:"Not found."},404);
+    const maxBytes = kind === "recall" ? 32768 : MAX_BYTES;
     if (request.method === "OPTIONS") {
       headers["Access-Control-Allow-Methods"]="POST, OPTIONS";
       headers["Access-Control-Allow-Headers"]="Content-Type, X-Turnstile-Token";
@@ -82,22 +86,22 @@ export function createWorker(fetcher = fetch) {
     }
     if (request.method !== "POST") return respond({error:"Method not allowed."},405);
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") return respond({error:"JSON required."},415);
-    if (Number(request.headers.get("Content-Length")) > MAX_BYTES) return respond({error:"Request too large."},413);
+    if (Number(request.headers.get("Content-Length")) > maxBytes) return respond({error:"Request too large."},413);
     const admission = await admit(request, env);
     if (admission.error) {
       if (admission.retryAfter) headers["Retry-After"] = admission.retryAfter;
       return respond({error:admission.error}, admission.status);
     }
-    const result = await readBody(request);
+    const result = await readBody(request, maxBytes);
     if (result.error) return respond({error: result.error}, result.status);
     let draft;
     try {
-      draft = validateCorrection(result.input);
+      draft = kind === "correction" ? validateCorrection(result.input) : validateSuggestion(kind,result.input);
     } catch (error) {
       // Only the validator's fixed field-level messages are returned. No upstream diagnostics.
       return respond({error:error instanceof Error ? error.message : "Invalid correction."},400);
     }
-    const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher);
+    const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher, kind);
     if (!challenge.ok) return respond({error:challenge.error}, challenge.status);
     return respond({ok:true,mode:"dry-run",submitted:false,draft});
   }};

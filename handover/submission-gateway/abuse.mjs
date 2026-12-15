@@ -29,7 +29,7 @@ export async function admit(request, env) {
   } catch { return UNAVAILABLE; }
 }
 
-export async function verifyChallenge(request, env, ip, hostname, fetcher = fetch) {
+export async function verifyChallenge(request, env, ip, hostname, fetcher = fetch, action = ACTION) {
   const token = request.headers.get('X-Turnstile-Token');
   if (!token || token.length > 2048 || /\s/.test(token)) return INVALID;
   try {
@@ -42,7 +42,7 @@ export async function verifyChallenge(request, env, ip, hostname, fetcher = fetc
       if (!response.ok) throw Error('upstream');
       return await response.json();
     }, 5000);
-    if (result?.success !== true || result.hostname !== hostname || result.action !== ACTION) return INVALID;
+    if (result?.success !== true || result.hostname !== hostname || result.action !== action) return INVALID;
     return {ok:true};
   } catch { return UNAVAILABLE; }
 }

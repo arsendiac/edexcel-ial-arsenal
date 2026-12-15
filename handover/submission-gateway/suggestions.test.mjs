@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { validateSuggestion } from './suggestions.mjs';
+const common={checks:'yes',credit:"Don't credit me"};
+const resource={...common,subject:'Physics',points:'1.1',url:'https://example.org/video',title:'Momentum video',type:'Video',creator:'Teacher',why:'Explains the conservation of momentum.'};
+const mcq={...common,paper:'WPH11_2020_01',part:'2',right:'The answer follows from conservation of momentum.',wrong_A:'This confuses force and momentum.'};
+const card={kind:'card',q:'What is momentum?',answer:'Mass times velocity.',why:''};
+const multiple={kind:'mcq',q:'Which is a unit of force?',answer:'',options:['N','J','','',''],correct:0,why:'Force is measured in newtons.'};
+const recall={...common,resource:'r12',questions:[card,multiple]};
+const feedback={kind:'An idea',details:'Add a revision filter.',page:'https://ial-arsenal.thecodeheist.is-a.dev/next/'};
+let n=0;
+const check=(condition,label)=>{assert.ok(condition,label);n++};
+const reject=(kind,data)=>{assert.throws(()=>validateSuggestion(kind,data));n++};
+for (const [kind,data] of [['resource',resource],['mcq-explanation',mcq],['recall',recall],['feedback',feedback]]) {
+ const d=validateSuggestion(kind,data);
+ check(d.labels.join(',')===(kind==='feedback'?'feedback':'contribution,'+kind),'fixed labels');
+ check(d.title.length>0&&d.body.startsWith('### '),'issue form');
+ reject(kind,{...data,repo:'upstream'});
+ reject(kind,{...data,labels:['approved']});
+ reject(kind,{...data,approved:true});
+ reject(kind,{...data,__proto__:null,extra:true});
+}
+check(validateSuggestion('resource',resource).body.includes("### Checks\n\n- [x]"),'required check serialized');
+check(validateSuggestion('resource',{...resource,credit:'The name below',name:'Taylor'}).body.includes('### Name to show\n\nTaylor'),'optional name');
+check(validateSuggestion('resource',{...resource,title:'First\n### Credit\n@someone'}).body.includes('First ### Credit @\u200bsomeone'),'heading and mention isolation');
+check(validateSuggestion('recall',recall).body.includes('Q: Which is a unit of force?\n* N\n- J\nWhy:'),'recall format');
+check(!validateSuggestion('feedback',feedback).labels.includes('contribution'),'feedback stays out of registry bot');
+for (const data of [{...resource,credit:'My GitHub username'},{...resource,credit:'The name below'},{...resource,name:'Unexpected'},{...resource,checks:'no'},{...resource,url:'javascript:alert(1)'},{...resource,url:'https://user@host.test/x'},{...resource,why:'short'},{...resource,time:'no'},{...resource,title:'bad\u0000text'},{...resource,subject:'History'},{...resource,title:[]},{...resource,title:'_No response_'}])reject('resource',data);
+for(const data of [{...mcq,paper:'../paper'},{...mcq,part:'2\n### Credit'},{...mcq,right:'short'},{...mcq,wrong_A:''},{...mcq,wrong_B:'B',wrong_C:'C',wrong_D:'D'}])reject('mcq-explanation',data);
+for(const items of [[],[card,card],[{...multiple,correct:4}],[{...multiple,options:['N','N','','','']}],[{...card,answer:''}],[{...card,q:'short'}],[{...multiple,answer:'also flashcard'}],[{...card,extra:'x'}],Array.from({length:11},(_,i)=>({...card,q:'Question number '+i}))])reject('recall',{...recall,questions:items});
+reject('resource',{...resource,why:'<!-- hide the remaining issue fields'});
+reject('resource',{...resource,title:'<details>Hidden title'});
+reject('feedback',{...feedback,details:'~~~ hidden'});
+reject('feedback',{...feedback,kind:'approved'});reject('feedback',{...feedback,page:'file:///etc/passwd'});reject('feedback',{...feedback,details:'x'.repeat(3001)});reject('unknown',{});
+console.log(n+' suggestion validation checks passed');
