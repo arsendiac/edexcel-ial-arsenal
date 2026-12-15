@@ -4,9 +4,10 @@ import '../../styles/contribution-dialog.css';
 ---
 <dialog id="suggestion-dialog" class="correction-dialog" aria-labelledby="suggestion-title">
   <header class="correction-head">
-    <h2 id="suggestion-title">Suggest a contribution</h2>
+    <h2 id="suggestion-title"><span data-dialog-icon hidden aria-hidden="true"></span><span data-dialog-title>Suggest a contribution</span></h2>
     <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
   </header>
+  <div class="correction-body">
   <p class="correction-note" data-mode></p>
   <form data-form>
     <fieldset data-kind="resource" hidden disabled>
@@ -58,6 +59,7 @@ import '../../styles/contribution-dialog.css';
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
   </section>
+  </div>
   <template data-question-template>
     <fieldset class="recall-question" data-question>
       <legend data-question-number>Question</legend>
@@ -83,8 +85,10 @@ import '../../styles/contribution-dialog.css';
 <script>
   import { SITE, REPO } from '../../lib/contribute';
   import { makeSuggestionDraft, type SuggestionKind, type RecallQuestion } from '../../lib/suggestionDraft';
+  import { createContributionMotion } from '../../lib/contributionMotion';
   const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
   if (dialog && typeof dialog.showModal === 'function') {
+    const motion = createContributionMotion(dialog);
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
     const creditGroup = form.querySelector<HTMLFieldSetElement>('[data-credit]')!;
@@ -183,12 +187,11 @@ import '../../styles/contribution-dialog.css';
           if (control) control.value = url.searchParams.get(key) || (kind === 'feedback' && key === 'page' ? SITE + location.pathname : '');
         }
       }
-      dialog.querySelector<HTMLElement>('#suggestion-title')!.textContent = {resource:'Suggest a resource','mcq-explanation':'Explain an MCQ',recall:'Write recall questions',feedback:'Feedback, bugs and ideas'}[kind];
+      dialog.querySelector<HTMLElement>('[data-dialog-title]')!.textContent = {resource:'Suggest a resource','mcq-explanation':'Explain an MCQ',recall:'Write recall questions',feedback:'Feedback, bugs and ideas'}[kind];
       dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
       draft.value = '';
       update();
-      dialog.showModal();
-      groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea')?.focus();
+      motion.open(link, groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea'));
     });
     form.addEventListener('input', update);
     form.addEventListener('change', update);
@@ -226,7 +229,7 @@ import '../../styles/contribution-dialog.css';
         status.textContent = error instanceof Error ? error.message : 'Check your draft.';
       }
     });
-    dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
+    dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
     dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
     dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
       try { await navigator.clipboard.writeText(draft.value); next.textContent=preview ? 'Draft copied. Nothing has been submitted.' : 'Draft copied. Verify the selections before submitting on GitHub.'; }

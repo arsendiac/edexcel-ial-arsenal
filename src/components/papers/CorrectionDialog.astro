@@ -4,9 +4,10 @@ import '../../styles/contribution-dialog.css';
 ---
 <dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
   <header class="correction-head">
-    <h2 id="correction-title">Suggest a correction</h2>
+    <h2 id="correction-title"><span data-dialog-icon hidden aria-hidden="true"></span><span data-dialog-title>Suggest a correction</span></h2>
     <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
   </header>
+  <div class="correction-body">
   <p class="correction-context" data-context></p>
   <form data-form>
     <p class="correction-note">Tell us what needs fixing. Nothing goes live without review.</p>
@@ -53,13 +54,16 @@ import '../../styles/contribution-dialog.css';
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
   </section>
+  </div>
 </dialog>
 
 <script>
   import { SITE, fixUrl } from '../../lib/contribute';
   import { makeCorrectionDraft, normalizeCorrectionContext } from '../../lib/correctionDraft';
+  import { createContributionMotion } from '../../lib/contributionMotion';
   const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
   if (dialog && typeof dialog.showModal === 'function') {
+    const motion = createContributionMotion(dialog);
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const part = form.elements.namedItem('part') as HTMLSelectElement;
     const paper = form.elements.namedItem('paper') as HTMLInputElement;
@@ -134,8 +138,8 @@ import '../../styles/contribution-dialog.css';
       draft.value = '';
       proceed.hidden = true;
       update();
-      dialog.showModal();
-      (general ? paper : what).focus();
+      dialog.querySelector<HTMLElement>('[data-dialog-title]')!.textContent = 'Suggest a correction';
+      motion.open(link, general ? paper : what);
     });
     form.addEventListener('input', update);
     form.addEventListener('change', update);
@@ -161,7 +165,7 @@ import '../../styles/contribution-dialog.css';
         status.textContent = error instanceof Error ? error.message : 'Check your draft and try again.';
       }
     });
-    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
     dialog.addEventListener('close', () => { trigger?.focus({ preventScroll: true }); trigger = null; });
     dialog.querySelector('[data-copy]')!.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(draft.value); next.textContent = 'Draft copied.'; }

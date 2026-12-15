@@ -29,29 +29,40 @@ const people = [...rows.reduce((m, c) => {
     <h3>What you can suggest</h3>
     <div class="contrib-grid">
       <a class="contrib-card" href={suggestUrl('correction')} target="_blank" rel="noopener" data-correction-general>
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg>
         <b>Fix a mistake</b>
         <span>A wrong MCQ answer, wrong topic tags, a cut-off picture, or a mark scheme that doesn't match.</span>
         <small>On a paper: <em>Suggest a fix</em> on each question</small>
       </a>
       <a class="contrib-card" href={suggestUrl('mcq-explanation')} target="_blank" rel="noopener">
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 5 2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3M12 6h9M12 13h9M12 20h9"/></svg>
         <b>Explain an MCQ</b>
         <span>Why the answer is right and why each wrong option is wrong, in plain words. Students who pick a wrong answer see it.</span>
         <small>After checking an MCQ: <em>Explain it for others</em></small>
       </a>
       <a class="contrib-card" href={suggestUrl('resource')} target="_blank" rel="noopener">
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2.5-2.5-5-3-9-3v15c4 0 6.5.5 9 2 2.5-1.5 5-2 9-2V4c-4 0-6.5.5-9 3Zm0 0v14"/></svg>
         <b>Share a resource</b>
         <span>A video, lecture, notes or worked examples that explain a spec point well. We link to the original, so its creator gets the credit.</span>
         <small>On a topic page: <em>Suggest a resource</em></small>
       </a>
       <a class="contrib-card" href={suggestUrl('recall')} target="_blank" rel="noopener">
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
         <b>Write recall questions</b>
         <span>A few quick questions, flashcards or multiple choice, that help others check what they took away from a video or notes on the site.</span>
         <small>Under a resource: <em>Add questions to check yourself</em></small>
       </a>
       <a class="contrib-card" href={suggestUrl('feedback')} target="_blank" rel="noopener">
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 20 11.5Z"/></svg>
         <b>Feedback, bugs and ideas</b>
         <span>Something broken or confusing, or something you'd like the site to do.</span>
         <small>Any time</small>
+      </a>
+      <a class="contrib-card contrib-track" href={REPO + '/issues?q=is%3Aissue+label%3Acontribution%2Cfeedback'} target="_blank" rel="noopener noreferrer">
+        <svg data-card-icon class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17v-5a5 5 0 0 0-5-5h-1m3-3-3 3 3 3"/></svg>
+        <b>Track contributions</b>
+        <span>See public suggestions, follow their review status and find out what's been accepted.</span>
+        <small>View issues on GitHub ↗</small>
       </a>
     </div>
     <p>The buttons on the site fill in the paper, question or topic for you, so you only add what you know.</p>
@@ -121,10 +132,15 @@ const people = [...rows.reduce((m, c) => {
   /* Use the available panel width without overriding relaxed reading mode. */
   .contrib { margin-inline: auto; }
   :global(:root:not([data-spacing="relaxed"])) .contrib { max-width: none; }
-  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin: 10px 0; }
+  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, calc((100% - 20px) / 3))), 1fr)); gap: 10px; margin: 10px 0; }
   .contrib-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--rim); border-radius: 12px;
-    color: inherit; text-decoration: none; transition: border-color .15s; }
-  .contrib-card:hover { border-color: var(--accent); }
+    color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .contrib-card:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .contrib-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .contrib-card-icon { color: var(--accent); flex: none; margin-bottom: 3px; }
+  .contrib-track { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
+  :global(:root[data-motion="reduced"]) .contrib-card { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .contrib-card { transition: none; } }
   .contrib-card b { font-size: 15px; }
   .contrib-card span { font-size: 14px; }
   .contrib-card small { margin-top: auto; font-size: 12px; color: var(--muted); }
