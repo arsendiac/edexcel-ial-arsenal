@@ -1,3 +1,4 @@
+import { admit, verifyChallenge } from './abuse.mjs';
 /* Phase 2 isolated validation prototype. It NEVER creates an issue, stores a submission or calls GitHub.
    Keep this endpoint separate from the production gateway until anti-abuse and App authorization are reviewed. */
 export function validateCorrection(input) {
@@ -65,8 +66,8 @@ async function readBody(request) {
   }
 }
 
-export default {
-  async fetch(request) {
+export function createWorker(fetcher = fetch) {
+  return { async fetch(request, env) {
     const origin = request.headers.get("Origin");
     const headers = {"Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8","X-Content-Type-Options":"nosniff"};
     const respond = (data,status=200) => new Response(JSON.stringify(data),{status,headers});
@@ -75,21 +76,31 @@ export default {
     if (new URL(request.url).pathname !== "/validate/correction") return respond({error:"Not found."},404);
     if (request.method === "OPTIONS") {
       headers["Access-Control-Allow-Methods"]="POST, OPTIONS";
-      headers["Access-Control-Allow-Headers"]="Content-Type";
+      headers["Access-Control-Allow-Headers"]="Content-Type, X-Turnstile-Token";
       headers["Access-Control-Max-Age"]="600";
       return new Response(null,{status:204,headers});
     }
     if (request.method !== "POST") return respond({error:"Method not allowed."},405);
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") return respond({error:"JSON required."},415);
     if (Number(request.headers.get("Content-Length")) > MAX_BYTES) return respond({error:"Request too large."},413);
+    const admission = await admit(request, env);
+    if (admission.error) {
+      if (admission.retryAfter) headers["Retry-After"] = admission.retryAfter;
+      return respond({error:admission.error}, admission.status);
+    }
     const result = await readBody(request);
     if (result.error) return respond({error: result.error}, result.status);
+    let draft;
     try {
-      const draft = validateCorrection(result.input);
-      return respond({ok:true,mode:"dry-run",submitted:false,draft});
+      draft = validateCorrection(result.input);
     } catch (error) {
       // Only the validator's fixed field-level messages are returned. No upstream diagnostics.
       return respond({error:error instanceof Error ? error.message : "Invalid correction."},400);
     }
-  }
-};
+    const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher);
+    if (!challenge.ok) return respond({error:challenge.error}, challenge.status);
+    return respond({ok:true,mode:"dry-run",submitted:false,draft});
+  }};
+}
+
+export default createWorker();

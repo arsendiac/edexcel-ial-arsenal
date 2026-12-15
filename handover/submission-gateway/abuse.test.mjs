@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import actualWorker, { createWorker } from './worker.mjs';
+import legacy from './worker-auth.mjs';
+import { env, headers } from './test-support.mjs';
+const origin = 'https://issue-8-native-correction.ial-arsenal-dev.pages.dev';
+const good = {paper:'WPH11_2020_01',part:'2',what:'Something else',details:'The diagram needs checking.'};
+const verified = {success:true,hostname:new URL(origin).hostname,action:'correction'};
+const json = (value,status=200)=>new Response(JSON.stringify(value),{status});
+const req = (extra={},body=good)=>new Request('https://example.invalid/validate/correction',{method:'POST',headers:headers({Origin:origin,'Content-Type':'application/json',...extra}),body:JSON.stringify(body)});
+const denyFetch = async()=>{throw Error('unexpected fetch');};
+let passed=0;
+async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
+await test('default Worker and compatibility entry point are fail-closed',async()=>{for(const w of [actualWorker,legacy])assert.equal((await w.fetch(req())).status,503);});
+await test('kill switch stops all downstream work',async()=>{let calls=0;const w=createWorker(async()=>{calls++;return json(verified);});const e={...env,GATEWAY_ENABLED:'false',CORRECTION_LIMITER:{limit:async()=>{calls++;return {success:true};}}};assert.equal((await w.fetch(req(),e)).status,503);assert.equal(calls,0);});
+await test('missing secret or rate binding denies',async()=>{const w=createWorker(denyFetch);for(const e of [{...env,TURNSTILE_SECRET:''},{...env,CORRECTION_LIMITER:undefined}])assert.equal((await w.fetch(req(),e)).status,503);});
+await test('missing or invalid edge IP denies; forwarded header is ignored',async()=>{const w=createWorker(denyFetch);for(const ip of ['', '1.2.3.4, 5.6.7.8'])assert.equal((await w.fetch(req({'CF-Connecting-IP':ip,'X-Forwarded-For':'192.0.2.1'}),env)).status,503);});
+await test('rate limit rejects before calling Siteverify',async()=>{let calls=0;const w=createWorker(async()=>{calls++;return json(verified);});const r=await w.fetch(req(),{...env,CORRECTION_LIMITER:{limit:async({key})=>{assert.equal(key,'correction:192.0.2.1');return {success:false};}}});assert.equal(r.status,429);assert.equal(r.headers.get('Retry-After'),'60');assert.equal(calls,0);});
+await test('rate limit exceptions and malformed replies fail closed',async()=>{const w=createWorker(denyFetch);for(const limit of [async()=>{throw Error('private');},async()=>({success:'true'}),async()=>null]){const r=await w.fetch(req(),{...env,CORRECTION_LIMITER:{limit}});assert.equal(r.status,503);assert.equal((await r.json()).error,'Verification temporarily unavailable.');}});
+await test('rate limiter timeout fails closed',async()=>{const w=createWorker(denyFetch);assert.equal((await w.fetch(req(),{...env,CORRECTION_LIMITER:{limit:()=>new Promise(()=>{})}})).status,503);});
+await test('missing, oversized or malformed tokens do not call Siteverify',async()=>{let calls=0;const w=createWorker(async()=>{calls++;return json(verified);});for(const token of ['', 'x'.repeat(2049),'two words'])assert.equal((await w.fetch(req({'X-Turnstile-Token':token}),env)).status,403);assert.equal(calls,0);});
+await test('invalid correction does not consume a token',async()=>{let calls=0;const w=createWorker(async()=>{calls++;return json(verified);});assert.equal((await w.fetch(req({}, {...good,repo:'elsewhere'}),env)).status,400);assert.equal(calls,0);});
+await test('Siteverify uses fixed endpoint, edge IP, secret and no redirects',async()=>{let calls=0;const w=createWorker(async(url,opts)=>{calls++;assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');assert.deepEqual(JSON.parse(opts.body),{secret:'mock-secret',response:'mock-token',remoteip:'192.0.2.1'});return json(verified);});const r=await w.fetch(req({'X-Forwarded-For':'198.51.100.7'}),env);assert.equal(r.status,200);const body=await r.json();assert.equal(body.submitted,false);assert.equal(body.mode,'dry-run');assert.ok(!JSON.stringify(body).includes('mock-secret'));assert.equal(calls,1);});
+await test('failed, duplicate, wrong hostname or action, and nonboolean success deny',async()=>{for(const reply of [{success:false,'error-codes':['timeout-or-duplicate']},{...verified,hostname:'other.invalid'},{...verified,action:'other'},{...verified,success:'true'},null]){const r=await createWorker(async()=>json(reply)).fetch(req(),env);assert.equal(r.status,403);assert.deepEqual(await r.json(),{error:'Complete the security challenge again.'});}});
+await test('upstream errors, redirects and malformed JSON fail closed',async()=>{for(const fetcher of [async()=>json({},500),async()=>json({},302),async()=>new Response('{'),async()=>{throw Error('mock-secret');}]){const r=await createWorker(fetcher).fetch(req(),env);assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'Verification temporarily unavailable.'});}});
+await test('upstream body stall times out and aborts',async()=>{let signal;const w=createWorker(async(_,opts)=>{signal=opts.signal;return {ok:true,json:()=>new Promise(()=>{})};});const r=await w.fetch(req(),env);assert.equal(r.status,503);assert.ok(signal.aborted);});
+console.log(`${passed} anti-abuse checks passed`);

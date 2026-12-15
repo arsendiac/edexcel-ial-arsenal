@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
-import worker, { validateCorrection } from './worker.mjs';
+import actualWorker, { validateCorrection } from './worker.mjs';
+import {worker as mockWorker,env,headers as mockHeaders} from './test-support.mjs';
+const worker={fetch:request=>mockWorker.fetch(request,env)};
 import legacy, { validateCorrection as legacyValidate } from './worker-auth.mjs';
 const origin = 'https://issue-8-native-correction.ial-arsenal-dev.pages.dev';
 const good = {paper:'WPH11_2020_01',part:'2',what:'Something else',details:'The diagram needs checking.',name:'Tester'};
-const request = (path='/validate/correction', method='POST', body=JSON.stringify(good), headers={}) => new Request('https://example.invalid'+path, {method,headers:{Origin:origin,'Content-Type':'application/json',...headers},...(['GET','HEAD','OPTIONS'].includes(method)?{}:{body,duplex:'half'})});
+const request = (path='/validate/correction', method='POST', body=JSON.stringify(good), headers={}) => new Request('https://example.invalid'+path, {method,headers:mockHeaders({Origin:origin,'Content-Type':'application/json',...headers}),...(['GET','HEAD','OPTIONS'].includes(method)?{}:{body,duplex:'half'})});
 let passed=0;
 async function test(name,fn){await fn();passed++;console.log('PASS '+name);}
-await test('entry points share a single implementation',()=>{assert.equal(worker,legacy);assert.equal(validateCorrection,legacyValidate);});
+await test('entry points share a single implementation',()=>{assert.equal(actualWorker,legacy);assert.equal(validateCorrection,legacyValidate);});
 await test('auth-check retired for every method and allowed origin; no env access',async()=>{const env=new Proxy({}, {get(){throw Error('secret accessed');}});for(const method of ['GET','POST','OPTIONS','HEAD']){assert.equal((await legacy.fetch(request('/auth-check',method),env)).status,404);}});
 await test('auth-check denied without Origin',async()=>{assert.equal((await legacy.fetch(new Request('https://example.invalid/auth-check'))).status,403);});
-await test('valid correction unchanged',async()=>{const r=await legacy.fetch(request());assert.equal(r.status,200);assert.equal(r.headers.get('Access-Control-Allow-Origin'),origin);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.deepEqual(await r.json(),{ok:true,mode:'dry-run',submitted:false,draft:validateCorrection(good)});});
+await test('valid correction unchanged',async()=>{const r=await worker.fetch(request());assert.equal(r.status,200);assert.equal(r.headers.get('Access-Control-Allow-Origin'),origin);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.deepEqual(await r.json(),{ok:true,mode:'dry-run',submitted:false,draft:validateCorrection(good)});});
 await test('unknown origin rejected',async()=>{const r=await worker.fetch(request(undefined,'POST',JSON.stringify(good),{Origin:'https://not-allowed.invalid'}));assert.equal(r.status,403);assert.equal(r.headers.get('Access-Control-Allow-Origin'),null);});
 await test('preflight retained',async()=>assert.equal((await worker.fetch(request(undefined,'OPTIONS'))).status,204));
 await test('unsupported methods rejected',async()=>assert.equal((await worker.fetch(request(undefined,'GET'))).status,405));
