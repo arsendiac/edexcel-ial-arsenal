@@ -1,0 +1,649 @@
+diff --git a/src/components/papers/PaperQuestions.astro b/src/components/papers/PaperQuestions.astro
+--- a/src/components/papers/PaperQuestions.astro
++++ b/src/components/papers/PaperQuestions.astro
+@@ -70,16 +70,22 @@
+   <ol class="questions">
+     {p.questions.map((q) => (
+       <li class="qcard panel" id={`q${q.number}`} data-resume-anchor={q.number} data-kinds={kindsOf(q).join(' ')}>
+-        <div class="qhead">
+-          <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
+-          <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
+-          {(() => { const x = seen.get(q.number); const t = topPart(q);
+-            if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
+-            if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
+-            if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
+-            return null; })()}
+-          {isPublished(q) && <span class="kx-ask-pair"><button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button><AskElsewhere /></span>}
+-          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
++        <div class="qhead paper-qhead">
++          <div class="qhead-info">
++            <h3><a href={`#q${q.number}`}>Question {q.number}</a></h3>
++            <div class="qhead-meta">
++              <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
++              {(() => { const x = seen.get(q.number); const t = topPart(q);
++                if (x && x.same > 1) return <span class="seen-badge" title={`This question has been set ${x.same} times, ${span(x)}`}>★ {x.same}×</span>;
++                if (t) return <span class="seen-badge" title={`${q.parts.length > 1 ? `Part ${t.l}` : 'This question'} has been asked ${t.a!.times} times, ${span(t.a!)}: ${t.a!.label}`}>★ {q.parts.length > 1 ? `${t.l.replace(/^\d+/, '')} ` : ''}{t.a!.times}×</span>;
++                if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
++                return null; })()}
++            </div>
++          </div>
++          {isPublished(q) && <div class="qhead-actions">
++            <span class="kx-ask-pair"><button type="button" class="btn kx-ask" aria-label="Ask Kernel" title="Ask Kernel" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg><span class="qhead-kernel-label">Ask Kernel</span></button><AskElsewhere /></span>
++            <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>
++          </div>}
+         </div>
+         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
+         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
+diff --git a/src/styles/papers.css b/src/styles/papers.css
+--- a/src/styles/papers.css
++++ b/src/styles/papers.css
+@@ -269,6 +269,22 @@
+ :root[data-surface="phone"] .qhead .suggest{min-height:34px;padding:5px 9px}
+ :root[data-surface="phone"] .qhead .suggest span{display:none}
+ 
++/* Keep the desktop header's existing flex items; group only the paper header on phones. */
++.paper-qhead .qhead-info,.paper-qhead .qhead-meta,.paper-qhead .qhead-actions{display:contents}
++:root[data-surface="phone"] .paper-qhead{gap:6px;align-items:center;justify-content:space-between}
++:root[data-surface="phone"] .paper-qhead .qhead-info{display:flex;flex:1 1 100px;min-width:0;flex-direction:column;gap:5px}
++:root[data-surface="phone"] .paper-qhead h3{white-space:normal;overflow-wrap:anywhere}
++:root[data-surface="phone"] .paper-qhead .qhead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
++:root[data-surface="phone"] .paper-qhead .seen-badge{max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
++:root[data-surface="phone"] .paper-qhead .qhead-actions{display:flex;align-items:center;flex:none;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap}
++:root[data-surface="phone"] .paper-qhead .kx-ask-pair{margin-left:0;gap:6px}
++:root[data-surface="phone"] .paper-qhead .qhead-kernel-label{display:none}
++:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest){
++  box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;justify-content:center;flex:none
++}
++:root[data-surface="phone"] .paper-qhead :is(.kx-ask,.kx-else-go,.suggest)>svg{width:18px;height:18px;flex:none}
++@media print{ .paper-qhead .qhead-actions{display:none !important} }
++
+ :root[data-surface="tablet"] .q-jump{
+   position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;
+ }
+diff --git a/src/styles/flat.css b/src/styles/flat.css
+--- a/src/styles/flat.css
++++ b/src/styles/flat.css
+@@ -509,268 +509,280 @@
+ :root:not([data-explorer]) .flat .pq-top{display:flex;position:sticky;top:58px;z-index:30;align-items:center;gap:6px;margin:0 0 12px;padding:5px;
+   border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--canvas) 90%,transparent);
+   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+-:root[data-surface="phone"] .flat .pq-top{top:54px}
+-/* on a phone the dropdown reaches down past the tab bar, which it covers while open */
+-:root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
+-.flat .pq-nb{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+-.flat .pq-nb:disabled{opacity:.35;cursor:default}
+-.flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+-.flat .pq-which b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+-.flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+-.flat .pq-which:hover{background:var(--wash)}
+-.flat .pq-caret{transition:transform .2s var(--ease-out)}
+-.flat .pq-caret.up{transform:rotate(180deg)}
+-/* Biology Unit 5: the article opens in the booklet's side panel */
+-.flat .pq-article{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-md);
+-  background:color-mix(in srgb,var(--hue) 8%,transparent);font-size:13px;color:var(--muted)}
+-.flat .db-article-note{margin:0 0 12px;font-size:13px;color:var(--muted)}
+-.flat img.db-article{display:block;max-width:100%;height:auto;margin:0 0 10px}
+-/* the question jumper sticks under the bar, so any question is one tap away while reading */
+-.flat .q-jump{position:sticky;top:58px;z-index:30;padding:6px 8px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 88%,transparent)}
+-:root[data-surface="tablet"] .flat .q-jump{top:58px}
+-.flat .q-jump-pill{border-color:var(--hair);background:var(--card)}
+-.flat .q-jump-pill:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));color:var(--ink)}
+-.flat .qcard{border-radius:var(--r-lg);scroll-margin-top:122px}
+-/* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
+-.flat .qhead{flex-wrap:wrap;row-gap:8px}
+-.flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
+-:root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
+-@supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
+-.flat .paper-note{border-radius:var(--r-md)}
+-
+-/* ---------- mock paper (/next/<subject>/mock/) ---------- */
+-.flat .mk-flat{gap:20px}
+-.flat .mk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+-.flat .mk-narrow{padding-top:16px;border-top:1px solid var(--hair)}
+-.flat .mk-narrow-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+-.flat .mk-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+-  background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--f-mono)}
+-.flat .mk-filters{margin-top:16px;display:grid;gap:16px}
+-.flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
+-.flat .mk-bar-flat{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
+-.flat .mk-bar-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%}
+-.flat .mk-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
+-.flat .mk-bar-more{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--hair);width:100%}
+-.flat .mk-bar-msg{display:flex;flex-wrap:wrap;gap:8px;width:100%;font-size:12.5px}
+-.flat .mk-ex-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--hair);
+-  font:600 12px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+-.flat .mk-ex-foot b{font-size:15px;color:var(--ink)}
+-.flat .mk-ex-foot .btn{min-height:28px;padding:3px 9px;font-size:11.5px}
+-.flat .mk-pg-sel{border:1px solid var(--hair);border-radius:8px;background:var(--card);color:var(--ink);font:600 11.5px/1 var(--f-mono);padding:4px 6px}
+-.flat .mk-inline-ms{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+-.flat .mk-inline-ms h4{margin:0 0 10px;font:600 11.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+-.flat .mock-jump{position:static;margin-bottom:14px}
+-.flat .bk-unit-track{margin:0}
+-@media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
+-@media (max-width:1180px){ :root[data-booklet-docked] .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
+-
+-/* ---------- question bank (/next/<subject>/bank/) ---------- */
+-.flat .bk-flat{gap:16px}
+-.flat .bk-top{display:flex;gap:10px;align-items:center}
+-.flat .bk-search{flex:1 1 auto;min-width:0;height:44px}
+-.flat .bk-top .btn.big{--ctl:44px;padding:0 22px;flex:none}
+-.flat .bk-quick{display:grid;gap:14px}
+-.flat .bk-toggles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--hair)}
+-.flat .bk-total{margin-left:auto;font:600 11.5px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+-.flat .bk-picked{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+-.flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
+-.flat .bank-results{scroll-margin-top:72px}
+-@media print{
+-  :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:visible !important}
+-  :root:is([data-booklet-docked],[data-explorer]) body.flat{display:block !important;height:auto !important;overflow:visible !important;padding:0 !important}
+-  :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{overflow:visible !important;height:auto !important}
+-  .flat{padding:0;background:#fff}
+-  .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter,.pq-ex,.pq-ex-bg,.pq-top,.pq-pager){display:none !important}
+-  .flat .canvas{border:0;box-shadow:none;background:#fff}
+-}
+-
+-/* ---------- footer ---------- */
+-.flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
+-.flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
+-.flat .foot-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+-.flat .foot-mark{margin:0;font:700 20px/1.2 var(--f-display);color:var(--ink)}
+-.flat .foot-by{margin:4px 0 0;color:var(--muted)}
+-.flat .foot-by a{color:var(--accent);font-weight:500}
+-.flat .foot nav{gap:22px}
+-.flat .foot nav a{color:var(--ink);font-weight:500}
+-.flat .foot nav a:hover{color:var(--accent)}
+-.flat .foot-legal{margin:18px 0 0;font:500 10.5px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+-
+-/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
+-@keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+-@keyframes flat-fade{from{opacity:0}to{opacity:1}}
+-/* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
+-   first paint already animates and nothing flashes) */
+-.flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
+-.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
+-.flat .masthead>:nth-child(1){animation-delay:.04s}
+-.flat .masthead>:nth-child(2){animation-delay:.1s}
+-.flat .hero>h2{animation-delay:.16s}
+-.flat .hero>.lede{animation-delay:.24s}
+-.flat .hero>.ctas{animation-delay:.32s}
+-.flat .s-id>:nth-child(2){animation-delay:.06s}
+-.flat .s-id>h1{animation-delay:.12s}
+-.flat .s-id>.lede{animation-delay:.2s}
+-.flat .s-study{animation-delay:.28s}
+-.flat .pp-head>h1{animation-delay:.06s}
+-.flat .pp-head>.lede{animation-delay:.12s}
+-.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
+-/* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
+-.flat .rv{opacity:0;transform:translateY(16px)}
+-.flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
+-/* hover details: the subject symbol tips, the tool card's subject dot swells */
+-.flat .subject .glyph{transition:transform .4s var(--spring)}
+-.flat .card .kind small::before{transition:transform .3s var(--spring)}
+-@media (hover:hover){
+-  .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
+-  .flat .card:hover .kind small::before{transform:scale(1.6)}
+-}
+-:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+-:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
+-@media (prefers-reduced-motion: reduce){
+-  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+-  .flat .rv{opacity:1;transform:none;transition:none}
+-}
+-
+-/* ---------- page to page: cross-document view transitions (on in hub.css; the timing classes come from
+-   src/scripts/boot-transitions.js) ----------
+-   The bar stays put while the content swaps: the old page fades out quickly and the new one rises in, so a click
+-   reads as one motion instead of a cut. The frame, bloom and footer (the root) crossfade, so a subject's colour
+-   eases in instead of snapping. Each tab label has its own name (set in Shell.astro) so it is drawn above the
+-   sliding pill: snapshots paint on top of the page, and the pill's snapshot used to hide the label under it.
+-   The label groups are lifted above the pill's group (z-index), so the pill never covers a label on its way. The
+-   labels swap at once, except the one the pill is heading for: its new look (the pill's text colour) waits the
+-   0.1s the pill takes to get there, or it would sit invisible on the bar before the pill arrives.
+-   The content fades through rather than crossfading: the old page is gone before the new one rises in, so two
+-   pages' headings are never drawn over each other.
+-   A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
+-   rising in): the transition already brought the page in, and playing both made a finished page look like it was
+-   still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
+-.flat .bar{view-transition-name:bar}
+-.flat .bar-nav .lg{view-transition-class:tab-l}
+-.flat .bar-nav a[aria-current="page"] .lg{view-transition-class:tab-l tab-on}
+-::view-transition-old(*.tab-l){animation:vt-out .1s ease both}
+-::view-transition-new(*.tab-l){animation:vt-fade .1s ease both}
+-::view-transition-group(*.tab-l){z-index:2}
+-::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.1s}
+-:root.vt .flat main{view-transition-name:page}
+-:root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
+-::view-transition-group(page){animation:none}
+-::view-transition-old(page){animation:vt-out .1s ease-in both}
+-::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
+-:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
+-:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
+-/* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
+-   the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
+-.flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
+-  transform:scaleX(0);transform-origin:left;opacity:0}
+-:root.navigating .flat .nav-progress{opacity:1;transition:opacity .15s .12s;animation:nav-run 8s cubic-bezier(.1,.75,.3,1) .12s both}
+-@keyframes nav-run{from{transform:scaleX(0)}10%{transform:scaleX(.3)}to{transform:scaleX(.92)}}
+-:root[data-motion="reduced"] .flat .nav-progress{animation:none;transform:scaleX(.6)}
+-@media (prefers-reduced-motion: reduce){ .flat .nav-progress{animation:none!important;transform:scaleX(.6)} }
+-@keyframes vt-out{to{opacity:0}}
+-@keyframes vt-fade{from{opacity:0}}
+-@keyframes vt-rise{from{opacity:0;transform:translateY(10px)}}
+-:root[data-motion="reduced"]::view-transition-group(*),:root[data-motion="reduced"]::view-transition-old(*),
+-:root[data-motion="reduced"]::view-transition-new(*){animation:none!important}
+-
+-/* ---------- narrower screens ---------- */
+-/* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
+-   stats, the chip's CONTINUE/NEW label, the booklet's label, the search shortcut and the subject names (short
+-   ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
+-@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
+-@media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
+-  .flat .bar-nav .lg{display:none} .flat .bar-nav .sm{display:inline} }
+-@media (max-width:900px){ .flat .bar-word{display:none} .flat .now-go{display:none} }
+-@media (max-width:720px){ .flat .now-m{display:none} }
+-.flat .now-t{min-width:6ch}
+-@media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+-@media (max-width:860px){ .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
+-
+-/* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
+-:root[data-ui="flat"][data-surface="phone"]{--gap:0px}
+-:root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
+-:root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
+-:root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
+-:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
+-:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+-:root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
+-:root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
+-:root[data-surface="phone"] .flat .bar-nav,
+-:root[data-surface="phone"] .flat .bar-r{gap:2px}
+-:root[data-surface="phone"] .flat .masthead{display:none}
+-:root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
+-:root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
+-:root[data-surface="phone"] .flat .hero h2{font-size:clamp(36px,11vw,46px)}
+-:root[data-surface="phone"] .flat .hero .lede{margin-top:14px;font-size:15.5px}
+-:root[data-surface="phone"] .flat .ctas{display:grid;grid-template-columns:1fr;width:100%;margin-top:22px;gap:8px}
+-:root[data-surface="phone"] .flat .ctas .btn{justify-content:center}
+-:root[data-surface="phone"] .flat .sec{margin-top:34px}
+-/* subjects become a swipeable rail that bleeds off both edges */
+-:root[data-surface="phone"] .flat .subjects{display:flex;gap:10px;margin-inline:-18px;padding:2px 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+-:root[data-surface="phone"] .flat .subjects::-webkit-scrollbar{display:none}
+-:root[data-surface="phone"] .flat .subject{flex:0 0 min(78%,300px);scroll-snap-align:start;padding:18px}
+-:root[data-surface="phone"] .flat #all-tools .section-h{flex-direction:column;align-items:stretch}
+-:root[data-surface="phone"] .flat #all-tools .finder{flex-direction:column;align-items:stretch}
+-:root[data-surface="phone"] .flat #all-tools .finder .search{max-width:none;flex:none}
+-:root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start}
+-:root[data-surface="phone"] .flat .tools{gap:10px}
+-:root[data-surface="phone"] .flat .card{padding:16px}
+-:root[data-surface="phone"] .flat .pp-head{padding-top:18px}
+-:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:clamp(38px,11vw,48px)}
+-:root[data-surface="phone"] .flat .pp-table .pp-ycol{width:42px}
+-:root[data-surface="phone"] .flat .pp-table tbody th{padding-right:4px;font-size:12px}
+-:root[data-surface="phone"] .flat .pp-table td{padding:3px}
+-:root[data-surface="phone"] .flat .pp-tile{padding:7px 9px}
+-:root[data-surface="phone"] .flat .pp-m{font-size:14px}
+-:root[data-surface="phone"] .flat .pp-cell{gap:4px}
+-:root[data-surface="phone"] .flat .pp-meta{align-items:flex-start}
+-:root[data-surface="phone"] .flat .pp-tile.alt{padding-inline:6px}
+-/* the tiles are too narrow on a phone for the month and the no-mark-scheme dot side by side: the dot moves to the
+-   corner (the bottom one, so it never meets a note's "!" at the top) */
+-:root[data-surface="phone"] .flat .pp-tile .pp-dot{position:absolute;right:6px;bottom:6px}
+-:root[data-surface="phone"] .flat .tp-bar{flex-direction:column;align-items:stretch;gap:10px}
+-:root[data-surface="phone"] .flat .tp-bar .search{max-width:none;flex:none}
+-:root[data-surface="phone"] .flat .tp-print{margin-left:0;align-self:flex-start}
+-:root[data-surface="phone"] .flat .tp-group{padding:12px}
+-:root[data-surface="phone"] .flat .tp-list{grid-template-columns:minmax(0,1fr)}
+-:root[data-surface="phone"] .flat .tp-row{padding:8px}
+-:root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
+-/* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
+-:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+-:root[data-surface="phone"] .flat .pq-acts .px{order:-1;margin:0}
+-:root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
+-:root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
+-:root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
+-:root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
+-:root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
+-:root[data-surface="phone"] .flat .pq-which{gap:6px}
+-:root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
+-:root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
+-:root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
+-:root[data-surface="phone"] .flat .mk-bar-flat{position:static;margin-inline:0;border-inline:1px solid var(--hair);border-radius:var(--r-lg)}
+-:root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
+-:root[data-surface="phone"] .flat .mk-bar-r .btn{flex:1 1 auto;justify-content:center}
+-:root[data-surface="phone"] .flat .bk-unit-track{margin-inline:-14px}
+-:root[data-surface="phone"] .flat .bk-unit-track .unit-rail{padding-inline:14px}
+-:root[data-surface="phone"] .flat .bk-top{flex-direction:column;align-items:stretch}
+-:root[data-surface="phone"] .flat .bk-top .btn.big{width:100%;justify-content:center}
+-:root[data-surface="phone"] .flat .bk-total{margin-left:0;width:100%}
+-:root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
+-:root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
+-:root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
+-:root[data-surface="phone"] .flat .s-head h1{font-size:clamp(42px,13vw,56px)}
+-:root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
+-:root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
+-:root[data-surface="phone"] .flat .unit-rail{padding-inline:18px}
+-:root[data-surface="phone"] .flat .car-arrow[data-dir="-1"]{left:8px}
+-:root[data-surface="phone"] .flat .car-arrow[data-dir="1"]{right:8px}
+-:root[data-surface="phone"] .flat .u-detail h3{font-size:17px}
+-:root[data-surface="phone"] .flat .foot{margin-top:40px}
+-:root[data-surface="phone"] .flat .foot nav{gap:18px}
+-/* the bottom tab bar: solid, with a hairline, no glass */
+-:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
+-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
++:root[data-surface="phone"] .flat .pq-top{top:var(--pq-sticky-top,54px)}
++.flat .pq-which-count{display:none}
++:root[data-surface="phone"] .flat .pq-which-full{display:none}
++:root[data-surface="phone"] .flat .pq-which-count{display:block}
++:root[data-surface="phone"] .flat .pq-top :is(.pq-nb,.pq-which){height:44px}
++:root[data-surface="phone"] .flat .pq-top .pq-nb{width:44px}
++:root[data-surface="phone"]:not([data-explorer]) .flat:has(.pq-top[data-ready="true"]) .pq-pager{display:none}
++/* on a phone the dropdown reaches down past the tab bar, which it covers while open */
++:root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
++.flat .pq-nb{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--hair);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
++.flat .pq-nb:disabled{opacity:.35;cursor:default}
++.flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
++.flat .pq-which b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
++.flat .pq-which:hover{background:var(--wash)}
++.flat .pq-caret{transition:transform .2s var(--ease-out)}
++.flat .pq-caret.up{transform:rotate(180deg)}
++/* Biology Unit 5: the article opens in the booklet's side panel */
++.flat .pq-article{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-md);
++  background:color-mix(in srgb,var(--hue) 8%,transparent);font-size:13px;color:var(--muted)}
++.flat .db-article-note{margin:0 0 12px;font-size:13px;color:var(--muted)}
++.flat img.db-article{display:block;max-width:100%;height:auto;margin:0 0 10px}
++/* the question jumper sticks under the bar, so any question is one tap away while reading */
++.flat .q-jump{position:sticky;top:58px;z-index:30;padding:6px 8px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 88%,transparent)}
++:root[data-surface="tablet"] .flat .q-jump{top:58px}
++.flat .q-jump-pill{border-color:var(--hair);background:var(--card)}
++.flat .q-jump-pill:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));color:var(--ink)}
++.flat .qcard{border-radius:var(--r-lg);scroll-margin-top:122px}
++/* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
++.flat .qhead{flex-wrap:wrap;row-gap:8px}
++.flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
++:root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
++@supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
++.flat .paper-note{border-radius:var(--r-md)}
++
++/* ---------- mock paper (/next/<subject>/mock/) ---------- */
++.flat .mk-flat{gap:20px}
++.flat .mk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
++.flat .mk-narrow{padding-top:16px;border-top:1px solid var(--hair)}
++.flat .mk-narrow-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
++.flat .mk-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
++  background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--f-mono)}
++.flat .mk-filters{margin-top:16px;display:grid;gap:16px}
++.flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
++.flat .mk-bar-flat{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
++.flat .mk-bar-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%}
++.flat .mk-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
++.flat .mk-bar-more{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--hair);width:100%}
++.flat .mk-bar-msg{display:flex;flex-wrap:wrap;gap:8px;width:100%;font-size:12.5px}
++.flat .mk-ex-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--hair);
++  font:600 12px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
++.flat .mk-ex-foot b{font-size:15px;color:var(--ink)}
++.flat .mk-ex-foot .btn{min-height:28px;padding:3px 9px;font-size:11.5px}
++.flat .mk-pg-sel{border:1px solid var(--hair);border-radius:8px;background:var(--card);color:var(--ink);font:600 11.5px/1 var(--f-mono);padding:4px 6px}
++.flat .mk-inline-ms{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
++.flat .mk-inline-ms h4{margin:0 0 10px;font:600 11.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
++.flat .mock-jump{position:static;margin-bottom:14px}
++.flat .bk-unit-track{margin:0}
++@media (max-width:740px){ .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
++@media (max-width:1180px){ :root[data-booklet-docked] .flat .mk-row{grid-template-columns:minmax(0,1fr)} }
++
++/* ---------- question bank (/next/<subject>/bank/) ---------- */
++.flat .bk-flat{gap:16px}
++.flat .bk-top{display:flex;gap:10px;align-items:center}
++.flat .bk-search{flex:1 1 auto;min-width:0;height:44px}
++.flat .bk-top .btn.big{--ctl:44px;padding:0 22px;flex:none}
++.flat .bk-quick{display:grid;gap:14px}
++.flat .bk-toggles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--hair)}
++.flat .bk-total{margin-left:auto;font:600 11.5px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
++.flat .bk-picked{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
++.flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
++.flat .bank-results{scroll-margin-top:72px}
++@media print{
++  :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:visible !important}
++  :root:is([data-booklet-docked],[data-explorer]) body.flat{display:block !important;height:auto !important;overflow:visible !important;padding:0 !important}
++  :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{overflow:visible !important;height:auto !important}
++  .flat{padding:0;background:#fff}
++  .flat :is(.frame,.bloom,.bar,.contrib-banner,.app-tabbar,.foot,.pq-acts,.pp-back,.type-filter,.pq-ex,.pq-ex-bg,.pq-top,.pq-pager){display:none !important}
++  .flat .canvas{border:0;box-shadow:none;background:#fff}
++}
++
++/* ---------- footer ---------- */
++.flat .foot{display:block;margin-top:clamp(48px,8vh,88px);padding-top:26px;padding-bottom:28px;border-top:0;position:relative;font-size:13px}
++.flat .foot::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);border-top:1px solid var(--hair)}
++.flat .foot-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
++.flat .foot-mark{margin:0;font:700 20px/1.2 var(--f-display);color:var(--ink)}
++.flat .foot-by{margin:4px 0 0;color:var(--muted)}
++.flat .foot-by a{color:var(--accent);font-weight:500}
++.flat .foot nav{gap:22px}
++.flat .foot nav a{color:var(--ink);font-weight:500}
++.flat .foot nav a:hover{color:var(--accent)}
++.flat .foot-legal{margin:18px 0 0;font:500 10.5px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
++
++/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
++@keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
++@keyframes flat-fade{from{opacity:0}to{opacity:1}}
++/* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
++   first paint already animates and nothing flashes) */
++.flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
++.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
++.flat .masthead>:nth-child(1){animation-delay:.04s}
++.flat .masthead>:nth-child(2){animation-delay:.1s}
++.flat .hero>h2{animation-delay:.16s}
++.flat .hero>.lede{animation-delay:.24s}
++.flat .hero>.ctas{animation-delay:.32s}
++.flat .s-id>:nth-child(2){animation-delay:.06s}
++.flat .s-id>h1{animation-delay:.12s}
++.flat .s-id>.lede{animation-delay:.2s}
++.flat .s-study{animation-delay:.28s}
++.flat .pp-head>h1{animation-delay:.06s}
++.flat .pp-head>.lede{animation-delay:.12s}
++.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
++/* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
++.flat .rv{opacity:0;transform:translateY(16px)}
++.flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
++/* hover details: the subject symbol tips, the tool card's subject dot swells */
++.flat .subject .glyph{transition:transform .4s var(--spring)}
++.flat .card .kind small::before{transition:transform .3s var(--spring)}
++@media (hover:hover){
++  .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
++  .flat .card:hover .kind small::before{transform:scale(1.6)}
++}
++:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
++:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
++@media (prefers-reduced-motion: reduce){
++  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
++  .flat .rv{opacity:1;transform:none;transition:none}
++}
++
++/* ---------- page to page: cross-document view transitions (on in hub.css; the timing classes come from
++   src/scripts/boot-transitions.js) ----------
++   The bar stays put while the content swaps: the old page fades out quickly and the new one rises in, so a click
++   reads as one motion instead of a cut. The frame, bloom and footer (the root) crossfade, so a subject's colour
++   eases in instead of snapping. Each tab label has its own name (set in Shell.astro) so it is drawn above the
++   sliding pill: snapshots paint on top of the page, and the pill's snapshot used to hide the label under it.
++   The label groups are lifted above the pill's group (z-index), so the pill never covers a label on its way. The
++   labels swap at once, except the one the pill is heading for: its new look (the pill's text colour) waits the
++   0.1s the pill takes to get there, or it would sit invisible on the bar before the pill arrives.
++   The content fades through rather than crossfading: the old page is gone before the new one rises in, so two
++   pages' headings are never drawn over each other.
++   A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
++   rising in): the transition already brought the page in, and playing both made a finished page look like it was
++   still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
++.flat .bar{view-transition-name:bar}
++.flat .bar-nav .lg{view-transition-class:tab-l}
++.flat .bar-nav a[aria-current="page"] .lg{view-transition-class:tab-l tab-on}
++::view-transition-old(*.tab-l){animation:vt-out .1s ease both}
++::view-transition-new(*.tab-l){animation:vt-fade .1s ease both}
++::view-transition-group(*.tab-l){z-index:2}
++::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.1s}
++:root.vt .flat main{view-transition-name:page}
++:root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
++::view-transition-group(page){animation:none}
++::view-transition-old(page){animation:vt-out .1s ease-in both}
++::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
++:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
++:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
++/* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
++   the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
++.flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
++  transform:scaleX(0);transform-origin:left;opacity:0}
++:root.navigating .flat .nav-progress{opacity:1;transition:opacity .15s .12s;animation:nav-run 8s cubic-bezier(.1,.75,.3,1) .12s both}
++@keyframes nav-run{from{transform:scaleX(0)}10%{transform:scaleX(.3)}to{transform:scaleX(.92)}}
++:root[data-motion="reduced"] .flat .nav-progress{animation:none;transform:scaleX(.6)}
++@media (prefers-reduced-motion: reduce){ .flat .nav-progress{animation:none!important;transform:scaleX(.6)} }
++@keyframes vt-out{to{opacity:0}}
++@keyframes vt-fade{from{opacity:0}}
++@keyframes vt-rise{from{opacity:0;transform:translateY(10px)}}
++:root[data-motion="reduced"]::view-transition-group(*),:root[data-motion="reduced"]::view-transition-old(*),
++:root[data-motion="reduced"]::view-transition-new(*){animation:none!important}
++
++/* ---------- narrower screens ---------- */
++/* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
++   stats, the chip's CONTINUE/NEW label, the booklet's label, the search shortcut and the subject names (short
++   ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
++@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
++@media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
++  .flat .bar-nav .lg{display:none} .flat .bar-nav .sm{display:inline} }
++@media (max-width:900px){ .flat .bar-word{display:none} .flat .now-go{display:none} }
++@media (max-width:720px){ .flat .now-m{display:none} }
++.flat .now-t{min-width:6ch}
++@media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
++@media (max-width:860px){ .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
++
++/* ---------- phone: the canvas goes edge to edge and becomes the app ---------- */
++:root[data-ui="flat"][data-surface="phone"]{--gap:0px}
++:root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
++:root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
++:root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
++:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
++:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
++:root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
++:root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px;min-width:0;flex:1 1 auto}
++:root[data-surface="phone"] .flat .bar-word{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++:root[data-surface="phone"] .flat .bar-r{flex:none}
++/* The bottom subject tabs already handle navigation on phones. Keep the toolbar controls in view. */
++:root[data-surface="phone"] .flat .bar-nav{display:none}
++:root[data-surface="phone"] .flat .bar-r{gap:2px}
++:root[data-surface="phone"] .flat .masthead{display:none}
++:root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
++:root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
++:root[data-surface="phone"] .flat .hero h2{font-size:clamp(36px,11vw,46px)}
++:root[data-surface="phone"] .flat .hero .lede{margin-top:14px;font-size:15.5px}
++:root[data-surface="phone"] .flat .ctas{display:grid;grid-template-columns:1fr;width:100%;margin-top:22px;gap:8px}
++:root[data-surface="phone"] .flat .ctas .btn{justify-content:center}
++:root[data-surface="phone"] .flat .sec{margin-top:34px}
++/* subjects become a swipeable rail that bleeds off both edges */
++:root[data-surface="phone"] .flat .subjects{display:flex;gap:10px;margin-inline:-18px;padding:2px 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
++:root[data-surface="phone"] .flat .subjects::-webkit-scrollbar{display:none}
++:root[data-surface="phone"] .flat .subject{flex:0 0 min(78%,300px);scroll-snap-align:start;padding:18px}
++:root[data-surface="phone"] .flat #all-tools .section-h{flex-direction:column;align-items:stretch}
++:root[data-surface="phone"] .flat #all-tools .finder{flex-direction:column;align-items:stretch}
++:root[data-surface="phone"] .flat #all-tools .finder .search{max-width:none;flex:none}
++:root[data-surface="phone"] .flat #all-tools .seg{align-self:flex-start}
++:root[data-surface="phone"] .flat .tools{gap:10px}
++:root[data-surface="phone"] .flat .card{padding:16px}
++:root[data-surface="phone"] .flat .pp-head{padding-top:18px}
++:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:clamp(38px,11vw,48px)}
++:root[data-surface="phone"] .flat .pp-table .pp-ycol{width:42px}
++:root[data-surface="phone"] .flat .pp-table tbody th{padding-right:4px;font-size:12px}
++:root[data-surface="phone"] .flat .pp-table td{padding:3px}
++:root[data-surface="phone"] .flat .pp-tile{padding:7px 9px}
++:root[data-surface="phone"] .flat .pp-m{font-size:14px}
++:root[data-surface="phone"] .flat .pp-cell{gap:4px}
++:root[data-surface="phone"] .flat .pp-meta{align-items:flex-start}
++:root[data-surface="phone"] .flat .pp-tile.alt{padding-inline:6px}
++/* the tiles are too narrow on a phone for the month and the no-mark-scheme dot side by side: the dot moves to the
++   corner (the bottom one, so it never meets a note's "!" at the top) */
++:root[data-surface="phone"] .flat .pp-tile .pp-dot{position:absolute;right:6px;bottom:6px}
++:root[data-surface="phone"] .flat .tp-bar{flex-direction:column;align-items:stretch;gap:10px}
++:root[data-surface="phone"] .flat .tp-bar .search{max-width:none;flex:none}
++:root[data-surface="phone"] .flat .tp-print{margin-left:0;align-self:flex-start}
++:root[data-surface="phone"] .flat .tp-group{padding:12px}
++:root[data-surface="phone"] .flat .tp-list{grid-template-columns:minmax(0,1fr)}
++:root[data-surface="phone"] .flat .tp-row{padding:8px}
++:root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
++/* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
++:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
++:root[data-surface="phone"] .flat .pq-acts .px{order:-1;margin:0}
++:root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
++:root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
++:root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
++:root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
++:root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
++:root[data-surface="phone"] .flat .pq-which{gap:6px}
++:root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
++:root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
++:root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
++:root[data-surface="phone"] .flat .mk-bar-flat{position:static;margin-inline:0;border-inline:1px solid var(--hair);border-radius:var(--r-lg)}
++:root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
++:root[data-surface="phone"] .flat .mk-bar-r .btn{flex:1 1 auto;justify-content:center}
++:root[data-surface="phone"] .flat .bk-unit-track{margin-inline:-14px}
++:root[data-surface="phone"] .flat .bk-unit-track .unit-rail{padding-inline:14px}
++:root[data-surface="phone"] .flat .bk-top{flex-direction:column;align-items:stretch}
++:root[data-surface="phone"] .flat .bk-top .btn.big{width:100%;justify-content:center}
++:root[data-surface="phone"] .flat .bk-total{margin-left:0;width:100%}
++:root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
++:root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
++:root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
++:root[data-surface="phone"] .flat .s-head h1{font-size:clamp(42px,13vw,56px)}
++:root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
++:root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
++:root[data-surface="phone"] .flat .unit-rail{padding-inline:18px}
++:root[data-surface="phone"] .flat .car-arrow[data-dir="-1"]{left:8px}
++:root[data-surface="phone"] .flat .car-arrow[data-dir="1"]{right:8px}
++:root[data-surface="phone"] .flat .u-detail h3{font-size:17px}
++:root[data-surface="phone"] .flat .foot{margin-top:40px}
++:root[data-surface="phone"] .flat .foot nav{gap:18px}
++/* the bottom tab bar: solid, with a hairline, no glass */
++:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
++  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
++  padding-block:3px calc(3px + env(safe-area-inset-bottom,0px))}
++:root[data-ui="flat"][data-surface="phone"] .app-tabbar a{min-height:44px;padding-block:2px}
++:root[data-ui="flat"][data-surface="phone"] .app-tabbar .app-tab-i{height:24px}
+ 
+ /* tablets keep the desktop layout with a slimmer frame */
+ :root[data-ui="flat"][data-surface="tablet"]{--gap:8px}
+diff --git a/src/components/papers/QuestionPager.svelte b/src/components/papers/QuestionPager.svelte
+--- a/src/components/papers/QuestionPager.svelte
++++ b/src/components/papers/QuestionPager.svelte
+@@ -35,10 +35,13 @@
+ {/snippet}
+ 
+ {#if place === 'top'}
+-  <div class="pq-top">
+-    <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
+-    <button type="button" class="pq-which" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
+-      {#if qnav.q}<b>{name(qnav.q)}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
++  <div class="pq-top" data-ready={qnav.q > 0 && i >= 0 ? "true" : "false"}>
++    <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
++    <button type="button" class="pq-which" aria-label={qnav.q ? `Choose question: ${name(qnav.q)}, ${i + 1} of ${list.length}` : "Choose question"} aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
++      {#if qnav.q}
++        <b class="pq-which-full">{name(qnav.q)}</b><small class="pq-which-full">{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>
++        <b class="pq-which-count">{i + 1} of {list.length}</b>
++      {:else}<b>Questions</b>{/if}
+       <svg class="pq-caret" class:up={qnav.exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+     </button>
+     <button type="button" class="pq-nb" disabled={next === undefined} aria-label="Next question" onclick={() => step(1)}>{@render arrow(1)}</button>
+diff --git a/src/pages/next/[subject]/papers/[paper].astro b/src/pages/next/[subject]/papers/[paper].astro
+--- a/src/pages/next/[subject]/papers/[paper].astro
++++ b/src/pages/next/[subject]/papers/[paper].astro
+@@ -163,8 +163,14 @@
+       const now = getComputedStyle(canvas).overflowY === 'auto';
+       if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
+     };
+-    const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
+-    new ResizeObserver(place).observe(canvas);
++    const bar = document.querySelector<HTMLElement>('.flat .bar');
++    const place = () => {
++      root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
++      if (bar) root.style.setProperty('--pq-sticky-top', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
++    };
++    const sizeObserver = new ResizeObserver(place);
++    sizeObserver.observe(canvas);
++    if (bar) sizeObserver.observe(bar);
+     addEventListener('resize', () => { fit(); place(); });
+     // the surface is worked out a frame after a resize, so a window maximised from phone size refits then
+     onSurface(() => { fit(); place(); });
