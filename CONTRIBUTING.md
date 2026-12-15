@@ -35,7 +35,7 @@ site "Suggest" button
 | `resource.yml` | `contribution`, `resource` | A video, lecture, notes or worked examples for spec points (#6) |
 | `feedback.yml` | `feedback` | Bugs and ideas. Never applied automatically: a normal issue |
 
-The site's buttons build their URLs in `src/lib/contribute.ts`. GitHub fills a form's `input` and `textarea`
+The site's buttons build their URLs in `src/lib/contribute.ts`. The fork's native contribution dialogs use these same forms: the draft is prepared in the browser, then the contributor verifies the selections on GitHub and submits it. On noncanonical preview origins, the enhanced dialogs offer draft review and copying only; original no-JavaScript and modifier-click links remain GitHub links. GitHub fills a form's `input` and `textarea`
 fields from query parameters named after their `id`s, so the paper, part, topic and page arrive filled in.
 Dropdowns can't be prefilled that way, which is why paper, part and subject are text inputs.
 

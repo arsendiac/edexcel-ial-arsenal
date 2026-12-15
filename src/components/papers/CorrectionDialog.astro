@@ -1,5 +1,5 @@
 ---
-/* One native dialog per paper, shared by both layouts. The existing link remains a no-JS fallback. */
+/* One native correction dialog on a paper or the contribution guide; the original links are the no-JS fallback. */
 import '../../styles/contribution-dialog.css';
 ---
 <dialog id="correction-dialog" class="correction-dialog" aria-labelledby="correction-title">
@@ -10,6 +10,8 @@ import '../../styles/contribution-dialog.css';
   <p class="correction-context" data-context></p>
   <form data-form>
     <p class="correction-note">Tell us what needs fixing. Nothing goes live without review.</p>
+    <label data-paper-field hidden>Paper<input name="paper" maxlength="32" placeholder="WPH11_2019_01" disabled /></label>
+    <label data-free-part-field hidden>Question or part<input name="freePart" maxlength="40" placeholder="3 or 12(b)(i)" disabled /></label>
     <label data-part-field>Question or part<select name="part" required></select></label>
     <label>What's wrong?
       <select name="what" required>
@@ -54,12 +56,14 @@ import '../../styles/contribution-dialog.css';
 </dialog>
 
 <script>
-  import { SITE } from '../../lib/contribute';
-  import { makeCorrectionDraft } from '../../lib/correctionDraft';
+  import { SITE, fixUrl } from '../../lib/contribute';
+  import { makeCorrectionDraft, normalizeCorrectionContext } from '../../lib/correctionDraft';
   const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
   if (dialog && typeof dialog.showModal === 'function') {
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const part = form.elements.namedItem('part') as HTMLSelectElement;
+    const paper = form.elements.namedItem('paper') as HTMLInputElement;
+    const freePart = form.elements.namedItem('freePart') as HTMLInputElement;
     const what = form.elements.namedItem('what') as HTMLSelectElement;
     const answer = form.elements.namedItem('answer') as HTMLSelectElement;
     const topics = form.elements.namedItem('topics') as HTMLInputElement;
@@ -73,6 +77,7 @@ import '../../styles/contribution-dialog.css';
     const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
     const preview = location.origin !== new URL(SITE).origin;
     let base = '';
+    let general = false;
     let trigger: HTMLAnchorElement | null = null;
     function field(selector: string, control: HTMLInputElement | HTMLSelectElement, on: boolean) {
       dialog!.querySelector<HTMLElement>(selector)!.hidden = !on;
@@ -80,23 +85,28 @@ import '../../styles/contribution-dialog.css';
       control.required = on;
     }
     function update() {
-      const mcq = part.selectedOptions[0]?.dataset.mcq === 'true';
+      const mcq = general || part.selectedOptions[0]?.dataset.mcq === 'true';
       what.options[1].disabled = !mcq;
       if (!mcq && what.selectedIndex === 1) what.value = '';
       field('[data-answer-field]', answer, what.selectedIndex === 1);
       field('[data-topics-field]', topics, what.selectedIndex === 2);
       field('[data-name-field]', name, credit.selectedIndex === 1);
       result.hidden = true;
+      proceed.hidden = true;
       proceed.removeAttribute('href');
       status.textContent = '';
     }
     document.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-correction-parts]');
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-correction-parts],a[data-correction-general]') : null;
       if (!link || dialog.open) return;
-      let parts: { label: string; mcq: boolean }[];
-      try { parts = JSON.parse(link.dataset.correctionParts || '[]'); } catch { return; }
-      if (!Array.isArray(parts) || !parts.length) return;
+      const manual = link.hasAttribute('data-correction-general');
+      let parts: { label: string; mcq: boolean }[] = [];
+      if (!manual) {
+        try { parts = JSON.parse(link.dataset.correctionParts || '[]'); } catch { return; }
+        if (!Array.isArray(parts) || !parts.length) return;
+      }
+      general = manual;
       event.preventDefault();
       base = link.href;
       trigger = link;
@@ -108,10 +118,16 @@ import '../../styles/contribution-dialog.css';
         part.add(option);
       }
       const u = new URL(base);
-      part.value = u.searchParams.get('part') || parts[0].label;
-      if (!part.value) part.selectedIndex = 0;
-      dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = parts.length === 1;
-      dialog.querySelector<HTMLElement>('[data-context]')!.textContent = (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
+      field('[data-paper-field]', paper, general);
+      field('[data-free-part-field]', freePart, general);
+      part.disabled = general;
+      part.required = !general;
+      if (!general) {
+        part.value = u.searchParams.get('part') || parts[0].label;
+        if (!part.value) part.selectedIndex = 0;
+      }
+      dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = general || parts.length === 1;
+      dialog.querySelector<HTMLElement>('[data-context]')!.textContent = general ? 'Enter the paper and question you want to correct.' : (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
       dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
         ? 'Test preview: drafts stay in this page. Nothing is sent to GitHub.'
         : 'You will review and submit your suggestion on GitHub. A free GitHub account is needed for now.';
@@ -119,20 +135,22 @@ import '../../styles/contribution-dialog.css';
       proceed.hidden = true;
       update();
       dialog.showModal();
-      what.focus();
+      (general ? paper : what).focus();
     });
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       try {
-        const d = makeCorrectionDraft(base, { part: part.value, what: what.value, answer: answer.value,
+        const context = general ? normalizeCorrectionContext(paper.value, freePart.value) : null;
+        const draftBase = context ? fixUrl(context.paper, context.part, context.question) : base;
+        const d = makeCorrectionDraft(draftBase, { part: context?.part ?? part.value, what: what.value, answer: answer.value,
           topics: topics.value, details: details.value, credit: credit.value, name: name.value });
         draft.value = d.text;
         result.hidden = false;
         proceed.hidden = preview;
         if (!preview) {
-          proceed.href = d.url.length <= 6500 ? d.url : base;
+          proceed.href = d.url.length <= 6500 ? d.url : draftBase;
           next.textContent = (d.url.length > 6500 ? 'Copy the draft first; this draft is too long to prefill. ' : '') +
             'On GitHub, confirm the correction type, answer (if needed) and credit. You can attach evidence there. Nothing is submitted until you press Create.';
         } else {

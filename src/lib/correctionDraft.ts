@@ -26,3 +26,10 @@ export function makeCorrectionDraft(base: string, input: CorrectionInput) {
   }
   return { text: "Paper: " + paper + "\nQuestion or part: " + input.part + "\nPage: " + page + "\n\n" + note, url: url.toString() };
 }
+
+export function normalizeCorrectionContext(paper: string,part: string) {
+ const id=paper.trim().toUpperCase(),label=part.trim().toLowerCase();
+ if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(id))throw Error("Enter a paper code such as WPH11_2019_01.");
+ if(!/^[1-9]\d{0,2}(?:\([a-z]{1,6}\))*$/.test(label))throw Error("Enter a question or part such as 3 or 12(b)(i).");
+ return {paper:id,part:label,question:Number(label.match(/^\d+/)![0])};
+}
