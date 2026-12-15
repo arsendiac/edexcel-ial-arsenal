@@ -22,8 +22,6 @@ import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
-import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
-import Logo from '../components/ui/Logo.astro';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import type { Subject as PaperSubjectId } from '../lib/papers/types';
 
@@ -43,11 +41,9 @@ const { title, description, tab, stats = [], masthead = false, hue, resume } = A
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
-const onContribute = Astro.url.pathname.startsWith('/next/contribute');
 // No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
-const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>';
-const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW, icon: HOME_ICON },
-  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/`, icon: s.icon }))];
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW },
+  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-site.js?raw';
 import bootTransitions from '../scripts/boot-transitions.js?raw';
@@ -68,10 +64,10 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -94,15 +90,13 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
 
-  {!onContribute && (
-    <aside class="contrib-banner" aria-label="Help improve the site">
-      <div class="cb-in">
-        <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
-        <a class="cb-link" href="/next/contribute/">How to help <span aria-hidden="true">→</span></a>
-        <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
-      </div>
-    </aside>
-  )}
+  <aside class="contrib-banner" aria-label="Help improve the site">
+    <div class="cb-in">
+      <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
+      <a class="cb-link" href="/contribute/">How to help <span aria-hidden="true">→</span></a>
+      <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
+    </div>
+  </aside>
 
   <!-- a page's own side window, beside the canvas (the paper page's question tree) -->
   <slot name="side" />
@@ -112,7 +106,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
 
     <header class="bar">
       <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
-        <Logo size={24} />
+        <img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" />
         <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
       </a>
       {!masthead && (
@@ -129,14 +123,14 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       <div class="bar-r">
         {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}
         <CommandPalette client:load />
-        <DataBooklet client:load />
         <PerfPicker client:load />
+        <DataBooklet client:load />
       </div>
     </header>
 
     {masthead && (
       <div class="masthead">
-        <h1 class="wordmark"><Logo class="mast-logo" size={36} /><span><span class="d">E</span>dexcel IAL Arsenal</span></h1>
+        <h1 class="wordmark"><span class="d">E</span>dexcel IAL Arsenal</h1>
         <p class="tagline">International A Level · Free · Open source · By students</p>
       </div>
     )}
@@ -151,7 +145,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
           <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
           <p class="foot-by">Made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a></p>
         </div>
-        <nav aria-label="Site"><a href="/next/about/">About</a><a href="/next/accessibility/">Accessibility</a><a href="/next/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Site"><a href="/about/">About</a><a href="/accessibility/">Accessibility</a><a href="/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
       </div>
       <p class="foot-legal">By students, for students · Open source · Not affiliated with Pearson Edexcel</p>
     </footer>
@@ -161,14 +155,17 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     {tabs.map((t) => (
       <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
         <span class="app-tab-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={t.icon} />
+          {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
+          {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
+          {t.id === 'physics' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>}
+          {t.id === 'maths' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 19V5"/><path d="M6 16c2.5-8 5.5-8 8 0s4.5 1 5-6"/></svg>}
+          {t.id === 'biology' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21 14 12"/></svg>}
         </span>
         <span class="app-tab-l">{t.short}</span>
       </a>
     ))}
   </nav>
   <Kernel client:load />
-  <LayoutPrompt client:load />
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';

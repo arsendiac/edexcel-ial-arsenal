@@ -31,7 +31,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
       <a class="btn big primary" href={`/next/${lead.id}/`}>Start with {lead.name}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
-      <a class="btn big" href={`/next/${lead.id}/papers/`}>Start solving</a>
+      <a class="btn big" href="/papers/">Start solving</a>
     </div>
   </section>
 
@@ -43,7 +43,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     <div class="subjects">
       {NEXT_SUBJECTS.map((s, i) => { const n = s.tools ? toolsFor(s.id as SubjectId).length : 0; return (
         <a class="subject" href={`/next/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
-          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} /></span>
+          <span class="glyph" aria-hidden="true">{s.glyph}</span>
           <h3>{s.name}</h3>
           <p>{s.tools ? s.blurb : 'Past papers only for now. Took Biology? Help build its tools.'}</p>
           <span class="count">{s.tools ? plural(n, 'tool') : 'No tools yet'} · {papers[s.id] ? `${papers[s.id]} past papers` : 'papers soon'}</span>
