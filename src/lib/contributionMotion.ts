@@ -1,7 +1,7 @@
 /* Native modal presentation only. No global routing, form, validation or submission changes. */
 type Rect = { x: number; y: number; width: number; height: number };
-type Morph = { dx: number; dy: number; transform: string; clipPath: string };
-const OPEN_MS = 420, CLOSE_MS = 250;
+type Morph = { dx: number; dy: number; transform: string; clipPath: string; nearTransform: string; nearClipPath: string };
+const OPEN_MS = 420, CLOSE_MS = 250, ROUND_UNTIL = .85;
 const OPEN_EASE = 'cubic-bezier(.22,.75,.25,1)', CLOSE_EASE = 'cubic-bezier(.4,0,.25,1)';
 const translate = (x: number, y: number) => `translate(${x}px, ${y}px)`;
 export function cardMorph(from: Rect, to: Rect, viewport: {width: number; height: number}, radius = '14px'): Morph | null {
@@ -11,7 +11,10 @@ export function cardMorph(from: Rect, to: Rect, viewport: {width: number; height
   // A clip can reveal existing pixels, but cannot expand beyond the dialog's border box.
   if (from.width > to.width || from.height > to.height) return null;
   const dx = from.x-to.x, dy = from.y-to.y;
-  return {dx,dy,transform:translate(dx,dy),clipPath:`inset(0px ${to.width-from.width}px ${to.height-from.height}px 0px round ${radius})`};
+  const clip = (remaining: number) => `inset(0px ${(to.width-from.width)*remaining}px ${(to.height-from.height)*remaining}px 0px round ${radius})`;
+  const remaining = 1-ROUND_UNTIL;
+  return {dx,dy,transform:translate(dx,dy),clipPath:clip(1),
+    nearTransform:translate(dx*remaining,dy*remaining),nearClipPath:clip(remaining)};
 }
 
 export function createContributionMotion(dialog: HTMLDialogElement) {
@@ -76,6 +79,8 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
       // Translate and reveal the shell; never scale the form or its typography.
       active = dialog.animate(g.morph ? [
         {transform:g.morph.transform,clipPath:g.morph.clipPath,opacity:1},
+        // Retain the original card radius until the sheet is almost fully expanded.
+        {transform:g.morph.nearTransform,clipPath:g.morph.nearClipPath,opacity:1,offset:ROUND_UNTIL},
         {transform:'none',clipPath:g.full,opacity:1}
       ] : [{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{duration:OPEN_MS,easing:OPEN_EASE,fill:'both'});
       if (g.morph) {

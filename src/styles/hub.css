@@ -1,7 +1,8 @@
 /* Hub pages: hero, subject cards, tool cards, finder, unit map, prose, footer. */
 
 @view-transition{navigation:auto}
-@media (prefers-reduced-motion: reduce){ @view-transition{navigation:none} }
+/* Phone preview: avoid cross-document snapshot flicker, including links into the legacy hub. */
+@media (max-width:760px), (prefers-reduced-motion: reduce){ @view-transition{navigation:none} }
 body{line-height:1.55}
 .section{margin-top:34px}
 .section-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 16px;margin-bottom:14px}

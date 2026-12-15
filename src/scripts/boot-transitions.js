@@ -8,6 +8,10 @@
   var r = document.documentElement;
   function run(t, cls) {
     if (!t) return;
+    if (r.getAttribute('data-surface') === 'phone' || r.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      t.skipTransition();
+      return;
+    }
     r.classList.add('vt');
     if (cls) r.classList.add(cls);
     t.finished.then(done, done);

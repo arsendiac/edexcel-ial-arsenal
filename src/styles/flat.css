@@ -701,6 +701,8 @@
 .flat .pp-head>h1{animation-delay:.06s}
 .flat .pp-head>.lede{animation-delay:.12s}
 .flat .bloom{animation:flat-fade 1.4s ease-out backwards}
+/* Phone navigation skips document snapshots: keep the new chrome visible from first paint. */
+:root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
 .flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
@@ -721,8 +723,8 @@
 /* ---------- page to page: cross-document view transitions (on in hub.css; the timing classes come from
    src/scripts/boot-transitions.js) ----------
    The bar stays put while the content swaps: the old page fades out quickly and the new one rises in, so a click
-   reads as one motion instead of a cut. The frame, bloom and footer (the root) crossfade, so a subject's colour
-   eases in instead of snapping. Each tab label has its own name (set in Shell.astro) so it is drawn above the
+   reads as one motion instead of a cut. Keep the new root (frame, Kernel and bottom navigation) fully visible.
+   Each tab label has its own name (set in Shell.astro) so it is drawn above the
    sliding pill: snapshots paint on top of the page, and the pill's snapshot used to hide the label under it.
    The label groups are lifted above the pill's group (z-index), so the pill never covers a label on its way. The
    labels swap at once, except the one the pill is heading for: its new look (the pill's text colour) waits the
@@ -744,8 +746,12 @@
 ::view-transition-group(page){animation:none}
 ::view-transition-old(page){animation:vt-out .1s ease-in both}
 ::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
-:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
-:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
+/* Do not crossfade or move shared chrome. Theme switches keep their own animation. */
+:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:none;opacity:0;mix-blend-mode:normal}
+:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}
+:root[data-ui="flat"]:not(.theming)::view-transition-group(bar){animation:none}
+:root[data-ui="flat"]:not(.theming)::view-transition-old(bar):not(:only-child){animation:none;opacity:0;mix-blend-mode:normal}
+:root[data-ui="flat"]:not(.theming)::view-transition-new(bar):not(:only-child){animation:none;opacity:1;mix-blend-mode:normal}
 /* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
    the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
 .flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
