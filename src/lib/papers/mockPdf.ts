@@ -134,14 +134,7 @@ class Writer {
   }
   /** wrapped paragraph; returns its height */
   para(s: string, x: number, width: number, size: number, font: PDFFont, lead = 1.35) {
-    const words = s.split(' ');
-    let line = '';
-    const lines: string[] = [];
-    for (const word of words) {
-      const t = line ? `${line} ${word}` : word;
-      if (font.widthOfTextAtSize(t, size) > width && line) { lines.push(line); line = word; } else line = t;
-    }
-    if (line) lines.push(line);
+    const lines = wrap(s, width, size, font);
     for (const l of lines) { this.need(size * lead); this.text(l, x, size, font); this.y += size * lead; }
     return lines.length * size * lead;
   }
@@ -168,6 +161,18 @@ class Writer {
       from += rows;
     }
   }
+}
+
+/** A paragraph broken into lines that fit the width. */
+function wrap(s: string, width: number, size: number, font: PDFFont) {
+  let line = '';
+  const lines: string[] = [];
+  for (const word of s.split(' ')) {
+    const t = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(t, size) > width && line) { lines.push(line); line = word; } else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
 let lib: typeof import('pdf-lib');
@@ -279,10 +284,10 @@ function footers(w: Writer, label: string, from: number, turnOver: boolean) {
   });
 }
 
-/** The site's black-and-white logo (assets/ial-arsenal-logo-bw, served from /brand/) and name, at the top of a
+/** The site's black-and-white logo (assets/ial-arsenal-logo2-bw, served from /brand/) and name, at the top of a
     cover. The colour logo is for screens; this one prints cleanly on any printer. */
 async function logo(w: Writer) {
-  const r = await fetch('/brand/ial-arsenal-logo-bw.png');
+  const r = await fetch('/brand/ial-arsenal-logo2-bw.png');
   const s = 40;
   if (r.ok) {
     const img = await w.doc.embedPng(await r.arrayBuffer());
@@ -308,13 +313,39 @@ async function pearson(w: Writer) {
   w.text('Not produced or endorsed by Pearson.', right, 6.2, w.f.text, { right: true, grey: true, y: top + h + 13.5 });
 }
 
-function credit(w: Writer, meta: MockMeta) {
-  if (w.y > A4.h - M.bottom - 70) w.newPage();
-  w.y = A4.h - M.bottom - 58;
-  w.page.drawLine({ start: { x: M.left, y: A4.h - w.y + 6 }, end: { x: A4.w - M.right, y: A4.h - w.y + 6 }, thickness: 0.5, color: grey(0.6) });
-  w.para(`Questions and mark schemes © Pearson Education Ltd, from Pearson Edexcel International A Level past papers (each question's paper is listed in the mark scheme), collected and shared for free by PaperLords and Physics & Maths Tutor. Put together with Edexcel IAL Arsenal (ial-arsenal.thecodeheist.is-a.dev), an independent, non-commercial revision site; not produced or endorsed by Pearson.`,
-    M.left, A4.w - M.left - M.right, 7.2, w.f.text, 1.45);
-  void meta;
+/** The foot of a cover: a QR code at the right that opens this exact mock (its seed and options are in the link) or
+    question-bank selection on the site, where each question's mark scheme is, and the credit beside it. A printed
+    paper often travels without its mark scheme; the code gets a student back to it. Drawn in vector squares, so it
+    stays sharp however it's printed. uqr (MIT, no dependencies) is loaded only when a PDF is made. */
+async function credit(w: Writer, meta: MockMeta) {
+  const qs = 72, gap = 16, right = A4.w - M.right;
+  const width = A4.w - M.left - M.right - (meta.url ? qs + gap : 0);
+  const credit = `Questions and mark schemes © Pearson Education Ltd, from Pearson Edexcel International A Level past papers (each question's paper is listed in the mark scheme), collected and shared for free by PaperLords and Physics & Maths Tutor. Put together with Edexcel IAL Arsenal (ial-arsenal.thecodeheist.is-a.dev), an independent, non-commercial revision site; not produced or endorsed by Pearson.`;
+  const note = meta.headed
+    ? 'The same selection in the question bank, with each question\'s mark scheme and the paper it came from.'
+    : 'The same questions (the code holds this mock\'s seed), with each question\'s mark scheme and the paper it came from.';
+  const head = meta.url ? 17 + wrap(note, width, 7.6, w.f.text).length * 7.6 * 1.4 + 5 : 0;
+  // (+2: room for rounding, or the last line of the credit spills onto a page of its own)
+  const band = Math.max(meta.url ? qs + 2 : 0, head + wrap(credit, width, 7.2, w.f.text).length * 7.2 * 1.45) + 2;
+  if (w.y > A4.h - M.bottom - band - 14) w.newPage();
+  const top = A4.h - M.bottom - band;
+  w.y = top;
+  w.page.drawLine({ start: { x: M.left, y: A4.h - top + 8 }, end: { x: right, y: A4.h - top + 8 }, thickness: 0.5, color: grey(0.6) });
+  if (meta.url) {
+    const { encode } = await import('uqr');
+    const qr = encode(meta.url, { ecc: 'M', border: 0 });
+    const k = qs / qr.size, x0 = right - qs, y0 = A4.h - top - 2;
+    qr.data.forEach((row, r) => row.forEach((on, c) => {
+      // a hair over a module wide, so neighbouring squares meet without a hairline gap in some viewers
+      if (on) w.page.drawRectangle({ x: x0 + c * k, y: y0 - (r + 1) * k, width: k + 0.02, height: k + 0.02, color: grey(0) });
+    }));
+    w.y += 4;
+    w.text(meta.headed ? 'Scan to open these questions online' : 'Scan to open this mock online', M.left, 9, w.f.semi);
+    w.y += 13;
+    w.para(note, M.left, width, 7.6, w.f.text, 1.4);
+    w.y += 5;
+  }
+  w.para(credit, M.left, width, 7.2, w.f.text, 1.45);
 }
 
 /* ---- the question paper ---- */
@@ -383,7 +414,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
     w.text(cells[i][1], x + cw - 4, 8.5, f.mono, { right: true, grey: true, y: y + rh + 8 });
   }
   }
-  credit(w, meta);
+  await credit(w, meta);
 
   // questions
   w.newPage();
@@ -542,7 +573,7 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
   }
   w.y += 8;
   w.text(`Total: ${total}`, M.left + 370, 9.5, f.semi);
-  credit(w, meta);
+  await credit(w, meta);
 
   /* A heading must sit on the same page as the start of what it heads: a question's title left at the foot of one
      page with its rows on the next confused students. So before a heading, make room for it and for the first crop

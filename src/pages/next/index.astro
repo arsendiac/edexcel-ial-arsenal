@@ -7,6 +7,7 @@
 import Shell from '../../layouts/Shell.astro';
 import ToolFinder from '../../components/ToolFinder.svelte';
 import NowChip from '../../components/ui/NowChip.svelte';
+import Logo from '../../components/ui/Logo.astro';
 import { SUBJECTS, type SubjectId } from '../../data/subjects';
 import { NEXT_SUBJECTS } from '../../data/paperSubjects';
 import { TOOLS, toolsFor } from '../../data/tools';
@@ -25,6 +26,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   <NowChip slot="bar" client:load />
   <section class="hero" aria-labelledby="hero-h">
     <NowChip cls="on-phone" client:load />
+    <Logo class="hero-logo" size={64} />
     <h2 id="hero-h">Revise by <span class="nw"><span class="doing">doing<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5C42 4 98 2.5 197 6.5" /></svg></span>,</span> not rereading.</h2>
     <p class="lede">Interactive simulations, drills and references, built around your exam specification.</p>
     <div class="ctas">
@@ -43,7 +45,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
     <div class="subjects">
       {NEXT_SUBJECTS.map((s, i) => { const n = s.tools ? toolsFor(s.id as SubjectId).length : 0; return (
         <a class="subject" href={`/next/${s.id}/`} style={`--hue:var(${s.hue});--i:${i + 1}`}>
-          <span class="glyph" aria-hidden="true">{s.glyph}</span>
+          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} /></span>
           <h3>{s.name}</h3>
           <p>{s.tools ? s.blurb : 'Past papers only for now. Took Biology? Help build its tools.'}</p>
           <span class="count">{s.tools ? plural(n, 'tool') : 'No tools yet'} · {papers[s.id] ? `${papers[s.id]} past papers` : 'papers soon'}</span>

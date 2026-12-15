@@ -114,7 +114,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
           Print as PDF <span class="pq-ext">BANK</span>
         </a>
       )}
-      <a class="btn" href={`/papers/${s.id}/resources/#${unit}`}>{unit} resources</a>
+      <a class="btn" href={`/next/${s.id}/resources/#${unit}`}>{unit} resources</a>
       {!hasResources && (
         <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)">
           Suggest a resource <span aria-hidden="true">↗</span>
