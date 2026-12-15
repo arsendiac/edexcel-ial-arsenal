@@ -619,7 +619,7 @@ diff --git a/src/components/papers/QuestionPager.svelte b/src/components/papers/
 -      {#if qnav.q}<b>{name(qnav.q)}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
 +  <div class="pq-top" data-ready={qnav.q > 0 && i >= 0 ? "true" : "false"}>
 +    <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
-+    <button type="button" class="pq-which" aria-label={qnav.q ? `Choose question: ${name(qnav.q)}, ${i + 1} of ${list.length}` : "Choose question"} aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
++    <button type="button" class="pq-which" title="Choose question" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
 +      {#if qnav.q}
 +        <b class="pq-which-full">{name(qnav.q)}</b><small class="pq-which-full">{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>
 +        <b class="pq-which-count">{i + 1} of {list.length}</b>
