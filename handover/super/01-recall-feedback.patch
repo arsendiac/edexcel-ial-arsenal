@@ -1,0 +1,550 @@
+diff --git a/src/lib/suggestionDraft.ts b/src/lib/suggestionDraft.ts
+--- a/src/lib/suggestionDraft.ts
++++ b/src/lib/suggestionDraft.ts
+@@ -1,39 +1,91 @@
+ /* Client-side draft validation only; the existing bot remains authoritative. */
+-export type SuggestionKind = 'resource' | 'mcq-explanation';
+-export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, string>) {
+-  const line=(key: string,max: number,min=0)=>{
+-    const value=(input[key]??"").replace(/\s+/gu," ").trim();
+-    if(value.length<min||value.length>max)throw Error("Check "+key.replace(/_/g," ")+".");
+-    return value;
+-  };
+-  const credit=line("credit",40,1);
+-  if(!["Don't credit me","The name below","My GitHub username"].includes(credit))throw Error("Choose a credit option.");
+-  const name=credit==="The name below"?line("name",40,1):"";
+-  if(input.checks!=="yes")throw Error("Confirm the required check.");
+-  let title;
+-  const fields: string[][]=[];
+-  const prefill: Record<string, string>={};
+-  if(kind==="resource"){
+-    const subject=line("subject",20,1),points=line("points",300,1),url=line("url",500,1),label=line("title",120,1),type=line("type",40,1),creator=line("creator",80,1),time=line("time",8),why=line("why",600,10);
+-    if(!["Physics","Chemistry","Biology","Maths"].includes(subject))throw Error("Choose a subject.");
+-    if(!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(url))throw Error("Enter the original http(s) link.");
+-    if(!["Video","Lecture or playlist","Notes or revision sheet","Worked examples","Interactive or simulation","Something else"].includes(type))throw Error("Choose a resource type.");
+-    if(time&&!/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(time))throw Error("Use a time like 2:15 or 1:02:15.");
+-    title="Resource: "+label;
+-    fields.push(["Subject",subject],["Spec points",points],["Link",url],["Title",label],["Type",type],["Made by",creator],["Start at",time],["Why it's good",why],["Checks","[x] Links to the creator's original work."]);
+-    Object.assign(prefill,{subject,points,url,creator,time,why});
+-  }else if(kind==="mcq-explanation"){
+-    const paper=line("paper",32,1).toUpperCase(),part=line("part",40,1).toLowerCase(),idea=line("idea",300),right=line("right",700,20);
+-    if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(paper))throw Error("Enter a paper code such as WPH11_2019_01.");
+-    if(!/^\d+(?:\([a-z]+\))*$/.test(part))throw Error("Enter a question or part like 3 or 12(b)(i).");
+-    const wrong=["A","B","C","D"].map(L=>[L,line("wrong_"+L,500)]);
+-    const count=wrong.filter(([,value])=>!!value).length;
+-    if(count<1||count>3)throw Error("Explain at least one wrong option and leave the correct option empty.");
+-    title="MCQ explanation: "+paper+" "+part;
+-    fields.push(["Paper",paper],["Question or part",part],["The key idea",idea],["Why the answer is right",right],...wrong.map(([L,value])=>["Why "+L+" is wrong",value]),["Checks","[x] Wrote it myself and checked the mark scheme."]);
+-    Object.assign(prefill,{paper,part,idea,right},Object.fromEntries(wrong.map(([L,value])=>["wrong_"+L,value])));
+-  }else throw Error("Unknown contribution type.");
+-  fields.push(["Credit",credit],["Name to show",name]);
+-  if(name)Object.assign(prefill,{name});
+-  return {title,prefill,text:fields.map(([label,value])=>label+": "+(value||"(blank)")).join("\n\n")};
++export type SuggestionKind = 'resource' | 'mcq-explanation' | 'recall' | 'feedback';
++export interface RecallQuestion { kind: string; q: string; answer: string; options: string[]; correct: number; why: string; }
++export function makeSuggestionDraft(kind: SuggestionKind, input: Record<string, string>, items: RecallQuestion[] = []) {
++  if (kind === 'recall' || kind === 'feedback') return makeExtraSuggestionDraft(kind, input, items);
++  const line=(key: string,max: number,min=0)=>{
++    const value=(input[key]??"").replace(/\s+/gu," ").trim();
++    if(value.length<min||value.length>max)throw Error("Check "+key.replace(/_/g," ")+".");
++    return value;
++  };
++  const credit=line("credit",40,1);
++  if(!["Don't credit me","The name below","My GitHub username"].includes(credit))throw Error("Choose a credit option.");
++  const name=credit==="The name below"?line("name",40,1):"";
++  if(input.checks!=="yes")throw Error("Confirm the required check.");
++  let title;
++  const fields: string[][]=[];
++  const prefill: Record<string, string>={};
++  if(kind==="resource"){
++    const subject=line("subject",20,1),points=line("points",300,1),url=line("url",500,1),label=line("title",120,1),type=line("type",40,1),creator=line("creator",80,1),time=line("time",8),why=line("why",600,10);
++    if(!["Physics","Chemistry","Biology","Maths"].includes(subject))throw Error("Choose a subject.");
++    if(!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(url))throw Error("Enter the original http(s) link.");
++    if(!["Video","Lecture or playlist","Notes or revision sheet","Worked examples","Interactive or simulation","Something else"].includes(type))throw Error("Choose a resource type.");
++    if(time&&!/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(time))throw Error("Use a time like 2:15 or 1:02:15.");
++    title="Resource: "+label;
++    fields.push(["Subject",subject],["Spec points",points],["Link",url],["Title",label],["Type",type],["Made by",creator],["Start at",time],["Why it's good",why],["Checks","[x] Links to the creator's original work."]);
++    Object.assign(prefill,{subject,points,url,creator,time,why});
++  }else if(kind==="mcq-explanation"){
++    const paper=line("paper",32,1).toUpperCase(),part=line("part",40,1).toLowerCase(),idea=line("idea",300),right=line("right",700,20);
++    if(!/^W[A-Z]{2}\d{2}_\d{4}_\d{2}(?:_[A-Z])?$/.test(paper))throw Error("Enter a paper code such as WPH11_2019_01.");
++    if(!/^\d+(?:\([a-z]+\))*$/.test(part))throw Error("Enter a question or part like 3 or 12(b)(i).");
++    const wrong=["A","B","C","D"].map(L=>[L,line("wrong_"+L,500)]);
++    const count=wrong.filter(([,value])=>!!value).length;
++    if(count<1||count>3)throw Error("Explain at least one wrong option and leave the correct option empty.");
++    title="MCQ explanation: "+paper+" "+part;
++    fields.push(["Paper",paper],["Question or part",part],["The key idea",idea],["Why the answer is right",right],...wrong.map(([L,value])=>["Why "+L+" is wrong",value]),["Checks","[x] Wrote it myself and checked the mark scheme."]);
++    Object.assign(prefill,{paper,part,idea,right},Object.fromEntries(wrong.map(([L,value])=>["wrong_"+L,value])));
++  }else throw Error("Unknown contribution type.");
++  fields.push(["Credit",credit],["Name to show",name]);
++  if(name)Object.assign(prefill,{name});
++  return {title,prefill,text:fields.map(([label,value])=>label+": "+(value||"(blank)")).join("\n\n")};
++}
++
++export function formatRecallQuestions(items: RecallQuestion[]) {
++  if(items.length<1||items.length>10)throw Error("Add one to ten questions.");
++  const seen=new Set();
++  return items.map((item,i)=>{
++    const n=i+1;
++    const line=(value: string,max: number,min=0)=>{
++      const clean=(value||"").replace(/\s+/gu," ").trim();
++      if(clean.length<min||clean.length>max)throw Error("Check the length of question "+n+" and its answers.");
++      return clean;
++    };
++    const q=line(item.q,300,8),why=line(item.why,400);
++    if(seen.has(q.toLowerCase()))throw Error("Question "+n+" repeats another question.");
++    seen.add(q.toLowerCase());
++    const lines=["Q: "+q];
++    if(item.kind==="card")lines.push("A: "+line(item.answer,400,1));
++    else if(item.kind==="mcq"){
++      const opts=item.options.map(value=>line(value,150));
++      const active=opts.filter(Boolean);
++      if(opts.length!==5||active.length<2||!Number.isInteger(item.correct)||item.correct<0||item.correct>=opts.length||!opts[item.correct])throw Error("Question "+n+": add two to five options and choose the correct one.");
++      if(new Set(active.map(x=>x.toLowerCase())).size!==active.length)throw Error("Question "+n+" has duplicate options.");
++      opts.forEach((value,index)=>{if(value)lines.push((index===item.correct?"* ":"- ")+value);});
++    }else throw Error("Choose a question type.");
++    if(why)lines.push("Why: "+why);
++    return lines.join("\n");
++  }).join("\n\n");
++}
++
++function makeExtraSuggestionDraft(kind: 'recall' | 'feedback', input: Record<string, string>, items: RecallQuestion[]): {title: string; prefill: Record<string, string>; text: string} {
++  const clean=(key: string,max: number,min=0,multiline=false)=>{
++    const raw=input[key]||"";
++    const value=(multiline?raw.replace(/\r\n?/g,"\n"):raw.replace(/\s+/gu," ")).trim();
++    if(value.length<min||value.length>max)throw Error("Check "+key+".");
++    return value;
++  };
++  if(kind==="feedback"){
++    const type=clean("kind",40,1),details=clean("details",3000,1,true),page=clean("page",500);
++    if(!["Something's broken","An idea","Something else"].includes(type))throw Error("Choose a feedback type.");
++    if(page&&!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(page))throw Error("Enter a full page URL, or leave it blank.");
++    return {title:"Feedback: "+type,prefill:{details,page},text:"What kind?: "+type+"\n\nTell us more:\n"+details+"\n\nPage: "+(page||"(blank)")};
++  }
++  if(kind!=="recall")throw Error("Unknown contribution type.");
++  const resource=clean("resource",500,1),credit=clean("credit",40,1);
++  if(!/^r\d+$/i.test(resource)&&!/^https?:\/\/[^\s/?#@]+(?:[/?#][^\s]*)?$/i.test(resource))throw Error("Enter an existing resource code, such as r12, or its link.");
++  if(!["Don't credit me","The name below","My GitHub username"].includes(credit))throw Error("Choose a credit option.");
++  if(input.checks!=="yes")throw Error("Confirm you wrote and checked the questions.");
++  const name=credit==="The name below"?clean("name",40,1):"";
++  const questions=formatRecallQuestions(items);
++  return {title:"Recall: "+resource.slice(0,120),prefill:{resource,questions,name},text:"Resource: "+resource+"\n\nQuestions:\n"+questions+"\n\nChecks: [x] Wrote and checked every answer.\n\nCredit: "+credit+"\n\nName to show: "+(name||"(blank)")};
+ }
+diff --git a/src/components/papers/SuggestionDialog.astro b/src/components/papers/SuggestionDialog.astro
+--- a/src/components/papers/SuggestionDialog.astro
++++ b/src/components/papers/SuggestionDialog.astro
+@@ -1,144 +1,234 @@
+ ---
+-/* Shared resource and MCQ suggestion drafts; leave original links as no-JS fallback. */
+-import '../../styles/contribution-dialog.css';
+----
+-<dialog id="suggestion-dialog" class="correction-dialog" aria-labelledby="suggestion-title">
+-  <header class="correction-head">
+-    <h2 id="suggestion-title">Suggest a contribution</h2>
+-    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+-  </header>
+-  <p class="correction-note" data-mode></p>
+-  <form data-form>
+-    <fieldset data-kind="resource" hidden disabled>
+-      <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
+-      <label>Spec points<input name="points" maxlength="300" required placeholder="1.1–1.12 or WPH14" /><small>Use a topic's spec codes or the unit code for a whole unit.</small></label>
+-      <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
+-      <label>Title<input name="title" maxlength="120" required /></label>
+-      <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
+-      <label>Made by<input name="creator" maxlength="80" required /></label>
+-      <label>Start at<input name="time" maxlength="8" placeholder="2:15 (optional)" /></label>
+-      <label>Why it's good<textarea name="why" rows="3" minlength="10" maxlength="600" required></textarea></label>
+-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
+-    </fieldset>
+-    <fieldset data-kind="mcq-explanation" hidden disabled>
+-      <label>Paper<input name="paper" required maxlength="32" placeholder="WPH11_2019_01" /></label>
+-      <label>Question or part<input name="part" required maxlength="40" placeholder="3" /></label>
+-      <label>The key idea<input name="idea" maxlength="300" placeholder="Optional" /></label>
+-      <label>Why the answer is right<textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
+-      <p class="correction-note">Explain at least one wrong option. Leave the correct option empty.</p>
+-      {['A','B','C','D'].map(letter => <label>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
+-      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote this myself and checked it against the published mark scheme.</label>
+-    </fieldset>
+-    <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select></label>
+-    <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
+-    <p class="correction-note">Nothing goes live without review. Do not include personal information.</p>
+-    <button class="btn primary correction-primary" type="submit">Review draft</button>
+-    <p role="status" data-status class="correction-note"></p>
+-  </form>
+-  <section data-result hidden aria-label="Review your draft">
+-    <h3>Review your draft</h3>
+-    <label>Draft to copy<textarea data-draft rows="8" readonly></textarea></label>
+-    <p class="correction-note" data-next></p>
+-    <div class="correction-actions">
+-      <button type="button" class="btn" data-copy>Copy draft</button>
+-      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
+-    </div>
+-  </section>
+-</dialog>
+-
+-<script>
+-  import { SITE, REPO } from '../../lib/contribute';
+-  import { makeSuggestionDraft, type SuggestionKind } from '../../lib/suggestionDraft';
+-  const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
+-  if (dialog && typeof dialog.showModal === 'function') {
+-    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
+-    const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
+-    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
+-    const name = form.elements.namedItem('name') as HTMLInputElement;
+-    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
+-    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
+-    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
+-    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
+-    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
+-    const preview = location.origin !== new URL(SITE).origin;
+-    let kind: SuggestionKind = 'resource';
+-    let trigger: HTMLAnchorElement | null = null;
+-    let base = '';
+-    function update() {
+-      const named = credit.value === 'The name below';
+-      dialog!.querySelector<HTMLElement>('[data-name-field]')!.hidden = !named;
+-      name.disabled = !named;
+-      name.required = named;
+-      result.hidden = true;
+-      proceed.hidden = true;
+-      proceed.removeAttribute('href');
+-      status.textContent = '';
+-    }
+-    document.addEventListener('click', event => {
+-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
+-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+-      if (!link) return;
+-      let url: URL;
+-      try { url = new URL(link.href); } catch { return; }
+-      if (url.origin + url.pathname !== REPO + '/issues/new') return;
+-      const template = url.searchParams.get('template');
+-      if (template !== 'resource.yml' && template !== 'mcq-explanation.yml') return;
+-      event.preventDefault();
+-      kind = template === 'resource.yml' ? 'resource' : 'mcq-explanation';
+-      trigger = link;
+-      base = link.href;
+-      form.reset();
+-      for (const group of groups) {
+-        const active = group.dataset.kind === kind;
+-        group.hidden = !active;
+-        group.disabled = !active;
+-        if (active) for (const key of (kind === 'resource' ? ['subject','points'] : ['paper','part'])) {
+-          const control = group.querySelector<HTMLInputElement | HTMLSelectElement>('[name="'+key+'"]');
+-          if (control) control.value = url.searchParams.get(key) || '';
+-        }
+-      }
+-      dialog.querySelector<HTMLElement>('#suggestion-title')!.textContent = kind === 'resource' ? 'Suggest a resource' : 'Explain an MCQ';
+-      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
+-      draft.value = '';
+-      update();
+-      dialog.showModal();
+-      groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea')?.focus();
+-    });
+-    form.addEventListener('input', update);
+-    form.addEventListener('change', update);
+-    form.addEventListener('submit', event => {
+-      event.preventDefault();
+-      try {
+-        const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
+-        if (kind === 'resource') {
+-          const link = new URL(fields.url);
+-          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Enter a public http(s) link without credentials.');
+-        }
+-        const d = makeSuggestionDraft(kind, fields);
+-        draft.value = d.text;
+-        result.hidden = false;
+-        if (preview) {
+-          next.textContent = 'This is a test draft. No issue has been created or sent.';
+-        } else {
+-          const url = new URL(base);
+-          url.searchParams.set('title',d.title);
+-          for (const [key,value] of Object.entries(d.prefill)) {
+-            if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+-          }
+-          const long = url.href.length > 6500;
+-          proceed.href = long ? base : url.href;
+-          proceed.hidden = false;
+-          next.textContent = (long ? 'This draft is too long to prefill. ' : '') + 'Copy the draft, then verify all fields on GitHub. Select the type (for resources), credit and confirmation checkbox there. Nothing is submitted until you press Create.';
+-        }
+-        draft.focus();
+-      } catch(error) {
+-        status.textContent = error instanceof Error ? error.message : 'Check your draft.';
+-      }
+-    });
+-    dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
+-    dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
+-    dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
+-      try { await navigator.clipboard.writeText(draft.value); next.textContent='Draft copied. Verify the selections before submitting on GitHub.'; }
++/* Shared suggestion drafts; leave original links as no-JS fallback. */
++import '../../styles/contribution-dialog.css';
++---
++<dialog id="suggestion-dialog" class="correction-dialog" aria-labelledby="suggestion-title">
++  <header class="correction-head">
++    <h2 id="suggestion-title">Suggest a contribution</h2>
++    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
++  </header>
++  <p class="correction-note" data-mode></p>
++  <form data-form>
++    <fieldset data-kind="resource" hidden disabled>
++      <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
++      <label>Spec points<input name="points" maxlength="300" required placeholder="1.1–1.12 or WPH14" /><small>Use a topic's spec codes or the unit code for a whole unit.</small></label>
++      <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
++      <label>Title<input name="title" maxlength="120" required /></label>
++      <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
++      <label>Made by<input name="creator" maxlength="80" required /></label>
++      <label>Start at<input name="time" maxlength="8" placeholder="2:15 (optional)" /></label>
++      <label>Why it's good<textarea name="why" rows="3" minlength="10" maxlength="600" required></textarea></label>
++      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
++    </fieldset>
++    <fieldset data-kind="mcq-explanation" hidden disabled>
++      <label>Paper<input name="paper" required maxlength="32" placeholder="WPH11_2019_01" /></label>
++      <label>Question or part<input name="part" required maxlength="40" placeholder="3" /></label>
++      <label>The key idea<input name="idea" maxlength="300" placeholder="Optional" /></label>
++      <label>Why the answer is right<textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
++      <p class="correction-note">Explain at least one wrong option. Leave the correct option empty.</p>
++      {['A','B','C','D'].map(letter => <label>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
++      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote this myself and checked it against the published mark scheme.</label>
++    </fieldset>
++    <fieldset data-kind="recall" hidden disabled>
++      <label>Resource<input name="resource" maxlength="500" required placeholder="r12 or the resource link" /><small>Choose a resource already on the Arsenal.</small></label>
++      <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
++      <div data-recall-list class="recall-editor"></div>
++      <button type="button" class="btn" data-add-question>Add another question</button>
++      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote these myself and checked every answer against the resource and the spec.</label>
++    </fieldset>
++    <fieldset data-kind="feedback" hidden disabled>
++      <label>What kind?<select name="kind" required><option value="">Choose a type</option><option>Something's broken</option><option>An idea</option><option>Something else</option></select></label>
++      <label>Tell us more<textarea name="details" rows="5" maxlength="3000" required placeholder="What happened, or what would you like to see?"></textarea><small>For a bug, include what you expected, what happened, and your device and browser if useful.</small></label>
++      <label>Page<input name="page" type="url" maxlength="500" placeholder="Optional page link" /></label>
++    </fieldset>
++    <fieldset data-credit>
++      <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select></label>
++      <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
++    </fieldset>
++    <p class="correction-note">Nothing goes live without review. Do not include personal information.</p>
++    <button class="btn primary correction-primary" type="submit">Review draft</button>
++    <p role="status" data-status class="correction-note"></p>
++  </form>
++  <section data-result hidden aria-label="Review your draft">
++    <h3>Review your draft</h3>
++    <label>Draft to copy<textarea data-draft rows="8" readonly></textarea></label>
++    <p class="correction-note" data-next></p>
++    <div class="correction-actions">
++      <button type="button" class="btn" data-copy>Copy draft</button>
++      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
++    </div>
++  </section>
++  <template data-question-template>
++    <fieldset class="recall-question" data-question>
++      <legend data-question-number>Question</legend>
++      <label>Question type<select data-question-kind><option value="card">Flashcard</option><option value="mcq">Multiple choice</option></select></label>
++      <label>Question<textarea data-question-text rows="2" minlength="8" maxlength="300" required></textarea></label>
++      <label data-answer-group>Answer<textarea data-answer rows="2" maxlength="400" required></textarea></label>
++      <fieldset data-options-group hidden disabled>
++        {['A','B','C','D','E'].map((letter, index) => <label>Option {letter}<input data-option maxlength="150" required={index < 2} /></label>)}
++        <label>Correct option<select data-correct required><option value="">Choose the answer</option>{['A','B','C','D','E'].map((letter, index) => <option value={String(index)}>{letter}</option>)}</select></label>
++      </fieldset>
++      <label>Why? (optional)<textarea data-why rows="2" maxlength="400"></textarea></label>
++      <button type="button" class="btn" data-remove-question>Remove question</button>
++    </fieldset>
++  </template>
++</dialog>
++
++<style>
++  .recall-editor { display: grid; gap: 12px; }
++  .recall-editor :global(.recall-question) { border: 1px solid var(--rim); border-radius: 12px; padding: 12px; }
++  .recall-editor :global(legend) { color: var(--accent); padding: 0 6px; font-weight: 600; }
++</style>
++
++<script>
++  import { SITE, REPO } from '../../lib/contribute';
++  import { makeSuggestionDraft, type SuggestionKind, type RecallQuestion } from '../../lib/suggestionDraft';
++  const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
++  if (dialog && typeof dialog.showModal === 'function') {
++    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
++    const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
++    const creditGroup = form.querySelector<HTMLFieldSetElement>('[data-credit]')!;
++    const recallList = form.querySelector<HTMLElement>('[data-recall-list]')!;
++    const questionTemplate = dialog.querySelector<HTMLTemplateElement>('[data-question-template]')!;
++    const addButton = form.querySelector<HTMLButtonElement>('[data-add-question]')!;
++    const questionCards = () => [...recallList.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
++    function updateCards() {
++      const cards = questionCards();
++      cards.forEach((card, index) => {
++        const multiple = card.querySelector<HTMLSelectElement>('[data-question-kind]')!.value === 'mcq';
++        const answerGroup = card.querySelector<HTMLElement>('[data-answer-group]')!;
++        const answer = card.querySelector<HTMLTextAreaElement>('[data-answer]')!;
++        const options = card.querySelector<HTMLFieldSetElement>('[data-options-group]')!;
++        answerGroup.hidden = multiple;
++        answer.disabled = multiple;
++        options.hidden = !multiple;
++        options.disabled = !multiple;
++        card.querySelector<HTMLElement>('[data-question-number]')!.textContent = 'Question ' + (index + 1);
++        card.querySelector<HTMLButtonElement>('[data-remove-question]')!.disabled = cards.length === 1;
++      });
++      addButton.disabled = cards.length >= 10;
++    }
++    function addQuestion(focus = false) {
++      if (questionCards().length >= 10) return;
++      recallList.append(questionTemplate.content.cloneNode(true));
++      updateCards();
++      if (focus) questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
++    }
++    function readQuestions(): RecallQuestion[] {
++      return questionCards().map(card => {
++        const value = (selector: string) => card.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(selector)!.value;
++        const correct = value('[data-correct]');
++        return {kind:value('[data-question-kind]'), q:value('[data-question-text]'), answer:value('[data-answer]'),
++          options:[...card.querySelectorAll<HTMLInputElement>('[data-option]')].map(input=>input.value),
++          correct:correct === '' ? -1 : Number(correct), why:value('[data-why]')};
++      });
++    }
++    addButton.addEventListener('click',()=>{addQuestion(true);update();});
++    recallList.addEventListener('click',event=>{
++      const button = event.target instanceof Element ? event.target.closest('[data-remove-question]') : null;
++      if (!button || questionCards().length <= 1) return;
++      button.closest('[data-question]')?.remove();
++      update();
++      addButton.focus();
++    });
++    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
++    const name = form.elements.namedItem('name') as HTMLInputElement;
++    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
++    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
++    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
++    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
++    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
++    const preview = location.origin !== new URL(SITE).origin;
++    let kind: SuggestionKind = 'resource';
++    let trigger: HTMLAnchorElement | null = null;
++    let base = '';
++    function update() {
++      creditGroup.hidden = kind === 'feedback';
++      creditGroup.disabled = kind === 'feedback';
++      const named = kind !== 'feedback' && credit.value === 'The name below';
++      updateCards();
++      dialog!.querySelector<HTMLElement>('[data-name-field]')!.hidden = !named;
++      name.disabled = !named;
++      name.required = named;
++      result.hidden = true;
++      proceed.hidden = true;
++      proceed.removeAttribute('href');
++      status.textContent = '';
++    }
++    document.addEventListener('click', event => {
++      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
++      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
++      if (!link) return;
++      let url: URL;
++      try { url = new URL(link.href); } catch { return; }
++      if (url.origin + url.pathname !== REPO + '/issues/new') return;
++      const template = url.searchParams.get('template');
++      const kinds: Record<string, SuggestionKind> = {'resource.yml':'resource','mcq-explanation.yml':'mcq-explanation','recall.yml':'recall','feedback.yml':'feedback'};
++      if (!template || !Object.prototype.hasOwnProperty.call(kinds,template)) return;
++      event.preventDefault();
++      kind = kinds[template];
++      trigger = link;
++      base = link.href;
++      form.reset();
++      recallList.replaceChildren();
++      if (kind === 'recall') addQuestion();
++      const contextKeys = {resource:['subject','points'], 'mcq-explanation':['paper','part'], recall:['resource'], feedback:['page']};
++      for (const group of groups) {
++        const active = group.dataset.kind === kind;
++        group.hidden = !active;
++        group.disabled = !active;
++        if (active) for (const key of contextKeys[kind]) {
++          const control = group.querySelector<HTMLInputElement | HTMLSelectElement>('[name="'+key+'"]');
++          if (control) control.value = url.searchParams.get(key) || (kind === 'feedback' && key === 'page' ? SITE + location.pathname : '');
++        }
++      }
++      dialog.querySelector<HTMLElement>('#suggestion-title')!.textContent = {resource:'Suggest a resource','mcq-explanation':'Explain an MCQ',recall:'Write recall questions',feedback:'Feedback, bugs and ideas'}[kind];
++      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account.';
++      draft.value = '';
++      update();
++      dialog.showModal();
++      groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea')?.focus();
++    });
++    form.addEventListener('input', update);
++    form.addEventListener('change', update);
++    form.addEventListener('submit', event => {
++      event.preventDefault();
++      try {
++        const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
++        if (kind === 'resource') {
++          const link = new URL(fields.url);
++          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Enter a public http(s) link without credentials.');
++        }
++        const linkValue = kind === 'recall' && !/^r\d+$/i.test(fields.resource || '') ? fields.resource : kind === 'feedback' ? fields.page : '';
++        if (linkValue) {
++          const link = new URL(linkValue.trim());
++          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without credentials.');
++        }
++        const d = makeSuggestionDraft(kind, fields, kind === 'recall' ? readQuestions() : []);
++        draft.value = d.text;
++        result.hidden = false;
++        if (preview) {
++          next.textContent = 'This is a test draft. No issue has been created or sent.';
++        } else {
++          const url = new URL(base);
++          url.searchParams.set('title',d.title);
++          for (const [key,value] of Object.entries(d.prefill)) {
++            if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
++          }
++          const long = url.href.length > 6500;
++          proceed.href = long ? base : url.href;
++          proceed.hidden = false;
++          next.textContent = (long ? 'This draft is too long to prefill. ' : '') + (kind === 'feedback' ? 'Copy the draft and confirm the feedback type and details on GitHub.' : 'Copy the draft and verify every field, including the credit and confirmation checkbox, on GitHub.') + ' Nothing is submitted until you press Create.';
++        }
++        draft.focus();
++      } catch(error) {
++        status.textContent = error instanceof Error ? error.message : 'Check your draft.';
++      }
++    });
++    dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
++    dialog.addEventListener('close',()=>{trigger?.focus({preventScroll:true});trigger=null;});
++    dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
++      try { await navigator.clipboard.writeText(draft.value); next.textContent=preview ? 'Draft copied. Nothing has been submitted.' : 'Draft copied. Verify the selections before submitting on GitHub.'; }
+       catch {draft.focus();draft.select();next.textContent='Select and copy the draft manually.';}
+     });
+   }
+diff --git a/scripts/test-suggestion-draft.mjs b/scripts/test-suggestion-draft.mjs
+--- a/scripts/test-suggestion-draft.mjs
++++ b/scripts/test-suggestion-draft.mjs
+@@ -318,4 +318,17 @@
+ }
+ assert.equal(makeSuggestionDraft('resource',cases[0][1]).prefill.name,undefined);
+ assert.match(makeSuggestionDraft('mcq-explanation',cases[1][1]).text,/WPH11_2020_01/);
+-console.log('PASS: 20 suggestion draft cases');
++const extraCases = [["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["Option one","Option two","","",""],"correct":1,"why":"Synthetic explanation"}],true],["recall",{"resource":"https://example.org/notes","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],true],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""},{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"javascript:bad","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"yes","credit":"The name below","name":""},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"short","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"","options":["","","","",""],"correct":-1,"why":""}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"card","q":"Synthetic question for testing?","answer":"Synthetic answer","options":["","","","",""],"correct":-1,"why":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["Option one","Option two","","",""],"correct":-1,"why":"Synthetic explanation"}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["Option one","Option two","","",""],"correct":4,"why":"Synthetic explanation"}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["A","a","","",""],"correct":1,"why":"Synthetic explanation"}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["One","","","",""],"correct":0,"why":"Synthetic explanation"}],false],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["1","2","3","4","5"],"correct":4,"why":"Synthetic explanation"}],true],["recall",{"resource":"r12","checks":"yes","credit":"Don't credit me","name":"Ignored"},[{"kind":"mcq","q":"Another synthetic question?","answer":"","options":["1","2","","","5"],"correct":4,"why":"Synthetic explanation"}],true],["feedback",{"kind":"An idea","details":"First line.\nSecond line.","page":"https://example.org/topic"},[],true],["feedback",{"kind":"An idea","details":"First line.\nSecond line.","page":""},[],true],["feedback",{"kind":"Unknown","details":"First line.\nSecond line.","page":"https://example.org/topic"},[],false],["feedback",{"kind":"An idea","details":"  ","page":"https://example.org/topic"},[],false],["feedback",{"kind":"An idea","details":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","page":"https://example.org/topic"},[],false],["feedback",{"kind":"An idea","details":"First line.\nSecond line.","page":"javascript:bad"},[],false]];
++for (const [kind,input,items,ok] of extraCases) {
++  if (ok) assert.ok(makeSuggestionDraft(kind,input,items).text);
++  else assert.throws(()=>makeSuggestionDraft(kind,input,items));
++}
++const recallDraft=makeSuggestionDraft('recall',extraCases[0][1],extraCases[0][2]);
++assert.equal(recallDraft.prefill.questions,"Q: Synthetic question for testing?\nA: Synthetic answer\n\nQ: Another synthetic question?\n- Option one\n* Option two\nWhy: Synthetic explanation");
++assert.equal(recallDraft.prefill.name,'');
++assert.ok(recallDraft.text.includes("Don't credit me"));
++const feedbackDraft=makeSuggestionDraft('feedback',extraCases[17][1]);
++assert.equal(feedbackDraft.prefill.details,"First line.\nSecond line.");
++assert.ok(!feedbackDraft.text.includes('Credit:'));
++assert.equal(makeSuggestionDraft('recall',extraCases[0][1],[{"kind":"card","q":"Question text\nQ: injected heading?","answer":"Answer\n* hidden option","options":["","","","",""],"correct":-1,"why":""}]).prefill.questions.split('\n').length,2);
++console.log('PASS: 20 original suggestion checks and 29 recall/feedback checks');
+diff --git a/src/pages/contribute.astro b/src/pages/contribute.astro
+--- a/src/pages/contribute.astro
++++ b/src/pages/contribute.astro
+@@ -57,10 +57,10 @@
+ 
+     <h3>How it works</h3>
+     <ol class="contrib-steps">
+-      <li><b>Press a Suggest button.</b> A short form opens on GitHub, the site where the Arsenal's code and data live.</li>
+-      <li><b>Sign in to GitHub.</b> An account is free and takes a minute. It keeps spam out, and you'll get a notification when your suggestion moves on.</li>
+-      <li><b>Fill in the rest and press Create.</b> Your suggestion is posted as an "issue": a public page where people can see it and talk about it.</li>
+-      <li><b>A bot replies within a minute or two.</b> It shows exactly what would change on the site, or tells you what to fix. To fix something, edit your post (the <b>···</b> menu, then <b>Edit</b>) and the bot checks it again.</li>
++      <li><b>Press a Suggest button.</b> Fill in the draft on the site when available. The general correction link and no-JavaScript fallback still open the original GitHub form.</li>
++      <li><b>Sign in to GitHub.</b> An account is free and takes a minute. It keeps spam out, and you'll get a notification when your suggestion moves on.</li>
++      <li><b>Review and press Create on GitHub.</b> Check the fields and required selections, then submit. Your suggestion becomes an "issue": a public page where people can see it and talk about it.</li>
++      <li><b>Content contributions are checked by a bot.</b> It shows what would change or tells you what to fix. Edit your post to ask the bot to check again. Feedback and bug reports go to the maintainers directly.</li>
+       <li><b>A maintainer reviews it.</b> If it's right, they approve it and the change is made for you. It goes live with the next site update, and the issue is closed.</li>
+     </ol>
+     <p>The labels on your issue show where it is:</p>
