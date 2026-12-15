@@ -1,0 +1,29 @@
+diff --git a/src/styles/flat.css b/src/styles/flat.css
+--- a/src/styles/flat.css
++++ b/src/styles/flat.css
+@@ -664,8 +664,9 @@
+ ::view-transition-group(page){animation:none}
+ ::view-transition-old(page){animation:vt-out .1s ease-in both}
+ ::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
+-:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:vt-out .28s ease both;mix-blend-mode:plus-lighter}
+-:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:vt-fade .28s ease both;mix-blend-mode:plus-lighter}
++/* Keep the new document's chrome fully visible; animate the named page content instead of crossfading the whole viewport. */
++:root[data-ui="flat"]:not(.theming)::view-transition-old(root){animation:none;opacity:0;mix-blend-mode:normal}
++:root[data-ui="flat"]:not(.theming)::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}
+ /* loading feedback (Shell.astro adds .navigating on a click to another page): a thin accent bar along the top of
+    the frame that runs towards the end but never reaches it, since we can't know how long the next page will take */
+ .flat .nav-progress{position:fixed;inset:0 0 auto;z-index:200;height:2px;pointer-events:none;background:var(--accent);
+diff --git a/src/scripts/boot-transitions.js b/src/scripts/boot-transitions.js
+--- a/src/scripts/boot-transitions.js
++++ b/src/scripts/boot-transitions.js
+@@ -8,6 +8,10 @@
+   var r = document.documentElement;
+   function run(t, cls) {
+     if (!t) return;
++    if (r.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
++      t.skipTransition();
++      return;
++    }
+     r.classList.add('vt');
+     if (cls) r.classList.add(cls);
+     t.finished.then(done, done);
