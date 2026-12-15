@@ -684,9 +684,7 @@
 /* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
 @keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes flat-fade{from{opacity:0}to{opacity:1}}
-/* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
-   first paint already animates and nothing flashes) */
-.flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
+/* Animate the arriving content, not the persistent toolbar or background. CSS starts before hydration. */
 .flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
@@ -700,12 +698,7 @@
 .flat .s-study{animation-delay:.28s}
 .flat .pp-head>h1{animation-delay:.06s}
 .flat .pp-head>.lede{animation-delay:.12s}
-.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
-/* Phone navigation skips document snapshots: keep the new chrome visible from first paint. */
-:root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
-/* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
-.flat .rv{opacity:0;transform:translateY(16px)}
-.flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
+/* The shared scroll-reveal rules live in motion.css, also used by the classic contribution guide. */
 /* hover details: the subject symbol tips, the tool card's subject dot swells */
 .flat .subject .glyph{transition:transform .4s var(--spring)}
 .flat .card .kind small::before{transition:transform .3s var(--spring)}
@@ -714,10 +707,8 @@
   .flat .card:hover .kind small::before{transform:scale(1.6)}
 }
 :root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
-:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion: reduce){
   .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
-  .flat .rv{opacity:1;transform:none;transition:none}
 }
 
 /* ---------- page to page: cross-document view transitions (on in hub.css; the timing classes come from

@@ -93,7 +93,8 @@ export function reveal(sel: string) {
       setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('--rd'); }, d + 800);
     }
   }, { rootMargin: '0px 0px -6% 0px' });
-  const fold = innerHeight * 0.94;
+  // Do not hide even the partially visible last item at the bottom of the first frame.
+  const fold = innerHeight;
   for (const el of els) {
     const r = el.getBoundingClientRect();
     if (r.top < fold && r.bottom > 0) continue;

@@ -21,6 +21,15 @@
 .booting .layout>.panel:nth-child(2){animation-delay:.12s}
 .booting .layout>.panel:nth-child(3){animation-delay:.18s}
 
+/* Below-fold content only: reveal() marks targets; focused content is always visible.
+   Shared by the flat pages and the contribution guide in either layout. */
+:is(.flat,.contrib) .rv{opacity:0;transform:translateY(16px)}
+:is(.flat,.contrib) .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
+:is(.flat,.contrib) .rv:focus-within{opacity:1;transform:none;transition:none}
+:root[data-motion="reduced"] :is(.flat,.contrib) .rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){:is(.flat,.contrib) .rv{opacity:1;transform:none;transition:none}}
+@media print{:is(.flat,.contrib) .rv{opacity:1;transform:none;transition:none}}
+
 /* switching views: one short crossfade, no blur, no re-staggering */
 .view-in{animation:viewIn .32s cubic-bezier(.25,.6,.3,1) backwards}
 .sb-l.view-in{animation-duration:.28s}

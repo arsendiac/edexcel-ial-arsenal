@@ -12,10 +12,10 @@ const { people, flat = false } = Astro.props;
 const Heading = flat ? 'h1' : 'h2';
 const SectionHeading = flat ? 'h2' : 'h3';
 ---
-  <article class:list={['prose', 'contrib', flat ? 'contrib-flat' : 'panel rise']}>
+  <article class:list={['prose', 'contrib', flat ? 'contrib-flat' : 'panel']}>
     <p class="eyebrow">Contribute</p>
     <Heading class="contrib-title">Help make the Arsenal better</Heading>
-    <p>This site is built by students, for students. If you spot a mistake, know why an MCQ's answer is right, or
+    <p class="contrib-intro">This site is built by students, for students. If you spot a mistake, know why an MCQ's answer is right, or
       found a video that finally made a topic click, you can add it for everyone. You don't need to know any code.</p>
 
     <SectionHeading class="contrib-section-title">What you can suggest</SectionHeading>
@@ -118,7 +118,19 @@ const SectionHeading = flat ? 'h2' : 'h3';
     </div>
   </article>
   <CorrectionDialog />
+<script>
+  import { reveal } from '../../lib/motion';
+  reveal('.contrib .contrib-section-title, .contrib .contrib-card, .contrib > p:not(.eyebrow):not(.contrib-intro), .contrib .contrib-detail');
+</script>
 <style>
+  /* The guide's intro animates before hydration; an incoming MPA transition already animates its page. */
+  @keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  :global(:root:not(.vt-in)) .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) {
+    animation: guide-enter .52s var(--ease-out) var(--guide-entry-delay, 0ms) backwards;
+  }
+  .contrib > .contrib-title { --guide-entry-delay: 55ms; }
+  .contrib > .contrib-intro { --guide-entry-delay: 110ms; }
+  @media print { .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) { animation: none !important; } }
   /* Use the available panel width without overriding relaxed reading mode. */
   .contrib { margin-inline: auto; min-width: 0; }
   .contrib-flat { position: relative; padding: clamp(24px, 4vw, 54px) 0 32px; }

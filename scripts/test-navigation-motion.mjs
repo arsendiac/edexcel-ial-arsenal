@@ -24,7 +24,8 @@ d.t.finish();check(!d.classes.has('vt')&&d.classes.has('vt-in'),'transition clea
 d.listeners.pageswap({viewTransition:d.t});d.listeners.pageshow({persisted:true});
 check(!d.classes.has('vt'),'back/forward cache cleanup');
 check(flat.includes(':root[data-surface="phone"] .flat .bar-nav{display:none}'),'keep mobile navbar fix');
-check(flat.includes(':root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}'),'phone chrome does not fade in');
+check(!flat.includes('.flat .bar{animation:flat-fade')&&!flat.includes('.flat .bloom{animation:flat-fade'),'shared chrome has no load fade');
+check(!flat.includes(':root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}')&&flat.includes('.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up'),'phone content entry restored');
 for(const group of ['root','bar']){
  check(flat.includes('::view-transition-old('+group+')'+(group==='bar'?':not(:only-child)':'')+'{animation:none;opacity:0;mix-blend-mode:normal}'),'old '+group+' hidden');
  check(flat.includes('::view-transition-new('+group+')'+(group==='bar'?':not(:only-child)':'')+'{animation:none;opacity:1;mix-blend-mode:normal}'),'new '+group+' visible');
