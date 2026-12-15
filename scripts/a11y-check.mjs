@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import axe from 'axe-core';
+import { checkContributionContext } from './check-contribution-context.mjs';
 
 const ROOT = process.cwd();
 
@@ -142,7 +143,8 @@ async function checkPages() {
 
 const paletteFails = checkPalettes();
 const pageFails = await checkPages();
-const all = [...paletteFails, ...pageFails];
+const contextFails = checkContributionContext(ROOT);
+const all = [...paletteFails, ...pageFails, ...contextFails];
 
 if (all.length) {
   console.error('\na11y check failed:');

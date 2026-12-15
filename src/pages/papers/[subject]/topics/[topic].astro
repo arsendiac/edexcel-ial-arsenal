@@ -74,7 +74,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
   <section class="panel resources" aria-labelledby="res-h">
     <div class="res-head">
       <h3 id="res-h">Learn it</h3>
-      <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
+      <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
     </div>
     {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}
     {unitResources.length > 0 && (

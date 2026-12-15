@@ -8,7 +8,7 @@ import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
 import { PAPER_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
 import { topicList, partsByTopic, resourcesFor } from '../../../../lib/papers/registry';
-import { resourceUrl } from '../../../../lib/contribute';
+import { SITE, resourceUrl, suggestUrl } from '../../../../lib/contribute';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 
 export function getStaticPaths() {
@@ -58,7 +58,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
       Every link goes to the original, on its maker's own site or channel. The site doesn't host or copy any of it, and
       each one is credited to the person who made it. Suggestions are checked for accuracy and for the right spec
       point before they appear. A link gone dead or pointing at the wrong thing?{' '}
-      <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new?template=feedback.yml" target="_blank" rel="noopener">Tell us</a>.
+      <a href={suggestUrl('feedback', { page: `${SITE}/papers/${s.id}/resources/` })} target="_blank" rel="noopener">Tell us</a>.
     </p>
 
     {!list ? (
@@ -80,6 +80,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                 <span class="code">{u.code}</span>
                 <h3>{u.title}</h3>
                 <p class="res-count">{countLine(u)}</p>
+                <a href={resourceUrl(s.id, u.code)} target="_blank" rel="noopener">Suggest a {u.code} guide</a>
               </header>
               {u.whole.length > 0 && (
                 <div class="res-group">
@@ -110,7 +111,7 @@ const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
                       <li>
                         <span class="pid">{p.id}</span>
                         <span class="res-gap-name" title={p.text}>{p.short}</span>
-                        <a href={resourceUrl(s.id, p.id)} target="_blank" rel="noopener" title={`Suggest a resource for ${p.short} (opens GitHub)`}>Suggest</a>
+                        <a href={resourceUrl(s.id, p.id)} target="_blank" rel="noopener" title={`Suggest a resource for ${p.short}`}>Suggest</a>
                       </li>
                     ))}
                   </ul>

@@ -486,7 +486,7 @@
     {:else}
       <span class="res-gap-topic plain" title={p.text}>{p.short}</span>
     {/if}
-    <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest a resource for ${p.id} ${p.short} (opens GitHub)`}>
+    <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest a resource for ${p.id} ${p.short}`}>
       Suggest <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -517,7 +517,7 @@
       {/each}
     </div>
   {/if}
-  <a class="btn primary res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it on GitHub">
+  <a class="btn primary res-suggest-btn" href={suggestUrl} target="_blank" rel="noopener" title="Know a clear video, lecture or set of notes? Suggest it">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
     Suggest a resource
   </a>
@@ -607,6 +607,9 @@
       </div>
       <div class="pp-meta">
         <span>{unitSummary(picked)}</span>
+        {#if picked.count > 0 && unitView.whole.length === 0}
+          <a class="res-gh-action" href={picked.suggestUrl} target="_blank" rel="noopener">+ Suggest for {picked.code}</a>
+        {/if}
       </div>
     </div>
 
@@ -699,7 +702,7 @@
                             Practise {p.parts} {p.parts === 1 ? 'part' : 'parts'} <span aria-hidden="true">→</span>
                           </a>
                         {/if}
-                        <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest another resource for ${p.id} (opens GitHub)`}>
+                        <a class="res-sug-pill" href={p.suggestUrl} target="_blank" rel="noopener" title={`Suggest another resource for ${p.id}`}>
                           + Suggest
                         </a>
                       </div>
