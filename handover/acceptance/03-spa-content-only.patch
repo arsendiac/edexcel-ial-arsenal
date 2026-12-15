@@ -1,0 +1,307 @@
+diff --git a/src/layouts/SpaLabShell.astro b/src/layouts/SpaLabShell.astro
+--- a/src/layouts/SpaLabShell.astro
++++ b/src/layouts/SpaLabShell.astro
+@@ -1,93 +1,72 @@
+ ---
+ /* Isolated routing experiment. The live Base and Shell layouts are deliberately untouched. */
+-import { ClientRouter } from 'astro:transitions';
+-import '../styles/global.css';
+-import Kernel from '../components/kernel/Kernel.svelte';
+-import PerfPicker from '../components/ui/PerfPicker.svelte';
+-import { NEXT_SUBJECTS } from '../data/paperSubjects';
+-import boot from '../scripts/boot-site.js?raw';
+-import { scriptHash } from '../lib/cspInline';
+-const { title, active } = Astro.props as { title: string; active: string };
+-const prefix = '/next/spa-lab/';
+-const tabs = [{id:'home',name:'Home',short:'Home'}, ...NEXT_SUBJECTS];
+-Astro.csp?.insertScriptHash(await scriptHash(boot));
+----
+-<!doctype html>
+-<html lang="en-GB" data-spa-lab="true">
+-<head>
+-  <meta charset="utf-8" />
+-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+-  <meta name="robots" content="noindex,nofollow" />
+-  <title>{title} · Arsenal SPA lab</title>
+-  <link rel="icon" href="/favicon.svg" />
+-  <script is:inline set:html={boot}></script>
+-  <ClientRouter fallback="swap" />
+-</head>
+-<body class="spa-lab-body">
+-  <a class="skip" href="#content">Skip to content</a>
+-  <header class="lab-bar" transition:persist="lab-header" transition:animate="none">
+-    <a class="lab-brand" href={prefix+'home/'}><img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" /><b>Arsenal</b></a>
+-    <nav class="lab-tabs" aria-label="Subjects">
+-      {tabs.map(t => <a data-lab-tab={t.id} href={prefix+t.id+'/'} aria-current={t.id===active?'page':undefined}>{t.name}</a>)}
+-    </nav>
+-    <PerfPicker client:load />
+-  </header>
+-  <main id="content" class="lab-content" transition:name="lab-content">
+-    <p class="lab-notice">Experimental routing preview. <a href="/next/" data-astro-reload>Return to the regular site</a>.</p>
+-    <slot />
+-  </main>
+-  <nav class="lab-bottom" aria-label="Mobile subjects" transition:persist="lab-bottom" transition:animate="none">
+-    {tabs.map(t => <a data-lab-tab={t.id} href={prefix+t.id+'/'} aria-current={t.id===active?'page':undefined}>{t.short}</a>)}
+-  </nav>
+-  <Kernel client:load transition:persist="lab-kernel" transition:animate="none" />
+-  <script>
+-    import { initSurface } from '../lib/surface';
+-    initSurface();
+-    // Only these lab pages opt into the router. Carry over appearance preferences, never page-specific state.
+-    const attributes = ['data-palette','data-mode','data-surface','data-desktop-mode','data-glass','data-aurora','data-motion','data-text','data-a11y-text','data-font','data-spacing','data-colorblind','data-read-text'];
+-    document.addEventListener('astro:before-swap', event => {
+-      const next = (event as Event & {newDocument:Document}).newDocument.documentElement;
+-      if (!next.hasAttribute('data-spa-lab')) return;
+-      const root = document.documentElement;
+-      for (const key of attributes) {
+-        const value = root.getAttribute(key);
+-        if (value === null) next.removeAttribute(key); else next.setAttribute(key,value);
+-      }
+-      const scale = root.style.getPropertyValue('--a11y-scale');
+-      if (scale) next.style.setProperty('--a11y-scale',scale);
+-    });
+-    function syncNavigation() {
+-      const active = location.pathname.replace(/\/$/,'').split('/').at(-1);
+-      for (const link of document.querySelectorAll<HTMLElement>('[data-lab-tab]')) {
+-        if (link.dataset.labTab === active) link.setAttribute('aria-current','page');
+-        else link.removeAttribute('aria-current');
+-      }
+-    }
+-    syncNavigation();
+-    document.addEventListener('astro:after-swap',syncNavigation);
+-    document.addEventListener('astro:page-load',syncNavigation);
+-  </script>
+-</body>
+-</html>
+-<style is:global>
+-  .spa-lab-body { margin:0; min-height:100dvh; color:var(--ink); background:var(--bg); }
+-  .spa-lab-body .lab-bar { position:sticky; top:0; z-index:45; display:flex; align-items:center; gap:12px; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px; background:var(--solid); border-bottom:1px solid var(--rim); }
+-  .spa-lab-body .lab-brand { display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; flex:none; }
+-  .spa-lab-body .lab-tabs { display:flex; align-items:center; gap:4px; flex:1; min-width:0; flex-wrap:wrap; }
+-  .spa-lab-body :is(.lab-tabs,.lab-bottom) a { color:var(--muted); text-decoration:none; min-height:44px; padding:8px 10px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); }
+-  .spa-lab-body :is(.lab-tabs,.lab-bottom) a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); font-weight:700; }
+-  .spa-lab-body .lab-content { max-width:1100px; margin:0 auto; padding:24px 20px 120px; }
+-  .spa-lab-body .lab-notice { color:var(--muted); font-size:.9em; margin:0 0 20px; }
+-  .spa-lab-body .lab-bottom { display:none; }
+-  @media(max-width:760px) {
+-    .spa-lab-body .lab-tabs { display:none; }
+-    .spa-lab-body .lab-brand { margin-right:auto; }
+-    .spa-lab-body .lab-bottom { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:fixed; z-index:55; inset:auto 0 0; padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px)); background:var(--solid); border-top:1px solid var(--rim); }
+-    .spa-lab-body .lab-bottom a { padding-inline:2px; font-size:.8em; overflow-wrap:anywhere; }
+-    .spa-lab-body .kx-fab { bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
+-  }
+-  :root[data-spa-lab][data-motion="reduced"]::view-transition-group(*),
+-  :root[data-spa-lab][data-motion="reduced"]::view-transition-old(*),
+-  :root[data-spa-lab][data-motion="reduced"]::view-transition-new(*) { animation:none!important; }
+-  :root[data-spa-lab][data-motion="reduced"] [data-astro-transition-scope] { animation:none!important; }
++import '../styles/global.css';
++import Kernel from '../components/kernel/Kernel.svelte';
++import PerfPicker from '../components/ui/PerfPicker.svelte';
++import { NEXT_SUBJECTS } from '../data/paperSubjects';
++import boot from '../scripts/boot-site.js?raw';
++import { scriptHash } from '../lib/cspInline';
++const { title, active } = Astro.props as { title: string; active: string };
++const prefix = '/next/spa-lab/';
++const tabs = [{id:'home',name:'Home',short:'Home'}, ...NEXT_SUBJECTS];
++Astro.csp?.insertScriptHash(await scriptHash(boot));
++---
++<!doctype html>
++<html lang="en-GB" data-spa-lab="true">
++<head>
++  <meta charset="utf-8" />
++  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
++  <meta name="robots" content="noindex,nofollow" />
++  <title>{title} · Arsenal SPA lab</title>
++  <link rel="icon" href="/favicon.svg" />
++  <script is:inline set:html={boot}></script>
++</head>
++<body class="spa-lab-body">
++  <a class="skip" href="#content">Skip to content</a>
++  <header class="lab-bar">
++    <a class="lab-brand" href={prefix+'home/'}><img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" /><b>Arsenal</b></a>
++    <nav class="lab-tabs" aria-label="Subjects">
++      {tabs.map(t => <a data-lab-tab={t.id} href={prefix+t.id+'/'} aria-current={t.id===active?'page':undefined}>{t.name}</a>)}
++    </nav>
++    <PerfPicker client:load />
++  </header>
++  <main id="content" class="lab-content" data-lab-view={active} tabindex="-1">
++    <p class="lab-notice">Experimental routing preview. <a href="/next/" data-astro-reload>Return to the regular site</a>.</p>
++    <slot />
++  </main>
++  <nav class="lab-bottom" aria-label="Mobile subjects">
++    {tabs.map(t => <a data-lab-tab={t.id} href={prefix+t.id+'/'} aria-current={t.id===active?'page':undefined}>{t.short}</a>)}
++  </nav>
++  <Kernel client:load />
++  <p class="sr-only" data-lab-announcement role="status" aria-live="polite"></p>
++  <script>
++    import { initSurface } from '../lib/surface';
++    import { startLabNavigation } from '../lib/spaLabNavigation';
++    initSurface();
++    startLabNavigation();
++  </script>
++</body>
++</html>
++<style is:global>
++  .spa-lab-body { margin:0; min-height:100dvh; color:var(--ink); background:var(--bg); }
++  .spa-lab-body .lab-bar { position:sticky; top:0; z-index:45; display:flex; align-items:center; gap:12px; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px; background:var(--solid); border-bottom:1px solid var(--rim); }
++  .spa-lab-body .lab-brand { display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; flex:none; }
++  .spa-lab-body .lab-tabs { display:flex; align-items:center; gap:4px; flex:1; min-width:0; flex-wrap:wrap; }
++  .spa-lab-body :is(.lab-tabs,.lab-bottom) a { color:var(--muted); text-decoration:none; min-height:44px; padding:8px 10px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); }
++  .spa-lab-body :is(.lab-tabs,.lab-bottom) a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); font-weight:700; }
++  /* Isolate ordinary page content below the permanent chrome and overlays. */
++  .spa-lab-body .lab-content { position:relative; z-index:0; isolation:isolate; max-width:1100px; margin:0 auto; padding:24px 20px 120px; }
++  .spa-lab-body .lab-content[aria-busy="true"] { cursor:progress; }
++  .spa-lab-body .lab-content:focus:not(:focus-visible) { outline:none; }
++  .spa-lab-body .lab-notice { color:var(--muted); font-size:.9em; margin:0 0 20px; }
++  .spa-lab-body .lab-bottom { display:none; }
++  @media(max-width:760px) {
++    .spa-lab-body .lab-tabs { display:none; }
++    .spa-lab-body .lab-brand { margin-right:auto; }
++    .spa-lab-body .lab-bottom { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:fixed; z-index:55; inset:auto 0 0; padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px)); background:var(--solid); border-top:1px solid var(--rim); }
++    .spa-lab-body .lab-bottom a { padding-inline:2px; font-size:.8em; overflow-wrap:anywhere; }
++    .spa-lab-body .kx-fab { bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
++  }
++  /* Lab navigation is content-only, with no snapshots or page-entry animation. Theme switching is unchanged. */
++  @view-transition { navigation:none; }
+ </style>
+diff --git a/src/lib/spaLabNavigation.ts b/src/lib/spaLabNavigation.ts
+new file mode 100644
+--- /dev/null
++++ b/src/lib/spaLabNavigation.ts
+@@ -0,0 +1,112 @@
++/* Only the five static SPA-lab overview routes share a live document.
++   Do not run incoming scripts, replace the head/body, or route real paper pages through this experiment. */
++export const labView = (path: string) => /^\/next\/spa-lab\/(home|chemistry|physics|biology|maths)\/?$/.exec(path)?.[1] ?? null;
++export function eligibleLabPath(path: string, search: string, hash: string, sameOrigin: boolean) {
++  return sameOrigin && !search && !hash && labView(path) !== null;
++}
++export function startLabNavigation() {
++  const main = document.querySelector<HTMLElement>('main[data-lab-view]');
++  const announcement = document.querySelector<HTMLElement>('[data-lab-announcement]');
++  if (!main || !announcement || !labView(location.pathname) || main.dataset.labNavigation === 'ready') return;
++  main.dataset.labNavigation = 'ready';
++  const stateKey = 'arsenalSpaLabEntry';
++  let counter = 0;
++  const newKey = () => Date.now().toString(36) + '-' + (++counter);
++  const saved = new Map<string, {x:number;y:number}>();
++  const entry = () => typeof history.state?.[stateKey] === 'string' ? history.state[stateKey] as string : '';
++  let currentKey = entry() || newKey();
++  let currentPath = location.pathname;
++  history.replaceState({...history.state,[stateKey]:currentKey},'',location.href);
++  history.scrollRestoration = 'manual';
++  let controller: AbortController | null = null;
++  const remember = () => {
++    saved.set(currentKey,{x:scrollX,y:scrollY});
++    // The session need not retain an unbounded navigation history.
++    if (saved.size > 100) saved.delete(saved.keys().next().value!);
++  };
++  function activeTab(view: string) {
++    for (const link of document.querySelectorAll<HTMLElement>('[data-lab-tab]')) {
++      if (link.dataset.labTab === view) link.setAttribute('aria-current','page');
++      else link.removeAttribute('aria-current');
++    }
++  }
++  async function navigate(url: URL, mode: 'push' | 'pop', fromContent = false) {
++    const view = labView(url.pathname);
++    if (!view || !eligibleLabPath(url.pathname,url.search,url.hash,url.origin === location.origin)) {
++      location.href = url.href; return;
++    }
++    controller?.abort();
++    remember();
++    const request = new AbortController();
++    controller = request;
++    main!.setAttribute('aria-busy','true');
++    try {
++      // Keep the currently rendered page and permanent chrome visible until the new main is ready.
++      const response = await fetch(url.href,{signal:request.signal,credentials:'same-origin'});
++      const final = new URL(response.url);
++      if (!response.ok || final.origin !== location.origin || labView(final.pathname) !== view ||
++          !response.headers.get('content-type')?.includes('text/html')) throw Error('Invalid lab page');
++      const parsed = new DOMParser().parseFromString(await response.text(),'text/html');
++      const incoming = parsed.querySelector<HTMLElement>('main[data-lab-view]');
++      if (!parsed.documentElement.hasAttribute('data-spa-lab') || !incoming || incoming.dataset.labView !== view ||
++          incoming.querySelector('script,style,link,iframe,object,embed,astro-island') ||
++          [...incoming.querySelectorAll('*')].some(el=>[...el.attributes].some(attr=>/^on/i.test(attr.name)))) throw Error('Not a static lab view');
++      if (request.signal.aborted || controller !== request) return;
++      const content = document.createDocumentFragment();
++      for (const node of [...incoming.childNodes]) content.append(document.importNode(node,true));
++      const key = mode === 'push' ? newKey() : entry() || newKey();
++      if (mode === 'push') history.pushState({[stateKey]:key},'',url.href);
++      else if (!entry()) history.replaceState({...history.state,[stateKey]:key},'',url.href);
++      // Only the existing content node changes. No shell, settings, Kernel, head or root attributes are swapped.
++      main!.replaceChildren(content);
++      main!.dataset.labView = view;
++      document.title = parsed.title;
++      currentPath = url.pathname;
++      currentKey = key;
++      activeTab(view);
++      const pos = mode === 'pop' ? saved.get(key) : undefined;
++      if (fromContent && !document.documentElement.classList.contains('kx-open')) main!.focus({preventScroll:true});
++      scrollTo({left:pos?.x??0,top:pos?.y??0,behavior:'instant' as ScrollBehavior});
++      announcement!.textContent = main!.querySelector('h1')?.textContent || parsed.title;
++    } catch {
++      if (!request.signal.aborted && controller === request) {
++        // A real navigation is the safe fallback when the response is unavailable or no longer static.
++        if (mode === 'pop') location.reload(); else location.href = url.href;
++      }
++    } finally {
++      if (controller === request) { controller = null; main!.removeAttribute('aria-busy'); }
++    }
++  }
++  document.addEventListener('click',event=>{
++    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
++    if (!link || link.target || link.hasAttribute('download') || link.hasAttribute('data-astro-reload')) return;
++    const url = new URL(link.href,location.href);
++    if (!eligibleLabPath(url.pathname,url.search,url.hash,url.origin === location.origin)) return;
++    event.preventDefault();
++    if (url.pathname === currentPath && url.pathname === location.pathname) {
++      // Selecting the current tab cancels a pending route, rather than allowing a stale response to win.
++      controller?.abort(); controller = null; main.removeAttribute('aria-busy');
++      return;
++    }
++    void navigate(url,'push',main.contains(link));
++  });
++  addEventListener('popstate',()=>{
++    const url = new URL(location.href);
++    if (!eligibleLabPath(url.pathname,url.search,url.hash,url.origin === location.origin)) {
++      // Hash navigation inside this already rendered static view stays native.
++      if (url.pathname === currentPath && !url.search) return;
++      location.reload(); return;
++    }
++    if (url.pathname === currentPath) {
++      controller?.abort(); controller = null; main.removeAttribute('aria-busy');
++      remember();
++      currentKey = entry() || newKey();
++      if (!entry()) history.replaceState({...history.state,[stateKey]:currentKey},'',url.href);
++      const pos = saved.get(currentKey);
++      scrollTo({left:pos?.x??0,top:pos?.y??0,behavior:'instant' as ScrollBehavior});
++      return;
++    }
++    void navigate(url,'pop');
++  });
++}
+diff --git a/scripts/test-spa-lab-navigation.mjs b/scripts/test-spa-lab-navigation.mjs
+new file mode 100644
+--- /dev/null
++++ b/scripts/test-spa-lab-navigation.mjs
+@@ -0,0 +1,19 @@
++import assert from 'node:assert/strict';
++import { readFile } from 'node:fs/promises';
++import ts from 'typescript';
++const source=await readFile(new URL('../src/lib/spaLabNavigation.ts',import.meta.url),'utf8');
++const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
++const {labView,eligibleLabPath}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
++for(const view of ['home','chemistry','physics','biology','maths']){
++  assert.equal(labView('/next/spa-lab/'+view+'/'),view);
++  assert.equal(labView('/next/spa-lab/'+view),view);
++}
++for(const path of ['/next/','/next/physics/papers/','/next/spa-lab/unknown/','/next/spa-lab/home/extra','/next/spa-lab/HOME/','//next/spa-lab/home/']){
++  assert.equal(labView(path),null);
++  assert.equal(eligibleLabPath(path,'','',true),false);
++}
++assert.equal(eligibleLabPath('/next/spa-lab/home/','','',true),true);
++assert.equal(eligibleLabPath('/next/spa-lab/home/','?x=1','',true),false);
++assert.equal(eligibleLabPath('/next/spa-lab/home/','','#content',true),false);
++assert.equal(eligibleLabPath('/next/spa-lab/home/','','',false),false);
++console.log('PASS: 26 isolated lab route checks');
