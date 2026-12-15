@@ -285,7 +285,7 @@ diff --git a/scripts/test-spa-lab-navigation.mjs b/scripts/test-spa-lab-navigati
 new file mode 100644
 --- /dev/null
 +++ b/scripts/test-spa-lab-navigation.mjs
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,68 @@
 +import assert from 'node:assert/strict';
 +import { readFile } from 'node:fs/promises';
 +import ts from 'typescript';
@@ -305,3 +305,52 @@ new file mode 100644
 +assert.equal(eligibleLabPath('/next/spa-lab/home/','','#content',true),false);
 +assert.equal(eligibleLabPath('/next/spa-lab/home/','','',false),false);
 +console.log('PASS: 26 isolated lab route checks');
++
++// Synthetic DOM acceptance: no browser network, credentials or real AI calls.
++const {JSDOM}=await import('jsdom');
++const origin='https://example.org';
++const nav=(view)=>'<a data-lab-tab="'+view+'" href="/next/spa-lab/'+view+'/">'+view+'</a>';
++const page=(view)=>'<!doctype html><html data-spa-lab="true"><head><title>'+view+'</title></head><body><header class="lab-bar">'+nav('home')+nav('physics')+nav('biology')+'</header><main id="content" data-lab-view="'+view+'" tabindex="-1"><h1>'+view+'</h1>'+nav('physics')+'</main><nav class="lab-bottom">'+nav('home')+nav('physics')+nav('biology')+'</nav><button class="kx-fab">Kernel</button><input id="settings" value="original"><p data-lab-announcement></p></body></html>';
++const dom=new JSDOM(page('home'),{url:origin+'/next/spa-lab/home/'});
++const w=dom.window;
++let scroll={x:0,y:0};
++for(const key of ['document','location','history','Element','DOMParser']) Object.defineProperty(globalThis,key,{value:w[key],configurable:true});
++Object.defineProperty(globalThis,'addEventListener',{value:w.addEventListener.bind(w),configurable:true});
++Object.defineProperty(globalThis,'scrollX',{get:()=>scroll.x,configurable:true});
++Object.defineProperty(globalThis,'scrollY',{get:()=>scroll.y,configurable:true});
++Object.defineProperty(globalThis,'scrollTo',{value:({left,top})=>{scroll={x:left,y:top}},configurable:true});
++const queue=[];
++globalThis.fetch=(url,opts)=>new Promise(resolve=>queue.push({url,opts,resolve}));
++const flush=()=>new Promise(resolve=>setTimeout(resolve,0));
++const complete=async(request,view)=>{request.resolve({ok:true,url:request.url,headers:{get:()=> 'text/html; charset=utf-8'},text:async()=>page(view)});await flush()};
++const {startLabNavigation}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
++const bar=w.document.querySelector('.lab-bar'),bottom=w.document.querySelector('.lab-bottom'),fab=w.document.querySelector('.kx-fab'),main=w.document.querySelector('main'),settings=w.document.querySelector('#settings'),root=w.document.documentElement;
++root.setAttribute('data-mode','dark');settings.value='edited';
++startLabNavigation();startLabNavigation();
++const click=view=>bar.querySelector('[data-lab-tab="'+view+'"]').dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,button:0}));
++scroll={x:0,y:700};
++click('physics');assert.equal(queue.length,1);
++assert.equal(main.dataset.labView,'home');assert.equal(main.getAttribute('aria-busy'),'true');
++assert.equal(w.document.querySelector('.kx-fab'),fab);
++await complete(queue.shift(),'physics');
++assert.equal(main.dataset.labView,'physics');assert.equal(w.location.pathname,'/next/spa-lab/physics/');
++assert.equal(scroll.y,0);assert.equal(w.document.title,'physics');
++assert.equal(bar.querySelector('[aria-current="page"]').dataset.labTab,'physics');
++assert.equal(bottom.querySelector('[aria-current="page"]').dataset.labTab,'physics');
++click('biology');const stale=queue.shift();
++click('home');const latest=queue.shift();assert.ok(stale.opts.signal.aborted);
++await complete(latest,'home');await complete(stale,'biology');
++assert.equal(main.dataset.labView,'home');assert.equal(main.hasAttribute('aria-busy'),false);
++for(const [selector,node] of [['.lab-bar',bar],['.lab-bottom',bottom],['.kx-fab',fab],['main',main],['#settings',settings]])assert.equal(w.document.querySelector(selector),node);
++assert.equal(settings.value,'edited');assert.equal(root.getAttribute('data-mode'),'dark');
++async function backTo(view){
++  const event=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
++  w.history.back();await event;assert.equal(queue.length,1);await complete(queue.shift(),view);
++}
++await backTo('physics');assert.equal(main.dataset.labView,'physics');
++await backTo('home');assert.equal(main.dataset.labView,'home');assert.equal(scroll.y,700);
++click('biology');const cancelled=queue.shift();click('home');assert.ok(cancelled.opts.signal.aborted);
++await complete(cancelled,'biology');assert.equal(main.dataset.labView,'home');
++assert.equal(w.document.querySelector('.kx-fab'),fab);assert.equal(w.document.querySelector('.lab-bottom'),bottom);
++dom.window.close();
++console.log('PASS: synthetic DOM identity, loading state, rapid navigation, cancellation, active tabs, history and scroll restoration');
