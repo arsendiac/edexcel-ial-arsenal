@@ -30,23 +30,19 @@ export function createTurnstileLoader(win, doc, {timeout=25000, setTimer=setTime
         if(event.disposition==='report')return;
         if(uri==='https://challenges.cloudflare.com'||uri.startsWith('https://challenges.cloudflare.com/'))fail('TS-CSP');
       }
-      const readyFallback=()=>{
-        const api=getApi();
-        if(!api)return;
-        if(typeof api.ready!=='function'){onReady();return;}
-        try{api.ready(onReady);}catch{fail('TS-INIT');}
-      };
+      // The explicit onload callback is the readiness signal. Calling ready()
+      // on an async/defer script can throw before that callback runs.
       try{
         doc.addEventListener('securitypolicyviolation',onPolicy);
         timer=setTimer(()=>fail(loaded?'TS-INIT-TIMEOUT':'TS-LOAD-TIMEOUT'),timeout);
-        if(getApi()){loaded=true;readyFallback();return;}
+        if(getApi()){loaded=true;onReady();return;}
         do{callbackName='__arsenalTurnstileReady'+(++sequence);}while(callbackName in win);
         win[callbackName]=onReady;
         script=doc.createElement('script');
         script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callbackName;
         script.async=true;
         script.onerror=()=>fail('TS-LOAD');
-        script.onload=()=>{loaded=true;readyFallback();};
+        script.onload=()=>{loaded=true;};
         doc.head.append(script);
       }catch{fail('TS-INIT');}
     }).finally(()=>{pending=undefined;});
