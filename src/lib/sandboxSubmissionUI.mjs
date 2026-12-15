@@ -1,23 +1,92 @@
 import { sandboxAllowed, SITE_KEY, receiptKey, readReceipt, sendContribution } from './sandboxSubmission.mjs';
-let loader;
+// Use Cloudflare's explicit onload callback, rather than assuming the script's
+// DOM load event means the API is initialized. A shared promise prevents duplicates.
+export function createTurnstileLoader(win, doc, {timeout=25000, setTimer=setTimeout, clearTimer=clearTimeout}={}){
+  let pending, cached, sequence=0;
+  const getApi=()=>typeof win.turnstile?.render==='function'&&typeof win.turnstile?.remove==='function'?win.turnstile:null;
+  return function load(){
+    if(pending)return pending;
+    if(cached&&cached===getApi())return Promise.resolve(cached);
+    pending=new Promise((resolve,reject)=>{
+      let script, timer, settled=false, loaded=false, callbackName;
+      const clean=()=>{
+        clearTimer(timer);
+        doc.removeEventListener('securitypolicyviolation',onPolicy);
+        if(script){script.onload=null;script.onerror=null;}
+        if(callbackName&&win[callbackName]===onReady)delete win[callbackName];
+      };
+      const fail=code=>{
+        if(settled)return;
+        settled=true;clean();script?.remove();reject(Error(code));
+      };
+      function onReady(){
+        if(settled)return;
+        const api=getApi();
+        if(!api)return;
+        settled=true;cached=api;clean();resolve(api);
+      }
+      function onPolicy(event){
+        const uri=String(event.blockedURI||'');
+        if(event.disposition==='report')return;
+        if(uri==='https://challenges.cloudflare.com'||uri.startsWith('https://challenges.cloudflare.com/'))fail('TS-CSP');
+      }
+      const readyFallback=()=>{
+        const api=getApi();
+        if(!api)return;
+        if(typeof api.ready!=='function'){onReady();return;}
+        try{api.ready(onReady);}catch{fail('TS-INIT');}
+      };
+      try{
+        doc.addEventListener('securitypolicyviolation',onPolicy);
+        timer=setTimer(()=>fail(loaded?'TS-INIT-TIMEOUT':'TS-LOAD-TIMEOUT'),timeout);
+        if(getApi()){loaded=true;readyFallback();return;}
+        do{callbackName='__arsenalTurnstileReady'+(++sequence);}while(callbackName in win);
+        win[callbackName]=onReady;
+        script=doc.createElement('script');
+        script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callbackName;
+        script.async=true;
+        script.onerror=()=>fail('TS-LOAD');
+        script.onload=()=>{loaded=true;readyFallback();};
+        doc.head.append(script);
+      }catch{fail('TS-INIT');}
+    }).finally(()=>{pending=undefined;});
+    return pending;
+  };
+}
+let loadShared;
 function loadTurnstile(){
-  if(window.turnstile)return Promise.resolve(window.turnstile);
-  if(loader)return loader;
-  loader=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async=true;
-    let timer;
-    const fail=()=>{clearTimeout(timer);script.remove();reject(Error('Security challenge unavailable. Try again.'));};
-    timer=setTimeout(fail,15000);
-    script.onerror=fail;
-    script.onload=()=>{
-      if(!window.turnstile){fail();return;}
-      window.turnstile.ready(()=>{clearTimeout(timer);resolve(window.turnstile);});
-    };
-    document.head.append(script);
-  }).catch(e=>{loader=undefined;throw e;});
-  return loader;
+  loadShared??=createTurnstileLoader(window,document);
+  return loadShared();
+}
+export function turnstileFailure(code){
+  const value=String(code??'');
+  const local={
+    'TS-CSP':'The page security policy blocked the challenge.',
+    'TS-LOAD':'The challenge script could not load. Check your connection or content blockers.',
+    'TS-LOAD-TIMEOUT':'The challenge script took too long to load.',
+    'TS-INIT':'The challenge API could not initialize.',
+    'TS-INIT-TIMEOUT':'The challenge script loaded but its API did not become ready.',
+    'TS-RENDER':'The challenge widget could not render.',
+    'TS-UNSUPPORTED':'This browser is not supported by the challenge.',
+    'TS-INTERACTION-TIMEOUT':'The challenge timed out.',
+    'TS-EXPIRED':'The challenge expired.',
+    'TS-TOKEN':'The challenge returned no usable verification.'
+  };
+  const numeric=/^\d{6}$/.test(value);
+  const known=Object.hasOwn(local,value);
+  const hint=numeric?({
+    '110100':'The configured site key is invalid.',
+    '110110':'The configured site key was not found.',
+    '110200':'This hostname is not authorized for the challenge.',
+    '110600':'The challenge timed out.',
+    '110620':'The challenge interaction timed out.',
+    '200100':'Check your device clock or cached page.',
+    '200500':'The challenge iframe could not load. Check your connection or content blockers.',
+    '400020':'The configured site key is invalid.',
+    '400021':'The challenge site key domain does not match.',
+    '400070':'The challenge site key is disabled.'
+  }[value]||'The security challenge failed.'):(known?local[value]:'The security challenge failed.');
+  return hint+' ('+(numeric||known?value:'TS-CHALLENGE')+'). No contribution sent. Verify again.';
 }
 export function mountSandboxSubmission(dialog,enabled){
   const allowed=sandboxAllowed(enabled,location.origin);
@@ -49,15 +118,32 @@ export function mountSandboxSubmission(dialog,enabled){
   };
   start.addEventListener('click',async()=>{
     if(!allowed||!current||busy)return;
-    const g=generation;start.disabled=true;remove();const cg=challengeGeneration;
+    const g=generation;start.disabled=true;remove();send.hidden=true;const cg=challengeGeneration;
+    const active=()=>g===generation&&cg===challengeGeneration&&!busy;
+    const failed=code=>{
+      if(!active())return;
+      token='';send.disabled=true;send.hidden=true;status.textContent=turnstileFailure(code);start.disabled=false;
+    };
+    status.textContent='Loading security challenge…';
+    try{api=await loadTurnstile();}catch(error){failed(error?.message);return;}
+    if(!active())return;
+    status.textContent='Complete the security challenge.';
     try{
-      api=await loadTurnstile();if(g!==generation||cg!==challengeGeneration)return;
-      widget=api.render(challenge,{sitekey:SITE_KEY,action:current.kind,theme:'auto',size:challenge.clientWidth<300?'compact':'flexible',
-        callback:value=>{if(g!==generation||cg!==challengeGeneration||busy)return;token=value;send.disabled=false;},
-        'expired-callback':()=>{if(g!==generation||cg!==challengeGeneration||busy)return;token='';send.disabled=true;status.textContent='Challenge expired. Verify again.';start.disabled=false;},
-        'error-callback':()=>{if(g!==generation||cg!==challengeGeneration||busy)return;token='';send.disabled=true;status.textContent='Security challenge failed. Try again.';start.disabled=false;}});
-      send.hidden=false;start.disabled=false;
-    }catch{if(g===generation){status.textContent='Security challenge unavailable. No contribution sent.';start.disabled=false;}}
+      widget=api.render(challenge,{sitekey:SITE_KEY,action:current.kind,theme:'auto',
+        size:challenge.clientWidth<300?'compact':'flexible',retry:'never','response-field':false,
+        callback:value=>{
+          if(!active())return;
+          if(typeof value!=='string'||!value||value.length>2048||/\s/.test(value)){failed('TS-TOKEN');return;}
+          token=value;send.hidden=false;send.disabled=false;status.textContent='Security check complete. Send your test contribution.';
+        },
+        'expired-callback':()=>failed('TS-EXPIRED'),
+        'timeout-callback':()=>failed('TS-INTERACTION-TIMEOUT'),
+        'unsupported-callback':()=>failed('TS-UNSUPPORTED'),
+        'error-callback':code=>{failed(code);return true;}});
+      if(active())start.disabled=false;
+    }catch{
+      if(active()){remove();send.hidden=true;status.textContent=turnstileFailure('TS-RENDER');start.disabled=false;}
+    }
   });
   send.addEventListener('click',async()=>{
     if(!allowed||!current||!token||busy)return;
