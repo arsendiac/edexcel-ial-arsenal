@@ -1,0 +1,40 @@
+diff --git a/src/styles/hub.css b/src/styles/hub.css
+--- a/src/styles/hub.css
++++ b/src/styles/hub.css
+@@ -1,7 +1,8 @@
+ /* Hub pages: hero, subject cards, tool cards, finder, unit map, prose, footer. */
+ 
+-@view-transition{navigation:auto}
+-@media (prefers-reduced-motion: reduce){ @view-transition{navigation:none} }
++@view-transition{navigation:auto}
++/* Phone preview: avoid cross-document snapshot flicker, including links into the legacy hub. */
++@media (max-width:760px), (prefers-reduced-motion: reduce){ @view-transition{navigation:none} }
+ body{line-height:1.55}
+ .section{margin-top:34px}
+ .section-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+diff --git a/src/styles/flat.css b/src/styles/flat.css
+--- a/src/styles/flat.css
++++ b/src/styles/flat.css
+@@ -620,7 +620,9 @@
+ .flat .s-study{animation-delay:.28s}
+ .flat .pp-head>h1{animation-delay:.06s}
+ .flat .pp-head>.lede{animation-delay:.12s}
+-.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
++.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
++/* With navigation snapshots disabled on phones, do not fade the new shell in from invisible. */
++:root[data-surface="phone"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
+ /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
+ .flat .rv{opacity:0;transform:translateY(16px)}
+ .flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
+diff --git a/src/scripts/boot-transitions.js b/src/scripts/boot-transitions.js
+--- a/src/scripts/boot-transitions.js
++++ b/src/scripts/boot-transitions.js
+@@ -8,7 +8,7 @@
+   var r = document.documentElement;
+   function run(t, cls) {
+     if (!t) return;
+-    if (r.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
++    if (r.getAttribute('data-surface') === 'phone' || r.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+       t.skipTransition();
+       return;
+     }
