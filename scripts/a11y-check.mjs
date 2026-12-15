@@ -87,9 +87,13 @@ async function checkPages() {
     path.join(dist, 'physics/star-lab/index.html'),
     path.join(dist, 'papers/physics/index.html'),
     path.join(dist, 'accessibility/index.html'),
+    path.join(dist, 'contribute/index.html'),
   ];
   const samplePaper = findSamplePaper();
   if (samplePaper) pages.push(samplePaper);
+  // Check both navigation layouts and the shared contribution dialogs.
+  pages.push(path.join(dist, 'next/index.html'));
+  if (samplePaper) pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
 
   const failures = [];
   for (const file of pages) {

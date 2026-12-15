@@ -84,7 +84,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
       </div>
       <nav class="tabs" aria-label="Subjects">
         {tabs.map((t) => (
-          <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
+          <a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>
             {tab === t.id && <span class="ind" aria-hidden="true"></span>}
             <span class="lg">{t.name}</span><span class="sm">{t.short}</span>
           </a>
@@ -107,7 +107,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   </div>
   <nav class="app-tabbar" aria-label="App navigation">
     {tabs.map((t) => (
-      <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
+      <a href={t.href} aria-label={t.short === t.name ? t.name : `${t.short} (${t.name})`} aria-current={tab === t.id ? 'page' : undefined}>
         <span class="app-tab-i" aria-hidden="true">
           {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
           {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
