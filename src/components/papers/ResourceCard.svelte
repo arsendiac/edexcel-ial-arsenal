@@ -76,7 +76,7 @@
       </button>
       {#if previewing}
         <div class="res-pdf-frame">
-          <iframe src={r.pdf.src} title={r.title} loading="lazy"></iframe>
+          <iframe src={r.pdf.src} title={r.title} loading="lazy" referrerpolicy="no-referrer" sandbox={r.pdf.drive ? 'allow-scripts allow-same-origin' : ''}></iframe>
           <p>Not loading? Use the title link above to open it directly.</p>
         </div>
       {/if}

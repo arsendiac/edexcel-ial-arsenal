@@ -34,14 +34,15 @@ import argparse
 import json
 import re
 import sys
-import urllib.error
-import urllib.request
+import os
+import http.client
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reviews  # noqa: E402
+from resource_safety import UnsafeResourceURL, validate_url, probe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry"
@@ -118,6 +119,8 @@ def parse(body):
         if m and m.group(1) in FIELDS:
             flush()
             key, buf = FIELDS[m.group(1)], []
+            if key in out:
+                raise Invalid("Repeated form field: " + m.group(1) + ". Keep one answer per field.")
         elif key is not None:
             buf.append(line)
     flush()
@@ -161,6 +164,18 @@ def credit_of(form, author):
         name = one_line(name, 40, "Name to show", required=True)
         return {"name": name}
     return {"name": author, "github": author} if author else None
+
+
+def validated_author(author, author_type, configured_app):
+    """Only the configured App bot is accepted; never give it contributor credit."""
+    if author_type == "Bot" or author.endswith("[bot]"):
+        if (author_type == "Bot" and configured_app and author == configured_app
+                and re.fullmatch(r"[A-Za-z0-9-]{1,39}\[bot\]", author)):
+            return ""
+        raise Invalid("Unrecognised contribution bot.")
+    if author_type not in ("", "User") or not re.fullmatch(r"[A-Za-z0-9-]{0,39}", author):
+        raise Invalid("Invalid contribution author.")
+    return author
 
 
 # ---------- the registry ----------
@@ -248,27 +263,29 @@ def page_link(paper, q=None):
 
 
 def pdf_preview(url):
-    """Can a PDF link be shown in a frame on the site? True, False, or None if we couldn't tell.
+    """Check a maintainer-approved PDF link for frame compatibility, not malware safety.
 
     The site offers "Preview here" only for PDFs whose server allows other sites to frame them: many (Pearson's
     among them) send X-Frame-Options or a CSP frame-ancestors rule, or force a download, and then a frame shows only
-    an error. So it's checked once, when the resource is suggested, and stored as `preview: true` on the entry."""
+    an error. After approval, the public-address-only probe may set `preview: true`."""
     for method, headers in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
-        req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
         try:
-            with urllib.request.urlopen(req, timeout=15) as r:
-                h = r.headers
-                break
-        except urllib.error.HTTPError as e:
-            if method == "GET" or e.code not in (403, 405, 501):
-                return None
-        except (urllib.error.URLError, TimeoutError, OSError):
+            status, h = probe(url, method, {"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
+        except UnsafeResourceURL as e:
+            raise Invalid(str(e)) from None
+        except (OSError, http.client.HTTPException):
             return None
-    if "pdf" not in (h.get("Content-Type") or "").lower():
+        if 200 <= status < 300:
+            break
+        if method == "GET" or status not in (403, 405, 501):
+            return None
+    else:
+        return None
+    if "pdf" not in (h.get("content-type") or "").lower():
         return False
-    if h.get("X-Frame-Options") or (h.get("Content-Disposition") or "").lower().startswith("attachment"):
+    if h.get("x-frame-options") or (h.get("content-disposition") or "").lower().startswith("attachment"):
         return False
-    m = re.search(r"frame-ancestors([^;]*)", h.get("Content-Security-Policy") or "", re.I)
+    m = re.search(r"frame-ancestors([^;]*)", h.get("content-security-policy") or "", re.I)
     if m and "*" not in m.group(1).split() and urlparse(SITE).netloc not in m.group(1):
         return False
     return True
@@ -364,9 +381,10 @@ def plan_resource(form, issue, author):
         raise Invalid("**Subject** should be Physics, Chemistry, Biology or Maths.")
     ids, index = parse_points(subject, form.get("points"), "Spec points", units=True)
     url = (form.get("url") or "").strip()
-    u = urlparse(url)
-    if u.scheme not in ("http", "https") or not u.netloc or len(url) > 500 or re.search(r"\s", url):
-        raise Invalid("**Link** should be a full web address starting with https://")
+    try:
+        u, _, _ = validate_url(url)
+    except UnsafeResourceURL as e:
+        raise Invalid(str(e)) from None
     title = one_line(form.get("title"), 120, "Title", required=True)
     rtype = TYPES.get(form.get("type", ""))
     if not rtype:
@@ -384,18 +402,19 @@ def plan_resource(form, issue, author):
     if any(r["url"].rstrip("/") == url.rstrip("/") for r in data["resources"]):
         raise Invalid("That link is already on the site.")
     credit = credit_of(form, author)
-    preview = PREVIEW(url) if u.path.lower().endswith(".pdf") else None
+    is_pdf = u.path.lower().endswith(".pdf")
     entry = {"id": f"r{issue}", "title": title, "url": url, "type": rtype, "creator": creator, "points": ids,
-             **({"time": time} if time else {}), "why": why, **({"preview": True} if preview else {}),
+             **({"time": time} if time else {}), "why": why,
              "issue": issue, "added": date.today().isoformat(), **({"by": credit} if credit else {})}
     summary = [f"**{title}** ({rtype}) by {creator}{f', from {time}' if time else ''}: <{url}>",
                "On: " + ", ".join(f"`{t}` {index[t]['short']}" for t in ids),
                f"Why it's good: {why}"]
-    if preview is not None:
-        summary.append("This PDF can be previewed on the site." if preview else
-                       "Its site doesn't allow previews on other sites, so it will show as a link only.")
+    if is_pdf:
+        summary.append("PDF preview eligibility will be checked only after maintainer approval.")
 
     def do():
+        if is_pdf and PREVIEW(url) is True:
+            entry["preview"] = True
         data["resources"].append(entry)
         write_json(f, data)
     return {"summary": summary, "manual": False, "credit": credit, "do": do,
@@ -611,9 +630,13 @@ def main():
     ap.add_argument("--issue", type=int, default=0)
     ap.add_argument("--author", default="")
     a = ap.parse_args()
-    body = Path(a.body).read_text(encoding="utf-8", errors="replace")[:20000]
-    if not re.fullmatch(r"[A-Za-z0-9-]{0,39}", a.author):
-        sys.exit("bad author")
+    try:
+        a.author = validated_author(a.author, os.environ.get("AUTHOR_TYPE", ""), os.environ.get("CONTRIBUTION_APP_LOGIN", ""))
+        body = Path(a.body).read_text(encoding="utf-8")
+        if len(body) > 20000:
+            raise Invalid("Contribution is too long.")
+    except (Invalid, UnicodeError) as e:
+        sys.exit(str(e))
     if a.action == "check":
         print(json.dumps(check(a.kind, body, a.issue, a.author)))
     else:

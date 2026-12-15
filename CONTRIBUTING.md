@@ -169,3 +169,12 @@ description which tool you used and what you checked.
 [TheCodeHeist](https://github.com/TheCodeHeist) (owner) and [arsendiac](https://github.com/arsendiac). Either can
 review and merge PRs and approve community suggestions. How we split the work, what's owner-only, and the routines
 are in [docs/maintaining.md](docs/maintaining.md); where things stand is in [docs/STATUS.md](docs/STATUS.md).
+
+### Contribution security and future gateway
+
+- The website remains static. A future account-free gateway must be independently configured and disabled by default; the GitHub forms remain usable.
+- The issue checker never contacts an unreviewed resource URL. For an approved PDF the pipeline may check frame compatibility, using HTTP requests that pin a public DNS address and validate every redirect. The weekly link checker uses the same guard. Neither checks for malware; maintainers must review the resource and its destination before merging.
+- External HTTPS PDF previews use a script-disabled sandbox in both layouts, with the original link always available. The fixed Google Drive viewer retains its required script and origin permissions; YouTube remains a fixed-provider player. Browser PDF rendering in a sandbox varies; opening the original link is the fallback.
+- The check job has read-only repository access plus issue permissions. Only the human-maintainer approval job can write content and open a PR. Enable required reviews and protect the default branch in repository settings.
+- If a contribution App is eventually installed, set the repository Actions variable CONTRIBUTION_APP_LOGIN to its exact bot login (including [bot]). The event must identify it as a bot. Its contributions must use a display name or no credit; the bot is never credited as the student. Do not grant the App contents, Actions, or pull-request write permissions. This does not activate the gateway.
+- Offline tests: python3 pipeline/test_resource_safety.py and python3 pipeline/test_contribute.py. Test actual PDF and Drive previews on desktop and mobile before release.

@@ -7,7 +7,7 @@
    That keeps a page with many videos fast: only the thumbnail picture comes from YouTube until someone chooses to
    watch. Embedding uses YouTube's own player, so the creator still gets the view.
 
-   A Google Drive file, or a PDF whose site allows it (checked when it was suggested: many sites, Pearson's among
+   A Google Drive file, or a reviewed PDF whose site allows it (checked after approval: many sites, Pearson's among
    them, refuse to be framed), gets a "Preview here" button that opens it in a frame below. Phones don't show a
    plain PDF in a frame, so that button is hidden on phones; Drive's own viewer works there. The plain link always
    stays. Everything else is a plain link.
@@ -78,6 +78,10 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
       const f = document.createElement('iframe');
       f.src = pdf.dataset.pdf!;
       f.title = pdf.dataset.title ?? 'PDF';
+      f.referrerPolicy = 'no-referrer';
+      // Arbitrary PDF hosts may change content; deny scripts, popups and top navigation.
+      // The fixed Drive viewer requires scripts and its own origin to function.
+      f.setAttribute('sandbox', box.classList.contains('drive') ? 'allow-scripts allow-same-origin' : '');
       f.loading = 'lazy';
       const note = document.createElement('p');
       note.textContent = "Not loading? Use the link above to open it.";

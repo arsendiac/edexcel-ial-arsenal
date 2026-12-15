@@ -15,10 +15,7 @@ on:
   issues:
     types: [opened, edited, labeled]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: contribution-${{ github.event.issue.number }}
@@ -29,6 +26,8 @@ env:
   REPO: ${{ github.repository }}
   NUMBER: ${{ github.event.issue.number }}
   AUTHOR: ${{ github.event.issue.user.login }}
+  AUTHOR_TYPE: ${{ github.event.issue.user.type }}
+  CONTRIBUTION_APP_LOGIN: ${{ vars.CONTRIBUTION_APP_LOGIN }}
   BODY: ${{ github.event.issue.body }}
   LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
 
@@ -40,8 +39,14 @@ jobs:
       && contains(github.event.issue.labels.*.name, 'contribution')
       && !contains(github.event.issue.labels.*.name, 'pr-open')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check the suggestion
         run: |
@@ -84,12 +89,19 @@ jobs:
       && github.event.issue.state == 'open'
       && contains(github.event.issue.labels.*.name, 'contribution')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     env:
       SENDER: ${{ github.event.sender.login }}
+      SENDER_TYPE: ${{ github.event.sender.type }}
       BASE: ${{ github.event.repository.default_branch }}
     steps:
       - name: Only maintainers can approve
         run: |
+          if [ "$SENDER_TYPE" != "User" ]; then echo "Only a human maintainer can approve"; exit 1; fi
           perm=$(gh api "repos/$REPO/collaborators/$SENDER/permission" -q .permission)
           case "$perm" in admin|maintain|write) ;; *) echo "$SENDER has $perm access"; exit 1 ;; esac
 

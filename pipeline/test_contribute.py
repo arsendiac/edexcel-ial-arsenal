@@ -139,12 +139,17 @@ def test_resource():
     r = data["resources"][0]
     assert r["points"] == ["28"] and r["time"] == "2:15" and r["by"] == {"name": "Ria b"} and r["id"] == "r9"
     assert not contribute.check("resource", b, 10, "ria")["ok"]              # already on the site
-    # a PDF is checked for previews once, when suggested
+    # Checking an unapproved PDF must never call the network probe.
     pdf = {**fields, "Link": "https://example.org/framed/notes.pdf", "Type": "Notes or revision sheet", "Start at": ""}
-    assert "can be previewed" in contribute.check("resource", body(pdf), 12, "ria")["comment"]
+    previous = contribute.PREVIEW
+    def forbidden_probe(url):
+        raise AssertionError("unapproved URL was fetched")
+    contribute.PREVIEW = forbidden_probe
+    assert contribute.check("resource", body(pdf), 12, "ria")["ok"]
+    contribute.PREVIEW = previous
     contribute.apply("resource", body(pdf), 12, "ria")
     no = {**pdf, "Link": "https://example.org/blocked/notes.pdf"}
-    assert "link only" in contribute.check("resource", body(no), 13, "ria")["comment"]
+    assert contribute.check("resource", body(no), 13, "ria")["ok"]
     contribute.apply("resource", body(no), 13, "ria")
     # a whole-unit resource, such as a revision guide, takes unit codes; a part's topics never do
     guide = {**pdf, "Link": "https://example.org/guide.pdf", "Spec points": "wph14, WPH15"}
