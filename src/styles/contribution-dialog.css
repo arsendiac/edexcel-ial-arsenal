@@ -19,11 +19,11 @@
     -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(15 20 34 / .42);
   }
 }
-.correction-dialog[data-contrib-motion="opening"]::backdrop { animation: contrib-backdrop-in .36s ease both; }
-.correction-dialog[data-contrib-motion="closing"]::backdrop { animation: contrib-backdrop-out .18s ease both; }
+.correction-dialog[data-contrib-motion="opening"]::backdrop { animation: contrib-backdrop-in .42s cubic-bezier(.22,.75,.25,1) both; }
+.correction-dialog[data-contrib-motion="closing"]::backdrop { animation: contrib-backdrop-out .25s cubic-bezier(.4,0,.25,1) both; }
 .correction-dialog[data-contrib-motion="closing"] { pointer-events: none; }
 @keyframes contrib-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes contrib-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes contrib-backdrop-out { from { opacity: var(--contrib-backdrop-from, 1); } to { opacity: 0; } }
 :root[data-motion="reduced"] .correction-dialog::backdrop { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .correction-dialog::backdrop { animation: none !important; } }
 .correction-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 18px 20px 12px; }

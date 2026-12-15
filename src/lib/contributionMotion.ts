@@ -1,10 +1,17 @@
 /* Native modal presentation only. No global routing, form, validation or submission changes. */
 type Rect = { x: number; y: number; width: number; height: number };
-export function cardMorph(from: Rect,to: Rect,viewport: {width: number; height: number}): string | null {
+type Morph = { dx: number; dy: number; transform: string; clipPath: string };
+const OPEN_MS = 420, CLOSE_MS = 250;
+const OPEN_EASE = 'cubic-bezier(.22,.75,.25,1)', CLOSE_EASE = 'cubic-bezier(.4,0,.25,1)';
+const translate = (x: number, y: number) => `translate(${x}px, ${y}px)`;
+export function cardMorph(from: Rect, to: Rect, viewport: {width: number; height: number}, radius = '14px'): Morph | null {
   if (![from.x,from.y,from.width,from.height,to.x,to.y,to.width,to.height,viewport.width,viewport.height].every(Number.isFinite)) return null;
   if (from.width <= 0 || from.height <= 0 || to.width <= 0 || to.height <= 0 || viewport.width <= 0 || viewport.height <= 0) return null;
   if (from.x + from.width <= 0 || from.y + from.height <= 0 || from.x >= viewport.width || from.y >= viewport.height) return null;
-  return `translate(${from.x-to.x}px, ${from.y-to.y}px) scale(${from.width/to.width}, ${from.height/to.height})`;
+  // A clip can reveal existing pixels, but cannot expand beyond the dialog's border box.
+  if (from.width > to.width || from.height > to.height) return null;
+  const dx = from.x-to.x, dy = from.y-to.y;
+  return {dx,dy,transform:translate(dx,dy),clipPath:`inset(0px ${to.width-from.width}px ${to.height-from.height}px 0px round ${radius})`};
 }
 
 export function createContributionMotion(dialog: HTMLDialogElement) {
@@ -12,26 +19,44 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
   const view = doc.defaultView;
   const body = dialog.querySelector<HTMLElement>('.correction-body');
   const icon = dialog.querySelector<HTMLElement>('[data-dialog-icon]');
-  const title = dialog.querySelector('[data-dialog-title]');
+  const title = dialog.querySelector<HTMLElement>('[data-dialog-title]');
+  const dismiss = dialog.querySelector<HTMLElement>('[data-close]');
   let anchor: HTMLElement | null = null;
   let active: Animation | null = null;
-  let bodyAnimation: Animation | null = null;
+  const children: Animation[] = [];
   let closing = false;
   const reduced = () => doc.documentElement.dataset.motion === 'reduced' || !!view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const canAnimate = () => !reduced() && typeof dialog.animate === 'function';
   function clear() {
     if (active) { active.onfinish = null; active.oncancel = null; active.cancel(); active = null; }
-    if (bodyAnimation) { bodyAnimation.cancel(); bodyAnimation = null; }
+    for (const a of children.splice(0)) a.cancel();
+    dialog.style.removeProperty('--contrib-backdrop-from');
     delete dialog.dataset.contribMotion;
   }
-  function target() {
-    if (!anchor?.isConnected || !view) return null;
-    return cardMorph(anchor.getBoundingClientRect(),dialog.getBoundingClientRect(),{width:view.innerWidth,height:view.innerHeight});
+  function frame(el: HTMLElement | null) {
+    const s = el && view ? view.getComputedStyle(el) : null;
+    return {transform:s?.transform || 'none',opacity:s?.opacity || '1'};
+  }
+  function geometry() {
+    const style = view?.getComputedStyle(dialog);
+    const corners = style ? [style.borderTopLeftRadius,style.borderTopRightRadius,style.borderBottomRightRadius,style.borderBottomLeftRadius].join(' ') : '20px';
+    const full = `inset(0px 0px 0px 0px round ${corners})`;
+    if (!anchor?.isConnected || !view || !view.CSS?.supports('clip-path',full)) return {full,morph:null,iconShift:'none',titleShift:'none'};
+    const radius = view.getComputedStyle(anchor).borderTopLeftRadius || '14px';
+    const morph = cardMorph(anchor.getBoundingClientRect(),dialog.getBoundingClientRect(),{width:view.innerWidth,height:view.innerHeight},radius);
+    const shift = (source: Element | null, dest: HTMLElement | null) => {
+      if (!morph || !source || !dest || dest.hidden) return 'none';
+      const a = source.getBoundingClientRect(), b = dest.getBoundingClientRect();
+      return translate(a.x-b.x-morph.dx,a.y-b.y-morph.dy);
+    };
+    return {full,morph,iconShift:shift(anchor.querySelector('[data-card-icon]'),icon),titleShift:shift(anchor.querySelector('b'),title)};
+  }
+  function animateChild(el: HTMLElement | null, frames: Keyframe[], duration: number, easing: string) {
+    if (el && !el.hidden) children.push(el.animate(frames,{duration,easing,fill:'both'}));
   }
   function open(trigger: HTMLElement,focusTarget?: HTMLElement | null) {
     if (dialog.open) return;
-    clear();
-    closing = false;
+    clear(); closing = false;
     anchor = trigger.classList.contains('contrib-card') ? trigger : null;
     const sourceIcon = anchor?.querySelector('[data-card-icon]');
     if (icon) {
@@ -43,41 +68,56 @@ export function createContributionMotion(dialog: HTMLDialogElement) {
     if (title && cardTitle) title.textContent = cardTitle;
     dialog.showModal();
     if (body) body.scrollTop = 0;
-    // A touch launch from the guide should not instantly raise the software keyboard.
     if (!(anchor && view?.matchMedia?.('(pointer: coarse)').matches)) focusTarget?.focus({preventScroll:true});
     if (!canAnimate()) return;
-    const from = target();
+    const g = geometry();
     dialog.dataset.contribMotion = 'opening';
     try {
-      active = dialog.animate([{transform:from || 'translateY(12px)',opacity:from ? .85 : 0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
-      if (body && from) bodyAnimation = body.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:360,easing:'ease-out',fill:'both'});
+      // Translate and reveal the shell; never scale the form or its typography.
+      active = dialog.animate(g.morph ? [
+        {transform:g.morph.transform,clipPath:g.morph.clipPath,opacity:1},
+        {transform:'none',clipPath:g.full,opacity:1}
+      ] : [{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{duration:OPEN_MS,easing:OPEN_EASE,fill:'both'});
+      if (g.morph) {
+        animateChild(icon,[{transform:g.iconShift},{transform:'none'}],OPEN_MS,OPEN_EASE);
+        animateChild(title,[{transform:g.titleShift},{transform:'none'}],OPEN_MS,OPEN_EASE);
+        animateChild(dismiss,[{opacity:0},{opacity:0,offset:.25},{opacity:1}],OPEN_MS,OPEN_EASE);
+      }
+      animateChild(body,[{opacity:0,transform:'translateY(8px)'},{opacity:0,transform:'translateY(8px)',offset:.18},{opacity:1,transform:'none',offset:.82},{opacity:1,transform:'none'}],OPEN_MS,OPEN_EASE);
       active.onfinish = clear;
       active.oncancel = clear;
     } catch { clear(); }
   }
   function close() {
     if (!dialog.open || closing) return;
-    // Preserve the in-flight opening frame when dismissed before the entrance finishes.
-    const current = active && view?.getComputedStyle ? view.getComputedStyle(dialog) : null;
-    const startTransform = current?.transform || 'none';
-    const startOpacity = current ? Number(current.opacity) : 1;
-    const bodyOpacity = body && bodyAnimation && view?.getComputedStyle ? Number(view.getComputedStyle(body).opacity) : 1;
+    // Capture the painted opening frame before removing its effects, even on immediate dismissal.
+    const interrupted = !!active;
+    const current = frame(dialog), bodyFrame = frame(body), iconFrame = frame(icon), titleFrame = frame(title), dismissFrame = frame(dismiss);
+    const clip = view?.getComputedStyle(dialog).clipPath;
+    const backdrop = interrupted ? view?.getComputedStyle(dialog,'::backdrop').opacity : null;
     clear();
     if (!canAnimate()) { dialog.close(); return; }
     closing = true;
-    const to = target();
+    const g = geometry();
+    if (backdrop) dialog.style.setProperty('--contrib-backdrop-from',backdrop);
     dialog.dataset.contribMotion = 'closing';
     const finish = () => { clear(); if (dialog.open) dialog.close(); closing = false; };
     try {
-      active = dialog.animate([{transform:startTransform,opacity:startOpacity},{transform:to || 'translateY(12px)',opacity:0}],{duration:180,easing:'cubic-bezier(.25,.65,.35,1)',fill:'both'});
-      // Fade the form early instead of animating an expensive blur over its fields.
-      if (body && to) bodyAnimation = body.animate([{opacity:bodyOpacity},{opacity:0,offset:.32},{opacity:0}],{duration:180,fill:'both'});
+      const start: Keyframe = {...current};
+      const end: Keyframe = {transform:g.morph?.transform || 'translateY(16px)',opacity:0};
+      if (g.morph || (clip && clip !== 'none')) { start.clipPath = clip && clip !== 'none' ? clip : g.full; end.clipPath = g.morph?.clipPath || g.full; }
+      active = dialog.animate([start,{...end,opacity:Math.min(Number(current.opacity),.92),offset:.82},end],{duration:CLOSE_MS,easing:CLOSE_EASE,fill:'both'});
+      animateChild(body,[bodyFrame,{opacity:0,transform:'translateY(6px)',offset:.32},{opacity:0,transform:'translateY(6px)'}],CLOSE_MS,CLOSE_EASE);
+      if (g.morph || interrupted) {
+        animateChild(icon,[iconFrame,{transform:g.iconShift}],CLOSE_MS,CLOSE_EASE);
+        animateChild(title,[titleFrame,{transform:g.titleShift}],CLOSE_MS,CLOSE_EASE);
+        animateChild(dismiss,[dismissFrame,{opacity:0,offset:.32},{opacity:0}],CLOSE_MS,CLOSE_EASE);
+      }
       active.onfinish = finish;
       active.oncancel = finish;
     } catch { finish(); }
   }
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
   dialog.addEventListener('close',()=>{if (!dialog.open) {clear();closing=false;anchor=null;}});
-  // Native dialog semantics and focus restoration remain in the calling components.
   return {open,close};
 }
