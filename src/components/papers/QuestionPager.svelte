@@ -35,10 +35,13 @@
 {/snippet}
 
 {#if place === 'top'}
-  <div class="pq-top">
+  <div class="pq-top" data-ready={qnav.q > 0 && i >= 0 ? "true" : "false"}>
     <button type="button" class="pq-nb" disabled={prev === undefined} aria-label="Previous question" onclick={() => step(-1)}>{@render arrow(-1)}</button>
-    <button type="button" class="pq-which" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
-      {#if qnav.q}<b>{name(qnav.q)}</b><small>{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>{:else}<b>Questions</b>{/if}
+    <button type="button" class="pq-which" title="Choose question" aria-expanded={qnav.exOpen} aria-controls="pq-ex" onclick={(e) => openTree(e.currentTarget)}>
+      {#if qnav.q}
+        <b class="pq-which-full">{name(qnav.q)}</b><small class="pq-which-full">{plural(marks[qnav.q] ?? 0)} · {i + 1} of {list.length}</small>
+        <b class="pq-which-count">{i + 1} of {list.length}</b>
+      {:else}<b>Questions</b>{/if}
       <svg class="pq-caret" class:up={qnav.exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
     <button type="button" class="pq-nb" disabled={next === undefined} aria-label="Next question" onclick={() => step(1)}>{@render arrow(1)}</button>
