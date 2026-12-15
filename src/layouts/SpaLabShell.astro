@@ -32,7 +32,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     </nav>
     <PerfPicker client:load />
   </header>
-  <main id="content" class="lab-content" transition:name="lab-content">
+  <main id="content" class="lab-content" data-lab-content="v2" tabindex="-1">
     <p class="lab-notice">Experimental routing preview. <a href="/next/" data-astro-reload>Return to the regular site</a>.</p>
     <slot />
   </main>
@@ -42,12 +42,29 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <Kernel client:load transition:persist="lab-kernel" transition:animate="none" />
   <script>
     import { initSurface } from '../lib/surface';
+    import { swapFunctions, type TransitionBeforeSwapEvent } from 'astro:transitions/client';
+    import { prepareLabContentSwap } from '../lib/spaLabSwap';
     initSurface();
-    // Only these lab pages opt into the router. Carry over appearance preferences, never page-specific state.
+    // No view-transition snapshots in the lab: the actual chrome must keep painting.
+    // Keep Astro's history, scroll restoration, navigation cancellation and route announcements.
+    // Swap only the static main content when both documents have the same lab contract.
     const attributes = ['data-palette','data-mode','data-surface','data-desktop-mode','data-glass','data-aurora','data-motion','data-text','data-a11y-text','data-font','data-spacing','data-colorblind','data-read-text'];
     document.addEventListener('astro:before-swap', event => {
-      const next = (event as Event & {newDocument:Document}).newDocument.documentElement;
-      if (!next.hasAttribute('data-spa-lab')) return;
+      const transition = event as TransitionBeforeSwapEvent;
+      const nextDocument = transition.newDocument;
+      const next = nextDocument.documentElement;
+      if (!next.hasAttribute('data-spa-lab') || !document.documentElement.hasAttribute('data-spa-lab')) return;
+      transition.viewTransition.skipTransition();
+      const swap = prepareLabContentSwap(document, nextDocument, () => {
+        swapFunctions.deselectScripts(nextDocument);
+        swapFunctions.swapHeadElements(nextDocument);
+      });
+      if (swap) {
+        transition.swap = swap;
+        return;
+      }
+      // Compatibility fallback: retain normal Astro swapping if the incoming lab
+      // document no longer matches the static content contract.
       const root = document.documentElement;
       for (const key of attributes) {
         const value = root.getAttribute(key);
@@ -76,7 +93,9 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   .spa-lab-body .lab-tabs { display:flex; align-items:center; gap:4px; flex:1; min-width:0; flex-wrap:wrap; }
   .spa-lab-body :is(.lab-tabs,.lab-bottom) a { color:var(--muted); text-decoration:none; min-height:44px; padding:8px 10px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); }
   .spa-lab-body :is(.lab-tabs,.lab-bottom) a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); font-weight:700; }
-  .spa-lab-body .lab-content { max-width:1100px; margin:0 auto; padding:24px 20px 120px; }
+  /* Confine page content to its own lower stacking context. Fixed chrome is outside it. */
+  .spa-lab-body .lab-content { position:relative; isolation:isolate; z-index:0; max-width:1100px; margin:0 auto; padding:24px 20px 120px; }
+  .spa-lab-body .lab-content:focus { outline:none; }
   .spa-lab-body .lab-notice { color:var(--muted); font-size:.9em; margin:0 0 20px; }
   .spa-lab-body .lab-bottom { display:none; }
   @media(max-width:760px) {
@@ -86,8 +105,11 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     .spa-lab-body .lab-bottom a { padding-inline:2px; font-size:.8em; overflow-wrap:anywhere; }
     .spa-lab-body .kx-fab { bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
   }
-  :root[data-spa-lab][data-motion="reduced"]::view-transition-group(*),
-  :root[data-spa-lab][data-motion="reduced"]::view-transition-old(*),
-  :root[data-spa-lab][data-motion="reduced"]::view-transition-new(*) { animation:none!important; }
-  :root[data-spa-lab][data-motion="reduced"] [data-astro-transition-scope] { animation:none!important; }
+  /* This stylesheet is emitted only by the lab layout. Do not opt its
+     full-document exits into cross-document navigation snapshots. */
+  @view-transition { navigation:none; }
+  :root[data-spa-lab]::view-transition-group(*),
+  :root[data-spa-lab]::view-transition-old(*),
+  :root[data-spa-lab]::view-transition-new(*) { animation:none!important; }
+  :root[data-spa-lab] [data-astro-transition-scope] { animation:none!important; }
 </style>
