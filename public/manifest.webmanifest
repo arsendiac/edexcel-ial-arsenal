@@ -9,13 +9,13 @@
   "theme_color": "#1e66f5",
   "icons": [
     {
-      "src": "/brand/ial-arsenal-logo-colorful.png",
-      "sizes": "512x512",
+      "src": "/brand/ial-arsenal-logo2-colorful.png",
+      "sizes": "220x220",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/brand/ial-arsenal-logo-colorful.svg",
+      "src": "/brand/ial-arsenal-logo2-colorful.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

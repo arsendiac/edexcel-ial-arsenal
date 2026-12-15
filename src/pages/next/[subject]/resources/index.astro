@@ -1,0 +1,195 @@
+---
+/* The redesigned Resources page (flat shell), at the hidden /next/<subject>/resources/ until it replaces
+   /papers/<subject>/resources/. Replaces the stacked wall of every unit (and twelve repeated copies of multi-point
+   revision notes) with one unit at a time behind the shared unit-pill carousel, instant cross-unit search over both
+   resources and spec points, and deduplicated multi-point topic buckets with direct links to practise every spec
+   point. We only ever link out to the creator's original; nothing here is hosted or copied by the site. */
+import Shell from '../../../../layouts/Shell.astro';
+import '../../../../styles/papers.css';
+import ResourceBrowser, {
+  type ResourceUnit,
+  type ResourceView,
+} from '../../../../components/papers/ResourceBrowser.svelte';
+import { NEXT_SUBJECTS, type PaperSubject } from '../../../../data/paperSubjects';
+import {
+  topicList,
+  partsByTopic,
+  resourcesFor,
+  resourceHref,
+  resourceStart,
+  youtubeId,
+  previewOf,
+  siteOf,
+  recallFor,
+  RESOURCE_TYPES,
+} from '../../../../lib/papers/registry';
+import { resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
+
+export function getStaticPaths() {
+  return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: PaperSubject };
+const list = topicList(s.id);
+const parts = partsByTopic(s.id);
+const rawResources = resourcesFor(s.id);
+
+const resources: ResourceView[] = rawResources.map((r) => ({
+  id: r.id,
+  title: r.title,
+  href: resourceHref(r),
+  type: r.type,
+  typeLabel: RESOURCE_TYPES[r.type] ?? 'Resource',
+  creator: r.creator,
+  points: r.points,
+  time: r.time,
+  start: resourceStart(r),
+  why: r.why,
+  by: r.by,
+  yt: youtubeId(r.url),
+  pdf: previewOf(r),
+  site: siteOf(r.url),
+  recall: recallFor(s.id, r.id),
+  recallAddUrl: recallUrl(r.id, r.title),
+}));
+
+const units: ResourceUnit[] = (list?.units ?? []).map((u) => {
+  const meta = s.units.find((x) => x.code === u.code);
+  const whole = rawResources.filter((r) => r.points.includes(u.code)).map((r) => r.id);
+  const bucketParts: Record<string, number> = {};
+  const groups = u.groups.map((g) => {
+    for (const r of rawResources) {
+      const pts = g.points.filter((p) => r.points.includes(p.id));
+      if (pts.length > 1) {
+        const key = pts.map((p) => p.id).join('\0');
+        if (!(key in bucketParts)) {
+          bucketParts[key] = new Set(
+            pts.flatMap((p) => (parts.get(p.id) ?? []).map((x) => `${x.paper.id}:${x.part.label}`)),
+          ).size;
+        }
+      }
+    }
+    return {
+      id: g.id,
+      title: g.title,
+      points: g.points.map((p) => {
+        const ptRes = rawResources.filter((r) => r.points.includes(p.id));
+        return {
+          id: p.id,
+          short: p.short,
+          text: p.text,
+          parts: parts.get(p.id)?.length ?? 0,
+          covered: ptRes.length > 0,
+          suggestUrl: resourceUrl(s.id, p.id),
+        };
+      }),
+    };
+  });
+  const allPoints = groups.flatMap((g) => g.points);
+  const unitPointIds = new Set(allPoints.map((p) => p.id));
+  const distinct = new Set(
+    rawResources
+      .filter((r) => r.points.includes(u.code) || r.points.some((id) => unitPointIds.has(id)))
+      .map((r) => r.id),
+  );
+  return {
+    code: u.code,
+    badge: meta?.badge ?? u.code,
+    title: u.title,
+    practical: meta?.practical,
+    suggestUrl: resourceUrl(s.id, u.code),
+    whole,
+    covered: allPoints.filter((p) => p.covered).length,
+    totalPoints: allPoints.length,
+    count: distinct.size,
+    bucketParts,
+    groups,
+  };
+});
+
+const defaultCode = (units.find((u) => u.count > 0) ?? units[0])?.code;
+const noscriptOtherUnits = units
+  .filter((u) => u.code !== defaultCode)
+  .map((u) => {
+    const unitPointIds = new Set(u.groups.flatMap((g) => g.points.map((p) => p.id)));
+    const items = resources.filter(
+      (r) => r.points.includes(u.code) || r.points.some((id) => unitPointIds.has(id)),
+    );
+    return { unit: u, items };
+  });
+---
+<Shell
+  title={`${s.name} resources`}
+  description={`Videos, lectures and notes for every Edexcel IAL ${s.name} spec point, suggested and checked by students.`}
+  tab={s.id}
+  hue={s.hue}
+>
+  <section class="pp-head" aria-labelledby="res-h">
+    <a class="pp-back" href={`/next/${s.id}/`}><span aria-hidden="true">←</span> {s.name}</a>
+    <h1 id="res-h">Resources</h1>
+    <p class="lede">Videos, lectures and notes picked by students and checked against the specification — learn a topic, then practise its questions.</p>
+  </section>
+
+  <section class="sec" aria-label="Resources by unit">
+    {units.length === 0 ? (
+      <div class="panel empty-state">
+        <h2>No {s.name} topics yet</h2>
+        <p>Resources are sorted by specification point, so they appear once {s.name}’s topic list is in.</p>
+      </div>
+    ) : (
+      <>
+        <ResourceBrowser
+          client:load
+          subject={s.id}
+          units={units}
+          resources={resources}
+          suggestUrl={resourceUrl(s.id, '')}
+        />
+        {noscriptOtherUnits.length > 0 && (
+          <noscript>
+            <div class="tp-groups res-mt">
+              {noscriptOtherUnits.map(({ unit: u, items }) => (
+                <section class="tp-group" id={u.code}>
+                  <header class="tp-gh">
+                    <span class="tp-gid">{u.code}</span>
+                    <h3>{u.title}</h3>
+                    <a class="res-gh-action" href={u.suggestUrl} target="_blank" rel="noopener">
+                      + Suggest for {u.code}
+                    </a>
+                  </header>
+                  {items.length > 0 ? (
+                    <ul class="res-cards">
+                      {items.map((r) => (
+                        <li class="res-card">
+                          <div class="res-card-meta">
+                            <span class="res-kind">{r.typeLabel}</span>
+                            {r.time && <span class="res-time">from {r.time}</span>}
+                            <span class="res-creator">{`${r.creator}${r.site && !r.yt ? ` · ${r.site}` : ''}`}</span>
+                          </div>
+                          <a class="res-title" href={r.href} target="_blank" rel="noopener nofollow">
+                            {r.title} <span class="res-ext" aria-hidden="true">↗</span>
+                          </a>
+                          <p class="res-why">{r.why}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="res-noscript-empty">
+                      No resources for {u.code} yet — <a href={`/next/${s.id}/topics/#${u.code}`}>practise {u.code} by topic</a> or{' '}
+                      <a href={u.suggestUrl} target="_blank" rel="noopener">suggest a guide</a>.
+                    </p>
+                  )}
+                </section>
+              ))}
+            </div>
+          </noscript>
+        )}
+      </>
+    )}
+    <p class="pp-credit">
+      Every link opens the original on its creator’s own site or channel — nothing is hosted or copied here, and each
+      suggestion is checked for accuracy and spec point before it goes up.{' '}
+      <a href="/contribute/">How suggesting works</a> · Spotted a dead or wrong link?{' '}
+      <a href={suggestUrl('feedback')} target="_blank" rel="noopener">Tell us</a>.
+    </p>
+  </section>
+</Shell>

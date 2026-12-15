@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/ui/Logo.astro';
 import { TOOLS } from '../data/tools';
 ---
 <Base
@@ -10,7 +11,7 @@ import { TOOLS } from '../data/tools';
 >
   <article class="panel prose rise">
     <div class="about-head">
-      <img src="/brand/ial-arsenal-logo-colorful.svg" width="84" height="84" alt="Edexcel IAL Arsenal logo" />
+      <Logo size={84} label="Edexcel IAL Arsenal logo" />
       <div><p class="eyebrow">About</p>
       <h2>Study tools for Edexcel IAL sciences and maths</h2></div>
     </div>
@@ -44,6 +45,6 @@ import { TOOLS } from '../data/tools';
 
 <style>
   .about-head { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
-  .about-head img { flex: none; border-radius: 10px; }
+  .about-head :is(img, svg) { flex: none; }
   .about-head h2 { margin: 0; }
 </style>
