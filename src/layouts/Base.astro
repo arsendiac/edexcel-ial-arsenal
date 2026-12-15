@@ -7,6 +7,7 @@ import '../styles/global.css';
 import ThemePicker from '../components/ui/ThemePicker.svelte';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import { SUBJECTS, type SubjectId } from '../data/subjects';
@@ -119,6 +120,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     ))}
   </nav>
   <Kernel client:load />
+  <SuggestionDialog />
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';

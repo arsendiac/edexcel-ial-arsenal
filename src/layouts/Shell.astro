@@ -20,6 +20,7 @@ import '../styles/global.css';
 import '../styles/flat.css';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
@@ -166,6 +167,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     ))}
   </nav>
   <Kernel client:load />
+  <SuggestionDialog />
   <script>
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
