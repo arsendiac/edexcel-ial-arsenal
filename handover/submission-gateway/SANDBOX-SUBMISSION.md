@@ -66,3 +66,12 @@ The hidden issue-body marker `<!-- arsenal-submission: UUID -->` is for maintain
 ## Acceptance limitations
 
 The patch implements sandbox issue creation, duplicate/replay protection and automated test tooling. The native frontend still uses drafts; the Turnstile widget, user-facing submission/status UI, approved popup sizing, moderation end-to-end test, and upstream soft-navigation integration are separate remaining work. Difficulty ratings and community notes are not covered by the existing five templates.
+
+
+## Live acceptance checkpoint — 2026-12-16
+
+The preceding provisioning and pending-frontend language is historical. All five account-free contribution types have now passed real iPhone acceptance in the private sandbox, with exact issue bodies, labels and receipt markers verified directly in GitHub. Browser receipt persistence and cross-session duplicate rejection passed. Live same-receipt server recovery remains pending. The five private issues are fixtures, not editorial approval. No production configuration is authorized.
+
+Reproduce the accepted Worker version `3a34b6f7-eabf-44e3-815e-50355c75083c` with the same seven gateway modules at commit `58f3be5e0a0c4b706206845958b3102d85f4f05c`, main module `sandbox-worker.mjs`, compatibility date `2026-12-14`, explicit `compatibility_flags: ["fetch_redirect_error"]`, usage model `standard`, existing migration `sandbox-v1`, and the existing seven bindings. The flag is required for the tested runtime's `redirect: 'error'` requests to Siteverify and GitHub. Node-only success did not detect the runtime mismatch; the flag-only revision resolved the live failure. Do not loosen redirect protections, recreate the namespace or rotate secrets. Preserve existing strict secret inheritance and the exact allowed preview origin.
+
+After acceptance the rollback version `ea76a0ae-649b-4589-9ef6-1eca2456d375` was restored at 100%, both switches false, public workers.dev and preview URLs disabled. Verify actual deployment/version configuration before any further controlled activation. Moderation will reuse GitHub Issues and the existing registry checker/maintainer-approved PR flow; public intake and upstream activation remain separate approval gates. No code or deployment settings change in this documentation revision.
