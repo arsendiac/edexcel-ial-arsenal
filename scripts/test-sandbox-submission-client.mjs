@@ -54,3 +54,16 @@ check(untrusted.diagnostic==='CLIENT-HTTP-503'&&!JSON.stringify(untrusted).inclu
 const completed=await sendContribution({...diagArgs,fetcher:async()=>({status:201,json:async()=>good})});
 check(completed.state==='received'&&completed.issue===12&&!('diagnostic' in completed));
 console.log('6 additional diagnostic checks passed; '+n+' total checks');
+
+const challengeCodes=["GW-CHALLENGE-TOKEN","GW-CHALLENGE-TIMEOUT","GW-CHALLENGE-NETWORK","GW-CHALLENGE-HTTP","GW-CHALLENGE-JSON","GW-CHALLENGE-RESPONSE","GW-CHALLENGE-SECRET","GW-CHALLENGE-EXPIRED","GW-CHALLENGE-REJECTED","GW-CHALLENGE-SERVICE","GW-CHALLENGE-HOSTNAME","GW-CHALLENGE-ACTION"];
+for(const diagnostic of challengeCodes){
+  const storageData=new Map();
+  const storage={getItem:k=>storageData.get(k)??null,setItem:(k,v)=>storageData.set(k,v)};
+  const status=['GW-CHALLENGE-TIMEOUT','GW-CHALLENGE-NETWORK','GW-CHALLENGE-HTTP','GW-CHALLENGE-JSON'].includes(diagnostic)?503:403;
+  const response=await sendContribution({...diagArgs,storage,fetcher:async()=>({status,headers:{get:()=>diagnostic},json:async()=>({error:'private response'})})});
+  check(response.receipt===id&&response.diagnostic===diagnostic&&response.state===(status===503?'uncertain':'retryable'));
+  check(JSON.parse(storageData.get(diagKey)).diagnostic===diagnostic&&!JSON.stringify([...storageData.values()]).includes('private response'));
+}
+const unknown=await sendContribution({...diagArgs,key:'unknown-code',fetcher:async()=>({status:503,headers:{get:()=> 'GW-CHALLENGE-PRIVATE'},json:async()=>({})})});
+check(unknown.diagnostic==='CLIENT-HTTP-503');
+console.log(n+' total sandbox client checks including challenge diagnostics');

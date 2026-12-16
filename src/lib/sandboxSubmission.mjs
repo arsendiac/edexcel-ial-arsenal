@@ -68,7 +68,7 @@ export function interpretReply(status,data,receipt){
   return {receipt,state:'uncertain'};
 }
 // Persist only allowlisted diagnostic codes, never upstream bodies or exception messages.
-const diagnostics=new Set(['GW-DISABLED','GW-CONFIG','GW-VALIDATOR','GW-ADMISSION','GW-BODY','GW-DRAFT','GW-CHALLENGE','GW-DIGEST','GW-LEDGER','GW-LEDGER-REPLY','GW-QUEUE-PREWRITE','CLIENT-NETWORK','CLIENT-TIMEOUT','CLIENT-JSON']);
+const diagnostics=new Set(['GW-DISABLED','GW-CONFIG','GW-VALIDATOR','GW-ADMISSION','GW-BODY','GW-DRAFT','GW-CHALLENGE','GW-CHALLENGE-TOKEN','GW-CHALLENGE-TIMEOUT','GW-CHALLENGE-NETWORK','GW-CHALLENGE-HTTP','GW-CHALLENGE-JSON','GW-CHALLENGE-RESPONSE','GW-CHALLENGE-SECRET','GW-CHALLENGE-EXPIRED','GW-CHALLENGE-REJECTED','GW-CHALLENGE-SERVICE','GW-CHALLENGE-HOSTNAME','GW-CHALLENGE-ACTION','GW-DIGEST','GW-LEDGER','GW-LEDGER-REPLY','GW-QUEUE-PREWRITE','CLIENT-NETWORK','CLIENT-TIMEOUT','CLIENT-JSON']);
 export function safeSubmissionDiagnostic(value){
   return typeof value==='string'&&(diagnostics.has(value)||/^CLIENT-HTTP-[1-5][0-9]{2}$/.test(value))?value:'';
 }
