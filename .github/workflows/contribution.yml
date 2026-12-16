@@ -168,7 +168,9 @@ jobs:
             status=$?
             if [ "$status" -ne 2 ]; then echo "Cannot verify branch availability." >&2; exit 1; fi
           fi
-          git push origin "HEAD:refs/heads/$branch"
+          # An explicit empty expected ref is a creation-only lease. Even a
+          # concurrently created ancestor branch must not be advanced.
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           url=$(gh pr list --repo "$REPO" --head "$branch" --state open --json url -q '.[0].url')
           if [ -z "$url" ]; then
             url=$(gh pr create --repo "$REPO" --base "$BASE" --head "$branch" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pr.md" --label contribution)
