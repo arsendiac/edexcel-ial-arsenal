@@ -178,6 +178,19 @@ def validated_author(author, author_type, configured_app):
     return author
 
 
+def validated_contribution_author(body, author, author_type, configured_app):
+    """Keep account-free credit explicit; an issue marker is never proof of identity."""
+    resolved = validated_author(author, author_type, configured_app)
+    if author_type == "Bot":
+        form = parse(body)
+        if form.get("credit") not in ("Don't credit me", "The name below"):
+            raise Invalid("Account-free contributions must choose anonymous or named credit.")
+        if form["credit"] == "Don't credit me" and form.get("name"):
+            raise Invalid("Remove the credit name for an anonymous contribution.")
+        credit_of(form, resolved)
+    return resolved
+
+
 # ---------- the registry ----------
 
 def find_paper(text):
@@ -598,8 +611,10 @@ def check(kind, body, issue=0, author=""):
     except Invalid as e:
         return {"ok": False, "manual": False, "comment":
                 "Thanks for this! One thing needs changing before it can be reviewed:\n\n"
-                f"- {e}\n\nEdit the issue (the **···** menu at the top right of your post, then **Edit**) and "
-                "this check runs again."}
+                f"- {e}\n\n" + (
+                    "A maintainer can edit this account-free contribution; the check then runs again."
+                    if not author else "Edit the issue (the **···** menu at the top right of your post, then **Edit**) "
+                    "and this check runs again.")}
     who = plan["credit"]
     credit = (f"You'll be credited as **{who['name']}**." if who else "You asked not to be credited.")
     lead = ("Thanks! Here's what this would change on the site once a maintainer approves it:"
@@ -631,12 +646,18 @@ def main():
     ap.add_argument("--author", default="")
     a = ap.parse_args()
     try:
-        a.author = validated_author(a.author, os.environ.get("AUTHOR_TYPE", ""), os.environ.get("CONTRIBUTION_APP_LOGIN", ""))
         body = Path(a.body).read_text(encoding="utf-8")
         if len(body) > 20000:
             raise Invalid("Contribution is too long.")
+        a.author = validated_contribution_author(body, a.author, os.environ.get("AUTHOR_TYPE", ""),
+                                                 os.environ.get("CONTRIBUTION_APP_LOGIN", ""))
     except (Invalid, UnicodeError) as e:
-        sys.exit(str(e))
+        if a.action == "check":
+            print(json.dumps({"ok": False, "manual": False,
+                              "comment": "A maintainer needs to review this contribution before it can proceed.\n\n" + str(e)}))
+            return
+        print(json.dumps({"error": str(e)}))
+        sys.exit(1)
     if a.action == "check":
         print(json.dumps(check(a.kind, body, a.issue, a.author)))
     else:

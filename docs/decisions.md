@@ -156,3 +156,9 @@ usually after the alternative was tried. Add a short entry when you make a new d
   labelled "written by students, checked by a maintainer", and come in only through the `recall` form and its PR.
   Nothing a student answers is saved: it's a check, not a score.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
+
+
+## Issue #8 — contribution moderation (development, 2026-12-16)
+
+- Continue with GitHub Issues, the existing registry checker and maintainer-approved PRs. No separate moderation dashboard or permanent private production review repository is planned. The current private sandbox stays isolated and its fixtures are not publishable content. Public account-free intake requires a clear public-visibility notice, limited App scope, a reviewed upstream integration and explicit production activation approval. This development experiment is not a general exception to the project's no-backend production rule.
+- Reject stale approval snapshots, preserve existing contribution branches rather than force-pushing them, and keep final PR review as the publication gate. Anonymous or named credit remains voluntary; the App identity is never credited as a student.

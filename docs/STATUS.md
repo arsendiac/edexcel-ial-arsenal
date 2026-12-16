@@ -5,7 +5,7 @@ when you finish or park something, update the line here in the same PR. Dates ar
 Open work lives in [GitHub issues](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and on the
 [project board](https://github.com/users/TheCodeHeist/projects/1); this page is the summary.
 
-_Last updated: 2026-12-14._
+_Last updated: 2026-12-16._
 
 ## Past papers
 
@@ -40,7 +40,7 @@ are QP-only and not cut.
 | Hand-off to the student's own Claude/ChatGPT/Gemini when Kernel can't answer, and `/llms.txt` for AI assistants | Built; copies the chat (as one picture with the question and mark scheme when there is one) | |
 | "Copy for Claude, ChatGPT or Gemini" button beside every "Ask Kernel" (papers, topics, MCQ "why", Mechanics, Stats and Graph Labs, the phone lab menu): one picture with the prompt, question and mark scheme; a PDF (Share / Save) for long questions; text for labs | Built. Tested in a local browser with the clipboard stubbed; pasting into the real apps and Share on a phone still to check | |
 | MCQ explanations (`mcq-why/`) | Pilot live on two papers (WPH11 and WCH11 June 2023). Scale-up to ~2,900 MCQs **on hold** until the owner says go (it runs on their AI quota). Plan in [maintaining.md](maintaining.md#mcq-explanations). | #4 |
-| Community contributions (issue forms → bot → PR) | Live since 2026-12-09. Fork preview work adds browser-native drafts for all five forms, preserving the existing GitHub review pipeline. Not merged upstream; full device acceptance and first real end-to-end suggestion still pending. **Keep #8 open.** | #8 |
+| Community contributions (issue forms → bot → PR) | Existing account-based workflow remains live. Fork account-free sandbox: all five live iPhone submissions, browser receipt persistence and cross-session duplicate rejection passed (2026-12-16). Moderation integration in development; full regression, real isolated Actions acceptance, same-receipt server recovery and upstream review still outstanding. Gateway disabled. **Keep #8 open.** | #8 |
 | Difficulty ratings | Not started. Would be a new contribution kind (see CONTRIBUTING "Changing a form"). | #5 |
 | Topic resources ("Learn it" box) | Built: "Learn it" box on topic pages, a Resources page per subject (`/papers/<s>/resources/`), Kernel's `find_resources`, "Learn it" links after lost marks, weekly dead-link check. **No resources yet**: seeding needs real suggestions from students and testers. Videos play on the page; Drive files and frameable PDFs preview. Whole-unit guides take a unit code. Recall questions ("Check yourself") via the `recall` form. Helpful/broken votes not built. | #6 |
 | Accessibility (high-contrast themes, settings panel, keyboard & screen-reader support, automated checks) | Built: WCAG AAA High Contrast Light & Dark palettes, WCAG AA contrast fixes across all existing palettes, `prefers-contrast: more` & `forced-colors` support, Okabe–Ito colour-blind mode, Accessibility settings panel (text size 90–150%, Atkinson Hyperlegible dyslexia font, relaxed spacing, reading guide, read-as-text, reduce motion/transparency; persisted in `arsenal-a11y` and included in backups), focus traps, `?` keyboard shortcuts help, 3D keyboard orbit/zoom/reset, past-paper alt text & read-as-text view, HR diagram data table, Kernel `aria-live` log, `/accessibility/` statement, and `scripts/a11y-check.mjs` (`axe-core` + contrast check) in `pnpm run build`. Manual NVDA/VoiceOver/Windows High Contrast pass still to run on a real device. | #65 |

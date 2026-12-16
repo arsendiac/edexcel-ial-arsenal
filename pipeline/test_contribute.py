@@ -229,6 +229,36 @@ A: The displacement."""
     assert ok["ok"] and "What is the unit of acceleration?" in ok["comment"], ok
 
 
+def test_account_free_author():
+    app = "arsenal-contributions-test[bot]"
+    marker = "<!-- arsenal-submission: 71c54968-430a-41a2-9922-e45a48bdca7d -->\n\n"
+    anonymous = marker + body({"Credit": "Don't credit me", "Name to show": ""})
+    named = marker + body({"Credit": "The name below", "Name to show": "Kai"})
+    for draft, expected in [(anonymous, None), (named, {"name": "Kai"})]:
+        author = contribute.validated_contribution_author(draft, app, "Bot", app)
+        assert author == ""
+        assert contribute.credit_of(contribute.parse(draft), author) == expected
+    assert contribute.validated_contribution_author(anonymous, "student", "User", app) == "student"
+    assert contribute.credit_of({"credit": "My GitHub username"}, "student") == {
+        "name": "student", "github": "student"}
+    bad = [
+        (anonymous, "other[bot]", "Bot", app),
+        (anonymous, app, "User", app),
+        (anonymous, app, "Bot", ""),
+        (body({"Credit": "My GitHub username"}), app, "Bot", app),
+        (body({"Credit": "Don't credit me", "Name to show": "Kai"}), app, "Bot", app),
+        (body({"Credit": "The name below", "Name to show": ""}), app, "Bot", app),
+        (body({"Credit": ""}), app, "Bot", app),
+    ]
+    for args in bad:
+        try:
+            contribute.validated_contribution_author(*args)
+        except contribute.Invalid:
+            pass
+        else:
+            raise AssertionError("Accepted an invalid account-free identity or credit.")
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in dict(globals()).items() if k.startswith("test_")]
     for name, fn in tests:

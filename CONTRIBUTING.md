@@ -73,8 +73,10 @@ point back to the discussion.
 
 1. Read the issue and the bot's comment, which says exactly what would change.
 2. If it's right, add the **`approved`** label. The bot opens `contribution/issue-<n>` as a PR that closes the issue.
-3. **Review the PR's diff before merging.** The PR is the real gate: the contributor could edit the issue after
-   the bot's check, and the PR is built from the issue as it is when you approve it.
+3. **Review the PR's diff before merging.** Edits require renewed approval. The approval job checks the
+   current issue against the approval event before planning and again before pushing. It never force-pushes or
+   replaces an existing contribution branch. If a branch already exists (including after an interrupted run),
+   inspect it and recover the PR manually instead of retrying blindly. The PR remains the final gate.
 4. Merge. Vercel deploys and the issue closes.
 
 To reject, comment and close the issue. To block someone who abuses the forms, use GitHub's
@@ -178,3 +180,12 @@ are in [docs/maintaining.md](docs/maintaining.md); where things stand is in [doc
 - The check job has read-only repository access plus issue permissions. Only the human-maintainer approval job can write content and open a PR. Enable required reviews and protect the default branch in repository settings.
 - If a contribution App is eventually installed, set the repository Actions variable CONTRIBUTION_APP_LOGIN to its exact bot login (including [bot]). The event must identify it as a bot. Its contributions must use a display name or no credit; the bot is never credited as the student. Do not grant the App contents, Actions, or pull-request write permissions. This does not activate the gateway.
 - Offline tests: python3 pipeline/test_resource_safety.py and python3 pipeline/test_contribute.py. Test actual PDF and Drive previews on desktop and mobile before release.
+
+
+### Account-free contribution moderation (Issue #8, development only)
+
+The private sandbox has accepted all five contribution types on iPhone, including browser receipt persistence and cross-session duplicate rejection. The existing GitHub Issues review workflow remains the intended production workflow, not a new dashboard. Production submission into the original public issue tracker is a separate release decision. Before that release, the form must explicitly explain that issue text, resource links and chosen display names can become public, while receipt and moderation status must be represented accurately. Never include private contact details. GitHub account-based forms remain available until an authorized change.
+
+Only the configured contribution App, identified by the actual GitHub event author login and Bot type, may use account-free credit. The bot is not the contributor. The permitted options are anonymous or a supplied display name, never an unverified GitHub username. A receipt marker is for reconciliation, not authentication. Maintainers edit an account-free draft if necessary, then review it again. Feedback remains an ordinary issue. Registry changes require the existing authorized human approval, a PR and final review; a manual correction stays manual. Never grant the submission App contents, workflow, administration or pull-request write access. The five private fixtures are not editorially approved and must never be promoted into production content.
+
+Run `python3 pipeline/test_contribution_guard.py` and `python3 pipeline/test_contribute.py` before using the updated moderation workflow. Real App-triggered Actions and PR creation still require isolated acceptance; branch-only code is not proof that Actions have run.
