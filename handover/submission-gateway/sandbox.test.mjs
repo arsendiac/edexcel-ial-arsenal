@@ -253,3 +253,29 @@ test('GitHub response body timeout after POST aborts and stays uncertain',async(
   assert.deepEqual(await createSandboxIssue(FIXTURE_ENV,'feedback',draftFor('feedback'),crypto.randomUUID(),{fetcher,signer:async()=> 'mock-jwt'}),{state:'uncertain'});
   assert.equal(signal.aborted,true);assert.equal(mock.calls.at(-1).method,'DELETE');
 });
+
+test('diagnostics are fixed codes and preserve receipt safety',async t=>{
+  const f=fixture(t);
+  const verify=async(r,status,code)=>{
+    assert.equal(r.status,status);
+    assert.equal(r.headers.get('X-Arsenal-Diagnostic'),code);
+    assert.equal(r.headers.get('Access-Control-Expose-Headers'),'X-Arsenal-Diagnostic');
+    return r.json();
+  };
+  await verify(await f.send('feedback',{}, {GATEWAY_ENABLED:'false'}),503,'GW-DISABLED');
+  await verify(await f.send('feedback',{}, {GITHUB_PRIVATE_KEY:''}),503,'GW-CONFIG');
+  await verify(await f.send('feedback',{}, {CORRECTION_LIMITER:undefined}),503,'GW-ADMISSION');
+  await verify(await f.send('feedback',{body:'{'}),400,'GW-BODY');
+  await verify(await f.send('feedback',{body:{kind:'invalid',details:'test diagnostic'}}),400,'GW-DRAFT');
+  await verify(await f.send('feedback',{token:'correction:wrong-action'}),403,'GW-CHALLENGE');
+  const receipt=crypto.randomUUID();
+  const lost=await verify(await f.send('feedback',{receipt},{SUBMISSION_LEDGER:{idFromName:()=>1,get:()=>({fetch:async()=>{throw Error('private details');}})}}),503,'GW-LEDGER');
+  assert.equal(lost.state,'uncertain');assert.equal(lost.receipt,receipt);
+  assert.ok(!JSON.stringify(lost).includes('private details'));assert.equal(f.calls(),0);
+  const retry=fixture(t,{writer:async()=>({state:'retryable'})});
+  const b=await verify(await retry.send('feedback',{receipt}),503,'GW-QUEUE-PREWRITE');
+  assert.equal(b.state,'retryable');assert.equal(b.receipt,receipt);
+  const done=await f.send('feedback',{receipt});
+  assert.equal(done.status,201);assert.equal(done.headers.get('X-Arsenal-Diagnostic'),null);
+  assert.equal((await done.json()).receipt,receipt);
+});

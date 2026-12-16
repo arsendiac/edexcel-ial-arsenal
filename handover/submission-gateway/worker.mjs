@@ -68,7 +68,7 @@ async function readBody(request, maxBytes = MAX_BYTES) {
 }
 
 export function createWorker(fetcher = fetch) {
-  return { async fetch(request, env) {
+  return { async fetch(request, env, observe = () => {}) {
     const origin = request.headers.get("Origin");
     const headers = {"Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8","X-Content-Type-Options":"nosniff"};
     const respond = (data,status=200) => new Response(JSON.stringify(data),{status,headers});
@@ -87,13 +87,16 @@ export function createWorker(fetcher = fetch) {
     if (request.method !== "POST") return respond({error:"Method not allowed."},405);
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") return respond({error:"JSON required."},415);
     if (Number(request.headers.get("Content-Length")) > maxBytes) return respond({error:"Request too large."},413);
+    observe('GW-ADMISSION');
     const admission = await admit(request, env);
     if (admission.error) {
       if (admission.retryAfter) headers["Retry-After"] = admission.retryAfter;
       return respond({error:admission.error}, admission.status);
     }
+    observe('GW-BODY');
     const result = await readBody(request, maxBytes);
     if (result.error) return respond({error: result.error}, result.status);
+    observe('GW-DRAFT');
     let draft;
     try {
       draft = kind === "correction" ? validateCorrection(result.input) : validateSuggestion(kind,result.input);
@@ -101,6 +104,7 @@ export function createWorker(fetcher = fetch) {
       // Only the validator's fixed field-level messages are returned. No upstream diagnostics.
       return respond({error:error instanceof Error ? error.message : "Invalid correction."},400);
     }
+    observe('GW-CHALLENGE');
     const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher, kind);
     if (!challenge.ok) return respond({error:challenge.error}, challenge.status);
     return respond({ok:true,mode:"dry-run",submitted:false,draft});
