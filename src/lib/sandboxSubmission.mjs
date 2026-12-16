@@ -67,22 +67,35 @@ export function interpretReply(status,data,receipt){
   if([400,403,429].includes(status)||status===409&&data?.state==='replay')return {receipt,state:'retryable'};
   return {receipt,state:'uncertain'};
 }
+// Persist only allowlisted diagnostic codes, never upstream bodies or exception messages.
+const diagnostics=new Set(['GW-DISABLED','GW-CONFIG','GW-VALIDATOR','GW-ADMISSION','GW-BODY','GW-DRAFT','GW-CHALLENGE','GW-DIGEST','GW-LEDGER','GW-LEDGER-REPLY','GW-QUEUE-PREWRITE','CLIENT-NETWORK','CLIENT-TIMEOUT','CLIENT-JSON']);
+export function safeSubmissionDiagnostic(value){
+  return typeof value==='string'&&(diagnostics.has(value)||/^CLIENT-HTTP-[1-5][0-9]{2}$/.test(value))?value:'';
+}
 export async function sendContribution({kind,payload,key,token,storage,fetcher=fetch,newId=()=>crypto.randomUUID(),timeout=90000}){
   if(!kinds.includes(kind)||typeof token!=='string'||!token||token.length>2048||/\s/.test(token))throw Error('Complete the security challenge first.');
   const record=reserveReceipt(storage,key,newId);
   if(record.state==='received'||record.state==='blocked')return record;
   const {receipt}=record;
   let result={receipt,state:'uncertain'},timer;
+  let phase='CLIENT-NETWORK';
   const controller=new AbortController();
   try{
     const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('timeout'));},timeout);});
     const operation=(async()=>{
       const response=await fetcher(SANDBOX_ENDPOINT+'/submit/'+kind,{method:'POST',credentials:'omit',redirect:'error',
         cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json','X-Turnstile-Token':token,'X-Submission-ID':receipt},body:JSON.stringify(payload)});
-      return interpretReply(response.status,await response.json(),receipt);
+      phase='CLIENT-JSON';
+      const diagnostic=safeSubmissionDiagnostic(response.headers?.get?.('X-Arsenal-Diagnostic'));
+      const next=interpretReply(response.status,await response.json(),receipt);
+      if(next.state!=='received')next.diagnostic=diagnostic||safeSubmissionDiagnostic('CLIENT-HTTP-'+response.status)||'CLIENT-JSON';
+      return next;
     })();
     result=await Promise.race([operation,deadline]);
-  }catch{/* Never infer that a failed response means no issue was written. */}
+  }catch{
+    // A transport/response failure is not proof that no issue was written.
+    result={receipt,state:'uncertain',diagnostic:controller.signal.aborted?'CLIENT-TIMEOUT':phase};
+  }
   finally{clearTimeout(timer);}
   // If persistence fails, the earlier pending record still retains the receipt.
   try{

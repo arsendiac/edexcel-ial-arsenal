@@ -1,4 +1,4 @@
-import { sandboxAllowed, SITE_KEY, receiptKey, readReceipt, sendContribution } from './sandboxSubmission.mjs';
+import { sandboxAllowed, SITE_KEY, receiptKey, readReceipt, sendContribution, safeSubmissionDiagnostic } from './sandboxSubmission.mjs';
 // Use Cloudflare's explicit onload callback, rather than assuming the script's
 // DOM load event means the API is initialized. A shared promise prevents duplicates.
 export function createTurnstileLoader(win, doc, {timeout=25000, setTimer=setTimeout, clearTimer=clearTimeout}={}){
@@ -96,7 +96,8 @@ export function mountSandboxSubmission(dialog,enabled){
   const reset=()=>{generation++;current=undefined;busy=false;remove();box.hidden=true;start.hidden=false;start.disabled=false;send.hidden=true;status.textContent='';};
   function show(record){
     if(!record){status.textContent='Test submission: goes only to the private review sandbox. Nothing is published.';return;}
-    const suffix=' Receipt: '+record.receipt+'.';
+    const diagnostic=safeSubmissionDiagnostic(record.diagnostic);
+    const suffix=' Receipt: '+record.receipt+'.'+(diagnostic?' Diagnostic: '+diagnostic+'.':'');
     if(record.state==='received'){status.textContent='Received in private sandbox (issue '+record.issue+'). Not published or approved.'+suffix;start.hidden=true;send.hidden=true;}
     else if(record.state==='blocked'){status.textContent='An identical contribution is already reserved, or this receipt conflicts. Do not create another submission.'+suffix;start.hidden=true;send.hidden=true;}
     else if(record.state==='pending'||record.state==='uncertain'){status.textContent='Delivery is not confirmed. Check or retry only this same receipt with a fresh security challenge.'+suffix;start.textContent='Check / retry same receipt';}
