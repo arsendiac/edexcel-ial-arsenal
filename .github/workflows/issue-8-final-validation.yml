@@ -1,0 +1,47 @@
+name: Issue 8 final regression
+on:
+  push:
+    branches: ['handover/issue-8-final-validation']
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Contribution regression
+        run: |
+          python3 pipeline/test_contribution_guard.py
+          python3 pipeline/test_contribute.py
+          python3 pipeline/test_resource_safety.py
+          python3 pipeline/test_final_moderation.py
+          for script in scripts/test-*.mjs; do node "$script"; done
+      - name: Full site build and accessibility
+        env:
+          PUBLIC_CONTRIBUTION_SANDBOX: 'true'
+        run: pnpm run build
+  gateway:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: '2ac65b44c8c38d1ae7d22e3f7cd5dda7ed92d899'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native receipt recovery and gateway regression (mocked services)
+        run: node handover/submission-gateway/run-sandbox-checks.mjs
