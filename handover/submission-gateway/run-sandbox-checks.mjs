@@ -13,5 +13,5 @@ function run(...argv){
 }
 for(const name of readdirSync(dir).filter(p=>p.endsWith('.mjs')).sort())run('--check',name);
 if(!only)for(const suite of ['test.mjs','auth.test.mjs','security.test.mjs','abuse.test.mjs','suggestions.test.mjs','multi-route.test.mjs'])run(suite);
-run('--test','sandbox.test.mjs','sandbox-preflight.test.mjs');
+run('--test','sandbox.test.mjs','sandbox-preflight.test.mjs','challenge-diagnostics.test.mjs');
 console.log(only?'New sandbox suite passed; existing suites not run.':'All existing gateway and sandbox suites passed.');

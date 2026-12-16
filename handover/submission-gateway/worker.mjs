@@ -105,7 +105,7 @@ export function createWorker(fetcher = fetch) {
       return respond({error:error instanceof Error ? error.message : "Invalid correction."},400);
     }
     observe('GW-CHALLENGE');
-    const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher, kind);
+    const challenge = await verifyChallenge(request, env, admission.ip, new URL(origin).hostname, fetcher, kind, observe);
     if (!challenge.ok) return respond({error:challenge.error}, challenge.status);
     return respond({ok:true,mode:"dry-run",submitted:false,draft});
   }};

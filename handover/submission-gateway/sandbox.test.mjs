@@ -267,7 +267,7 @@ test('diagnostics are fixed codes and preserve receipt safety',async t=>{
   await verify(await f.send('feedback',{}, {CORRECTION_LIMITER:undefined}),503,'GW-ADMISSION');
   await verify(await f.send('feedback',{body:'{'}),400,'GW-BODY');
   await verify(await f.send('feedback',{body:{kind:'invalid',details:'test diagnostic'}}),400,'GW-DRAFT');
-  await verify(await f.send('feedback',{token:'correction:wrong-action'}),403,'GW-CHALLENGE');
+  await verify(await f.send('feedback',{token:'correction:wrong-action'}),403,'GW-CHALLENGE-ACTION');
   const receipt=crypto.randomUUID();
   const lost=await verify(await f.send('feedback',{receipt},{SUBMISSION_LEDGER:{idFromName:()=>1,get:()=>({fetch:async()=>{throw Error('private details');}})}}),503,'GW-LEDGER');
   assert.equal(lost.state,'uncertain');assert.equal(lost.receipt,receipt);
