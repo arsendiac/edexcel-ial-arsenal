@@ -43,6 +43,8 @@ jobs:
                   await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
                   const base='http://127.0.0.1:8765';
                   await page.goto(base+prefix+'/contribute/');
+                  await page.getByRole('button',{name:prefix?'Try New Layout (Beta)':'Keep Classic',exact:false}).click();
+                  await page.locator('.lp-bg').waitFor({state:'hidden'});
                   for (const kind of ['correction','resource','mcq-explanation','recall','feedback']) {
                     const card=page.locator('.contrib-card[href*="template='+kind+'.yml"]').first();
                     const dlg=page.locator(kind==='correction'?'#correction-dialog':'#suggestion-dialog');
