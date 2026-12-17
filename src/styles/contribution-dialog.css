@@ -80,3 +80,6 @@
   #suggestion-dialog form > fieldset[data-kind] > label:has(textarea),
   #suggestion-dialog form > fieldset[data-kind] > .suggestion-check { grid-column: 1 / -1; }
 }
+.correction-dialog .sandbox-submit:not([hidden]) { display: grid; gap: 10px; min-width: 0; }
+.correction-dialog .sandbox-submit [data-sandbox-status] { overflow-wrap: anywhere; }
+.correction-dialog .sandbox-submit [data-sandbox-challenge] { min-width: 0; max-width: 100%; overflow-x: auto; }

@@ -53,6 +53,13 @@ import '../../styles/contribution-dialog.css';
       <button class="btn" type="button" data-copy>Copy draft</button>
       <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
     </div>
+    <div data-sandbox-submit hidden class="sandbox-submit">
+      <p class="correction-note">Private test queue only. Do not include personal information.</p>
+      <button type="button" class="btn" data-sandbox-start disabled>Verify security challenge</button>
+      <div data-sandbox-challenge></div>
+      <button type="button" class="btn primary" data-sandbox-send hidden disabled>Send test contribution</button>
+      <p role="status" aria-live="polite" class="correction-note" data-sandbox-status></p>
+    </div>
   </section>
   </div>
 </dialog>
@@ -61,11 +68,14 @@ import '../../styles/contribution-dialog.css';
   import { isContributionProduction, fixUrl } from '../../lib/contribute';
   import { makeCorrectionDraft, normalizeCorrectionContext } from '../../lib/correctionDraft';
   import { createContributionMotion } from '../../lib/contributionMotion';
+  import { correctionPayload } from '../../lib/sandboxSubmission.mjs';
+  import { mountSandboxSubmission } from '../../lib/sandboxSubmissionUI.mjs';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#correction-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const motion = createContributionMotion(dialog);
+    const sandbox = mountSandboxSubmission(dialog, import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true', signal);
     signal.addEventListener('abort', () => motion.dispose(), { once: true });
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const part = form.elements.namedItem('part') as HTMLSelectElement;
@@ -92,6 +102,7 @@ import '../../styles/contribution-dialog.css';
       control.required = on;
     }
     function update() {
+      sandbox.reset();
 
       const mcq = general || part.selectedOptions[0]?.dataset.mcq === 'true';
       what.options[1].disabled = !mcq;
@@ -119,6 +130,8 @@ import '../../styles/contribution-dialog.css';
       base = link.href;
       trigger = link;
       form.reset();
+      const githubCredit = [...credit.options].find(option => option.value === 'My GitHub username');
+      if (githubCredit) githubCredit.disabled = sandbox.allowed;
       part.replaceChildren();
       for (const p of parts) {
         const option = new Option(p.label, p.label);
@@ -136,7 +149,7 @@ import '../../styles/contribution-dialog.css';
       }
       dialog.querySelector<HTMLElement>('[data-part-field]')!.hidden = general || parts.length === 1;
       dialog.querySelector<HTMLElement>('[data-context]')!.textContent = general ? 'Enter the paper and question you want to correct.' : (u.searchParams.get('paper') || '') + ' · Question ' + (link.dataset.correctionQuestion || part.value);
-      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview
+      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = sandbox.allowed ? 'Private sandbox test: review and verify before sending. Nothing is published.' : preview
         ? 'Test preview: drafts stay in this page. Nothing is sent to GitHub.'
         : 'You will review and submit your suggestion on GitHub. A free GitHub account is needed; submitted issues are public.';
       draft.value = '';
@@ -149,12 +162,14 @@ import '../../styles/contribution-dialog.css';
     form.addEventListener('change', update);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      sandbox.reset();
       try {
         const context = general ? normalizeCorrectionContext(paper.value, freePart.value) : null;
         const draftBase = context ? fixUrl(context.paper, context.part, context.question) : base;
         const input = { part: context?.part ?? part.value, what: what.value, answer: answer.value,
           topics: topics.value, details: details.value, credit: credit.value, name: name.value };
         const d = makeCorrectionDraft(draftBase, input);
+        const payload = sandbox.allowed ? correctionPayload(new URL(draftBase).searchParams.get('paper') || '', input) : null;
         draft.value = d.text;
         result.hidden = false;
         proceed.hidden = preview;
@@ -163,8 +178,9 @@ import '../../styles/contribution-dialog.css';
           next.textContent = (d.url.length > 6500 ? 'Copy the draft first; this draft is too long to prefill. ' : '') +
             'On GitHub, confirm the correction type, answer (if needed) and credit. You can attach evidence there. Nothing is submitted until you press Create.';
         } else {
-          next.textContent = 'This is a test draft. No issue has been created or sent.';
+          next.textContent = sandbox.allowed ? 'Review the draft before using the private test queue below.' : 'This is a test draft. No issue has been created or sent.';
         }
+        if (payload) void sandbox.prepare('correction', payload);
         draft.focus();
       } catch (error) {
         status.textContent = error instanceof Error ? error.message : 'Check your draft and try again.';
@@ -173,7 +189,7 @@ import '../../styles/contribution-dialog.css';
     dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
     dialog.addEventListener('close', () => { if (!signal.aborted && trigger?.isConnected) trigger.focus({ preventScroll: true }); trigger = null; });
     dialog.querySelector('[data-copy]')!.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(draft.value); next.textContent = 'Draft copied.'; }
+      try { await navigator.clipboard.writeText(draft.value); next.textContent = sandbox.allowed ? 'Draft copied. See the sandbox receipt status below.' : 'Draft copied.'; }
       catch { draft.focus(); draft.select(); next.textContent = 'Select and copy the draft manually.'; }
     });
   });
