@@ -261,3 +261,16 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - Accept an App author only when the owner has configured its exact login, with explicit anonymous or named
   credit. No gateway, App credentials, repository variables, production settings or registry content are changed
   in U3. Live issue-to-PR verification must use isolated fixtures, not the production registry.
+
+## Issue #8 — disabled gateway client integration (2026-12-17)
+
+- Keep the static site and the separately maintained private sandbox Worker. Reuse its tested five-payload
+  protocol, Turnstile challenge, receipt/digest flow and diagnostic allowlist. Do not copy the private Worker
+  repository into the public fork or change its deployment, credentials, routes or allowed origins.
+- A true build flag AND the original exact sandbox origin are required. Cloudflare Pages may opt in only on the
+  historical dedicated sandbox branch with an explicitly true flag. The upstream integration preview and
+  production are not authorized origins; the normal build does not add Turnstile to script CSP. No implicit opt-in.
+- Adapt the client to upstream's onPage signal: close, edit and page-abort remove the widget and invalidate late
+  callbacks. A started request may finish and persist its receipt; never automatically resend. Verification and
+  sending are separate user actions. Keep public GitHub account fallback and clear public-visibility notice;
+  no public submission activation or production App installation in U4.

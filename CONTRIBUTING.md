@@ -108,6 +108,24 @@ For a `manual-fix` issue, make the change yourself (for a crop: `label-fixes.jso
 - Workflow runs and PRs from `GITHUB_TOKEN` don't trigger other workflows. Vercel's GitHub app still builds a
   preview for each PR.
 
+### Private gateway experiment (disabled by default)
+
+The separate, previously tested Worker can accept structured anonymous or named submissions into an isolated
+private repository. The site remains static. Its client exists in both native dialogs, but production and
+the normal integration preview cannot initiate that transport. An explicitly true
+`PUBLIC_CONTRIBUTION_SANDBOX` build flag is required and the browser must be on the original exact sandbox
+origin. On Pages only the original dedicated sandbox branch may opt in; no repository settings are changed here.
+Turnstile is loaded only after an explicit verification click in that mode. A separate send click is required.
+
+A receipt is stored locally by a digest of the draft (not the raw content or challenge token). Delivery failures
+do not prove that no issue was created, so retry only the same receipt with a new challenge. The private queue
+receipt does not signify public approval. No automatic retry or fallback to another repository.
+
+To test without submitting anything, run the three sandbox test scripts under `scripts/` and the built
+dialog lifecycle test with `--sandbox`, which uses a fake challenge and fake transport. Actual private-sandbox
+enablement, public issue visibility notices, exact GitHub App scope and production authorization are separate
+decisions requiring owner review. Keep the existing GitHub account forms available.
+
 ### One-time repo setup
 
 - Labels: `contribution`, `correction`, `resource`, `mcq-explanation`, `feedback`, `needs-review`,

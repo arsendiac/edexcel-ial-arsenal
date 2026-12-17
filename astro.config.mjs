@@ -1,12 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
+import { sandboxBuildEnabled } from './src/lib/sandboxBuild.mjs';
+
+// Config runs in Node, but the site type-check does not include Node ambient types.
+const runtime = /** @type {typeof globalThis & { process?: { env?: Record<string, string | undefined> } }} */ (globalThis);
+const sandboxEnabled = sandboxBuildEnabled(runtime.process?.env);
+
 
 // Static site: every page is pre-rendered at build time into dist/.
 // Standalone simulations in public/ are copied as-is.
 export default defineConfig({
   site: 'https://ial-arsenal.thecodeheist.is-a.dev',
   integrations: [svelte()],
+  // The browser origin gate must also pass. Normal previews and production stay draft-only.
+  vite: { define: { 'import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX': JSON.stringify(sandboxEnabled ? 'true' : 'false') } },
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   /* Content Security Policy, written into each page as a <meta> tag. Its job is to stop a script that slipped into
@@ -37,6 +45,7 @@ export default defineConfig({
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)
           'https://www.geogebra.org', 'https://cdn.geogebra.org', // the Graph lab (geogebra.ts)
           'https://cdn.jsdelivr.net', // transformers.js for on-device voice typing (voice.ts)
+          ...(sandboxEnabled ? ['https://challenges.cloudflare.com'] : []),
           // the one inline handler: the paper page's "Browse papers"
           { resource: "'unsafe-hashes'", kind: 'attribute' },
         ],

@@ -1,0 +1,1 @@
+export function mountSandboxSubmission(dialog: HTMLDialogElement, enabled: boolean, signal?: AbortSignal): {allowed:boolean;reset():void;prepare(kind:string,payload:Record<string,unknown>):Promise<void>};
