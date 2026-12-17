@@ -1,0 +1,64 @@
+name: Mobile tabbar validation
+on:
+  push:
+    branches: [handover/mobile-tabbar-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86ef2885fe67d37928549c462f2610d33f069564
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Browser regression
+        run: |
+          mkdir -p /tmp/tabbar-test
+          cd /tmp/tabbar-test
+          npm install --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          pnpm exec astro preview --host 127.0.0.1 > /tmp/tabbar-preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4321/next/ >/dev/null && break; sleep 1; done
+          cat > /tmp/tabbar-test/test.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const reducedMotion of ['no-preference','reduce']) {
+                const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion});
+                await page.goto('http://127.0.0.1:4321/next/');
+                await page.locator('.app-tabbar').waitFor({state:'visible'});
+                await page.evaluate(() => { window.savedTabbar = document.querySelector('.app-tabbar'); });
+                const links = await page.locator('.app-tabbar a').evaluateAll(a => a.map(x=>x.getAttribute('href')));
+                for (const href of links.slice(1).concat(links.slice(0,1))) {
+                  await page.locator('.app-tabbar a[href="'+href+'"]').click();
+                  await page.waitForURL(u=>u.pathname===href);
+                  await page.waitForFunction(h=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===h,href);
+                  assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')), 'navbar identity changed');
+                  await page.waitForFunction(()=>!document.documentElement.classList.contains('vt'));
+                }
+                await page.goBack();
+                await page.waitForFunction(()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
+                assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')));
+                await page.goForward();
+                await page.waitForFunction(()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
+                assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')));
+                await page.close();
+              }
+              console.log('Mobile navbar identity, active tabs and history passed in both motion modes');
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node /tmp/tabbar-test/test.cjs
+      - run: git diff --exit-code
