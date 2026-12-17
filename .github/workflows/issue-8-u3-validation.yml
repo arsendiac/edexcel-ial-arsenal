@@ -1,0 +1,46 @@
+name: Issue 8 U3 contribution integration verification
+on:
+  push:
+    branches: ['handover/issue-8-u3-validation']
+permissions:
+  contents: read
+jobs:
+  u3:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 'dfe5a85390ede372a889797b53d42d06a84adc08'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify candidate and whitespace
+        run: |
+          test "$(git rev-parse HEAD)" = 'dfe5a85390ede372a889797b53d42d06a84adc08'
+          test -z "$(git status --porcelain)"
+          git diff --check '8251c183b7f98ed82c1559127c577a4f7052d5f2' HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Draft and moderation baseline regression
+        run: |
+          python3 pipeline/test_contribute.py
+          python3 pipeline/test_contribution_guard.py
+          python3 pipeline/test_resource_safety.py
+          python3 pipeline/test_moderation_workflows.py
+          node scripts/test-resource-registry.mjs
+          node scripts/test-correction-draft.mjs
+          node scripts/test-suggestion-draft.mjs
+          node scripts/test-contribution-motion.mjs
+          node scripts/test-contribution-sizing.mjs
+      - name: Full upstream build and accessibility including contribution context
+        run: pnpm run build
+      - name: Page-swap and all five draft integration checks
+        run: node scripts/test-contribution-dialog-lifecycle.mjs
+      - name: Verify tracked source remains unchanged
+        run: git diff --exit-code
