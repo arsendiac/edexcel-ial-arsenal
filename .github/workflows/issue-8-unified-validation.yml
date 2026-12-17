@@ -1,0 +1,23 @@
+name: Unified gateway validation
+on:
+  push:
+    branches: ['test/issue-8-gateway-unified']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@10 && pnpm install --frozen-lockfile
+      - run: pnpm run test:gateway
+      - run: pnpm run build
+      - run: pnpm run test:contribution
+      - run: pnpm run test:gateway:integration
+      - run: git diff --exit-code
