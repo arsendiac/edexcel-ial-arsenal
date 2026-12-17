@@ -1,0 +1,259 @@
+name: Issue 8 maintainer fixes validation
+on:
+  push:
+    branches: ['test/issue-8-maintainer-fixes']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: '53362608bb83b0407cd3523d66c18853f1cd1027'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Create isolated synthetic resource fixture
+        run: |
+          mkdir -p src/pages/next/u5-fixture
+          cat > src/pages/next/u5-fixture/index.astro <<'ASTRO'
+          ---
+          import Shell from '../../../layouts/Shell.astro';
+          import ResourceCard from '../../../components/papers/ResourceCard.svelte';
+          const common = {start:0,site:'example.org',type:'notes' as const,typeLabel:'Notes',creator:'Synthetic',points:['1.1'],why:'Test fixture only',recall:[],recallAddUrl:'#'};
+          const pdf = {...common,id:'u5pdf',title:'Synthetic PDF',href:'https://example.org/u5.pdf',pdf:{src:'https://example.org/u5.pdf',drive:false}};
+          const drive = {...common,id:'u5drive',title:'Synthetic Drive',href:'https://drive.google.com/file/d/u5fixture/view',pdf:{src:'https://drive.google.com/file/d/u5fixture/preview',drive:true}};
+          ---
+          <Shell title="U5 fixture" description="Synthetic test fixture">
+            <ul><ResourceCard client:load r={pdf} subject="physics" /><ResourceCard client:load r={drive} subject="physics" /></ul>
+          </Shell>
+          ASTRO
+      - name: Build draft-only candidate
+        id: build
+        env:
+          CI: 'true'
+        run: pnpm run build
+      - name: Contribution regression
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm run test:contribution
+      - name: Classic and Beta browser dialog regression
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/u5" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/u5/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
+          export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
+          node <<'JS'
+          const {chromium} = require(process.env.PW_ROOT);
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const failures=[];
+            try {
+              for (const width of [390,1280]) {
+                for (const prefix of ['', '/next']) {
+                  const page = await browser.newPage({viewport:{width,height:844},reducedMotion:width===390?'reduce':'no-preference'});
+                  try {
+                  await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
+                  const base='http://127.0.0.1:8765';
+                  await page.goto(base+prefix+'/contribute/');
+                  await page.getByRole('button',{name:prefix?'Try New Layout (Beta)':'Keep Classic',exact:false}).click();
+                  await page.locator('.lp-bg').waitFor({state:'hidden'});
+                  for (const kind of ['correction','resource','mcq-explanation','recall','feedback']) {
+                    const card=page.locator('.contrib-card[href*="template='+kind+'.yml"]').first();
+                    const dlg=page.locator(kind==='correction'?'#correction-dialog':'#suggestion-dialog');
+                    await card.click();
+                    await dlg.waitFor({state:'visible'});
+                    assert.equal(await dlg.evaluate(d=>d.open),true);
+                    if(prefix) assert.equal(await dlg.evaluate(d=>getComputedStyle(d,'::backdrop').backdropFilter),'none');
+                    assert.equal(await dlg.locator('[data-sandbox-submit]').count(),0);
+
+                    const field=async(name,value)=>{
+                      const f=dlg.locator('[data-kind]:not([disabled]) [name="'+name+'"]').first();
+                      const target=await f.count()?f:dlg.locator('[name="'+name+'"]').first();
+                      const tag=await target.evaluate(e=>e.tagName);
+                      if(typeof value==='boolean') await target.setChecked(value);
+                      else if(tag==='SELECT') await target.selectOption(value);
+                      else await target.fill(value);
+                    };
+                    if(kind==='correction') {
+                      for(const [k,v] of Object.entries({paper:'WPH11_2020_01',freePart:'2',what:'Something else',details:'Synthetic correction for browser regression only.'})) await field(k,v);
+                    } else if(kind==='resource') {
+                      for(const [k,v] of Object.entries({subject:'Physics',points:'1.1',url:'https://example.org/notes',title:'Synthetic resource',type:'Notes or revision sheet',creator:'Example',why:'Synthetic description for regression testing.',checks:true})) await field(k,v);
+                    } else if(kind==='mcq-explanation') {
+                      for(const [k,v] of Object.entries({paper:'WPH11_2020_01',part:'2',right:'Synthetic explanation for regression tests.',wrong_A:'Synthetic incorrect option explanation.',checks:true})) await field(k,v);
+                    } else if(kind==='recall') {
+                      await field('resource','r12');
+                      await dlg.locator('[data-question-text]').fill('Synthetic question for regression tests?');
+                      await dlg.locator('[data-answer]').fill('Synthetic answer');
+                      await field('checks',true);
+                    }
+                    if(['correction','resource','mcq-explanation','recall'].includes(kind)) {
+                      await dlg.locator('button[type=submit]').click();
+                      await dlg.locator('[data-result]').waitFor({state:'visible'});
+                      assert.ok((await dlg.locator('[data-draft]').inputValue()).length>0);
+                      assert.equal(await dlg.locator('[data-continue]').evaluate(e=>e.hidden),true);
+                    assert.equal(await dlg.locator('[data-sandbox-submit]').count(),0);
+                      console.log('PASS draft review',width,prefix||'classic',kind);
+                    }
+                    const bounds=await dlg.boundingBox();
+                    assert.ok(bounds.x>=-1 && bounds.x+bounds.width<=width+1,'dialog horizontal overflow');
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    console.log('PASS',width,prefix||'classic',kind);
+                  }
+                  const dlg=page.locator('#suggestion-dialog');
+                  await page.locator('.contrib-card[href*="template=feedback.yml"]').first().click();
+                  await dlg.locator('[name=kind]').selectOption('An idea');
+                  await dlg.locator('[name=details]').fill('Synthetic feedback for browser regression only.');
+                  await dlg.locator('button[type=submit]').click();
+                  await dlg.locator('[data-result]').waitFor({state:'visible'});
+                  assert.ok((await dlg.locator('[data-draft]').inputValue()).includes('Synthetic feedback'));
+                  assert.equal(await dlg.locator('[data-continue]').evaluate(e=>e.hidden),true);
+                  await dlg.locator('[data-close]').click();
+                  await dlg.waitFor({state:'hidden'});
+                  if (prefix) {
+                    const resourcePath='/next/physics/resources/';
+                    await page.evaluate(path=>{
+                      const a=document.createElement('a');a.href=path;a.textContent='Synthetic navigation test';a.id='u5-nav';document.body.prepend(a);
+                    },resourcePath);
+                    await page.locator('#u5-nav').click();
+                    await page.waitForURL('**'+resourcePath);
+                    const link=page.locator('a[href*="template=resource.yml"][href*="points="]').first();
+                    await link.click();
+                    await dlg.waitFor({state:'visible'});
+                    assert.equal(await dlg.locator('[data-kind=resource] [name=subject]').inputValue(),'Physics');
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    await page.goBack();
+                    await page.waitForURL('**/next/contribute/');
+                    await page.locator('.contrib-card[href*="template=feedback.yml"]').first().click();
+                    await dlg.waitFor({state:'visible'});
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    await page.goForward();
+                    await page.waitForURL('**'+resourcePath);
+                    await link.click();
+                    await dlg.waitFor({state:'visible'});
+                    console.log('PASS navigation and contextual resource history',width);
+                  }
+                  } catch(e) { failures.push(width+' '+prefix+': '+e.message); console.error(failures.at(-1)); } finally { await page.close(); }
+                }
+              }
+            } finally { await browser.close(); }
+            assert.equal(failures.length,0,failures.join('\n'));
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+          git diff --exit-code
+      - name: Independent resource preview and navigation stress
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/u5-extra-http.log" 2>&1 &
+          export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
+          node <<'JS'
+          const {chromium}=require(process.env.PW_ROOT);
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const failures=[];
+            const base='http://127.0.0.1:8766';
+            for(const width of [390,1280]){
+              for(const mode of ['preview','navigation']){
+                const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+                try{
+                  const onboard=async()=>{await page.locator('.lp-bg .lp-card.recommended').click();await page.locator('.lp-bg').waitFor({state:'hidden'});};
+                  await page.route('**/*',route=>{
+                    const u=new URL(route.request().url());
+                    if(u.origin===base)return route.continue();
+                    if(u.href==='https://example.org/u5.pdf'||u.href==='https://drive.google.com/file/d/u5fixture/preview')return route.fulfill({status:200,contentType:'text/html',body:'Synthetic frame response'});
+                    return route.abort();
+                  });
+                  if(mode==='preview'){
+                    await page.goto(base+'/next/u5-fixture/');
+                    await onboard();
+                    await page.locator('.res-card').first().waitFor();
+                    const cards=page.locator('.res-card');
+                    assert.equal(await cards.count(),2);
+                    for(let i=0;i<2;i++){
+                      const card=cards.nth(i),button=card.locator('.res-pdf-btn');
+                      assert.equal(await card.locator('iframe').count(),0);
+                      await button.click();
+                      const frame=card.locator('iframe');
+                      await frame.waitFor({state:'attached'});
+                      assert.equal(await frame.getAttribute('sandbox'),i?'allow-scripts allow-same-origin':null);
+                      assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
+                      assert.equal(await frame.getAttribute('src'),i?'https://drive.google.com/file/d/u5fixture/preview':'https://example.org/u5.pdf');
+                      assert.equal(await cards.nth(1-i).locator('iframe').count(),0);
+                      await button.click();
+                      await frame.waitFor({state:'detached'});
+                    }
+                  }else{
+                    await page.goto(base+'/next/contribute/');
+                    await onboard();
+                    await page.evaluate(()=>{window.u5DocumentMarker=true;document.body.style.minHeight='2500px';window.scrollTo(0,600);});
+                    await page.waitForFunction(()=>Math.abs(scrollY-600)<5);
+                    for(let n=0;n<3;n++){
+                      await page.evaluate(()=>{const a=document.createElement('a');a.id='u5-nav';a.href='/next/physics/resources/';document.body.append(a);a.click();});
+                      await page.waitForURL('**/next/physics/resources/');
+                      await page.locator('a[href*="template=resource.yml"][href*="points="]').first().click();
+                      await page.locator('#suggestion-dialog').waitFor({state:'visible'});
+                      await page.locator('#suggestion-dialog [data-close]').click();
+                      await page.locator('#suggestion-dialog').waitFor({state:'hidden'});
+                      await page.goBack();
+                      await page.waitForURL('**/next/contribute/');
+                      await page.locator('.contrib-card[href*="template=feedback.yml"]').first().waitFor();
+                      assert.equal(await page.evaluate(()=>window.u5DocumentMarker),true,'unexpected hard navigation');
+                    }
+                  }
+                  console.log('PASS extra',mode,width);
+                }catch(e){failures.push(mode+' '+width+': '+e.message);console.error(failures.at(-1));}
+                finally{await page.close();}
+              }
+            }
+            await browser.close();
+            assert.equal(failures.length,0,failures.join('\n'));
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          git diff --exit-code
+
+      - name: Capture upstream review screenshots
+        run: |
+          mkdir -p "$RUNNER_TEMP/u7-screenshots"
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/u7-http.log" 2>&1 &
+          export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
+          node <<'JS'
+          const {chromium}=require(process.env.PW_ROOT);
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              for(const width of [390,1280])for(const theme of ['light','dark'])for(const prefix of ['', '/next']){
+                const page=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce'});
+                try{
+                  const base='http://127.0.0.1:8767';
+                  await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+                  await page.goto(base+prefix+'/contribute/');
+                  await page.getByRole('button',{name:prefix?'Try New Layout (Beta)':'Keep Classic',exact:false}).click();
+                  await page.locator('.lp-bg').waitFor({state:'hidden'});
+                  await page.locator('.contrib-card[href*="template=correction.yml"]').first().click();
+                  await page.locator('#correction-dialog').waitFor({state:'visible'});
+                  await page.screenshot({path:process.env.RUNNER_TEMP+'/u7-screenshots/'+(prefix?'beta':'classic')+'-'+width+'-'+theme+'.png',animations:'disabled'});
+                  console.log('Screenshot',prefix,width,theme,await page.locator('html').evaluate(e=>({theme:e.getAttribute('data-theme'),colorScheme:getComputedStyle(e).colorScheme})));
+                }finally{await page.close();}
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u7-review-screenshots
+          path: ${{ runner.temp }}/u7-screenshots
+          if-no-files-found: error
+          retention-days: 14
