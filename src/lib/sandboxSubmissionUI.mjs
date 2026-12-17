@@ -1,4 +1,4 @@
-import { sandboxAllowed, SITE_KEY, receiptKey, readReceipt, sendContribution, safeSubmissionDiagnostic } from './sandboxSubmission.mjs';
+import { sandboxAllowed, receiptKey, readReceipt, sendContribution, safeSubmissionDiagnostic } from './sandboxSubmission.mjs';
 // Use Cloudflare's explicit onload callback, rather than assuming the script's
 // DOM load event means the API is initialized. A shared promise prevents duplicates.
 export function createTurnstileLoader(win, doc, {timeout=25000, setTimer=setTimeout, clearTimer=clearTimeout}={}){
@@ -84,9 +84,9 @@ export function turnstileFailure(code){
   }[value]||'The security challenge failed.'):(known?local[value]:'The security challenge failed.');
   return hint+' ('+(numeric||known?value:'TS-CHALLENGE')+'). No contribution sent. Verify again.';
 }
-export function mountSandboxSubmission(dialog,enabled,signal){
+export function mountSandboxSubmission(dialog,enabled,signal,config){
   const doc=dialog.ownerDocument,win=doc.defaultView;
-  const allowed=sandboxAllowed(enabled,win.location.origin);
+  const allowed=sandboxAllowed(enabled,win.location.origin,config);
   const listenerOptions=signal?{signal}:undefined;
   const box=dialog.querySelector('[data-sandbox-submit]');
   const challenge=box.querySelector('[data-sandbox-challenge]');
@@ -128,7 +128,7 @@ export function mountSandboxSubmission(dialog,enabled,signal){
     if(!active())return;
     status.textContent='Complete the security challenge.';
     try{
-      widget=api.render(challenge,{sitekey:SITE_KEY,action:current.kind,theme:'auto',
+      widget=api.render(challenge,{sitekey:config.siteKey,action:current.kind,theme:'auto',
         size:challenge.clientWidth<300?'compact':'flexible',retry:'never','response-field':false,
         callback:value=>{
           if(!active())return;
@@ -148,7 +148,7 @@ export function mountSandboxSubmission(dialog,enabled,signal){
     if(!allowed||!current||!token||busy)return;
     const g=generation,attempt=current,proof=token;busy=true;start.disabled=true;send.disabled=true;status.textContent='Sending to the private sandbox…';
     try{
-      const result=await sendContribution({...attempt,token:proof,storage:win.localStorage,fetcher:win.fetch.bind(win),newId:()=>win.crypto.randomUUID()});
+      const result=await sendContribution({...attempt,token:proof,storage:win.localStorage,fetcher:win.fetch.bind(win),newId:()=>win.crypto.randomUUID(),config});
       if(g!==generation)return;remove();send.hidden=true;start.disabled=false;show(result);
     }catch{if(g===generation){remove();send.hidden=true;start.disabled=false;status.textContent='Cannot safely send. Keep the draft and retry only after receipt storage is available.';}}
     finally{if(g===generation)busy=false;}

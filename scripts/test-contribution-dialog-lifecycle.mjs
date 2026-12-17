@@ -8,8 +8,12 @@ import { SITE, REPO, fixUrl, isContributionProduction } from '../src/lib/contrib
 import { makeCorrectionDraft, normalizeCorrectionContext } from '../src/lib/correctionDraft.ts';
 import { makeSuggestionDraft } from '../src/lib/suggestionDraft.ts';
 import { createContributionMotion } from '../src/lib/contributionMotion.ts';
+import { sandboxAllowed, correctionPayload, suggestionPayload, sandboxConfiguration } from '../src/lib/sandboxSubmission.mjs';
 const origin = process.argv[2] || 'https://preview.example';
 const production = origin === SITE || origin === 'https://edexcel-ial-arsenal.vercel.app';
+const sandboxEnabled = process.argv.includes('--sandbox');
+const sandboxConfig = sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:'https://isolated-sandbox.example',PUBLIC_SANDBOX_ENDPOINT:'https://queue.example',PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:'testpublickey123'});
+const actualOrigin=sandboxEnabled?sandboxConfig.origin:origin;
 assert.equal(isContributionProduction(origin), production);
 assert.equal(isContributionProduction('https://edexcel-ial-arsenal.vercel.app.example.org'), false);
 assert.equal(isContributionProduction('http://edexcel-ial-arsenal.vercel.app'), false);
@@ -18,7 +22,7 @@ const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const guideHtml = await read('dist/next/contribute/index.html');
 const resourceHtml = await read('dist/next/physics/resources/index.html');
 const dom = new JSDOM(guideHtml, {
-  url: origin + '/next/contribute/', runScripts: 'outside-only',
+  url: actualOrigin + '/next/contribute/', runScripts: 'outside-only',
 });
 const w = dom.window, doc = w.document;
 w.fetch = async () => { throw new Error('Draft must not send requests'); };
@@ -31,12 +35,14 @@ w.HTMLDialogElement.prototype.close = function () {
 const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
-const deps = { SITE, REPO, fixUrl, isContributionProduction, makeCorrectionDraft, normalizeCorrectionContext,
+const mockMount=(dialog,enabled,signal)=>{ const allowed=sandboxAllowed(enabled,dialog.ownerDocument.defaultView.location.origin,sandboxConfig); const box=dialog.querySelector('[data-sandbox-submit]'); const start=box.querySelector('[data-sandbox-start]'); const send=box.querySelector('[data-sandbox-send]'); const reset=()=>{box.hidden=true;start.disabled=!allowed;send.disabled=true;send.hidden=true;}; reset(); return {allowed,reset,prepare:async()=>{if(allowed)box.hidden=false;}}; };
+const deps = { SITE, REPO, fixUrl, isContributionProduction, sandboxConfiguration, correctionPayload, suggestionPayload, mountSandboxSubmission:mockMount, makeCorrectionDraft, normalizeCorrectionContext,
   makeSuggestionDraft, createContributionMotion, onPage };
 for (const kind of ['Correction', 'Suggestion']) {
   const component = await read('src/components/papers/' + kind + 'Dialog.astro');
   const script = component.match(/<script>\s*([\s\S]*?)<\/script>/)[1]
     .replace(/^\s*import .*?;\s*$/gm, '').replace(/import\.meta\.url/g, JSON.stringify('/' + kind))
+    .replace(/import\.meta\.env\.PUBLIC_CONTRIBUTION_SANDBOX/g, JSON.stringify(sandboxEnabled?'true':'false'))
     ;
   const { outputText } = ts.transpileModule(script, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
   new w.Function(...Object.keys(deps), outputText)(...Object.values(deps));
@@ -67,7 +73,10 @@ async function draft(dialog, kind) {
   assert.equal(proceed.hidden, !production);
   assert.equal(proceed.hasAttribute('href'), production);
   if (production) assert.equal(new URL(proceed.href).origin, 'https://github.com');
-  assert.equal(dialog.querySelector('[data-sandbox-submit]'), null);
+  const box=dialog.querySelector('[data-sandbox-submit]');
+  assert.ok(box,'gateway markup exists');
+  if(!sandboxEnabled) { assert.equal(box.hidden,true);assert.equal(box.querySelector('[data-sandbox-start]').disabled,true); }
+  else { await Promise.resolve(); assert.equal(box.hidden,false); }
 }
 function close(dialog) { dialog.querySelector('[data-close]').click(); assert.equal(dialog.open, false); }
 

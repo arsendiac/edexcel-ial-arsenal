@@ -1,10 +1,28 @@
 /* Sandbox only. No raw contribution content is persisted. Receipts survive reloads. */
-export const SANDBOX_ORIGIN='https://issue-8-contributions-only.ial-arsenal-dev.pages.dev';
-export const SANDBOX_ENDPOINT='https://ial-arsenal-submission-sandbox.arsendiac.workers.dev';
-export const SITE_KEY='0x4AAAAAAGw3ynB_93MktaYj';
+/* Public build values must be set explicitly for the isolated sandbox.
+   Empty/invalid values always keep submission disabled. Never include secrets. */
+const validHttps = value => { try { const u=new URL(value); return u.protocol==='https:'&&u.username===''&&u.password===''&&!u.search&&!u.hash; } catch { return false; } };
+export function sandboxConfiguration(env={}) {
+  const origin=env.PUBLIC_SANDBOX_ORIGIN||'';
+  const endpoint=env.PUBLIC_SANDBOX_ENDPOINT||'';
+  const siteKey=env.PUBLIC_SANDBOX_TURNSTILE_SITE_KEY||'';
+  let parsedOrigin,parsedEndpoint;
+  if(!validHttps(origin)||!validHttps(endpoint)||!/^[A-Za-z0-9_-]{8,128}$/.test(siteKey))return null;
+  try {parsedOrigin=new URL(origin);parsedEndpoint=new URL(endpoint);}catch{return null;}
+  if(origin!==parsedOrigin.origin||endpoint!==parsedEndpoint.origin||origin===endpoint)return null;
+  return {origin,endpoint,siteKey};
+}
+const configured=sandboxConfiguration({
+  PUBLIC_SANDBOX_ORIGIN:import.meta.env.PUBLIC_SANDBOX_ORIGIN,
+  PUBLIC_SANDBOX_ENDPOINT:import.meta.env.PUBLIC_SANDBOX_ENDPOINT,
+  PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:import.meta.env.PUBLIC_SANDBOX_TURNSTILE_SITE_KEY
+});
+export const SANDBOX_ORIGIN=configured?.origin||'';
+export const SANDBOX_ENDPOINT=configured?.endpoint||'';
+export const SITE_KEY=configured?.siteKey||'';
 const kinds=['correction','resource','mcq-explanation','recall','feedback'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-export function sandboxAllowed(enabled,origin){return enabled===true&&origin===SANDBOX_ORIGIN;}
+export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin;}
 export function correctionPayload(paper,input){
   if(input.credit==='My GitHub username')throw Error('Choose anonymous or named credit for account-free submission.');
   const name=input.credit==='The name below'?input.name.trim():'';
@@ -72,7 +90,8 @@ const diagnostics=new Set(['GW-DISABLED','GW-CONFIG','GW-VALIDATOR','GW-ADMISSIO
 export function safeSubmissionDiagnostic(value){
   return typeof value==='string'&&(diagnostics.has(value)||/^CLIENT-HTTP-[1-5][0-9]{2}$/.test(value))?value:'';
 }
-export async function sendContribution({kind,payload,key,token,storage,fetcher=fetch,newId=()=>crypto.randomUUID(),timeout=90000}){
+export async function sendContribution({kind,payload,key,token,storage,fetcher=fetch,newId=()=>crypto.randomUUID(),timeout=90000,config=configured}){
+  if(!config||!sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:config.origin,PUBLIC_SANDBOX_ENDPOINT:config.endpoint,PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:config.siteKey}))throw Error('Sandbox submission is not configured.');
   if(!kinds.includes(kind)||typeof token!=='string'||!token||token.length>2048||/\s/.test(token))throw Error('Complete the security challenge first.');
   const record=reserveReceipt(storage,key,newId);
   if(record.state==='received'||record.state==='blocked')return record;
@@ -83,7 +102,7 @@ export async function sendContribution({kind,payload,key,token,storage,fetcher=f
   try{
     const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('timeout'));},timeout);});
     const operation=(async()=>{
-      const response=await fetcher(SANDBOX_ENDPOINT+'/submit/'+kind,{method:'POST',credentials:'omit',redirect:'error',
+      const response=await fetcher(config.endpoint+'/submit/'+kind,{method:'POST',credentials:'omit',redirect:'error',
         cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json','X-Turnstile-Token':token,'X-Submission-ID':receipt},body:JSON.stringify(payload)});
       phase='CLIENT-JSON';
       const diagnostic=safeSubmissionDiagnostic(response.headers?.get?.('X-Arsenal-Diagnostic'));
