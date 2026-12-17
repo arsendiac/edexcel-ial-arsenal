@@ -1,0 +1,20 @@
+# Pranto Tech — verified Instant cloud execution
+Date: 2026-12-17. Direct Mode; IAL Arsenal U5.
+## Verified capability
+During the user's reported exhausted five-hour allowance, ChatGPT Instant successfully used the connected arsendiac GitHub account to read files, create an isolated branch, commit workflow YAML, trigger GitHub Actions, retrieve job status and failure logs, and correct the runner configuration. The allowance itself was not independently measured.
+Repository: arsendiac/edexcel-ial-arsenal.
+Integration candidate: issue-8/upstream-integration at 698d41264afb8ff71ac689f5ed6e004bfc620c56.
+Validation branch: handover/issue-8-u5-validation.
+Workflow: .github/workflows/issue-8-u5-validation.yml.
+Initial commit 8afc591f2203b9e77aa2692dea29c649c50aa110; run https://github.com/arsendiac/edexcel-ial-arsenal/actions/runs/49963697668 failed only at browser installation: ubuntu-latest was Ubuntu 26.04, unsupported by Playwright 1.51.1.
+Fix 5cffd6b68bf8758007140974a4497354a54e68a7 pinned ubuntu-24.04.
+Successful run https://github.com/arsendiac/edexcel-ial-arsenal/actions/runs/49963998822: all job steps passed, including locked dependencies, full draft-only build and Chromium page-load smoke test. First run logs confirmed 3546 pages, 16 palette variants, 8/8 resource context routes and accessibility checks.
+## Reusable approach
+Verify account, repository, branch, HEAD, AGENTS.md and permissions. Use isolated validation branches and pin exact candidate SHA in checkout; contents: read, persist-credentials: false, repository guard, bounded timeout. Use locked project dependencies and temporary browser tooling outside tracked source. Serve dist locally, block external browser requests, use synthetic fixtures. Read CI job logs, diagnose root cause, fix narrowly, verify exact rerun. Avoid repeated identical builds and unnecessary dependencies. Check runner compatibility and Actions quota before expanding. Cloudflare skip marker was used but deployment suppression was not independently verified. Do not use skip-ci markers on commits intended to trigger tests.
+This supplements Codex, not a persistent authenticated shell or a guarantee of unlimited connector usage. No background monitoring is implied. Real device/hardware tests and complex execution may still require Codex or the user.
+## Resume U5
+Read integration branch AGENTS.md, docs/STATUS.md, docs/decisions.md, handover/ISSUE-8-U4-CHECKPOINT.md and U3 results. Historical U4 validation run 49956915241 passed. U5 audit completed; actual U5 browser regression remains pending. Extend isolated workflow for Classic/Beta dialogs, all five contribution types, fast click during soft-nav initialization (suspected race, not reproduced), repeated navigation, history/scroll, responsive/reduced-motion checks, synthetic PDF/Drive previews, mocked receipt/duplicate/rejection recovery. Fix confirmed defects only on authorized integration branch, rerun tests, document results. Real server receipt and App issue-to-PR acceptance remain unverified and require appropriate isolated authorization. U6 physical Ubuntu/iPhone acceptance; U7 final upstream draft PR approval.
+User authorized larger Direct Mode milestones: continue routine U5 work without repeated approvals; stop for genuine blockers, human tests or material scope/security/cost decisions. No production merges, public submissions, Worker activation/redeploy, live credentials, real registry edits or upstream PR without required approval. Worker active disabled configuration differs from latest script settings; never blindly redeploy.
+No application code changed during execution probe. This document is on the validation branch, not main. Full U5 is NOT complete.
+## Retrieval prompt
+Read this document and the linked workflow/runs, independently verify current branch state, incorporate the verified Instant + GitHub Actions execution pattern into our Pranto Tech workflow discussion, and resume outstanding U5 work without repeating completed probes.
