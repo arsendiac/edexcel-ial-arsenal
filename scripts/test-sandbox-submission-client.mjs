@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { sandboxAllowed, SANDBOX_ORIGIN, sandboxConfiguration, correctionPayload, suggestionPayload, receiptKey, reserveReceipt, interpretReply, sendContribution } from '../src/lib/sandboxSubmission.mjs';
+import { sandboxAllowed, sandboxConfiguration, correctionPayload, suggestionPayload, receiptKey, reserveReceipt, interpretReply, sendContribution } from '../src/lib/sandboxSubmission.mjs';
 const sandboxConfig = sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:'https://isolated-sandbox.example',PUBLIC_SANDBOX_ENDPOINT:'https://queue.example',PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:'testpublickey123'});
 let n=0;
 const check=(ok)=>{assert.ok(ok);n++;};

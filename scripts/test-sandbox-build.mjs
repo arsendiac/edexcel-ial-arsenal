@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sandboxBuildEnabled } from '../src/lib/sandboxBuild.mjs';
-import { sandboxAllowed, SANDBOX_ORIGIN, sandboxConfiguration } from '../src/lib/sandboxSubmission.mjs';
+import { sandboxAllowed, sandboxConfiguration } from '../src/lib/sandboxSubmission.mjs';
 const configEnv={PUBLIC_SANDBOX_ORIGIN:'https://isolated-sandbox.example',PUBLIC_SANDBOX_ENDPOINT:'https://queue.example',PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:'testpublickey123'};
 const cfg=sandboxConfiguration(configEnv);
 assert.ok(cfg);

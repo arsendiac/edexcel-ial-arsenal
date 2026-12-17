@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
 import { sandboxBuildEnabled } from './src/lib/sandboxBuild.mjs';
-const sandboxEnabled = sandboxBuildEnabled(process.env);
+// Node-only Astro configuration; the project does not include Node global types.
+const sandboxEnabled = sandboxBuildEnabled(/** @type {{process?: {env?: Record<string, string | undefined>}}} */ (globalThis).process?.env);
 
 
 // Static site: every page is pre-rendered at build time into dist/.
