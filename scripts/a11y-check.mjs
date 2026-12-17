@@ -111,15 +111,12 @@ async function checkPages() {
       const cards = [...doc.querySelectorAll('.contrib-grid .contrib-card')];
       const templates = cards.map(a => new URL(a.href).searchParams.get('template')).filter(Boolean);
       const flat = file === path.join(dist, 'next/contribute/index.html');
-      const sandboxBoxes = [...doc.querySelectorAll('[data-sandbox-submit]')];
-      const sandboxInert = sandboxBoxes.length === 2 && sandboxBoxes.every(box =>
-        box.hidden && box.querySelector('[data-sandbox-start]')?.disabled &&
-        box.querySelector('[data-sandbox-send]')?.disabled && box.querySelector('[data-sandbox-send]')?.hidden);
+      const sandboxAbsent = !doc.querySelector('[data-sandbox-submit], [data-sandbox-start], [data-sandbox-send]');
       if (cards.length !== 6 || templates.join(',') !== 'correction.yml,mcq-explanation.yml,resource.yml,recall.yml,feedback.yml' ||
         cards.some(a => !a.querySelector('[data-card-icon]')) || doc.querySelectorAll('.contrib-detail').length !== 4 ||
         doc.querySelectorAll('#correction-dialog').length !== 1 || doc.querySelectorAll('#suggestion-dialog').length !== 1 ||
         (doc.documentElement.getAttribute('data-ui') === 'flat') !== flat ||
-        !doc.querySelector('footer a[href="' + (flat ? '/next/contribute/' : '/contribute/') + '"]') || !sandboxInert) {
+        !doc.querySelector('footer a[href="' + (flat ? '/next/contribute/' : '/contribute/') + '"]') || !sandboxAbsent) {
         failures.push(path.relative(ROOT, file) + ': shared contribution guide contract failed');
       }
     }
