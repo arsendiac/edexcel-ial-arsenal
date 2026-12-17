@@ -1,0 +1,23 @@
+name: Issue 8 U5 gateway offline regression
+on:
+  push:
+    branches: [handover/issue-8-u5-validation]
+    paths: [.github/workflows/issue-8-u5-gateway.yml]
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 2ac65b44c8c38d1ae7d22e3f7cd5dda7ed92d899
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run original offline gateway suites
+        run: node handover/submission-gateway/run-sandbox-checks.mjs
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code
