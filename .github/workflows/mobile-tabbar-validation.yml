@@ -38,6 +38,14 @@ jobs:
               for (const reducedMotion of ['no-preference','reduce']) {
                 const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion});
                 await page.goto('http://127.0.0.1:4321/next/');
+                // Accept the first-visit Beta layout before exercising navigation.
+                const prompt = page.getByRole('button', {name:'Keep Classic',exact:true});
+                await prompt.waitFor({state:'visible',timeout:10000});
+                const beta = page.locator('astro-island').filter({has:prompt}).getByRole('button').filter({hasNotText:'Keep Classic'});
+                console.log('Layout prompt choices:',await beta.allTextContents());
+                await beta.first().click();
+                await page.waitForURL(u=>u.pathname==='/next/');
+                await prompt.waitFor({state:'hidden'});
                 await page.locator('.app-tabbar').waitFor({state:'visible'});
                 await page.evaluate(() => { window.savedTabbar = document.querySelector('.app-tabbar'); });
                 const links = await page.locator('.app-tabbar a').evaluateAll(a => a.map(x=>x.getAttribute('href')));
