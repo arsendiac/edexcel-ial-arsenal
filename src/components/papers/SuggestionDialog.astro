@@ -1,0 +1,245 @@
+---
+/* Shared suggestion drafts; leave original links as no-JS fallback. */
+import '../../styles/contribution-dialog.css';
+---
+<dialog id="suggestion-dialog" class="correction-dialog" aria-labelledby="suggestion-title">
+  <header class="correction-head">
+    <h2 id="suggestion-title"><span data-dialog-icon hidden aria-hidden="true"></span><span data-dialog-title>Suggest a contribution</span></h2>
+    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+  </header>
+  <div class="correction-body">
+  <p class="correction-note" data-mode></p>
+  <form data-form>
+    <fieldset data-kind="resource" hidden disabled>
+      <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Maths</option></select></label>
+      <label>Spec points<input name="points" maxlength="300" required placeholder="1.1–1.12 or WPH14" /><small>Use a topic's spec codes or the unit code for a whole unit.</small></label>
+      <label>Link<input name="url" type="url" maxlength="500" required placeholder="https://…" /></label>
+      <label>Title<input name="title" maxlength="120" required /></label>
+      <label>Type<select name="type" required><option value="">Choose a type</option><option>Video</option><option>Lecture or playlist</option><option>Notes or revision sheet</option><option>Worked examples</option><option>Interactive or simulation</option><option>Something else</option></select></label>
+      <label>Made by<input name="creator" maxlength="80" required /></label>
+      <label>Start at<input name="time" maxlength="8" placeholder="2:15 (optional)" /></label>
+      <label>Why it's good<textarea name="why" rows="3" minlength="10" maxlength="600" required></textarea></label>
+      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> This links to the original work, shared by its creator.</label>
+    </fieldset>
+    <fieldset data-kind="mcq-explanation" hidden disabled>
+      <label>Paper<input name="paper" required maxlength="32" placeholder="WPH11_2019_01" /></label>
+      <label>Question or part<input name="part" required maxlength="40" placeholder="3" /></label>
+      <label>The key idea<input name="idea" maxlength="300" placeholder="Optional" /></label>
+      <label>Why the answer is right<textarea name="right" rows="4" required minlength="20" maxlength="700"></textarea></label>
+      <p class="correction-note">Explain at least one wrong option. Leave the correct option empty.</p>
+      {['A','B','C','D'].map(letter => <label>Why {letter} is wrong<textarea name={'wrong_'+letter} maxlength="500" rows="2"></textarea></label>)}
+      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote this myself and checked it against the published mark scheme.</label>
+    </fieldset>
+    <fieldset data-kind="recall" hidden disabled>
+      <label>Resource<input name="resource" maxlength="500" required placeholder="r12 or the resource link" /><small>Choose a resource already on the Arsenal.</small></label>
+      <p class="correction-note">Add up to ten questions. Choose flashcard or multiple choice for each.</p>
+      <div data-recall-list class="recall-editor"></div>
+      <button type="button" class="btn" data-add-question>Add another question</button>
+      <label class="suggestion-check"><input type="checkbox" name="checks" value="yes" required /> I wrote these myself and checked every answer against the resource and the spec.</label>
+    </fieldset>
+    <fieldset data-kind="feedback" hidden disabled>
+      <label>What kind?<select name="kind" required><option value="">Choose a type</option><option>Something's broken</option><option>An idea</option><option>Something else</option></select></label>
+      <label>Tell us more<textarea name="details" rows="5" maxlength="3000" required placeholder="What happened, or what would you like to see?"></textarea><small>For a bug, include what you expected, what happened, and your device and browser if useful.</small></label>
+      <label>Page<input name="page" type="url" maxlength="500" placeholder="Optional page link" /></label>
+    </fieldset>
+    <fieldset data-credit>
+      <label>Credit<select name="credit"><option>Don't credit me</option><option>The name below</option><option>My GitHub username</option></select></label>
+      <label data-name-field hidden>Name to show<input name="name" maxlength="40" disabled /></label>
+    </fieldset>
+    <p class="correction-note">Nothing goes live without review. Do not include personal information.</p>
+    <button class="btn primary correction-primary" type="submit">Review draft</button>
+    <p role="status" data-status class="correction-note"></p>
+  </form>
+  <section data-result hidden aria-label="Review your draft">
+    <h3>Review your draft</h3>
+    <label>Draft to copy<textarea data-draft rows="8" readonly></textarea></label>
+    <p class="correction-note" data-next></p>
+    <div class="correction-actions">
+      <button type="button" class="btn" data-copy>Copy draft</button>
+      <a class="btn primary" data-continue target="_blank" rel="noopener noreferrer" hidden>Continue to GitHub</a>
+    </div>
+  </section>
+  </div>
+  <template data-question-template>
+    <fieldset class="recall-question" data-question>
+      <legend data-question-number>Question</legend>
+      <label>Question type<select data-question-kind><option value="card">Flashcard</option><option value="mcq">Multiple choice</option></select></label>
+      <label>Question<textarea data-question-text rows="2" minlength="8" maxlength="300" required></textarea></label>
+      <label data-answer-group>Answer<textarea data-answer rows="2" maxlength="400" required></textarea></label>
+      <fieldset data-options-group hidden disabled>
+        {['A','B','C','D','E'].map((letter, index) => <label>Option {letter}<input data-option maxlength="150" required={index < 2} /></label>)}
+        <label>Correct option<select data-correct required><option value="">Choose the answer</option>{['A','B','C','D','E'].map((letter, index) => <option value={String(index)}>{letter}</option>)}</select></label>
+      </fieldset>
+      <label>Why? (optional)<textarea data-why rows="2" maxlength="400"></textarea></label>
+      <button type="button" class="btn" data-remove-question>Remove question</button>
+    </fieldset>
+  </template>
+</dialog>
+
+<style>
+  .recall-editor { display: grid; gap: 12px; }
+  .recall-editor :global(.recall-question) { border: 1px solid var(--rim); border-radius: 12px; padding: 12px; }
+  .recall-editor :global(legend) { color: var(--accent); padding: 0 6px; font-weight: 600; }
+</style>
+
+<script>
+  import { SITE, REPO } from '../../lib/contribute';
+  import { makeSuggestionDraft, type SuggestionKind, type RecallQuestion } from '../../lib/suggestionDraft';
+  import { createContributionMotion } from '../../lib/contributionMotion';
+  import { onPage } from '../../lib/softnav';
+  onPage(import.meta.url, (signal) => {
+    const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const motion = createContributionMotion(dialog);
+    signal.addEventListener('abort', () => motion.dispose(), { once: true });
+    const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
+    const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
+    const creditGroup = form.querySelector<HTMLFieldSetElement>('[data-credit]')!;
+    const recallList = form.querySelector<HTMLElement>('[data-recall-list]')!;
+    const questionTemplate = dialog.querySelector<HTMLTemplateElement>('[data-question-template]')!;
+    const addButton = form.querySelector<HTMLButtonElement>('[data-add-question]')!;
+    const questionCards = () => [...recallList.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
+    function updateCards() {
+      const cards = questionCards();
+      cards.forEach((card, index) => {
+        const multiple = card.querySelector<HTMLSelectElement>('[data-question-kind]')!.value === 'mcq';
+        const answerGroup = card.querySelector<HTMLElement>('[data-answer-group]')!;
+        const answer = card.querySelector<HTMLTextAreaElement>('[data-answer]')!;
+        const options = card.querySelector<HTMLFieldSetElement>('[data-options-group]')!;
+        answerGroup.hidden = multiple;
+        answer.disabled = multiple;
+        options.hidden = !multiple;
+        options.disabled = !multiple;
+        card.querySelector<HTMLElement>('[data-question-number]')!.textContent = 'Question ' + (index + 1);
+        card.querySelector<HTMLButtonElement>('[data-remove-question]')!.disabled = cards.length === 1;
+      });
+      addButton.disabled = cards.length >= 10;
+    }
+    function addQuestion(focus = false) {
+      if (questionCards().length >= 10) return;
+      recallList.append(questionTemplate.content.cloneNode(true));
+      updateCards();
+      if (focus) questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
+    }
+    function readQuestions(): RecallQuestion[] {
+      return questionCards().map(card => {
+        const value = (selector: string) => card.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(selector)!.value;
+        const correct = value('[data-correct]');
+        return {kind:value('[data-question-kind]'), q:value('[data-question-text]'), answer:value('[data-answer]'),
+          options:[...card.querySelectorAll<HTMLInputElement>('[data-option]')].map(input=>input.value),
+          correct:correct === '' ? -1 : Number(correct), why:value('[data-why]')};
+      });
+    }
+    addButton.addEventListener('click',()=>{addQuestion(true);update();});
+    recallList.addEventListener('click',event=>{
+      const button = event.target instanceof Element ? event.target.closest('[data-remove-question]') : null;
+      if (!button || questionCards().length <= 1) return;
+      button.closest('[data-question]')?.remove();
+      update();
+      if (!addButton.disabled) addButton.focus();
+      else questionCards().at(-1)?.querySelector<HTMLElement>('[data-question-text]')?.focus();
+    });
+    const credit = form.elements.namedItem('credit') as HTMLSelectElement;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const result = dialog.querySelector<HTMLElement>('[data-result]')!;
+    const draft = dialog.querySelector<HTMLTextAreaElement>('[data-draft]')!;
+    const status = dialog.querySelector<HTMLElement>('[data-status]')!;
+    const next = dialog.querySelector<HTMLElement>('[data-next]')!;
+    const proceed = dialog.querySelector<HTMLAnchorElement>('[data-continue]')!;
+    const preview = location.origin !== new URL(SITE).origin;
+    let kind: SuggestionKind = 'resource';
+    let trigger: HTMLAnchorElement | null = null;
+    let base = '';
+    function update() {
+
+      creditGroup.hidden = kind === 'feedback';
+      creditGroup.disabled = kind === 'feedback';
+      const named = kind !== 'feedback' && credit.value === 'The name below';
+      updateCards();
+      dialog!.querySelector<HTMLElement>('[data-name-field]')!.hidden = !named;
+      name.disabled = !named;
+      name.required = named;
+      result.hidden = true;
+      proceed.hidden = true;
+      proceed.removeAttribute('href');
+      status.textContent = '';
+    }
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!link) return;
+      let url: URL;
+      try { url = new URL(link.href); } catch { return; }
+      if (url.origin + url.pathname !== REPO + '/issues/new') return;
+      const template = url.searchParams.get('template');
+      const kinds: Record<string, SuggestionKind> = {'resource.yml':'resource','mcq-explanation.yml':'mcq-explanation','recall.yml':'recall','feedback.yml':'feedback'};
+      if (!template || !Object.prototype.hasOwnProperty.call(kinds,template)) return;
+      event.preventDefault();
+      kind = kinds[template];
+      trigger = link;
+      base = link.href;
+      form.reset();
+      recallList.replaceChildren();
+      if (kind === 'recall') addQuestion();
+      const contextKeys = {resource:['subject','points'], 'mcq-explanation':['paper','part'], recall:['resource'], feedback:['page']};
+      for (const group of groups) {
+        const active = group.dataset.kind === kind;
+        group.hidden = !active;
+        group.disabled = !active;
+        if (active) for (const key of contextKeys[kind]) {
+          const control = group.querySelector<HTMLInputElement | HTMLSelectElement>('[name="'+key+'"]');
+          if (control) control.value = url.searchParams.get(key) || (kind === 'feedback' && key === 'page' ? SITE + location.pathname : '');
+        }
+      }
+      dialog.querySelector<HTMLElement>('[data-dialog-title]')!.textContent = {resource:'Suggest a resource','mcq-explanation':'Explain an MCQ',recall:'Write recall questions',feedback:'Feedback, bugs and ideas'}[kind];
+      dialog.querySelector<HTMLElement>('[data-mode]')!.textContent = preview ? 'Test preview: review and copy a local draft. Nothing is sent.' : 'Review your draft here, then submit it using a free GitHub account. Submitted issues are public.';
+      draft.value = '';
+      update();
+      motion.open(link, groups.find(group=>!group.disabled)?.querySelector<HTMLElement>('input,select,textarea'));
+    }, { signal });
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      try {
+        const fields = Object.fromEntries([...new FormData(form)].map(([key,value]) => [key,String(value)]));
+        if (kind === 'resource') {
+          const link = new URL(fields.url);
+          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Enter a public http(s) link without credentials.');
+        }
+        const linkValue = kind === 'recall' && !/^r\d+$/i.test(fields.resource || '') ? fields.resource : kind === 'feedback' ? fields.page : '';
+        if (linkValue) {
+          const link = new URL(linkValue.trim());
+          if (!['http:','https:'].includes(link.protocol) || link.username || link.password) throw new Error('Use a public http(s) link without credentials.');
+        }
+        const questions = kind === 'recall' ? readQuestions() : [];
+        const d = makeSuggestionDraft(kind, fields, questions);
+        draft.value = d.text;
+        result.hidden = false;
+        if (preview) {
+          next.textContent = 'This is a test draft. No issue has been created or sent.';
+        } else {
+          const url = new URL(base);
+          url.searchParams.set('title',d.title);
+          for (const [key,value] of Object.entries(d.prefill)) {
+            if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+          }
+          const long = url.href.length > 6500;
+          proceed.href = long ? base : url.href;
+          proceed.hidden = false;
+          next.textContent = (long ? 'This draft is too long to prefill. ' : '') + (kind === 'feedback' ? 'Copy the draft and confirm the feedback type and details on GitHub.' : 'Copy the draft and verify every field, including the credit and confirmation checkbox, on GitHub.') + ' Nothing is submitted until you press Create.';
+        }
+        draft.focus();
+      } catch(error) {
+        status.textContent = error instanceof Error ? error.message : 'Check your draft.';
+      }
+    });
+    dialog.querySelector('[data-close]')!.addEventListener('click', motion.close);
+    dialog.addEventListener('close',()=>{if (!signal.aborted && trigger?.isConnected) trigger.focus({preventScroll:true});trigger=null;});
+    dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
+      try { await navigator.clipboard.writeText(draft.value); next.textContent=preview ? 'Draft copied. Nothing has been submitted.' : 'Draft copied. Verify the selections before submitting on GitHub.'; }
+      catch {draft.focus();draft.select();next.textContent='Select and copy the draft manually.';}
+    });
+  });
+</script>

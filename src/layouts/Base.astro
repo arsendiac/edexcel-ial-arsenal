@@ -7,6 +7,7 @@ import '../styles/global.css';
 import ThemePicker from '../components/ui/ThemePicker.svelte';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
@@ -117,6 +118,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     ))}
   </nav>
   <Kernel client:load />
+  <SuggestionDialog />
   <LayoutPrompt client:load />
   <script>
     import { initUpdates } from '../lib/update';

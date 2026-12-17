@@ -23,7 +23,7 @@ import {
   recallFor,
   RESOURCE_TYPES,
 } from '../../../../lib/papers/registry';
-import { resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
+import { SITE, resourceUrl, recallUrl, suggestUrl } from '../../../../lib/contribute';
 
 export function getStaticPaths() {
   return NEXT_SUBJECTS.map((s) => ({ params: { subject: s.id }, props: { s } }));
@@ -169,6 +169,7 @@ const noscriptOtherUnits = units
                             {r.title} <span class="res-ext" aria-hidden="true">↗</span>
                           </a>
                           <p class="res-why">{r.why}</p>
+                          <p class="res-by"><a class="res-recall-add" href={r.recallAddUrl} target="_blank" rel="noopener">Add questions to check yourself</a></p>
                         </li>
                       ))}
                     </ul>
@@ -189,7 +190,7 @@ const noscriptOtherUnits = units
       Every link opens the original on its creator’s own site or channel — nothing is hosted or copied here, and each
       suggestion is checked for accuracy and spec point before it goes up.{' '}
       <a href="/next/contribute/">How suggesting works</a> · Spotted a dead or wrong link?{' '}
-      <a href={suggestUrl('feedback')} target="_blank" rel="noopener">Tell us</a>.
+      <a href={suggestUrl('feedback', { page: `${SITE}/next/${s.id}/resources/` })} target="_blank" rel="noopener">Tell us</a>.
     </p>
   </section>
 </Shell>

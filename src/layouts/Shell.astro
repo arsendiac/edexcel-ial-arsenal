@@ -20,6 +20,7 @@ import '../styles/global.css';
 import '../styles/flat.css';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import SuggestionDialog from '../components/papers/SuggestionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
 import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
@@ -98,7 +99,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   {!onContribute && (
     <aside class="contrib-banner" aria-label="Help improve the site">
       <div class="cb-in">
-        <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
+        <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it. No coding needed.</span></p>
         <a class="cb-link" href="/next/contribute/">How to help <span aria-hidden="true">→</span></a>
         <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
       </div>
@@ -173,6 +174,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     ))}
   </nav>
   <Kernel client:load />
+  <SuggestionDialog />
   <LayoutPrompt client:load />
   <script>
     import { initUpdates } from '../lib/update';

@@ -239,3 +239,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   labelled "written by students, checked by a maintainer", and come in only through the `recall` form and its PR.
   Nothing a student answers is saved: it's a check, not a score.
 - **Insights charts are single-hue** because the site's theme colours fail colour-blind checks as a category set.
+
+## Issue #8 — native draft integration (2026-12-17)
+
+- Both layouts share the contribution guide and native draft components. Keep original GitHub form links as the
+  no-JavaScript and modifier-click fallback. The enhanced forms review drafts locally on preview origins; only on
+  the canonical site do they offer a continuation to GitHub. Submitted GitHub issues are public.
+- Register dialog and guide scripts through the existing `onPage` lifecycle, cancelling modal motion and closing
+  detached dialogs on navigation. Do not replace the upstream soft router, persistent chrome, paper explorer, or
+  Kernel/Booklet window architecture. No account-free transport or moderation changes in this stage.

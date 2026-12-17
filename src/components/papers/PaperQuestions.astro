@@ -14,6 +14,7 @@ import { fixUrl } from '../../lib/contribute';
 import { kindsOf } from '../../lib/papers/paperView';
 import PartAnswer from './PartAnswer.svelte';
 import ArticlePanel from './ArticlePanel.svelte';
+import CorrectionDialog from './CorrectionDialog.astro';
 
 interface Props {
   p: Paper; s: PaperSubject; unit?: PaperUnit; papersBase: string;
@@ -79,7 +80,7 @@ let order = 0;
             if (x && x.alike > 1) return <span class="seen-badge alike" title={`Questions like this have been set ${x.alike} times`}>☆ {x.alike}× similar</span>;
             return null; })()}
           {isPublished(q) && <span class="kx-ask-pair"><button type="button" class="btn kx-ask" data-kernel={questionContext(p, q, s.id, unit?.title)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" /></svg>Ask Kernel</button><AskElsewhere /></span>}
-          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" title="Spotted a mistake? Suggest a fix (opens GitHub)" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
+          {isPublished(q) && <a class="btn suggest" href={fixUrl(p.id, q.parts.length === 1 ? q.parts[0].label : String(q.number), q.number)} target="_blank" rel="noopener" data-correction-question={q.number} data-correction-parts={JSON.stringify([...(q.parts.length > 1 ? [{ label: String(q.number), mcq: false }] : []), ...q.parts.map((part) => ({ label: part.label, mcq: part.kind === 'mcq' }))])} title="Spotted a mistake? Suggest a fix" aria-label="Suggest a fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Suggest a fix</span></a>}
         </div>
         {questionNote(p, q) && <p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {questionNote(p, q)}</span></p>}
         {seen.get(q.number) && (() => { const x = seen.get(q.number)!; return x.alike < 2 ? (
@@ -162,6 +163,7 @@ let order = 0;
       </li>
     ))}
   </ol>
+  <CorrectionDialog />
 
 <script>
   import { carousel } from '../../lib/ui/jumpCarousel';

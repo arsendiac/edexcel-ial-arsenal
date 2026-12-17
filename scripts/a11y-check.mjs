@@ -4,6 +4,7 @@
       and fails on any serious or critical violation. */
 
 import fs from 'node:fs';
+import { checkContributionContext } from './check-contribution-context.mjs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import axe from 'axe-core';
@@ -87,9 +88,14 @@ async function checkPages() {
     path.join(dist, 'physics/star-lab/index.html'),
     path.join(dist, 'papers/physics/index.html'),
     path.join(dist, 'accessibility/index.html'),
+    path.join(dist, 'contribute/index.html'),
+    path.join(dist, 'next/contribute/index.html'),
   ];
   const samplePaper = findSamplePaper();
-  if (samplePaper) pages.push(samplePaper);
+  if (samplePaper) {
+    pages.push(samplePaper);
+    pages.push(path.join(dist, 'next/physics/papers', path.basename(path.dirname(samplePaper)), 'index.html'));
+  }
 
   const failures = [];
   for (const file of pages) {
@@ -100,6 +106,19 @@ async function checkPages() {
     const html = fs.readFileSync(file, 'utf8');
     const dom = new JSDOM(html, { url: 'https://ial-arsenal.thecodeheist.is-a.dev/' });
     const { window } = dom;
+    if (file === path.join(dist, 'contribute/index.html') || file === path.join(dist, 'next/contribute/index.html')) {
+      const doc = window.document;
+      const cards = [...doc.querySelectorAll('.contrib-grid .contrib-card')];
+      const templates = cards.map(a => new URL(a.href).searchParams.get('template')).filter(Boolean);
+      const flat = file === path.join(dist, 'next/contribute/index.html');
+      if (cards.length !== 6 || templates.join(',') !== 'correction.yml,mcq-explanation.yml,resource.yml,recall.yml,feedback.yml' ||
+        cards.some(a => !a.querySelector('[data-card-icon]')) || doc.querySelectorAll('.contrib-detail').length !== 4 ||
+        doc.querySelectorAll('#correction-dialog').length !== 1 || doc.querySelectorAll('#suggestion-dialog').length !== 1 ||
+        (doc.documentElement.getAttribute('data-ui') === 'flat') !== flat ||
+        !doc.querySelector('footer a[href="' + (flat ? '/next/contribute/' : '/contribute/') + '"]') || doc.querySelector('[data-sandbox-submit]')) {
+        failures.push(path.relative(ROOT, file) + ': shared contribution guide contract failed');
+      }
+    }
     // axe-core inspects the document inside jsdom; disable rules that require real CSS layout/paint.
     const results = await axe.run(window.document.documentElement, {
       rules: {
@@ -123,7 +142,7 @@ async function checkPages() {
 
 const paletteFails = checkPalettes();
 const pageFails = await checkPages();
-const all = [...paletteFails, ...pageFails];
+const all = [...paletteFails, ...pageFails, ...checkContributionContext(ROOT)];
 
 if (all.length) {
   console.error('\na11y check failed:');

@@ -113,7 +113,7 @@
         href={r.recallAddUrl}
         target="_blank"
         rel="noopener"
-        title="Write a few questions that help others check what they learnt from this (opens GitHub)"
+        title="Write a few questions that help others check what they learnt from this"
       >
         Add questions to check yourself <span aria-hidden="true">↗</span>
       </a>

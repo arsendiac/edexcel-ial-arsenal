@@ -46,7 +46,7 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
       {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id, r.title)} />}
       <p class="res-by">
         {r.by && <span>Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</span>}
-        {recall.length === 0 && <a class="res-recall-add" href={recallUrl(r.id, r.title)} target="_blank" rel="noopener" title="Write a few questions that help others check what they learnt from this (opens GitHub)">Add questions to check yourself</a>}
+        {recall.length === 0 && <a class="res-recall-add" href={recallUrl(r.id, r.title)} target="_blank" rel="noopener" title="Write a few questions that help others check what they learnt from this">Add questions to check yourself</a>}
       </p>
     </li>
   ))}
