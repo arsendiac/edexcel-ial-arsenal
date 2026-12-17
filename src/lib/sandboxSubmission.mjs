@@ -1,17 +1,8 @@
 /* Sandbox only. No raw contribution content is persisted. Receipts survive reloads. */
 /* Public build values must be set explicitly for the isolated sandbox.
    Empty/invalid values always keep submission disabled. Never include secrets. */
-const validHttps = value => { try { const u=new URL(value); return u.protocol==='https:'&&u.username===''&&u.password===''&&!u.search&&!u.hash; } catch { return false; } };
-export function sandboxConfiguration(env={}) {
-  const origin=env.PUBLIC_SANDBOX_ORIGIN||'';
-  const endpoint=env.PUBLIC_SANDBOX_ENDPOINT||'';
-  const siteKey=env.PUBLIC_SANDBOX_TURNSTILE_SITE_KEY||'';
-  let parsedOrigin,parsedEndpoint;
-  if(!validHttps(origin)||!validHttps(endpoint)||!/^[A-Za-z0-9_-]{8,128}$/.test(siteKey))return null;
-  try {parsedOrigin=new URL(origin);parsedEndpoint=new URL(endpoint);}catch{return null;}
-  if(origin!==parsedOrigin.origin||endpoint!==parsedEndpoint.origin||origin===endpoint)return null;
-  return {origin,endpoint,siteKey};
-}
+import { sandboxConfiguration, productionOrigin } from './sandboxBuild.mjs';
+export { sandboxConfiguration };
 const publicEnv=import.meta.env??{};
 const configured=sandboxConfiguration(publicEnv);
 export const SANDBOX_ORIGIN=configured?.origin||'';
@@ -20,7 +11,7 @@ export const SITE_KEY=configured?.siteKey||'';
 export const SANDBOX_CONFIG=configured;
 const kinds=['correction','resource','mcq-explanation','recall','feedback'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin&&!['https://ial-arsenal.thecodeheist.is-a.dev','https://edexcel-ial-arsenal.vercel.app'].includes(origin);}
+export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin&&!productionOrigin(origin)&&!!sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:config.origin,PUBLIC_SANDBOX_ENDPOINT:config.endpoint,PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:config.siteKey});}
 export function correctionPayload(paper,input){
   if(input.credit==='My GitHub username')throw Error('Choose anonymous or named credit for account-free submission.');
   const name=input.credit==='The name below'?input.name.trim():'';

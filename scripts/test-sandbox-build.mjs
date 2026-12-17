@@ -13,12 +13,17 @@ const cases=[
   [undefined,false],[{},false],
   [opt,true],[{...opt,CI:'true'},false],[{...opt,VERCEL:'1'},false],
   [{...configEnv,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/contributions-only'},false],
-  [{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/contributions-only'},true],
+  [{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/contributions-only'},false],
   [{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/upstream-integration'},false],
   [{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'main'},false],
   [{...opt,CF_PAGES:'1'},false],
 ];
 cases.push([{...opt,CF_PAGES:'1',CF_PAGES_BRANCH:'issue-8/contributions-only',CI:'true'},false]);
+for(const invalid of ['https://user@isolated-sandbox.example','https://isolated-sandbox.example/','https://ISOLATED-sandbox.example','https://isolated-sandbox.example:443','https://ial-arsenal.thecodeheist.is-a.dev','https://edexcel-ial-arsenal.vercel.app',cfg.endpoint]){
+  const env={...opt,PUBLIC_SANDBOX_ORIGIN:invalid};
+  assert.equal(sandboxConfiguration(env),null);
+  assert.equal(sandboxBuildEnabled(env),false);
+}
 for(const [env,expected] of cases)assert.equal(sandboxBuildEnabled(env),expected);
 for(const origin of ['https://ial-arsenal.thecodeheist.is-a.dev','https://issue-8-upstream-integration.ial-arsenal-dev.pages.dev','https://localhost:4321',cfg.origin+'.example.org'])assert.equal(sandboxAllowed(true,origin,cfg),false);
 for(const origin of ['https://ial-arsenal.thecodeheist.is-a.dev','https://edexcel-ial-arsenal.vercel.app']) assert.equal(sandboxAllowed(true,origin,{...cfg,origin}),false);
