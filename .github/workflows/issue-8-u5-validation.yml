@@ -69,6 +69,31 @@ jobs:
                   assert.equal(await dlg.locator('[data-continue]').evaluate(e=>e.hidden),true);
                   await dlg.locator('[data-close]').click();
                   await dlg.waitFor({state:'hidden'});
+                  if (prefix) {
+                    const resourcePath='/next/physics/resources/';
+                    await page.evaluate(path=>{
+                      const a=document.createElement('a');a.href=path;a.textContent='Synthetic navigation test';a.id='u5-nav';document.body.prepend(a);
+                    },resourcePath);
+                    await page.locator('#u5-nav').click();
+                    await page.waitForURL('**'+resourcePath);
+                    const link=page.locator('a[href*="template=resource.yml"][href*="points="]').first();
+                    await link.click();
+                    await dlg.waitFor({state:'visible'});
+                    assert.equal(await dlg.locator('[data-kind=resource] [name=subject]').inputValue(),'Physics');
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    await page.goBack();
+                    await page.waitForURL('**/next/contribute/');
+                    await page.locator('.contrib-card[href*="template=feedback.yml"]').first().click();
+                    await dlg.waitFor({state:'visible'});
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    await page.goForward();
+                    await page.waitForURL('**'+resourcePath);
+                    await link.click();
+                    await dlg.waitFor({state:'visible'});
+                    console.log('PASS navigation and contextual resource history',width);
+                  }
                   await page.close();
                 }
               }
