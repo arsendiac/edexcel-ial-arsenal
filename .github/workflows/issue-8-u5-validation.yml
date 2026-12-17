@@ -28,7 +28,7 @@ jobs:
           ---
           import Shell from '../../../layouts/Shell.astro';
           import ResourceCard from '../../../components/papers/ResourceCard.svelte';
-          const common = {type:'notes',typeLabel:'Notes',creator:'Synthetic',points:['1.1'],why:'Test fixture only',recall:[],recallAddUrl:'#'};
+          const common = {start:0,site:'example.org',type:'notes' as const,typeLabel:'Notes',creator:'Synthetic',points:['1.1'],why:'Test fixture only',recall:[],recallAddUrl:'#'};
           const pdf = {...common,id:'u5pdf',title:'Synthetic PDF',href:'https://example.org/u5.pdf',pdf:{src:'https://example.org/u5.pdf',drive:false}};
           const drive = {...common,id:'u5drive',title:'Synthetic Drive',href:'https://drive.google.com/file/d/u5fixture/view',pdf:{src:'https://drive.google.com/file/d/u5fixture/preview',drive:true}};
           ---
@@ -37,11 +37,12 @@ jobs:
           </Shell>
           ASTRO
       - name: Build draft-only candidate
+        id: build
         env:
           PUBLIC_CONTRIBUTION_SANDBOX: 'false'
         run: pnpm run build
       - name: Independent moderation and gateway regression
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           failed=0
           for test in pipeline/test_contribute.py pipeline/test_contribution_guard.py pipeline/test_resource_safety.py pipeline/test_moderation_workflows.py; do
@@ -54,7 +55,7 @@ jobs:
           node scripts/test-sandbox-build.mjs --dist || failed=1
           exit "$failed"
       - name: Classic and Beta browser dialog regression
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           npm install --prefix "$RUNNER_TEMP/u5" --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/u5/node_modules/.bin/playwright" install --with-deps chromium
@@ -162,7 +163,7 @@ jobs:
           JS
           git diff --exit-code
       - name: Independent resource preview and navigation stress
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/u5-extra-http.log" 2>&1 &
           export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
@@ -186,6 +187,7 @@ jobs:
                   });
                   if(mode==='preview'){
                     await page.goto(base+'/next/u5-fixture/');
+                    await page.locator('.res-card').first().waitFor();
                     const cards=page.locator('.res-card');
                     assert.equal(await cards.count(),2);
                     for(let i=0;i<2;i++){
