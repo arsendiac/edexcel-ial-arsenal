@@ -25,7 +25,21 @@ jobs:
         env:
           PUBLIC_CONTRIBUTION_SANDBOX: 'false'
         run: pnpm run build
+      - name: Independent moderation and gateway regression
+        if: ${{ !cancelled() }}
+        run: |
+          failed=0
+          for test in pipeline/test_contribute.py pipeline/test_contribution_guard.py pipeline/test_resource_safety.py pipeline/test_moderation_workflows.py; do
+            python3 "$test" || failed=1
+          done
+          for test in test-resource-registry test-correction-draft test-suggestion-draft test-contribution-motion test-contribution-sizing test-sandbox-submission-client test-sandbox-turnstile test-sandbox-build test-contribution-dialog-lifecycle; do
+            node "scripts/$test.mjs" || failed=1
+          done
+          node scripts/test-contribution-dialog-lifecycle.mjs --sandbox || failed=1
+          node scripts/test-sandbox-build.mjs --dist || failed=1
+          exit "$failed"
       - name: Classic and Beta browser dialog regression
+        if: ${{ !cancelled() }}
         run: |
           npm install --prefix "$RUNNER_TEMP/u5" --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/u5/node_modules/.bin/playwright" install --with-deps chromium
@@ -36,10 +50,12 @@ jobs:
           const assert = require('node:assert/strict');
           (async () => {
             const browser = await chromium.launch({headless:true});
+            const failures=[];
             try {
               for (const width of [390,1280]) {
                 for (const prefix of ['', '/next']) {
                   const page = await browser.newPage({viewport:{width,height:844},reducedMotion:width===390?'reduce':'no-preference'});
+                  try {
                   await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
                   const base='http://127.0.0.1:8765';
                   await page.goto(base+prefix+'/contribute/');
@@ -61,7 +77,9 @@ jobs:
                       else if(tag==='SELECT') await target.selectOption(value);
                       else await target.fill(value);
                     };
-                    if(kind==='resource') {
+                    if(kind==='correction') {
+                      for(const [k,v] of Object.entries({paper:'WPH11_2020_01',freePart:'2',what:'Something else',details:'Synthetic correction for browser regression only.'})) await field(k,v);
+                    } else if(kind==='resource') {
                       for(const [k,v] of Object.entries({subject:'Physics',points:'1.1',url:'https://example.org/notes',title:'Synthetic resource',type:'Notes or revision sheet',creator:'Example',why:'Synthetic description for regression testing.',checks:true})) await field(k,v);
                     } else if(kind==='mcq-explanation') {
                       for(const [k,v] of Object.entries({paper:'WPH11_2020_01',part:'2',right:'Synthetic explanation for regression tests.',wrong_A:'Synthetic incorrect option explanation.',checks:true})) await field(k,v);
@@ -71,7 +89,7 @@ jobs:
                       await dlg.locator('[data-answer]').fill('Synthetic answer');
                       await field('checks',true);
                     }
-                    if(['resource','mcq-explanation','recall'].includes(kind)) {
+                    if(['correction','resource','mcq-explanation','recall'].includes(kind)) {
                       await dlg.locator('button[type=submit]').click();
                       await dlg.locator('[data-result]').waitFor({state:'visible'});
                       assert.ok((await dlg.locator('[data-draft]').inputValue()).length>0);
@@ -120,10 +138,11 @@ jobs:
                     await dlg.waitFor({state:'visible'});
                     console.log('PASS navigation and contextual resource history',width);
                   }
-                  await page.close();
+                  } catch(e) { failures.push(width+' '+prefix+': '+e.message); console.error(failures.at(-1)); } finally { await page.close(); }
                 }
               }
             } finally { await browser.close(); }
+            assert.equal(failures.length,0,failures.join('\n'));
           })().catch(e => { console.error(e); process.exitCode = 1; });
           JS
           git diff --exit-code
