@@ -21,6 +21,21 @@ jobs:
         run: |
           npm install --global pnpm@10
           pnpm install --frozen-lockfile
+      - name: Create isolated synthetic resource fixture
+        run: |
+          mkdir -p src/pages/next/u5-fixture
+          cat > src/pages/next/u5-fixture/index.astro <<'ASTRO'
+          ---
+          import Shell from '../../../layouts/Shell.astro';
+          import ResourceCard from '../../../components/papers/ResourceCard.svelte';
+          const common = {type:'notes',typeLabel:'Notes',creator:'Synthetic',points:['1.1'],why:'Test fixture only',recall:[],recallAddUrl:'#'};
+          const pdf = {...common,id:'u5pdf',title:'Synthetic PDF',href:'https://example.org/u5.pdf',pdf:{src:'https://example.org/u5.pdf',drive:false}};
+          const drive = {...common,id:'u5drive',title:'Synthetic Drive',href:'https://drive.google.com/file/d/u5fixture/view',pdf:{src:'https://drive.google.com/file/d/u5fixture/preview',drive:true}};
+          ---
+          <Shell title="U5 fixture" description="Synthetic test fixture">
+            <ul><ResourceCard client:load r={pdf} subject="physics" /><ResourceCard client:load r={drive} subject="physics" /></ul>
+          </Shell>
+          ASTRO
       - name: Build draft-only candidate
         env:
           PUBLIC_CONTRIBUTION_SANDBOX: 'false'
@@ -144,5 +159,72 @@ jobs:
             } finally { await browser.close(); }
             assert.equal(failures.length,0,failures.join('\n'));
           })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+          git diff --exit-code
+      - name: Independent resource preview and navigation stress
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/u5-extra-http.log" 2>&1 &
+          export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
+          node <<'JS'
+          const {chromium}=require(process.env.PW_ROOT);
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const failures=[];
+            const base='http://127.0.0.1:8766';
+            for(const width of [390,1280]){
+              for(const mode of ['preview','navigation']){
+                const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+                try{
+                  await page.addInitScript(()=>localStorage.setItem('arsenal-layout','next'));
+                  await page.route('**/*',route=>{
+                    const u=new URL(route.request().url());
+                    if(u.origin===base)return route.continue();
+                    if(u.href==='https://example.org/u5.pdf'||u.href==='https://drive.google.com/file/d/u5fixture/preview')return route.fulfill({status:200,contentType:'text/html',body:'Synthetic frame response'});
+                    return route.abort();
+                  });
+                  if(mode==='preview'){
+                    await page.goto(base+'/next/u5-fixture/');
+                    const cards=page.locator('.res-card');
+                    assert.equal(await cards.count(),2);
+                    for(let i=0;i<2;i++){
+                      const card=cards.nth(i),button=card.locator('.res-pdf-btn');
+                      assert.equal(await card.locator('iframe').count(),0);
+                      await button.click();
+                      const frame=card.locator('iframe');
+                      await frame.waitFor({state:'attached'});
+                      assert.equal(await frame.getAttribute('sandbox'),i?'allow-scripts allow-same-origin':'');
+                      assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
+                      assert.equal(await frame.getAttribute('src'),i?'https://drive.google.com/file/d/u5fixture/preview':'https://example.org/u5.pdf');
+                      assert.equal(await cards.nth(1-i).locator('iframe').count(),0);
+                      await button.click();
+                      await frame.waitFor({state:'detached'});
+                    }
+                  }else{
+                    await page.goto(base+'/next/contribute/');
+                    await page.evaluate(()=>{window.u5DocumentMarker=true;document.body.style.minHeight='2500px';window.scrollTo(0,600);});
+                    await page.waitForFunction(()=>Math.abs(scrollY-600)<5);
+                    for(let n=0;n<3;n++){
+                      await page.evaluate(()=>{const a=document.createElement('a');a.id='u5-nav';a.href='/next/physics/resources/';document.body.append(a);a.click();});
+                      await page.waitForURL('**/next/physics/resources/');
+                      await page.locator('a[href*="template=resource.yml"][href*="points="]').first().click();
+                      await page.locator('#suggestion-dialog').waitFor({state:'visible'});
+                      await page.locator('#suggestion-dialog [data-close]').click();
+                      await page.locator('#suggestion-dialog').waitFor({state:'hidden'});
+                      await page.goBack();
+                      await page.waitForURL('**/next/contribute/');
+                      await page.locator('.contrib-card[href*="template=feedback.yml"]').first().waitFor();
+                      assert.equal(await page.evaluate(()=>window.u5DocumentMarker),true,'unexpected hard navigation');
+                    }
+                  }
+                  console.log('PASS extra',mode,width);
+                }catch(e){failures.push(mode+' '+width+': '+e.message);console.error(failures.at(-1));}
+                finally{await page.close();}
+              }
+            }
+            await browser.close();
+            assert.equal(failures.length,0,failures.join('\n'));
+          })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
           git diff --exit-code
