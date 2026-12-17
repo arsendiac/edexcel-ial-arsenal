@@ -1,4 +1,4 @@
-name: Issue 8 U5 browser execution probe
+name: Issue 8 U5 browser regression
 on:
   push:
     branches: ['handover/issue-8-u5-validation']
@@ -25,7 +25,7 @@ jobs:
         env:
           PUBLIC_CONTRIBUTION_SANDBOX: 'false'
         run: pnpm run build
-      - name: Browser execution probe
+      - name: Classic and Beta browser dialog regression
         run: |
           npm install --prefix "$RUNNER_TEMP/u5" --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/u5/node_modules/.bin/playwright" install --with-deps chromium
@@ -33,15 +33,43 @@ jobs:
           export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
           node <<'JS'
           const {chromium} = require(process.env.PW_ROOT);
+          const assert = require('node:assert/strict');
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
-              const page = await browser.newPage();
-              await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
-              const response = await page.goto('http://127.0.0.1:8765/next/contribute/', {waitUntil:'load'});
-              if (!response || !response.ok()) throw Error('Local candidate failed to load');
-              if (!(await page.locator('body').innerText()).trim()) throw Error('Empty page');
-              console.log('Browser execution probe passed:', await page.title());
+              for (const width of [390,1280]) {
+                for (const prefix of ['', '/next']) {
+                  const page = await browser.newPage({viewport:{width,height:844},reducedMotion:width===390?'reduce':'no-preference'});
+                  await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
+                  const base='http://127.0.0.1:8765';
+                  await page.goto(base+prefix+'/contribute/');
+                  for (const kind of ['correction','resource','mcq-explanation','recall','feedback']) {
+                    const card=page.locator('.contrib-card[href*="template='+kind+'.yml"]').first();
+                    const dlg=page.locator(kind==='correction'?'#correction-dialog':'#suggestion-dialog');
+                    await card.click();
+                    await dlg.waitFor({state:'visible'});
+                    assert.equal(await dlg.evaluate(d=>d.open),true);
+                    assert.equal(await dlg.locator('[data-sandbox-submit]').evaluate(e=>e.hidden),true);
+                    assert.equal(await dlg.locator('[data-sandbox-send]').isDisabled(),true);
+                    const bounds=await dlg.boundingBox();
+                    assert.ok(bounds.x>=-1 && bounds.x+bounds.width<=width+1,'dialog horizontal overflow');
+                    await dlg.locator('[data-close]').click();
+                    await dlg.waitFor({state:'hidden'});
+                    console.log('PASS',width,prefix||'classic',kind);
+                  }
+                  const dlg=page.locator('#suggestion-dialog');
+                  await page.locator('.contrib-card[href*="template=feedback.yml"]').first().click();
+                  await dlg.locator('[name=kind]').selectOption('An idea');
+                  await dlg.locator('[name=details]').fill('Synthetic feedback for browser regression only.');
+                  await dlg.locator('button[type=submit]').click();
+                  await dlg.locator('[data-result]').waitFor({state:'visible'});
+                  assert.ok((await dlg.locator('[data-draft]').inputValue()).includes('Synthetic feedback'));
+                  assert.equal(await dlg.locator('[data-continue]').evaluate(e=>e.hidden),true);
+                  await dlg.locator('[data-close]').click();
+                  await dlg.waitFor({state:'hidden'});
+                  await page.close();
+                }
+              }
             } finally { await browser.close(); }
           })().catch(e => { console.error(e); process.exitCode = 1; });
           JS
