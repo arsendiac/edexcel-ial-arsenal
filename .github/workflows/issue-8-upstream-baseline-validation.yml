@@ -1,0 +1,33 @@
+name: Issue 8 clean upstream baseline
+on:
+  push:
+    branches: ['handover/issue-8-upstream-baseline-validation']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 'bdd924dbd586c37dd52906f5fe0e0f20c7d43623'
+          persist-credentials: false
+      - name: Verify exact clean upstream baseline
+        run: |
+          test "$(git rev-parse HEAD)" = 'bdd924dbd586c37dd52906f5fe0e0f20c7d43623'
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Baseline contribution regression
+        run: python3 pipeline/test_contribute.py
+      - name: Full upstream check, build and accessibility
+        run: pnpm run build
+      - name: Verify tracked source remains unchanged
+        run: git diff --exit-code
