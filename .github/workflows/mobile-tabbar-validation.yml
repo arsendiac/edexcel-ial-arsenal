@@ -32,6 +32,14 @@ jobs:
           cat > /tmp/tabbar-test/test.cjs <<'EOF'
           const { chromium } = require('playwright');
           const assert = require('node:assert/strict');
+          async function until(page, fn, arg) {
+            const end = Date.now() + 15000;
+            while (Date.now() < end) {
+              if (await page.evaluate(fn, arg)) return;
+              await new Promise(r => setTimeout(r, 50));
+            }
+            throw new Error('Timed out waiting for browser state: ' + fn.toString());
+          }
           (async () => {
             const browser = await chromium.launch();
             try {
@@ -41,9 +49,8 @@ jobs:
                 // Accept the first-visit Beta layout before exercising navigation.
                 const prompt = page.getByRole('button', {name:'Keep Classic',exact:true});
                 await prompt.waitFor({state:'visible',timeout:10000});
-                const beta = page.locator('astro-island').filter({has:prompt}).getByRole('button').filter({hasNotText:'Keep Classic'});
-                console.log('Layout prompt choices:',await beta.allTextContents());
-                await beta.first().click();
+                const beta = page.getByRole('button', {name:'Try New Layout (Beta) →',exact:true});
+                await beta.click();
                 await page.waitForURL(u=>u.pathname==='/next/');
                 await prompt.waitFor({state:'hidden'});
                 await page.locator('.app-tabbar').waitFor({state:'visible'});
@@ -52,15 +59,15 @@ jobs:
                 for (const href of links.slice(1).concat(links.slice(0,1))) {
                   await page.locator('.app-tabbar a[href="'+href+'"]').click();
                   await page.waitForURL(u=>u.pathname===href);
-                  await page.waitForFunction(h=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===h,href);
+                  await until(page, h=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===h,href);
                   assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')), 'navbar identity changed');
-                  await page.waitForFunction(()=>!document.documentElement.classList.contains('vt'));
+                  await until(page, ()=>!document.documentElement.classList.contains('vt'));
                 }
                 await page.goBack();
-                await page.waitForFunction(()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
+                await until(page, ()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
                 assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')));
                 await page.goForward();
-                await page.waitForFunction(()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
+                await until(page, ()=>document.querySelector('.app-tabbar a[aria-current="page"]')?.getAttribute('href')===location.pathname);
                 assert(await page.evaluate(()=>window.savedTabbar===document.querySelector('.app-tabbar')));
                 await page.close();
               }
