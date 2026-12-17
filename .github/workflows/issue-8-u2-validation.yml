@@ -1,0 +1,42 @@
+name: Issue 8 U2 contribution integration verification
+on:
+  push:
+    branches: ['handover/issue-8-u2-validation']
+permissions:
+  contents: read
+jobs:
+  u2:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: '86e20e6f50080897a3930b82f8d0893804a4193e'
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify candidate and whitespace
+        run: |
+          test "$(git rev-parse HEAD)" = '86e20e6f50080897a3930b82f8d0893804a4193e'
+          test -z "$(git status --porcelain)"
+          git diff --check 'bdd924dbd586c37dd52906f5fe0e0f20c7d43623' HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Draft and moderation baseline regression
+        run: |
+          python3 pipeline/test_contribute.py
+          node scripts/test-correction-draft.mjs
+          node scripts/test-suggestion-draft.mjs
+          node scripts/test-contribution-motion.mjs
+          node scripts/test-contribution-sizing.mjs
+      - name: Full upstream build and accessibility including contribution context
+        run: pnpm run build
+      - name: Page-swap and all five draft integration checks
+        run: node scripts/test-contribution-dialog-lifecycle.mjs
+      - name: Verify tracked source remains unchanged
+        run: git diff --exit-code
