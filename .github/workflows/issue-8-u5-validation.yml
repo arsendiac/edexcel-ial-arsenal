@@ -53,6 +53,32 @@ jobs:
                     assert.equal(await dlg.evaluate(d=>d.open),true);
                     assert.equal(await dlg.locator('[data-sandbox-submit]').evaluate(e=>e.hidden),true);
                     assert.equal(await dlg.locator('[data-sandbox-send]').isDisabled(),true);
+                    const field=async(name,value)=>{
+                      const f=dlg.locator('[data-kind]:not([disabled]) [name="'+name+'"]').first();
+                      const target=await f.count()?f:dlg.locator('[name="'+name+'"]').first();
+                      const tag=await target.evaluate(e=>e.tagName);
+                      if(typeof value==='boolean') await target.setChecked(value);
+                      else if(tag==='SELECT') await target.selectOption(value);
+                      else await target.fill(value);
+                    };
+                    if(kind==='resource') {
+                      for(const [k,v] of Object.entries({subject:'Physics',points:'1.1',url:'https://example.org/notes',title:'Synthetic resource',type:'Notes or revision sheet',creator:'Example',why:'Synthetic description for regression testing.',checks:true})) await field(k,v);
+                    } else if(kind==='mcq-explanation') {
+                      for(const [k,v] of Object.entries({paper:'WPH11_2020_01',part:'2',right:'Synthetic explanation for regression tests.',wrong_A:'Synthetic incorrect option explanation.',checks:true})) await field(k,v);
+                    } else if(kind==='recall') {
+                      await field('resource','r12');
+                      await dlg.locator('[data-question-text]').fill('Synthetic question for regression tests?');
+                      await dlg.locator('[data-answer]').fill('Synthetic answer');
+                      await field('checks',true);
+                    }
+                    if(['resource','mcq-explanation','recall'].includes(kind)) {
+                      await dlg.locator('button[type=submit]').click();
+                      await dlg.locator('[data-result]').waitFor({state:'visible'});
+                      assert.ok((await dlg.locator('[data-draft]').inputValue()).length>0);
+                      assert.equal(await dlg.locator('[data-continue]').evaluate(e=>e.hidden),true);
+                      assert.equal(await dlg.locator('[data-sandbox-submit]').evaluate(e=>e.hidden),true);
+                      console.log('PASS draft review',width,prefix||'classic',kind);
+                    }
                     const bounds=await dlg.boundingBox();
                     assert.ok(bounds.x>=-1 && bounds.x+bounds.width<=width+1,'dialog horizontal overflow');
                     await dlg.locator('[data-close]').click();
