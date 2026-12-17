@@ -178,7 +178,7 @@ jobs:
               for(const mode of ['preview','navigation']){
                 const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
                 try{
-                  await page.addInitScript(()=>localStorage.setItem('arsenal-layout','next'));
+                  const onboard=async()=>{await page.locator('.lp-bg .lp-card.recommended').click();await page.locator('.lp-bg').waitFor({state:'hidden'});};
                   await page.route('**/*',route=>{
                     const u=new URL(route.request().url());
                     if(u.origin===base)return route.continue();
@@ -187,6 +187,7 @@ jobs:
                   });
                   if(mode==='preview'){
                     await page.goto(base+'/next/u5-fixture/');
+                    await onboard();
                     await page.locator('.res-card').first().waitFor();
                     const cards=page.locator('.res-card');
                     assert.equal(await cards.count(),2);
@@ -205,6 +206,7 @@ jobs:
                     }
                   }else{
                     await page.goto(base+'/next/contribute/');
+                    await onboard();
                     await page.evaluate(()=>{window.u5DocumentMarker=true;document.body.style.minHeight='2500px';window.scrollTo(0,600);});
                     await page.waitForFunction(()=>Math.abs(scrollY-600)<5);
                     for(let n=0;n<3;n++){
