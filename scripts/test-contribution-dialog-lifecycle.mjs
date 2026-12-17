@@ -37,7 +37,7 @@ const inits = [];
 let ctrl = new w.AbortController();
 const onPage = (_url, init) => { inits.push(init); init(ctrl.signal); };
 const mockMount=(dialog,enabled,signal)=>{ const allowed=sandboxAllowed(enabled,dialog.ownerDocument.defaultView.location.origin,sandboxConfig); const box=dialog.querySelector('[data-sandbox-submit]'); const start=box.querySelector('[data-sandbox-start]'); const send=box.querySelector('[data-sandbox-send]'); const reset=()=>{box.hidden=true;start.disabled=!allowed;send.disabled=true;send.hidden=true;}; reset(); return {allowed,reset,prepare:async()=>{if(allowed)box.hidden=false;}}; };
-const deps = { SITE, REPO, fixUrl, isContributionProduction, sandboxConfiguration, correctionPayload, suggestionPayload, mountSandboxSubmission:mockMount, makeCorrectionDraft, normalizeCorrectionContext,
+const deps = { SITE, REPO, fixUrl, isContributionProduction, SANDBOX_CONFIG:sandboxConfig, sandboxConfiguration, correctionPayload, suggestionPayload, mountSandboxSubmission:mockMount, makeCorrectionDraft, normalizeCorrectionContext,
   makeSuggestionDraft, createContributionMotion, onPage };
 for (const kind of ['Correction', 'Suggestion']) {
   const component = await read('src/components/papers/' + kind + 'Dialog.astro');

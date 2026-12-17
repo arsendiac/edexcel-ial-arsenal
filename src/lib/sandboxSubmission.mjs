@@ -12,14 +12,12 @@ export function sandboxConfiguration(env={}) {
   if(origin!==parsedOrigin.origin||endpoint!==parsedEndpoint.origin||origin===endpoint)return null;
   return {origin,endpoint,siteKey};
 }
-const configured=sandboxConfiguration({
-  PUBLIC_SANDBOX_ORIGIN:import.meta.env.PUBLIC_SANDBOX_ORIGIN,
-  PUBLIC_SANDBOX_ENDPOINT:import.meta.env.PUBLIC_SANDBOX_ENDPOINT,
-  PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:import.meta.env.PUBLIC_SANDBOX_TURNSTILE_SITE_KEY
-});
+const publicEnv=import.meta.env??{};
+const configured=sandboxConfiguration(publicEnv);
 export const SANDBOX_ORIGIN=configured?.origin||'';
 export const SANDBOX_ENDPOINT=configured?.endpoint||'';
 export const SITE_KEY=configured?.siteKey||'';
+export const SANDBOX_CONFIG=configured;
 const kinds=['correction','resource','mcq-explanation','recall','feedback'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export function sandboxAllowed(enabled,origin,config=configured){return enabled===true&&!!config&&origin===config.origin;}

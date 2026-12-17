@@ -95,12 +95,13 @@ import '../../styles/contribution-dialog.css';
   import { createContributionMotion } from '../../lib/contributionMotion';
   import { suggestionPayload } from '../../lib/sandboxSubmission.mjs';
   import { mountSandboxSubmission } from '../../lib/sandboxSubmissionUI.mjs';
+  import { SANDBOX_CONFIG } from '../../lib/sandboxSubmission.mjs';
   import { onPage } from '../../lib/softnav';
   onPage(import.meta.url, (signal) => {
     const dialog = document.querySelector<HTMLDialogElement>('#suggestion-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const motion = createContributionMotion(dialog);
-    const sandbox = mountSandboxSubmission(dialog, import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true', signal);
+    const sandbox = mountSandboxSubmission(dialog, import.meta.env.PUBLIC_CONTRIBUTION_SANDBOX === 'true', signal, SANDBOX_CONFIG);
     signal.addEventListener('abort', () => motion.dispose(), { once: true });
     const form = dialog.querySelector<HTMLFormElement>('[data-form]')!;
     const groups = [...form.querySelectorAll<HTMLFieldSetElement>('[data-kind]')];
