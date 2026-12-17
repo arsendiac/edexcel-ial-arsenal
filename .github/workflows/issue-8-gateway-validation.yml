@@ -1,0 +1,39 @@
+name: Issue 8 gateway isolated validation
+on:
+  push:
+    branches: ['test/issue-8-gateway-validation']
+permissions:
+  contents: read
+jobs:
+  gateway:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Syntax and isolated gateway unit tests
+        run: |
+          node --check src/lib/sandboxSubmission.mjs
+          node --check src/lib/sandboxSubmissionUI.mjs
+          node --check src/lib/sandboxBuild.mjs
+          pnpm run test:gateway
+      - name: Build default (gateway disabled)
+        env:
+          CI: 'true'
+        run: pnpm run build
+      - name: Lifecycle and upstream contribution regression
+        run: |
+          pnpm run test:contribution
+          node scripts/test-contribution-dialog-lifecycle.mjs --sandbox
+          node scripts/test-sandbox-build.mjs --dist
+      - name: Check source unchanged by validation
+        run: git diff --exit-code
