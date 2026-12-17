@@ -1,0 +1,48 @@
+name: Issue 8 U5 browser execution probe
+on:
+  push:
+    branches: ['handover/issue-8-u5-validation']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.repository == 'arsendiac/edexcel-ial-arsenal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: '698d41264afb8ff71ac689f5ed6e004bfc620c56'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10
+          pnpm install --frozen-lockfile
+      - name: Build draft-only candidate
+        env:
+          PUBLIC_CONTRIBUTION_SANDBOX: 'false'
+        run: pnpm run build
+      - name: Browser execution probe
+        run: |
+          npm install --prefix "$RUNNER_TEMP/u5" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/u5/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/http.log" 2>&1 &
+          export PW_ROOT="$RUNNER_TEMP/u5/node_modules/playwright"
+          node <<'JS'
+          const {chromium} = require(process.env.PW_ROOT);
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              const page = await browser.newPage();
+              await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:8765' ? route.continue() : route.abort());
+              const response = await page.goto('http://127.0.0.1:8765/next/contribute/', {waitUntil:'load'});
+              if (!response || !response.ok()) throw Error('Local candidate failed to load');
+              if (!(await page.locator('body').innerText()).trim()) throw Error('Empty page');
+              console.log('Browser execution probe passed:', await page.title());
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+          git diff --exit-code
