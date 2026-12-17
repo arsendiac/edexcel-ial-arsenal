@@ -9,7 +9,8 @@
     "a11y": "node scripts/a11y-check.mjs",
     "preview": "astro preview",
     "check": "astro check && svelte-check --threshold warning",
-    "test:contribution": "python3 pipeline/test_contribute.py && python3 pipeline/test_contribution_guard.py && python3 pipeline/test_resource_safety.py && python3 pipeline/test_moderation_workflows.py && node scripts/test-correction-draft.mjs && node scripts/test-suggestion-draft.mjs && node scripts/test-resource-registry.mjs && node scripts/test-contribution-motion.mjs && node scripts/test-contribution-sizing.mjs && node scripts/test-contribution-dialog-lifecycle.mjs && node scripts/test-contribution-dialog-lifecycle.mjs https://ial-arsenal.thecodeheist.is-a.dev && node scripts/test-contribution-dialog-lifecycle.mjs https://edexcel-ial-arsenal.vercel.app"
+    "test:contribution": "python3 pipeline/test_contribute.py && python3 pipeline/test_contribution_guard.py && python3 pipeline/test_resource_safety.py && python3 pipeline/test_moderation_workflows.py && node scripts/test-correction-draft.mjs && node scripts/test-suggestion-draft.mjs && node scripts/test-resource-registry.mjs && node scripts/test-contribution-motion.mjs && node scripts/test-contribution-sizing.mjs && node scripts/test-contribution-dialog-lifecycle.mjs && node scripts/test-contribution-dialog-lifecycle.mjs https://ial-arsenal.thecodeheist.is-a.dev && node scripts/test-contribution-dialog-lifecycle.mjs https://edexcel-ial-arsenal.vercel.app",
+    "test:gateway": "node scripts/test-sandbox-build.mjs && node scripts/test-sandbox-submission-client.mjs && node scripts/test-sandbox-turnstile.mjs"
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.6",
