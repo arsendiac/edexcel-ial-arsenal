@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { sandboxAllowed, SANDBOX_ORIGIN, correctionPayload, suggestionPayload, receiptKey, reserveReceipt, interpretReply, sendContribution } from '../src/lib/sandboxSubmission.mjs';
+import { sandboxAllowed, SANDBOX_ORIGIN, sandboxConfiguration, correctionPayload, suggestionPayload, receiptKey, reserveReceipt, interpretReply, sendContribution } from '../src/lib/sandboxSubmission.mjs';
+const sandboxConfig = sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:'https://isolated-sandbox.example',PUBLIC_SANDBOX_ENDPOINT:'https://queue.example',PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:'testpublickey123'});
 let n=0;
 const check=(ok)=>{assert.ok(ok);n++;};
 const id='a1980e90-5daa-4f44-8018-cb8f3969bcb1';
 const id2='a1980e90-5daa-4f44-8018-cb8f3969bcb2';
 const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
-check(sandboxAllowed(true,SANDBOX_ORIGIN));check(!sandboxAllowed(false,SANDBOX_ORIGIN));check(!sandboxAllowed(true,'https://ial-arsenal.thecodeheist.is-a.dev'));
+check(sandboxAllowed(true,sandboxConfig.origin,sandboxConfig));check(!sandboxAllowed(false,sandboxConfig.origin,sandboxConfig));check(!sandboxAllowed(true,'https://ial-arsenal.thecodeheist.is-a.dev'));
 const c=correctionPayload(' wph11_2020_01 ',{part:'2',what:'Something else',answer:'B',topics:'1.2',details:'Check the diagram.',name:'old',credit:"Don't credit me"});
 check(c.paper==='WPH11_2020_01'&&c.answer===''&&c.topics===''&&c.name==='');
 assert.throws(()=>correctionPayload('WPH11_2020_01',{...c,credit:'My GitHub username'}));n++;
@@ -26,7 +27,7 @@ check(interpretReply(201,good,id).state==='received');check(interpretReply(201,{
 check(interpretReply(409,{state:'duplicate'},id).state==='blocked');check(interpretReply(503,{state:'retryable',receipt:id},id).state==='retryable');
 check(interpretReply(503,{},id).state==='uncertain');
 let calls=0;
-const args={kind:'feedback',payload:f,key,token:'mock',storage,newId:()=>id2};
+const args={kind:'feedback',payload:f,key,token:'mock',storage,newId:()=>id2,config:sandboxConfig};
 const lost=await sendContribution({...args,fetcher:async()=>{calls++;throw Error('lost');}});
 check(lost.state==='uncertain'&&lost.receipt===id);
 const success=await sendContribution({...args,fetcher:async(url,opts)=>{calls++;check(url.endsWith('/submit/feedback')&&opts.headers['X-Submission-ID']===id&&opts.redirect==='error'&&opts.credentials==='omit');return {status:200,json:async()=>good};}});

@@ -15,6 +15,7 @@ const sandboxEnabled = process.argv.includes('--sandbox');
 const sandboxConfig = sandboxConfiguration({PUBLIC_SANDBOX_ORIGIN:'https://isolated-sandbox.example',PUBLIC_SANDBOX_ENDPOINT:'https://queue.example',PUBLIC_SANDBOX_TURNSTILE_SITE_KEY:'testpublickey123'});
 const actualOrigin=sandboxEnabled?sandboxConfig.origin:origin;
 assert.equal(isContributionProduction(origin), production);
+if(sandboxEnabled && production)throw Error('Sandbox test must not run on production origin');
 assert.equal(isContributionProduction('https://edexcel-ial-arsenal.vercel.app.example.org'), false);
 assert.equal(isContributionProduction('http://edexcel-ial-arsenal.vercel.app'), false);
 
@@ -144,5 +145,5 @@ try {
   assert.equal(firstCorrection.open,false);
   ctrl.abort();
   assert.equal(correction().open,false);
-  console.log('PASS: five drafts, production/preview handoff, abort cleanup and page swaps at '+origin);
+  console.log('PASS: five drafts, production/preview handoff, abort cleanup and page swaps at '+actualOrigin+(sandboxEnabled?' (sandbox)':''));
 } finally { ctrl.abort(); w.close(); }
