@@ -6,11 +6,13 @@
   import { BIN, KINDS, type Kind } from './parts';
   import { EXAMPLES, type Example } from './examples';
 
-  let { adv = false, onadd, ondrop, onexample, current = '' }: {
+  let { adv = false, onadd, ondrop, onexample, onhold, onfinish, current = '' }: {
     adv?: boolean;
     onadd: (k: Kind) => void;
     ondrop: (k: Kind, x: number, y: number) => boolean;   // true if it landed on the board
     onexample: (ex: Example) => void;
+    onhold?: () => void;
+    onfinish?: (placed: boolean) => void;
     current?: string;
   } = $props();
 
@@ -27,7 +29,7 @@
     // Prevent native sheet scroll from firing pointercancel once a touch press-and-hold drag is active
     const onTouchMove = (e: TouchEvent) => { if (press?.ready) e.preventDefault(); };
     window.addEventListener('touchmove', onTouchMove, { passive: false });
-    return () => window.removeEventListener('touchmove', onTouchMove);
+    return () => { window.removeEventListener('touchmove', onTouchMove); clearPress(); };
   });
 
   function clearPress() {
@@ -49,6 +51,7 @@
         p.ready = true;
         ghost = { k: p.k, x: p.x, y: p.y };
         try { p.el?.setPointerCapture(p.id); } catch { /* ignore */ }
+        onhold?.();
         try { navigator.vibrate?.(12); } catch { /* ignore */ }
       }, 180);
     }
@@ -63,17 +66,35 @@
     }
     if (!ghost && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 6) return;
     if (press.touch) e.preventDefault();
+    if (!ghost) onhold?.();
     ghost = { k: press.k, x: e.clientX, y: e.clientY };
   }
   function up(e: PointerEvent) {
     if (!press || e.pointerId !== press.id) return;
     const g = ghost;
     clearPress();
-    if (g) { suppress = true; setTimeout(() => (suppress = false), 80); ondrop(g.k, e.clientX, e.clientY); }
+    if (g) {
+      suppressClick();
+      const placed = ondrop(g.k, e.clientX, e.clientY);
+      onfinish?.(placed);
+    }
+  }
+  function suppressClick() { suppress = true; setTimeout(() => (suppress = false), 80); }
+  function abort(e?: PointerEvent) {
+    if (!press || (e && press.id !== e.pointerId)) return;
+    const held = !!ghost;
+    clearPress();
+    if (held) { suppressClick(); onfinish?.(false); }
+  }
+  function cancel(e: PointerEvent) {
+    if (onfinish) abort(e);
+    else if (!press?.ready) clearPress();
   }
 </script>
 
-<svelte:window onpointermove={move} onpointerup={up} onpointercancel={() => { if (!press?.ready) clearPress(); }} />
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={cancel}
+  onblur={() => { if (onfinish) abort(); }}
+  onkeydown={(e) => { if (onfinish && e.key === 'Escape') abort(); }} />
 
 <div class="bin">
   {#each BIN.filter((g) => adv || !g.adv) as g (g.g)}
@@ -81,7 +102,7 @@
       <h3>{g.g}</h3>
       <div class="bin-items">
         {#each g.kinds as k (k)}
-          <button type="button" class="pbtn" title={KINDS[k].note} onpointerdown={(e) => down(e, k)} onclick={() => { if (!suppress) onadd(k); }}>
+          <button type="button" class="pbtn" title={KINDS[k].note} onpointerdown={(e) => down(e, k)} onlostpointercapture={(e) => { if (onfinish) abort(e); }} onclick={() => { if (!suppress) onadd(k); }}>
             <svg viewBox={VB[k] ?? '-46 -26 92 52'} aria-hidden="true"><Symbol kind={k} p={KINDS[k].defaults} /></svg>
             <span>{KINDS[k].label}</span>
           </button>

@@ -10,8 +10,8 @@
     panes: readonly (readonly [P, string, string, (string | number)?])[];
     open: boolean; pane: P; nudge?: P | null; tip?: string; snapPoints?: boolean;
     external?: {
-      id: string; title: string; compactHeight: number; startExpanded: P;
-      showDock?: boolean; beforeOpen?: () => void;
+      id: string; title: string; compactHeight: number; startExpanded?: P;
+      showDock?: boolean; beforeOpen?: () => void; keepMountedForPartDrag?: boolean;
     }; content: Snippet<[P]>;
   } = $props();
 
@@ -22,7 +22,9 @@
   const scrollByPane = new Map<P, number>();
   let restoreTicket = 0;
   let trigger: HTMLButtonElement | undefined;
-  let suspended = false;
+  let suspended = $state(false);
+  const holdingPart = $derived(!!external?.keepMountedForPartDrag && suspended);
+  const presented = $derived(open && !holdingPart);
   let skipClickUntil = 0;
   let sw: { y: number; id: number; moving: boolean; from: number; compact: number; height: number;
     last: number; at: number; velocity: number } | null = null;
@@ -53,7 +55,11 @@
   // An inventory drag needs the bench visible. Keep its drawer state until the drop is accepted.
   export function hideForItemDrag() {
     if (!open || !snapPoints) { close(true); return; }
-    suspended = true; away = true; open = false; resetDrag();
+    // Circuit's real touch capture lives on a Parts button. Keep open and its scroll box
+    // mounted during a placement gesture; visually suspend it without making that button inert.
+    suspended = true; away = true;
+    if (!external?.keepMountedForPartDrag) open = false;
+    resetDrag();
   }
   export function finishItemDrag(placed: boolean) {
     if (!suspended) return;
@@ -115,10 +121,10 @@
     if (sw?.id === e.pointerId) resetDrag();
   }
 
-  $effect(() => { document.documentElement.classList.toggle('sheet-open', open); });
+  $effect(() => { document.documentElement.classList.toggle('sheet-open', presented); });
   $effect(() => () => document.documentElement.classList.remove('sheet-open'));
   $effect(() => {
-    if (snapPoints && open && sheet) return focusTrap(sheet, () => close()).destroy;
+    if (snapPoints && presented && sheet) return focusTrap(sheet, () => close()).destroy;
   });
   $effect(() => {
     // A live change of layout must not carry the old drag or expanded height into Classic.
@@ -139,12 +145,12 @@
 </nav>
 {/if}
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="sheet-bg" class:on={open} onclick={() => close()}></div>
-<section bind:this={sheet} id={external?.id} class="sheet" class:open class:dragging class:away class:snap-sheet={snapPoints}
-  data-snap={snapPoints && open ? snap : undefined} style:--dy="{dy}px"
+<div class="sheet-bg" class:on={presented} onclick={() => close()}></div>
+<section bind:this={sheet} id={external?.id} class="sheet" class:open={presented} class:dragging class:away class:snap-sheet={snapPoints}
+  data-snap={snapPoints && presented ? snap : undefined} data-holding-part={holdingPart ? snap : undefined} style:--dy="{dy}px"
   style:--sheet-compact-height={external ? `${external.compactHeight}px` : undefined}
-  aria-hidden={!open} aria-label={external?.title ?? 'Drawer'}
-  role={snapPoints ? 'dialog' : undefined} aria-modal={snapPoints ? true : undefined}
+  aria-hidden={!presented} aria-label={external?.title ?? 'Drawer'}
+  role={snapPoints ? 'dialog' : undefined} aria-modal={snapPoints && !holdingPart ? true : undefined}
   tabindex="-1" inert={!open}>
   {#if snapPoints}
     <button type="button" class="sheet-grab" aria-label={snap === 'compact' ? 'Expand drawer' : 'Collapse drawer'}
@@ -153,7 +159,9 @@
     <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
   {/if}
   <div class="sheet-head" role="group" aria-label="Drawer controls" onpointerdown={down}>
-    {#if external}
+    {#if external?.keepMountedForPartDrag}
+      <h2 class="part-drawer-title">{external.title}</h2>
+    {:else if external}
       <Seg label="Bench panels" options={panes.map(([id, label]) => [id, label] as const)} value={pane} onchange={switchExternalPane} />
     {:else}
       <Seg label="Drawer" options={panes.map(([id, label]) => [id, label] as const)} bind:value={pane} />

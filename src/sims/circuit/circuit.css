@@ -171,3 +171,42 @@
 :root[data-surface="phone"] .ins-name{font-size:21px}
 :root[data-surface="phone"] .ins-acts .btn{min-height:38px}
 :root[data-surface="phone"] .timebar{margin:10px 8px 0;padding:8px 10px}
+
+/* Mobile New Beta Circuit Parts only: the existing deck opens this draggable dialog. */
+:root[data-surface="phone"] body.sim .wrap:has(#circuit-parts-sheet.open){z-index:110}
+#circuit-parts-sheet[data-holding-part]{
+  visibility:visible;opacity:0;pointer-events:none;
+}
+/* While the ghost is active, preserve the compact scroll geometry under the captured pointer. */
+#circuit-parts-sheet[data-holding-part="compact"]{
+  --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height));
+}
+#circuit-parts-sheet .part-drawer-title{margin:0;font-size:15px;color:var(--ink)}
+#circuit-parts-sheet .sheet-body{padding:8px 12px 24px;overflow-anchor:none}
+#circuit-parts-sheet .tray-scope{display:flex;padding:2px 0 9px}
+#circuit-parts-sheet .tray-scope .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+#circuit-parts-sheet .tray-scope .seg>button{min-height:38px;justify-content:center}
+#circuit-parts-sheet .bin{flex-direction:column;overflow:visible;gap:12px;padding:2px 0 10px}
+#circuit-parts-sheet .bin-g h3{display:block;margin:0 0 5px 2px}
+#circuit-parts-sheet .bin-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+#circuit-parts-sheet .pbtn{width:auto;min-height:58px;scroll-snap-align:none}
+#circuit-parts-sheet .exlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0 0 8px}
+#circuit-parts-sheet .exbtn{white-space:normal;min-height:42px;text-align:left}
+@media (orientation:landscape) and (max-height:510px){
+  /* Hold this same stage geometry during a drag, until the sheet resolves. */
+  :root[data-surface="phone"] body.sim .layout.build[data-circuit-parts-open]>.stage>.stage-head{padding:4px 8px}
+  #circuit-parts-sheet .sheet-grab{height:20px}
+  #circuit-parts-sheet .sheet-head{padding-bottom:4px}
+  /* The existing syllabus control and the first complete card row sit alongside
+     each other in a short viewport, leaving room for the home indicator. */
+  #circuit-parts-sheet .sheet-body{
+    display:grid;grid-template-columns:minmax(140px,27%) minmax(0,1fr);
+    align-content:start;align-items:start;column-gap:9px;padding-top:4px;padding-bottom:16px;
+  }
+  #circuit-parts-sheet .sheet-body>.ph,#circuit-parts-sheet .sheet-body>.exlist{grid-column:1/-1}
+  #circuit-parts-sheet .tray-scope{padding:1px 0 4px}
+  #circuit-parts-sheet .tray-scope .seg{grid-template-columns:1fr}
+  #circuit-parts-sheet .tray-scope .seg>button{min-height:32px}
+  #circuit-parts-sheet .bin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px}
+  #circuit-parts-sheet .pbtn{min-height:51px}
+}
