@@ -183,6 +183,9 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 .sheet.snap-sheet.open{transform:translateY(var(--sheet-cut))}
 .sheet.snap-sheet[data-snap="compact"]{--sheet-cut:calc(var(--sheet-height) - min(496px,62.08dvh))}
 .sheet.snap-sheet.dragging{--sheet-cut:var(--dy)}
+/* Hide the mobile Beta drawer's scroll indicator without disabling touch scrolling. */
+.sheet.snap-sheet .sheet-body{scrollbar-width:none}
+.sheet.snap-sheet .sheet-body::-webkit-scrollbar{display:none}
 .sheet.snap-sheet button.sheet-grab{width:100%;height:36px;border:0;padding:0;background:transparent;color:var(--ink)}
 .sheet.snap-sheet .sheet-grab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .sheet.snap-sheet .sheet-grab:active{cursor:grabbing}
