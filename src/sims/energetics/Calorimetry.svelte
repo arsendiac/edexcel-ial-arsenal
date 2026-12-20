@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
   import { onMount } from 'svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
@@ -187,11 +188,11 @@
       {#if !mobileDrawer}<div class="stage-tools">{@render apparatusActions()}</div>{/if}
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a reaction">
+    <OptionStrip label="Choose a reaction">
       {#each CAL_REACTIONS as r (r.id)}
         <button type="button" class="chip" class:on={prefs.rxn === r.id} onclick={() => pickRxn(r.id)}>{r.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -272,7 +273,7 @@
     <button type="button" class="chip en-cal-lid" class:on={prefs.lid} aria-pressed={mobileDrawer ? prefs.lid : undefined} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
     <button type="button" class="btn" onclick={replay}>Replay mixing</button>
   {/if}
-  <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+  <button type="button" class="btn" class:primary={mobileDrawer} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
 {/snippet}
 
 {#snippet experimentControls()}

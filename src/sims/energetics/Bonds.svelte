@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Bond Enthalpies: 3D bond breaking (endothermic) & bond making (exothermic) + enthalpy-level diagram (Spec 6.10–6.12). */
   import View3D from './View3D.svelte';
   import type { BondsLook } from './bonds3d';
@@ -52,11 +53,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a reaction">
+    <OptionStrip label="Choose a reaction">
       {#each BOND_REACTIONS as r (r.id)}
         <button type="button" class="chip" class:on={prefs.rxn === r.id} onclick={() => (prefs.rxn = r.id)}>{r.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}

@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Hess's Law: Formation, combustion & Core Practical 2 indirect cycles with route highlighter (Spec 6.8–6.9). */
   import Seg from '../../components/ui/Seg.svelte';
   import { HESS_CYCLES, calcHess } from './hess';
@@ -55,11 +56,11 @@
       </div>
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a Hess cycle">
+    <OptionStrip label="Choose a Hess cycle">
       {#each HESS_CYCLES as c (c.id)}
         <button type="button" class="chip" class:on={prefs.cycle === c.id} onclick={() => pickCycle(c.id)}>{c.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="plotbox">
       <svg viewBox="0 0 620 330" class="en-svg en-hsvg" role="img" aria-label="Hess cycle triangle">
