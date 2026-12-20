@@ -24,7 +24,9 @@
   let dragging = $state(false);
   let ownedDrawer = false;
   let acidBaseDrawer = $state(false), acidBaseOpen = $state(false);
+  let kineticsRoute = $state(false);
   let modern = $state(false), snap = $state<'compact' | 'expanded'>('compact');
+  const kineticsDock = $derived(modern && kineticsRoute && active && panes.some(p => p.id === 'learn'));
   let cap = $state<HTMLElement>();
   let nav = $state<HTMLElement>();
   let opener: HTMLButtonElement | undefined;
@@ -50,7 +52,7 @@
     const short = window.innerHeight < 510;
     // Reserve a real stage preview on short phones in landscape, even with the
     // full-width legacy navigation bar and a home-indicator inset underneath.
-    const factor = openPane === 'learn' ? (short ? .49 : .64) : (short ? .46 : .52);
+    const factor = kineticsDock ? (short ? .48 : .56) : openPane === 'learn' ? (short ? .49 : .64) : (short ? .46 : .52);
     const compact = Math.min(h - 22, Math.max(138, Math.min(470, window.innerHeight * factor)));
     return { h, c: h - Math.max(0, compact) };
   }
@@ -95,7 +97,7 @@
     cap?.removeAttribute('aria-owns');
   }
 
-  function assignPanelFocus(enter = true, fromPointer = false) {
+  function assignPanelFocus(enter = true, fromPointer = false, focusGrip = enter) {
     if (!modern || !openPane || closing || !view || !cap) return;
     const children = Array.from(view.children).filter((e): e is HTMLElement => e instanceof HTMLElement && !e.hidden);
     const nextStage = children.find(e => e.classList.contains('stage'));
@@ -115,7 +117,7 @@
     cap.setAttribute('aria-owns', [...activeBodies.map(e => e.id), ...(nav?.id ? [nav.id] : [])].join(' '));
     const scroll = pane === 'learn' ? view : activeBodies[0];
     if (enter && scroll) scroll.scrollTop = paneOffsets.get(view)?.get(pane) ?? 0;
-    const grip = enter && cap.querySelector<HTMLElement>('.app-deck-handle');
+    const grip = focusGrip && cap.querySelector<HTMLElement>('.app-deck-handle');
     if (grip) focusDrawerGrip(grip, fromPointer);
   }
 
@@ -194,6 +196,7 @@
     }
     const presented = active && modern && !ownedDrawer && !!openPane;
     r.toggleAttribute('data-legacy-drawer-open', presented);
+    r.toggleAttribute('data-kinetics-dock', kineticsDock);
     const nextView = presented ? view : null;
     if (styledView !== nextView) {
       styledView?.removeAttribute('data-legacy-workspace');
@@ -226,11 +229,14 @@
     }
     if (modern) {
       if (openPane === p.id && !closing) { closeModern(); return; }
+      const keepStop = kineticsDock && !!openPane && !closing;
       if (!closing) rememberPanelScroll();
       clearTimeout(closeTimer); closing = false;
-      opener = button; snap = 'compact'; openPane = p.id;
+      opener = button;
+      if (!keepStop) snap = 'compact';
+      openPane = p.id;
       applyAttrs();
-      void tick().then(() => assignPanelFocus(true, fromPointer));
+      void tick().then(() => assignPanelFocus(true, fromPointer, !keepStop));
       return;
     }
     if (openPane === p.id) {
@@ -319,6 +325,7 @@
     const r = document.documentElement;
     const wrap = document.querySelector<HTMLElement>('.wrap');
     if (!wrap) return;
+    kineticsRoute = document.body.dataset.tool === 'kinetics-lab';
 
     let topRo: ResizeObserver | null = null;
     let observedTop: HTMLElement | null = null;
@@ -505,6 +512,7 @@
       window.removeEventListener('pointerdown', beginPress, true);
       window.removeEventListener('click', outside, true);
       r.removeAttribute('data-legacy-drawer-open');
+      r.removeAttribute('data-kinetics-dock');
       r.removeAttribute('data-legacy-drawer-dragging');
       r.style.removeProperty('--legacy-drawer-height');
       wrapMo.disconnect();
@@ -546,13 +554,18 @@
       {/if}
       <div class="app-deck-cap-row">
         <b>{activePane.label}</b>
-        <button type="button" class="app-deck-close" aria-label={modern ? undefined : `Close ${activePane.label}`} onclick={showStage}>{modern ? 'Done' : '✕'}</button>
+        {#if !kineticsDock}
+          <button type="button" class="app-deck-close" aria-label={modern ? undefined : `Close ${activePane.label}`} onclick={showStage}>{modern ? 'Done' : '✕'}</button>
+        {/if}
       </div>
     </div>
   {/if}
 
-  <nav class="app-deck-bar" id={modern ? 'sim-legacy-dock' : undefined} bind:this={nav} aria-label="Workspace panels">
-    <div class="app-deck-tabs" role="tablist">
+  <nav class="app-deck-bar" data-kinetics-dock={kineticsDock ? '' : undefined}
+    data-drawer-presented={kineticsDock && !!openPane ? '' : undefined}
+    id={modern ? 'sim-legacy-dock' : undefined} bind:this={nav} aria-label="Workspace panels">
+    <div class="app-deck-tabs" role={kineticsDock ? 'group' : 'tablist'} aria-label={kineticsDock ? 'Drawer panels' : undefined}>
+      {#if !kineticsDock}
       <button
         type="button"
         role="tab"
@@ -573,14 +586,16 @@
         {/if}
         <span>{stageLabel}</span>
       </button>
+      {/if}
       {#each panes as p (p.id)}
         <button
           type="button"
-          role="tab"
+          role={kineticsDock ? undefined : 'tab'}
           class="app-deck-tab"
-          aria-selected={openPane === p.id || (acidBaseOpen && p.id === 'controls')}
-          aria-haspopup={acidBaseDrawer && p.id === 'controls' ? 'dialog' : undefined}
-          aria-expanded={acidBaseDrawer && p.id === 'controls' ? acidBaseOpen : undefined}
+          aria-selected={kineticsDock ? undefined : openPane === p.id || (acidBaseOpen && p.id === 'controls')}
+          aria-pressed={kineticsDock ? openPane === p.id && !closing : undefined}
+          aria-haspopup={kineticsDock || (acidBaseDrawer && p.id === 'controls') ? 'dialog' : undefined}
+          aria-expanded={kineticsDock ? openPane === p.id && !closing : acidBaseDrawer && p.id === 'controls' ? acidBaseOpen : undefined}
           aria-controls={acidBaseDrawer && p.id === 'controls' ? 'acid-base-controls-sheet' : undefined}
           onclick={(e) => togglePane(p, e.currentTarget, e.isTrusted && e.detail > 0)}
         >
@@ -606,5 +621,12 @@
         </button>
       {/each}
     </div>
+    {#if kineticsDock}
+      <button type="button" class="app-deck-close kinetics-done" hidden={!openPane || closing}
+        aria-label="Close drawer" onclick={showStage}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
+      </button>
+    {/if}
   </nav>
 {/if}

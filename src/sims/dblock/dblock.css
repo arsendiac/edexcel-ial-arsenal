@@ -122,9 +122,36 @@
 }
 #dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:16px}
 #dblock-bench-sheet .dblock-notebook-reading .log{max-height:none;overflow:visible}
-/* Only the open Beta drawer scales the tube display to fit the remaining bench. */
-:root[data-surface="phone"] [data-dblock-drawer-open] .stage .tile canvas{
-  transform:scale(var(--dblock-drawer-tube-scale,1));transform-origin:center top;
+/* The launcher keeps the same geometry above the drawer; the reserved
+   right slot reveals a separate close button only while the drawer is open. */
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock{
+  z-index:72;transform:translateX(-50%);opacity:1;gap:8px;align-items:center;
+  padding:0;background:none;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-dock-tabs{
+  display:flex;gap:3px;padding:3px;border:1px solid var(--rim);border-radius:999px;
+  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button{
+  min-height:44px;height:44px;pointer-events:auto;
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button[data-active]{
+  background:var(--accent);color:var(--accent-ink);
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button[data-pointer-drawer-focus]:focus-visible{
+  outline:none;box-shadow:none;
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock .drawer-dock-close{
+  display:grid;flex:0 0 44px;place-items:center;width:44px;padding:0;border:1px solid var(--rim);
+  background:var(--panel);color:var(--ink);box-shadow:0 8px 28px -16px var(--shadow);
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock .drawer-dock-close:disabled{
+  visibility:hidden;pointer-events:none;
+}
+.layout[data-dblock-drawer] + .persistent-drawer-scope .sheet-bg{background:transparent}
+#dblock-bench-sheet.snap-sheet{
+  padding-bottom:calc(var(--sheet-cut) + 72px + env(safe-area-inset-bottom,0px));
 }
 
 /* Leave enough document scroll below the final bench control to clear the floating dock.
@@ -145,12 +172,12 @@
    in after 90ms). The d-Block head opts into cross-document transitions. */
 @media (prefers-reduced-motion:no-preference){
   :root.vt[data-lab-ui="flat"][data-surface="phone"]:not(.theming,[data-motion="reduced"],.sheet-open)
-    .layout[data-dblock-drawer] + .dock{view-transition-name:dblock-dock}
+    .layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock{view-transition-name:dblock-dock}
   ::view-transition-group(dblock-dock){animation:none;z-index:3}
   ::view-transition-old(dblock-dock){animation:dblock-dock-leave .1s ease-in both}
   ::view-transition-new(dblock-dock){animation:dblock-dock-restore .26s var(--ease-out) .09s both}
   :root:is(.dblock-dock-late,.booting:not(.vt-in))[data-lab-ui="flat"][data-surface="phone"]:not(.vt,.theming,[data-motion="reduced"])
-    .layout[data-dblock-drawer] + .dock{animation:dblock-dock-restore .26s var(--ease-out) backwards}
+    .layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock{animation:dblock-dock-restore .26s var(--ease-out) backwards}
   @keyframes dblock-dock-leave{to{opacity:0}}
   /* Individual translate leaves the dock's centering transform intact. */
   @keyframes dblock-dock-restore{from{opacity:0;translate:0 10px}}

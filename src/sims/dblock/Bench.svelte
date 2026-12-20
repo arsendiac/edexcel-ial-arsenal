@@ -17,20 +17,17 @@
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   type DrawerPane = 'stock' | 'notebook';
   let drawerOpen = $state(false), pane = $state<DrawerPane>('stock');
-  let viewport = $state({ height: 720, tubeTop: 0, tubeHeight: 0 });
+  let viewportHeight = $state(720);
+  let openingPane = $state<DrawerPane>('stock');
   const peekHeight = $derived.by(() => {
-    const { height } = viewport;
+    const height = viewportHeight;
     // These are the bench's own reading and browsing stops, not the taller
     // Carbon Alchemy inventory or a fixed tube-sized sliver.
     const short = height < 480;
-    const wanted = pane === 'stock'
+    const wanted = openingPane === 'stock'
       ? Math.max(short ? 195 : 280, height * .54)
       : Math.max(short ? 210 : 310, height * .60);
-    return Math.round(Math.min(wanted, height * .67, pane === 'stock' ? 500 : 550));
-  });
-  const tubeScale = $derived.by(() => {
-    const { height, tubeTop, tubeHeight } = viewport;
-    return tubeHeight ? Math.min(1, Math.max(.08, (height - peekHeight - tubeTop - 8) / tubeHeight)) : 1;
+    return Math.round(Math.min(wanted, height * .67, openingPane === 'stock' ? 500 : 550));
   });
   const stockIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg>';
   const notebookIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-12h6m-6 4h6m-6 4h4"/></svg>';
@@ -42,28 +39,20 @@
   $effect(() => { if (!mobileDrawer) drawerOpen = false; });
 
   function measureDrawer() {
-    if (!mobileDrawer) return;
-    const height = window.innerHeight;
-    const tubeTop = canvas.getBoundingClientRect().top;
-    const tubeHeight = canvas.offsetHeight;
-    if (!tubeHeight || !height) return;
-    // Scale the display to fit under the chosen open stop, not the simulation.
-    viewport = { height, tubeTop, tubeHeight };
+    if (mobileDrawer && window.innerHeight) viewportHeight = window.innerHeight;
   }
 
-  function prepareBench() {
-    const top = document.querySelector('.wrap .top')?.getBoundingClientRect().bottom ?? 0;
-    const tubeTop = tile.getBoundingClientRect().top;
-    if (tubeTop < top + 4 || tubeTop > window.innerHeight * .42) {
-      window.scrollTo({ top: window.scrollY + tubeTop - top - 8, behavior: 'instant' });
-    }
+  function prepareBench(next: DrawerPane) {
+    // Keep this opening height while switching content in the already open
+    // drawer. Neither opening nor switching moves or scales the bench.
+    openingPane = next;
     measureDrawer();
   }
 
-  function chooseStock(id: string) {
+  function chooseStock(id: string, e: MouseEvent) {
     if (bench.busy) return;
     bench.pickStock(id);
-    if (mobileDrawer) drawer?.close();
+    if (mobileDrawer) drawer?.close(false, e.isTrusted && e.detail > 0);
   }
   onMount(() => {
     initLayout(); initSurface();
@@ -74,7 +63,8 @@
     const tube = new Tube(canvas, tile);
     bench.tube = tube;
     tube.fresh(bench.cur);
-    const ro = new ResizeObserver(() => { tube.resize(); measureDrawer(); });
+    measureDrawer();
+    const ro = new ResizeObserver(() => tube.resize());
     ro.observe(tile);
     window.addEventListener('resize', measureDrawer);
     window.visualViewport?.addEventListener('resize', measureDrawer);
@@ -102,7 +92,7 @@
     <div class="shelf-list">
       {#each SHELF as [id, ion, nm] (id)}
         {@const B = SP[id]}
-        <button type="button" class="bottle" aria-pressed={id === bench.start} onclick={() => chooseStock(id)}>
+        <button type="button" class="bottle" aria-pressed={id === bench.start} onclick={(e) => chooseStock(id, e)}>
           <span class="flask" style:--c={rgba(liqOf(B), Math.max(laOf(B), 0.3))}></span>
           <span><span class="ion">{@html chem(ion)}</span><span class="nm">{nm}</span></span>
         </button>
@@ -136,9 +126,7 @@
 {/snippet}
 
 <main class="layout" hidden={offscreen}
-  data-dblock-drawer={mobileDrawer ? '' : undefined}
-  data-dblock-drawer-open={mobileDrawer && drawerOpen ? pane : undefined}
-  style:--dblock-drawer-tube-scale={mobileDrawer && drawerOpen ? tubeScale : undefined}>
+  data-dblock-drawer={mobileDrawer ? '' : undefined}>
   {#if !mobileDrawer}
     <section class="panel shelf" aria-label="Stock solutions">
       <div class="ph"><h2>{stockTitle}</h2></div>
@@ -250,7 +238,7 @@
 
 {#if mobileDrawer}
   <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane snapPoints
-    external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, showDock: true, beforeOpen: prepareBench }}
+    external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, showDock: true, persistentDock: true, beforeOpen: prepareBench }}
     panes={drawerPanes}>
     {#snippet content(p)}
       {#if p === 'stock'}

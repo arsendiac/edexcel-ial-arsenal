@@ -60,3 +60,63 @@
 :root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>:not(.stage):not(.side){
   position:relative;z-index:63;background:var(--panel);
 }
+
+/* Kinetics pilot: the same physical launchers stay pinned while the live panels change. */
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock]{
+  --kinetics-footer-h:calc(68px + env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-bar[data-kinetics-dock]{
+  display:grid;grid-template-columns:minmax(0,max-content) 44px;align-content:end;justify-content:center;
+  align-items:center;gap:8px;height:var(--kinetics-footer-h);
+  padding:0 max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-bar[data-drawer-presented]{
+  background:var(--panel);box-shadow:inset 0 1px 0 var(--line);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tabs{
+  flex:initial;gap:3px;padding:3px;
+  background:var(--panel);border:1px solid var(--rim);border-radius:999px;
+  box-shadow:0 8px 28px -16px var(--shadow);pointer-events:auto;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tab{
+  height:44px;flex:0 1 auto;gap:8px;padding:0 16px;border:0;border-radius:999px;
+  background:none;color:var(--ink);font:700 14.5px var(--f-body);transform:none;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .app-deck-tab[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .kinetics-done{
+  display:inline-grid;place-items:center;height:44px;width:44px;min-width:44px;padding:0;
+  border:1px solid var(--rim);border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 8px 28px -16px var(--shadow);
+  font:700 12.5px/1 var(--f-body);pointer-events:auto;
+}
+:root[data-kinetics-dock] .kinetics-done svg{width:20px;height:20px}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] .kinetics-done[hidden]{
+  visibility:hidden;pointer-events:none; /* reserve the close button's width before the drawer opens */
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] .app-deck-cap{
+  bottom:calc(var(--kinetics-footer-h) + var(--legacy-drawer-height,0px) - var(--legacy-cap-height));
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] .app-deck-cap-row{
+  justify-content:flex-start;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open]:not([data-app-deck="learn"]) body.sim .layout[data-legacy-workspace]:not([hidden])>.side{
+  bottom:var(--kinetics-footer-h);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden]){
+  inset:calc(100dvh - var(--kinetics-footer-h) - var(--legacy-panel-height)) 0 var(--kinetics-footer-h);
+}
+/* This extra internal scroll clearance is the same in every state: the dock never
+   covers the last stage control and it never changes the stage's viewport size. */
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock] body.sim .layout:not([hidden])>.stage,
+:root[data-surface="phone"][data-app-workspace="1"][data-kinetics-dock][data-legacy-drawer-open] body.sim .layout[data-legacy-workspace]:not([hidden])>.stage{
+  flex:none;
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
+  padding-bottom:24px;
+}
+:root[data-kinetics-dock][data-legacy-drawer-open] .layout[data-legacy-workspace]::after{background:transparent}
+
+@media(prefers-reduced-motion:reduce){
+  :root[data-kinetics-dock] .app-deck-tab{transition:none}
+}
