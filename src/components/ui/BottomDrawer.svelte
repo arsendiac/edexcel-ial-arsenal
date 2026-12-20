@@ -20,6 +20,7 @@
   let dy = $state(0), dragging = $state(false), away = $state(false);
   let snap = $state<'compact' | 'expanded'>('compact');
   let sheet = $state<HTMLElement>();
+  let snapMeasure = $state<HTMLElement>();
   let dialogScope = $state<HTMLDivElement>();
   let dockTabs = $state<HTMLDivElement>();
   let dockSize = $state({ width: 0, height: 0 });
@@ -117,7 +118,10 @@
   function down(e: PointerEvent) {
     if (!open || (snapPoints && (sw || !e.isPrimary || e.button !== 0 || e.target instanceof Element
       && e.target.closest('button:not(.sheet-grab), a, input, select, textarea')))) return;
-    const height = sheet?.offsetHeight ?? 0;
+    // The persistent d-Block shell's height changes as it rises, but the
+    // gesture still uses the same fixed full-height track as the other drawers.
+    const height = (persistentDock ? snapMeasure?.offsetHeight : sheet?.offsetHeight) ?? 0;
+    if (persistentDock && !height) return;
     // Carbon's established stops stay the default; d-Block measures its own compact pane.
     const compact = height - (external ? external.compactHeight : Math.min(496, height * .64));
     const from = snap === 'compact' ? compact : 0;
@@ -224,6 +228,7 @@
   aria-hidden={!presented} aria-label={persistentDock ? undefined : external?.title ?? 'Drawer'}
   role={snapPoints && !persistentDock ? 'dialog' : undefined} aria-modal={snapPoints && !holdingPart && !persistentDock ? true : undefined}
   tabindex="-1" inert={!open}>
+  {#if persistentDock}<span class="drawer-snap-measure" aria-hidden="true" bind:this={snapMeasure}></span>{/if}
   {#if snapPoints}
     <button type="button" class="sheet-grab" aria-label={snap === 'compact' ? 'Expand drawer' : 'Collapse drawer'}
       onpointerdown={down} onclick={toggleSnap}><i></i></button>

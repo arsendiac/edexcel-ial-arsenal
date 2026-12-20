@@ -144,46 +144,70 @@
 }
 .layout[data-dblock-drawer] + .persistent-drawer-scope .sheet-bg{background:transparent}
 
-/* The measured pill is the closed mask, not the sheet's offscreen starting
-   point. The surface and content are revealed together without text scaling.
-   Keep the lower cut tied to the slide offset, so the rounded foot remains
-   at the viewport edge during both snap animation and the live finger drag. */
+/* One actual rounded box, not a clipped outline. A percentage translate
+   anchors its changing height at the physical bottom of the fixed launcher.
+   The hidden pill and both snap heights use the same floor while settling. */
 #dblock-bench-sheet.snap-sheet{
   --dock-pill-bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  --dock-pill-side:max(0px,calc(50% - var(--dock-pill-width,232px) / 2));
-  --dock-sheet-foot:calc(6px + env(safe-area-inset-bottom,0px));
   --dock-sheet-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --dock-sheet-width:calc(100dvw - 2 * var(--dock-sheet-side));
+  --dock-pill-size:var(--dock-pill-height,52px);
   --dock-morph-time:.36s;
   --dock-morph-ease:cubic-bezier(.2,.8,.23,1);
-  /* A mobile layout's scrollable width can exceed the visible viewport.
-     Use viewport units for both the actual box and the centered pill. */
-  left:var(--dock-sheet-side);right:auto;width:calc(100dvw - 2 * var(--dock-sheet-side));
-  top:calc(100dvh - var(--sheet-height));bottom:auto;
-  padding-bottom:calc(var(--sheet-cut) + 72px + env(safe-area-inset-bottom,0px));
-  transform:translateY(var(--sheet-cut));
-  clip-path:inset(
-    max(0px,calc(var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom) - var(--dock-pill-height,52px)))
-    var(--dock-pill-side)
-    calc(var(--sheet-cut) + var(--dock-pill-bottom))
-    var(--dock-pill-side) round 999px
-  );
+  left:50dvw;right:auto;top:calc(100dvh - var(--dock-pill-bottom));bottom:auto;
+  width:var(--dock-pill-width,232px);height:var(--dock-pill-size);
+  transform:translate(-50%,-100%);
+  padding-bottom:0;align-items:center;overflow:hidden;overflow:clip;
+  border:0;border-radius:calc(var(--dock-pill-size) / 2);box-shadow:none;
   pointer-events:none;
-  transition:transform var(--dock-morph-time) var(--dock-morph-ease),
-    clip-path var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
+  transition:width var(--dock-morph-time) var(--dock-morph-ease),
+    height var(--dock-morph-time) var(--dock-morph-ease),
+    border-radius var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
 }
 #dblock-bench-sheet.snap-sheet[data-dock-snap="compact"]{
   --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height,min(496px,62.08dvh)));
 }
 #dblock-bench-sheet.snap-sheet.open{
-  clip-path:inset(0 0 calc(var(--sheet-cut) + var(--dock-sheet-foot)) 0 round 24px);
-  pointer-events:auto;
-  transition-delay:0s;
+  width:var(--dock-sheet-width);
+  height:max(var(--dock-pill-size),calc(var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom)));
+  border-radius:24px;pointer-events:auto;transition-delay:0s;
 }
 #dblock-bench-sheet.snap-sheet.dragging{
   --sheet-cut:var(--dy);transition:none;
 }
+/* The outline paints inside the real surface only after it stops. Distinct
+   animation names re-arm the fade for each snap, not for a pane switch. */
+#dblock-bench-sheet.snap-sheet::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  border:1px solid var(--rim);border-radius:inherit;
+  opacity:0;pointer-events:none;
+}
+#dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap="compact"]::after{
+  animation:dblock-compact-outline .13s ease-out var(--dock-morph-time) both;
+}
+#dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap="expanded"]::after{
+  animation:dblock-expanded-outline .13s ease-out var(--dock-morph-time) both;
+}
+@keyframes dblock-compact-outline{from{opacity:0}to{opacity:1}}
+@keyframes dblock-expanded-outline{from{opacity:0}to{opacity:1}}
+#dblock-bench-sheet .drawer-snap-measure{
+  position:absolute;top:calc(-1 * var(--sheet-height));left:0;width:0;height:var(--sheet-height);
+  visibility:hidden;pointer-events:none;
+}
+/* The content keeps its reading width and existing end-of-scroll clearance;
+   the enclosing surface reveals it without stretching or reflowing its text. */
+#dblock-bench-sheet .sheet-body{
+  width:calc(var(--dock-sheet-width) - 2px);
+  margin-bottom:60px;
+}
 :root[data-motion="reduced"] #dblock-bench-sheet.snap-sheet{transition:none}
-@media (prefers-reduced-motion:reduce){#dblock-bench-sheet.snap-sheet{transition:none}}
+:root[data-motion="reduced"] #dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{
+  animation:none;opacity:1;
+}
+@media (prefers-reduced-motion:reduce){
+  #dblock-bench-sheet.snap-sheet{transition:none}
+  #dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{animation:none;opacity:1}
+}
 
 /* Leave enough document scroll below the final bench control to clear the floating dock.
    Atlas, Classic and larger screens have no floating d-Block dock and keep their spacing. */
