@@ -60,18 +60,3 @@ html body.sim .kinetics-drawer .drawer-dock-companion .seg .sm{display:inline}
 :root[data-lab-ui="flat"] body.sim .kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-dock{
   background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
-
-/* Collision has two independent capsules. The measured left launcher
-   remains the closed origin; the full-width open rectangle lands above both. */
-.kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open{
-  --collision-row-gutter:7px;
-  --collision-sheet-floor:calc(var(--dock-pill-bottom) + var(--dock-pill-size) + var(--collision-row-gutter));
-  --dock-sheet-lip:0px;
-  top:calc(var(--dock-viewport-bottom,100dvh) - var(--collision-sheet-floor));
-  height:max(0px,calc(var(--sheet-height) - var(--sheet-cut) - var(--collision-sheet-floor)));
-  padding-bottom:0;
-}
-.kinetics-drawer.kn-collide .drawer-persistent-sheet.snap-sheet .sheet-body{
-  /* The drawer no longer crosses the dock; no artificial dock spacer. */
-  margin-bottom:0;
-}
