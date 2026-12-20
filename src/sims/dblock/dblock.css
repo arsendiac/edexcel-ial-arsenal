@@ -140,3 +140,18 @@
   #dblock-bench-sheet .sheet-body{padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
   #dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:6px}
 }
+
+/* The Beta phone pill joins the hub’s MPA timing (quick fade out, then rise
+   in after 90ms). The d-Block head opts into cross-document transitions. */
+@media (prefers-reduced-motion:no-preference){
+  :root.vt[data-lab-ui="flat"][data-surface="phone"]:not(.theming,[data-motion="reduced"],.sheet-open)
+    .layout[data-dblock-drawer] + .dock{view-transition-name:dblock-dock}
+  ::view-transition-group(dblock-dock){animation:none;z-index:3}
+  ::view-transition-old(dblock-dock){animation:dblock-dock-leave .1s ease-in both}
+  ::view-transition-new(dblock-dock){animation:dblock-dock-restore .26s var(--ease-out) .09s both}
+  :root:is(.dblock-dock-late,.booting:not(.vt-in))[data-lab-ui="flat"][data-surface="phone"]:not(.vt,.theming,[data-motion="reduced"])
+    .layout[data-dblock-drawer] + .dock{animation:dblock-dock-restore .26s var(--ease-out) backwards}
+  @keyframes dblock-dock-leave{to{opacity:0}}
+  /* Individual translate leaves the dock's centering transform intact. */
+  @keyframes dblock-dock-restore{from{opacity:0;translate:0 10px}}
+}

@@ -40,6 +40,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
   <script is:inline set:html={boot}></script>
+  <slot name="head" />
 </head>
 <body class="sim" data-tool={toolSlug} data-resume-title={title}>
   <a class="skip" href="#content">Skip to content</a>

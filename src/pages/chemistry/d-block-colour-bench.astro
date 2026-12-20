@@ -2,7 +2,17 @@
 import Sim from '../../layouts/Sim.astro';
 import App from '../../sims/dblock/App.svelte';
 import '../../sims/dblock/dblock.css';
+import bootTransitions from '../../scripts/boot-transitions.js?raw';
+import benchTransitionGate from '../../sims/dblock/boot-transitions.js?raw';
+import { scriptHash } from '../../lib/cspInline';
+const transitionBoot = benchTransitionGate + '\n' + bootTransitions;
+Astro.csp?.insertScriptHash(await scriptHash(transitionBoot));
 ---
 <Sim title="d-Block Colour Bench" description="Transition-metal ions, ligand exchange and colour changes on the white tile, for Edexcel IAL Chemistry.">
+  <style slot="head" is:inline>
+    @view-transition { navigation: auto }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } }
+  </style>
+  <script slot="head" is:inline set:html={transitionBoot}></script>
   <App client:only="svelte" />
 </Sim>
