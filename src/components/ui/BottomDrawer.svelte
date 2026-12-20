@@ -2,47 +2,116 @@
   /* Phones (≤760px) never make you scroll between items and their drop target (design book §7): a floating dock
      opens a bottom sheet holding the items. Swipe the sheet down, tap outside, press Escape or Done to close.
      panes: [id, label, icon SVG, count?]. nudge: the pane to pulse (what the student needs next). */
-  import type { Snippet } from 'svelte';
+  import { tick, type Snippet } from 'svelte';
+  import { focusTrap } from '../../lib/a11y';
   import Seg from './Seg.svelte';
 
-  let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, content }: {
+  let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, content }: {
     panes: readonly (readonly [P, string, string, (string | number)?])[];
-    open: boolean; pane: P; nudge?: P | null; tip?: string; content: Snippet<[P]>;
+    open: boolean; pane: P; nudge?: P | null; tip?: string; snapPoints?: boolean; content: Snippet<[P]>;
   } = $props();
 
   let dy = $state(0), dragging = $state(false), away = $state(false);
-  let sw: { y: number; id: number; moving: boolean } | null = null;
+  let snap = $state<'compact' | 'expanded'>('compact');
+  let sheet = $state<HTMLElement>();
+  let trigger: HTMLButtonElement | undefined;
+  let suspended = false;
+  let skipClickUntil = 0;
+  let sw: { y: number; id: number; moving: boolean; from: number; compact: number; height: number;
+    last: number; at: number; velocity: number } | null = null;
 
-  export function close(fast = false) { away = fast; open = false; dy = 0; dragging = false; }
-  function toggle(p: P) { if (open && pane === p) close(); else { pane = p; away = false; open = true; } }
+  function resetDrag() { sw = null; dy = 0; dragging = false; }
+  export function close(fast = false) {
+    suspended = false; away = fast; open = false; snap = 'compact'; resetDrag();
+    if (snapPoints && trigger) void tick().then(() => { if (!open) trigger?.focus({ preventScroll: true }); });
+  }
+  // An inventory drag needs the bench visible. Keep its drawer state until the drop is accepted.
+  export function hideForItemDrag() {
+    if (!open || !snapPoints) { close(true); return; }
+    suspended = true; away = true; open = false; resetDrag();
+  }
+  export function finishItemDrag(placed: boolean) {
+    if (!suspended) return;
+    suspended = false;
+    if (placed) close(true);
+    else { away = false; open = true; }
+  }
+  function toggle(p: P, e: MouseEvent) {
+    if (open && pane === p) close();
+    else { trigger = e.currentTarget as HTMLButtonElement; pane = p; suspended = false; away = false; snap = 'compact'; open = true; }
+  }
+  function toggleSnap(e: MouseEvent) {
+    if (e.detail && performance.now() < skipClickUntil) return;
+    snap = snap === 'compact' ? 'expanded' : 'compact';
+  }
 
-  function down(e: PointerEvent) { if (open) sw = { y: e.clientY, id: e.pointerId, moving: false }; }
+  function down(e: PointerEvent) {
+    if (!open || (snapPoints && (sw || !e.isPrimary || e.button !== 0 || e.target instanceof Element
+      && e.target.closest('button:not(.sheet-grab), a, input, select, textarea')))) return;
+    const height = sheet?.offsetHeight ?? 0;
+    const compact = height - Math.min(496, height * .64);
+    const from = snap === 'compact' ? compact : 0;
+    sw = { y: e.clientY, id: e.pointerId, moving: false, from, compact, height, last: e.clientY, at: e.timeStamp, velocity: 0 };
+  }
   function move(e: PointerEvent) {
     if (!sw || e.pointerId !== sw.id) return;
-    const d = Math.max(0, e.clientY - sw.y);
-    if (!sw.moving && d > 6) { sw.moving = true; dragging = true; }
-    if (sw.moving) dy = d;
+    const d = e.clientY - sw.y;
+    if (!sw.moving && (snapPoints ? Math.abs(d) : d) > 6) { sw.moving = true; dragging = true; }
+    if (!sw.moving) return;
+    if (snapPoints) {
+      dy = Math.max(0, Math.min(sw.height, sw.from + d));
+      if (e.timeStamp > sw.at) sw.velocity = (e.clientY - sw.last) / (e.timeStamp - sw.at);
+      sw.last = e.clientY; sw.at = e.timeStamp;
+    } else dy = Math.max(0, d);
   }
   function up(e: PointerEvent) {
     if (!sw || e.pointerId !== sw.id) return;
-    const s = sw; sw = null; dragging = false;
-    if (s.moving && dy > 80) close(); else dy = 0;
+    const s = sw, pos = dy; resetDrag();
+    if (!s.moving) return;
+    if (!snapPoints) { if (pos > 80) close(); return; }
+    skipClickUntil = performance.now() + 350;
+    // A flick nudges the release point, but a slow pull settles at the closest stop.
+    const v = e.timeStamp - s.at < 70 ? Math.max(-1.5, Math.min(1.5, s.velocity)) : 0;
+    const projected = pos + (Math.abs(pos - s.from) > 18 ? v * 100 : 0);
+    if (projected > (s.compact + s.height) / 2) close();
+    else snap = projected > s.compact / 2 ? 'compact' : 'expanded';
   }
+  function cancel(e: PointerEvent) {
+    if (!snapPoints) { up(e); return; }
+    if (sw?.id === e.pointerId) resetDrag();
+  }
+
   $effect(() => { document.documentElement.classList.toggle('sheet-open', open); });
   $effect(() => () => document.documentElement.classList.remove('sheet-open'));
+  $effect(() => {
+    if (snapPoints && open && sheet) return focusTrap(sheet, () => close()).destroy;
+  });
+  $effect(() => {
+    // A live change of layout must not carry the old drag or expanded height into Classic.
+    void snapPoints;
+    resetDrag(); snap = 'compact'; suspended = false;
+  });
 </script>
 
-<svelte:window onpointermove={move} onpointerup={up} onpointercancel={up} onkeydown={(e) => { if (e.key === 'Escape' && open) close(); }} />
+<svelte:window onpointermove={move} onpointerup={up} onpointercancel={cancel} onkeydown={(e) => { if (e.key === 'Escape' && open) close(); }} />
 
-<nav class="dock" aria-label="Open a drawer">
+<nav class="dock" aria-label="Open a drawer" inert={snapPoints && open}>
   {#each panes as [id, label, icon, count] (id)}
-    <button type="button" class:nudge={nudge === id && !open} onclick={() => toggle(id)}>{@html icon}<span>{label}</span>{#if count}<b>{count}</b>{/if}</button>
+    <button type="button" class:nudge={nudge === id && !open} onclick={(e) => toggle(id, e)}>{@html icon}<span>{label}</span>{#if count}<b>{count}</b>{/if}</button>
   {/each}
 </nav>
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="sheet-bg" class:on={open} onclick={() => close()}></div>
-<section class="sheet" class:open class:dragging class:away style:--dy="{dy}px" aria-hidden={!open} aria-label="Drawer" inert={!open}>
-  <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
+<section bind:this={sheet} class="sheet" class:open class:dragging class:away class:snap-sheet={snapPoints}
+  data-snap={snapPoints && open ? snap : undefined} style:--dy="{dy}px" aria-hidden={!open} aria-label="Drawer"
+  role={snapPoints ? 'dialog' : undefined} aria-modal={snapPoints ? true : undefined}
+  tabindex="-1" inert={!open}>
+  {#if snapPoints}
+    <button type="button" class="sheet-grab" aria-label={snap === 'compact' ? 'Expand drawer' : 'Collapse drawer'}
+      onpointerdown={down} onclick={toggleSnap}><i></i></button>
+  {:else}
+    <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
+  {/if}
   <div class="sheet-head" role="group" aria-label="Drawer controls" onpointerdown={down}>
     <Seg label="Drawer" options={panes.map(([id, label]) => [id, label] as const)} bind:value={pane} />
     {#if tip}<span class="sheet-tip">{tip}</span>{/if}

@@ -3,6 +3,8 @@
      #tests / #preparation for the codex sections. */
   import { onMount, tick } from 'svelte';
   import { glint, fadeIn } from '../../lib/motion';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
@@ -52,10 +54,11 @@
   });
 
   /* phones: on Lab and Synthesis the compounds and reagents move into a bottom drawer */
-  let phone = $state(false);
+  let phone = $state(false), beta = $state(false), phoneSurface = $state(false);
+  const snapDrawer = $derived(beta && phoneSurface);
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   let drawerOpen = $state(false), pane = $state<'c' | 'r'>('c');
-  $effect(() => { app.docked = phone && (app.tab === 'lab' || app.tab === 'synthesis'); if (!app.docked) drawerOpen = false; });
+  $effect(() => { app.docked = (phone || snapDrawer) && (app.tab === 'lab' || app.tab === 'synthesis'); if (!app.docked) drawerOpen = false; });
   $effect(() => { document.documentElement.classList.toggle('docked', app.docked); });
   const ICON_C = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg>';
   const ICON_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>';
@@ -64,11 +67,18 @@
   onMount(() => {
     const mq = matchMedia('(max-width: 760px)');
     const set = () => (phone = mq.matches); set(); mq.addEventListener('change', set);
+    initLayout(); initSurface();
+    beta = getLayout() === 'next'; phoneSurface = getSurface().surface === 'phone';
+    const offLayout = onLayout((layout) => (beta = layout === 'next'));
+    const offSurface = onSurface(({ surface }) => (phoneSurface = surface === 'phone'));
     addEventListener('hashchange', fromHash);
     glint('.cc,.rgc,.rxc,.tcx,.tech,.proc,.flow,.tp-row,.opt,.tbtn');
-    const off = installDnd({ active: () => app.active, closeDrawer: (fast) => drawer?.close(fast) });
+    const off = installDnd({
+      active: () => app.active, closeDrawer: () => drawer?.close(),
+      hideDrawer: () => drawer?.hideForItemDrag(), finishDrawer: (placed) => drawer?.finishItemDrag(placed),
+    });
     const offKernel = provideCarbonTools(app, setTab);   // Kernel, the site's AI tutor, can drive the lab while it is open
-    return () => { mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash); off(); offKernel(); document.documentElement.classList.remove('docked'); };
+    return () => { mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash); off(); offKernel(); offLayout(); offSurface(); document.documentElement.classList.remove('docked'); };
   });
 </script>
 
@@ -82,7 +92,7 @@
 <div bind:this={views.codex}><Codex hidden={app.tab !== 'codex'} /></div>
 
 {#if app.docked}
-  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
+  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane snapPoints={snapDrawer} tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
     panes={[['c', 'Compounds', ICON_C, count || undefined], ['r', 'Reagents', ICON_R]]}>
     {#snippet content(p)}
       {#if p === 'c'}{#if app.tab === 'lab'}<Inventory />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}

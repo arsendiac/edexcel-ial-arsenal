@@ -5,10 +5,10 @@
 
 import type { Circle } from './circle.svelte';
 
-interface DragState { card: HTMLElement; x: number; y: number; id: number; type: string; started: boolean; moved?: boolean; item: string;
+interface DragState { card: HTMLElement; x: number; y: number; id: number; type: string; started: boolean; fromDrawer?: boolean; moved?: boolean; item: string;
   lp?: ReturnType<typeof setTimeout>; ghost?: HTMLElement; gw?: number; gh?: number }
 
-export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?: boolean) => void }) {
+export function installDnd(o: { active: () => Circle | null; closeDrawer: () => void; hideDrawer: () => void; finishDrawer: (placed: boolean) => void }) {
   let drag: DragState | null = null, suppressClick = false;
   const slots = () => (o.active()?.vessel?.querySelectorAll<HTMLElement>('.slot') ?? []) as Iterable<HTMLElement>;
   const slotAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>('.slot') ?? null;
@@ -17,7 +17,8 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?
     const C = o.active(); if (!C || C.busy) { drag = null; return; }
     st.started = true; st.card.classList.add('dragging');
     try { getSelection()?.removeAllRanges(); } catch { /* ignore */ }
-    if (st.card.closest('.sheet')) o.closeDrawer(true);
+    st.fromDrawer = !!st.card.closest('.sheet');
+    if (st.fromDrawer) o.hideDrawer();
     document.body.classList.add('dragging-on');
     const g = st.card.cloneNode(true) as HTMLElement; g.classList.add('ghost'); g.classList.remove('dragging', 'fresh', 'in-slot');
     g.style.width = Math.min(170, st.card.offsetWidth) + 'px';
@@ -35,11 +36,17 @@ export function installDnd(o: { active: () => Circle | null; closeDrawer: (fast?
     st.card.classList.remove('dragging'); document.body.classList.remove('dragging-on');
     st.ghost?.remove();
     document.querySelectorAll('.slot').forEach((s) => s.classList.remove('can', 'over'));
-    if (cancel) return;
-    const C = o.active(); if (!C?.vessel) return;
-    const s = slotAt(x, y);
-    if (s && C.vessel.contains(s)) C.add(st.item, Number(s.dataset.slot));
-    else { const el = document.elementFromPoint(x, y); if (el && C.vessel.contains(el)) C.add(st.item); }
+    const C = o.active();
+    let placed = false;
+    if (!cancel && C?.vessel) {
+      const before = C.has(st.item);
+      const el = document.elementFromPoint(x, y);
+      const s = el?.closest<HTMLElement>('.slot');
+      if (s && C.vessel.contains(s)) C.add(st.item, Number(s.dataset.slot));
+      else if (el && C.vessel.contains(el)) C.add(st.item);
+      placed = !before && C.has(st.item);
+    }
+    if (st.fromDrawer) o.finishDrawer(placed);
   }
 
   const onDown = (e: PointerEvent) => {
