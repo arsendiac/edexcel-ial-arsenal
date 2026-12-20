@@ -35,6 +35,7 @@
 
   let mode = $state<Mode>('calorimetry');
   let calRef = $state<ReturnType<typeof Calorimetry>>();
+  let mobileModeMount = $state<HTMLDivElement>();
   const views: Record<Mode, HTMLElement | undefined> = $state({
     calorimetry: undefined, hess: undefined, bonds: undefined, bornhaber: undefined, entropy: undefined, practice: undefined,
   });
@@ -288,10 +289,11 @@
 </script>
 
 <SimHeader title="Energetics Lab" eyebrow="Edexcel IAL Chemistry · Units 2 & 4 · Energetics, Born–Haber & entropy"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  {mobileModeMount} beforeMobileModeOpen={() => calRef?.closeMobileControls()} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} /></div>
+<div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} bind:mobileModeMount /></div>
 <div bind:this={views.hess}><Hess prefs={hess} hidden={mode !== 'hess'} bind:stats={stats.hess} /></div>
 <div bind:this={views.bonds}><Bonds prefs={bonds} hidden={mode !== 'bonds'} bind:stats={stats.bonds} /></div>
 <div bind:this={views.bornhaber}><BornHaber prefs={bh} hidden={mode !== 'bornhaber'} bind:stats={stats.bornhaber} /></div>

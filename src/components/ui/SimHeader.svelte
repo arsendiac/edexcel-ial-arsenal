@@ -16,9 +16,10 @@
   import { askPrompt, hideCopyCard } from '../../lib/kernel/handoff';
   import { getSurface, initSurface, onSurface, type Surface } from '../../lib/surface';
 
-  let { title, accent = 1, eyebrow, back, tabs, value, onselect }: {
+  let { title, accent = 1, eyebrow, back, tabs, value, onselect, mobileModeMount, beforeMobileModeOpen }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
+    mobileModeMount?: HTMLElement; beforeMobileModeOpen?: () => void;
   } = $props();
 
   let tabEl = $state<HTMLElement>();
@@ -196,8 +197,32 @@
     } else clearModeMotion();
   }
 
-  function toggleMode() {
+  // An opted-in workspace can keep this exact launcher in its mobile dock.
+  // Move the live node, not a copy; its aria state and focus stay tied to the picker.
+  function dockModeLauncher(node: HTMLButtonElement, mount?: HTMLElement) {
+    let home: Comment | undefined;
+    const update = (next?: HTMLElement) => {
+      if (next && node.parentElement !== next) {
+        if (!home) { home = document.createComment('mode launcher'); node.before(home); }
+        const focussed = document.activeElement === node;
+        next.appendChild(node);
+        if (focussed) node.focus({ preventScroll: true });
+      } else if (!next && home) {
+        const focussed = document.activeElement === node;
+        home.after(node); home.remove(); home = undefined;
+        if (focussed) node.focus({ preventScroll: true });
+      }
+    };
+    update(mount);
+    return { update, destroy() { if (home) { node.remove(); home.remove(); } } };
+  }
+
+  async function toggleMode() {
     if (modeSheet) { closeMode(); return; }
+    if (quickEnabled && mobileModeMount && beforeMobileModeOpen) {
+      beforeMobileModeOpen();
+      await tick(); // release the opted-in panel and restore focus before opening this picker
+    }
     if (quickEnabled && (document.querySelector('.sheet-bg.on,.perf-scrim,.modal-bg') || kernel.open)) return;
     clearModeMotion();
     closeQuick(false, true);
@@ -245,8 +270,10 @@
   }
 
   function pickMode(v: T) {
+    const movingLauncher = !!mobileModeMount;
     closeMode();
     onselect(v);
+    if (movingLauncher) void tick().then(() => modeButton?.focus({ preventScroll: true }));
   }
 
   $effect(() => {
@@ -310,6 +337,7 @@
         aria-expanded={modeSheet}
         aria-controls={quickEnabled && modeSheet ? modeId : undefined}
         bind:this={modeButton}
+        use:dockModeLauncher={quickEnabled ? mobileModeMount : undefined}
         onclick={toggleMode}
       >
         <span>{activeLabel}</span>

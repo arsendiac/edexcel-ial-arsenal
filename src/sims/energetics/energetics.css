@@ -48,3 +48,43 @@
 @media (max-width:560px){
   .en-bonds .en-tally{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Phone Beta Calorimetry only: center the Controls and existing Heat mode
+   launchers; keep the apparatus actions beside the graph, not in its header. */
+.en-cal .en-cal-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 10px 0;
+}
+.en-cal .en-cal-actions button{min-height:44px;min-width:44px}
+.en-cal .en-cal-actions .en-cal-lid{background:var(--surf-2);color:var(--ink);border-color:var(--rim)}
+.en-cal .en-cal-actions .en-cal-lid[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}
+.energetics-cal-drawer{--energetics-mode-width:74px;--energetics-dock-gap:8px}
+:root[data-lab-ui="flat"] body.sim .energetics-cal-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  height:var(--dock-pill-height,52px);gap:var(--energetics-dock-gap);
+  top:calc(var(--dock-viewport-bottom,100dvh) - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.energetics-cal-mode-slot{
+  display:grid;place-items:center;width:var(--energetics-mode-width);height:var(--dock-pill-height,52px);
+  padding:3px;border:1px solid var(--rim);border-radius:999px;
+  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);pointer-events:auto;
+}
+:root[data-surface="phone"] body.sim .energetics-cal-mode-slot .app-mode-pill{
+  gap:4px;margin:0;padding-inline:8px;border:0;background:none;box-shadow:none;
+}
+:root[data-surface="phone"] body.sim .energetics-cal-mode-slot .app-mode-pill span{max-width:none}
+.energetics-cal-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --dock-sheet-anchor:calc(50dvw - (var(--energetics-mode-width) + var(--energetics-dock-gap)) / 2);
+  --sheet-height:min(97dvh,calc(var(--energetics-vh,100dvh) - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
+}
+/* The real Controls capsule is still the closed morph origin. The settled
+   full-width rectangle ends above the separately painted pair of capsules. */
+.energetics-cal-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open{
+  --dock-sheet-lip:0px;
+  top:calc(var(--dock-viewport-bottom,100dvh) - var(--dock-pill-bottom) - var(--dock-pill-size) - 7px);
+  height:max(var(--dock-pill-size),calc(var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom) - var(--dock-pill-size) - 7px));
+}
+.energetics-cal-drawer .sheet-body{contain:layout paint;overflow-anchor:none;margin-bottom:0;padding:8px 12px 16px}
+.energetics-cal-drawer .sheet-body .side{display:grid;gap:8px;min-width:0}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.en-cal[data-shared-sim-drawer]>.stage{padding-bottom:24px}
