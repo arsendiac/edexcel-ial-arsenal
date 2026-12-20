@@ -14,19 +14,46 @@
   let { bench, hidden: offscreen = false }: { bench: Bench; hidden?: boolean } = $props();
 
   let canvas: HTMLCanvasElement, tile: HTMLElement, log: HTMLElement;
-  let workspace: HTMLElement;
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
-  let stockOpen = $state(false), pane = $state<'stock'>('stock');
+  type DrawerPane = 'stock' | 'notebook';
+  let drawerOpen = $state(false), pane = $state<DrawerPane>('stock');
+  let peekHeight = $state(210), tubeScale = $state(1);
+  const stockIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg>';
+  const notebookIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-12h6m-6 4h6m-6 4h4"/></svg>';
+  const drawerPanes = [['stock', 'Stock', stockIcon], ['notebook', 'Notebook', notebookIcon]] as const;
   let beta = $state(false), phone = $state(false);
-  const stockDrawer = $derived(beta && phone && !offscreen);
+  const mobileDrawer = $derived(beta && phone && !offscreen);
   const stockTitle = $derived(bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions');
 
-  $effect(() => { if (!stockDrawer) stockOpen = false; });
+  $effect(() => { if (!mobileDrawer) drawerOpen = false; });
+
+  function measureDrawer() {
+    if (!mobileDrawer) return;
+    const height = window.innerHeight;
+    const tubeTop = canvas.getBoundingClientRect().top;
+    const tubeHeight = canvas.offsetHeight;
+    if (!tubeHeight || !height) return;
+    // Leave the tube intact when it fits. On short phones, preserve a usable
+    // control row and scale only the display, not the live reaction simulation.
+    const minPeek = Math.min(height < 430 ? 190 : 198, Math.round(height * .58));
+    const available = height - tubeTop - tubeHeight - 10;
+    peekHeight = Math.round(Math.max(minPeek, Math.min(available, height * .57, 478)));
+    tubeScale = Math.min(1, Math.max(.08, (height - peekHeight - tubeTop - 8) / tubeHeight));
+  }
+
+  function prepareBench() {
+    const top = document.querySelector('.wrap .top')?.getBoundingClientRect().bottom ?? 0;
+    const tubeTop = tile.getBoundingClientRect().top;
+    if (tubeTop < top + 4 || tubeTop > window.innerHeight * .42) {
+      window.scrollTo({ top: window.scrollY + tubeTop - top - 8, behavior: 'instant' });
+    }
+    measureDrawer();
+  }
 
   function chooseStock(id: string) {
     if (bench.busy) return;
     bench.pickStock(id);
-    if (stockDrawer) drawer?.close();
+    if (mobileDrawer) drawer?.close();
   }
   onMount(() => {
     initLayout(); initSurface();
@@ -34,18 +61,17 @@
     phone = getSurface().surface === 'phone';
     const offLayout = onLayout((layout) => (beta = layout === 'next'));
     const offSurface = onSurface(({ surface }) => (phone = surface === 'phone'));
-    function openStock(e: Event) {
-      const trigger = (e as CustomEvent<unknown>).detail;
-      if (stockDrawer && trigger instanceof HTMLButtonElement) drawer?.showFrom(trigger);
-    }
-    workspace.addEventListener('dblock-stock-open', openStock);
     const tube = new Tube(canvas, tile);
     bench.tube = tube;
     tube.fresh(bench.cur);
-    const ro = new ResizeObserver(() => tube.resize()); ro.observe(tile);
+    const ro = new ResizeObserver(() => { tube.resize(); measureDrawer(); });
+    ro.observe(tile);
+    window.addEventListener('resize', measureDrawer);
+    window.visualViewport?.addEventListener('resize', measureDrawer);
     return () => {
       offLayout(); offSurface();
-      workspace.removeEventListener('dblock-stock-open', openStock);
+      window.removeEventListener('resize', measureDrawer);
+      window.visualViewport?.removeEventListener('resize', measureDrawer);
       ro.disconnect(); tube.destroy(); bench.tube = null;
     };
   });
@@ -99,15 +125,16 @@
   {/if}
 {/snippet}
 
-<main class="layout" hidden={offscreen} bind:this={workspace}
-  data-dblock-stock-drawer={stockDrawer ? '' : undefined}
-  data-dblock-stock-open={stockDrawer && stockOpen ? '' : undefined}>
-  <section class="panel shelf" aria-label="Stock solutions">
-    {#if !stockDrawer}
+<main class="layout" hidden={offscreen}
+  data-dblock-drawer={mobileDrawer ? '' : undefined}
+  data-dblock-drawer-open={mobileDrawer && drawerOpen ? pane : undefined}
+  style:--dblock-drawer-tube-scale={mobileDrawer && drawerOpen ? tubeScale : undefined}>
+  {#if !mobileDrawer}
+    <section class="panel shelf" aria-label="Stock solutions">
       <div class="ph"><h2>{stockTitle}</h2></div>
       {@render stockChoices()}
-    {/if}
-  </section>
+    </section>
+  {/if}
 
   <section class="panel stage" aria-label="Test tube">
     <div class="stage-head">
@@ -154,63 +181,73 @@
     </div>
   </section>
 
-  <section class="panel nb" aria-label="Lab notebook">
-    <div class="ph"><h2>In the tube</h2></div>
-    {#key bench.cur + H + bench.entries.length}
-      <div class="spcard swap">
-        {#if H}
-          <div class="sp-f">Unknown</div>
-          <p class="sp-n">Formula, oxidation state and equations stay hidden until you identify the ion.</p>
-          <p class="look"><Swatch {S} />{S.look}</p>
-        {:else}
-          <div class="sp-f">{@html chem(S.f)}</div>
-          <p class="sp-n">{S.n}</p>
-          <p class="look"><Swatch {S} />{S.look}</p>
-          <div class="chips"><span class="chip">{METAL[S.m]} {ox(S.ox)}</span><span class="chip">[Ar]{d ? ' 3d' + supN(d) : ''}</span><span class="chip">{S.geo || 'octahedral · 6'}</span></div>
-          <div class="dline">
-            <span class="orbs" aria-label="3d orbital diagram with {d} electrons">{#each [0, 1, 2, 3, 4] as i}<span class="orb">{d > i ? '↑' : ''}{d > i + 5 ? '↓' : ''}</span>{/each}</span>
-            <span class="chip">3d{supN(d)}</span>
-          </div>
-          <p class="dnote">{dNote(S)}</p>
-        {/if}
-      </div>
-    {/key}
-    <div class="ph"><h2>Lab notebook</h2><span class="score">{bench.entries.length ? `${bench.entries.length} ${bench.entries.length === 1 ? 'entry' : 'entries'}` : ''}</span></div>
-    <ol class="log" bind:this={log}>
-      {#each newestFirst as { e, i } (i + ':' + e.kind + e.sp)}
-        {@const ES = SP[e.sp]}
-        <li class="entry" class:fresh={i === bench.entries.length - 1}>
-          <div class="e-head">
-            <span class="e-n">{String(i + 1).padStart(2, '0')}</span>
-            {#if e.kind === 'start'}
-              <span class="e-r">{H ? 'Took the unknown solution' : `Took ${stockName(e.sp)} solution`}</span>
-            {:else if e.kind === 'none'}
-              <span class="e-r">+ {@html rgLabel(e.r, e.amt)}</span><span class="badge none">No reaction</span>
-            {:else}
-              {#if e.of > 1 && e.step > 0}<span class="e-r"><em>…then</em></span>{:else}<span class="e-r">+ {@html rgLabel(e.r, e.amt)}</span>{/if}
-              {#if !H}<span class="badge {TY[e.t.ty].cls}">{TY[e.t.ty].l}</span>{/if}
-            {/if}
-          </div>
-          {#if e.kind === 'start'}
-            <p class="e-look"><Swatch S={ES} />{ES.look}</p>
-          {:else if e.kind === 'none'}
-            <p class="why">{e.msg}</p>
-          {:else}
-            <p class="e-look"><Swatch S={ES} /><b>{ES.look}</b></p>
-            {#if !H}<div class="eq">{@html chem(e.t.eq)}</div><p class="why">{e.t.why}</p>{/if}
-          {/if}
-        </li>
-      {/each}
-    </ol>
-  </section>
+  {#if !mobileDrawer}
+    <section class="panel nb" aria-label="Lab notebook">
+      {@render notebookContent()}
+    </section>
+  {/if}
 </main>
 
-{#if stockDrawer}
-  <BottomDrawer bind:this={drawer} bind:open={stockOpen} bind:pane snapPoints
-    external={{ id: 'dblock-stock-sheet', title: stockTitle, stageReserve: 420 }}
-    panes={[[pane, 'Stock', '']]}>
-    {#snippet content()}
-      <div class="dblock-stock-choices">{@render stockChoices()}</div>
+{#snippet notebookContent()}
+  <div class="ph"><h2>In the tube</h2></div>
+  {#key bench.cur + H + bench.entries.length}
+    <div class="spcard swap">
+      {#if H}
+        <div class="sp-f">Unknown</div>
+        <p class="sp-n">Formula, oxidation state and equations stay hidden until you identify the ion.</p>
+        <p class="look"><Swatch {S} />{S.look}</p>
+      {:else}
+        <div class="sp-f">{@html chem(S.f)}</div>
+        <p class="sp-n">{S.n}</p>
+        <p class="look"><Swatch {S} />{S.look}</p>
+        <div class="chips"><span class="chip">{METAL[S.m]} {ox(S.ox)}</span><span class="chip">[Ar]{d ? ' 3d' + supN(d) : ''}</span><span class="chip">{S.geo || 'octahedral · 6'}</span></div>
+        <div class="dline">
+          <span class="orbs" aria-label="3d orbital diagram with {d} electrons">{#each [0, 1, 2, 3, 4] as i}<span class="orb">{d > i ? '↑' : ''}{d > i + 5 ? '↓' : ''}</span>{/each}</span>
+          <span class="chip">3d{supN(d)}</span>
+        </div>
+        <p class="dnote">{dNote(S)}</p>
+      {/if}
+    </div>
+  {/key}
+  <div class="ph"><h2>Lab notebook</h2><span class="score">{bench.entries.length ? `${bench.entries.length} ${bench.entries.length === 1 ? 'entry' : 'entries'}` : ''}</span></div>
+  <ol class="log" bind:this={log}>
+    {#each newestFirst as { e, i } (i + ':' + e.kind + e.sp)}
+      {@const ES = SP[e.sp]}
+      <li class="entry" class:fresh={i === bench.entries.length - 1}>
+        <div class="e-head">
+          <span class="e-n">{String(i + 1).padStart(2, '0')}</span>
+          {#if e.kind === 'start'}
+            <span class="e-r">{H ? 'Took the unknown solution' : `Took ${stockName(e.sp)} solution`}</span>
+          {:else if e.kind === 'none'}
+            <span class="e-r">+ {@html rgLabel(e.r, e.amt)}</span><span class="badge none">No reaction</span>
+          {:else}
+            {#if e.of > 1 && e.step > 0}<span class="e-r"><em>…then</em></span>{:else}<span class="e-r">+ {@html rgLabel(e.r, e.amt)}</span>{/if}
+            {#if !H}<span class="badge {TY[e.t.ty].cls}">{TY[e.t.ty].l}</span>{/if}
+          {/if}
+        </div>
+        {#if e.kind === 'start'}
+          <p class="e-look"><Swatch S={ES} />{ES.look}</p>
+        {:else if e.kind === 'none'}
+          <p class="why">{e.msg}</p>
+        {:else}
+          <p class="e-look"><Swatch S={ES} /><b>{ES.look}</b></p>
+          {#if !H}<div class="eq">{@html chem(e.t.eq)}</div><p class="why">{e.t.why}</p>{/if}
+        {/if}
+      </li>
+    {/each}
+  </ol>
+{/snippet}
+
+{#if mobileDrawer}
+  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane snapPoints
+    external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, startExpanded: 'notebook', showDock: true, beforeOpen: prepareBench }}
+    panes={drawerPanes}>
+    {#snippet content(p)}
+      {#if p === 'stock'}
+        <div class="dblock-stock-choices">{@render stockChoices()}</div>
+      {:else}
+        <div class="dblock-notebook-reading">{@render notebookContent()}</div>
+      {/if}
     {/snippet}
   </BottomDrawer>
 {/if}

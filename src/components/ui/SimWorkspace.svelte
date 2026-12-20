@@ -6,6 +6,7 @@
      native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
      fused panels, zero DOM reparenting. */
   import { onMount } from 'svelte';
+  import { getLayout } from '../../lib/layoutChoice';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
@@ -18,7 +19,6 @@
   let openPane = $state<PaneId | null>(null);
   let sheetH = $state(48); // percentage of workspace height (28..80)
   let dragging = $state(false);
-  let stockDrawer = $state<{ host: HTMLElement; open: boolean } | null>(null);
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
 
@@ -49,13 +49,7 @@
     fireResize();
   }
 
-  function togglePane(p: Pane, trigger: HTMLButtonElement) {
-    // Only the d-Block Bench opts in. Keep this deck and its other tabs intact.
-    if (p.id === 'stock' && stockDrawer?.host.hasAttribute('data-dblock-stock-drawer')) {
-      showStage();
-      stockDrawer.host.dispatchEvent(new CustomEvent('dblock-stock-open', { detail: trigger }));
-      return;
-    }
+  function togglePane(p: Pane) {
     if (openPane === p.id) {
       openPane = null;
     } else {
@@ -141,9 +135,9 @@
 
       const layouts = Array.from(wrap!.querySelectorAll<HTMLElement>('.layout'));
       const vis = layouts.find((el) => !el.hidden && !el.classList.contains('practice') && !el.classList.contains('wide'));
-      stockDrawer = vis?.hasAttribute('data-dblock-stock-drawer')
-        ? { host: vis, open: vis.hasAttribute('data-dblock-stock-open') } : null;
-      if (!vis) {
+      // Beta d-Block has its own floating Stock/Notebook launcher, not this dock.
+      const betaBench = document.body.dataset.tool === 'd-block-colour-bench' && getLayout() === 'next';
+      if (!vis || betaBench || vis.hasAttribute('data-dblock-drawer')) {
         if (active) {
           active = false;
           panes = [];
@@ -228,7 +222,7 @@
     };
 
     const wrapMo = new MutationObserver(scheduleScan);
-    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-stock-drawer', 'data-dblock-stock-open'] });
+    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-drawer'] });
 
     const rootMo = new MutationObserver(scheduleScan);
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
@@ -279,7 +273,7 @@
         type="button"
         role="tab"
         class="app-deck-tab"
-        aria-selected={openPane === null && !stockDrawer?.open}
+        aria-selected={openPane === null}
         onclick={showStage}
       >
         {#if stageIcon === 'flask'}
@@ -300,11 +294,8 @@
           type="button"
           role="tab"
           class="app-deck-tab"
-          aria-selected={openPane === p.id || !!(p.id === 'stock' && stockDrawer?.open)}
-          aria-haspopup={p.id === 'stock' && stockDrawer ? 'dialog' : undefined}
-          aria-expanded={p.id === 'stock' && stockDrawer ? stockDrawer.open : undefined}
-          aria-controls={p.id === 'stock' && stockDrawer ? 'dblock-stock-sheet' : undefined}
-          onclick={(e) => togglePane(p, e.currentTarget)}
+          aria-selected={openPane === p.id}
+          onclick={() => togglePane(p)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

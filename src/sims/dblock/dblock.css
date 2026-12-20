@@ -115,15 +115,28 @@
   flex-direction:column;overflow:visible;scroll-snap-type:none;
 }
 :root[data-surface="phone"] .dblock-stock-choices .bottle{min-height:44px;scroll-snap-align:none}
-/* With the Stock sheet open on a short landscape phone, fit the same live tube above the compact drawer. */
+/* Give the final Zinc row and its focus ring breathing space at the end of travel. */
+#dblock-bench-sheet .sheet-body{
+  padding-bottom:28px; /* The sheet itself already reserves the safe-area inset. */
+  overflow-anchor:none;
+}
+#dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:16px}
+#dblock-bench-sheet .dblock-notebook-reading .log{max-height:none;overflow:visible}
+/* Only the open Beta drawer scales the tube display to fit the remaining bench. */
+:root[data-surface="phone"] [data-dblock-drawer-open] .stage .tile canvas{
+  transform:scale(var(--dblock-drawer-tube-scale,1));transform-origin:center top;
+}
+
+/* Leave enough document scroll below the final bench control to clear the floating dock.
+   Atlas, Classic and larger screens have no floating d-Block dock and keep their spacing. */
+:root[data-surface="phone"] body.sim:has(.layout[data-dblock-drawer]){
+  padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+}
+/* Keep the open drawer above other fixed page controls, including the last Stock row. */
+:root[data-surface="phone"] body.sim .wrap:has(#dblock-bench-sheet.open){z-index:110}
+/* Short landscape needs room for one entire row at maximum scroll. The sheet
+   owns the safe area; the list reduces its extra clearance as that inset grows. */
 @media (orientation:landscape) and (max-height:500px){
-  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{
-    transform:scale(.55);transform-origin:center top;
-  }
-}
-@media (orientation:landscape) and (max-height:430px){
-  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{transform:scale(.4)}
-}
-@media (orientation:landscape) and (max-height:350px){
-  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{transform:scale(.28)}
+  #dblock-bench-sheet .sheet-body{padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
+  #dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:6px}
 }
