@@ -5,8 +5,7 @@
      Parts, Inspector, Stock, Notebook, Equations) raises an elevated, rounded-top, draggable
      native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
      fused panels, zero DOM reparenting. */
-  import { onMount, tick } from 'svelte';
-  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { onMount } from 'svelte';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
@@ -19,27 +18,6 @@
   let openPane = $state<PaneId | null>(null);
   let sheetH = $state(48); // percentage of workspace height (28..80)
   let dragging = $state(false);
-  let beta = $state(false);
-  let expanded = $state(false);
-  let deckBar = $state<HTMLElement>();
-  let layoutTop = 0;
-  let returnFocus: HTMLElement | null = null;
-
-  // Reserve room for the cap and for the live stage in both orientations.
-  function betaStops() {
-    const vh = window.innerHeight || 844;
-    const available = Math.max(0, (deckBar?.getBoundingClientRect().top ?? vh - 54) - layoutTop - 44);
-    return {
-      compact: Math.min(vh * 0.36, available * 0.49),
-      full: Math.min(vh * 0.68, available * 0.75),
-    };
-  }
-
-  function sheetSize() {
-    if (!beta) return `${sheetH}dvh`;
-    const stops = betaStops();
-    return `${Math.round(expanded ? stops.full : stops.compact)}px`;
-  }
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
 
@@ -55,36 +33,27 @@
     if (active && panes.length > 0) {
       r.setAttribute('data-app-workspace', '1');
       r.setAttribute('data-app-deck', openPane ?? 'stage');
-      r.toggleAttribute('data-app-workspace-beta', beta);
-      if (!beta || !dragging) r.style.setProperty('--app-sheet-h', openPane ? sheetSize() : '0px');
+      r.style.setProperty('--app-sheet-h', openPane ? `${sheetH}dvh` : '0px');
     } else {
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
-      r.removeAttribute('data-app-workspace-beta');
       r.style.removeProperty('--app-sheet-h');
     }
   }
 
-  function showStage(restoreFocus = false) {
+  function showStage() {
     if (openPane === null) return;
     openPane = null;
-    if (beta) {
-      stopSnap();
-      if (restoreFocus) void tick().then(() => returnFocus?.focus({ preventScroll: true }));
-    }
     applyAttrs();
     fireResize();
   }
 
-  function togglePane(p: Pane, trigger: HTMLElement) {
-    returnFocus = trigger;
-    if (beta) stopSnap();
+  function togglePane(p: Pane) {
     if (openPane === p.id) {
       openPane = null;
     } else {
       openPane = p.id;
       sheetH = p.defaultH;
-      expanded = false;
     }
     applyAttrs();
     fireResize();
@@ -93,36 +62,11 @@
   /* Tactile drag-to-resize on the sheet grabber cap */
   let dragStartY = 0;
   let dragStartH = 48;
-  let dragHeight = 0;
-  let dragPointer: number | null = null;
-  let snapTimer: ReturnType<typeof setTimeout> | undefined;
-
-  function stopSnap() {
-    clearTimeout(snapTimer);
-    document.documentElement.removeAttribute('data-app-workspace-snap');
-  }
-
-  function resizeBeta(full: boolean) {
-    stopSnap();
-    document.documentElement.setAttribute('data-app-workspace-snap', '');
-    snapTimer = setTimeout(stopSnap, 180);
-    expanded = full;
-    applyAttrs();
-    fireResize();
-  }
 
   function onCapDown(e: PointerEvent) {
-    if ((e.target as HTMLElement).closest('.app-deck-close') || (!beta && (e.target as HTMLElement).closest('button'))) return;
-    if (beta && (!e.isPrimary || e.button !== 0 || dragPointer !== null)) return;
+    if ((e.target as HTMLElement).closest('button')) return;
     dragging = true;
     dragStartY = e.clientY;
-    if (beta) {
-      stopSnap();
-      dragPointer = e.pointerId;
-      dragHeight = dragStartH = parseFloat(sheetSize());
-      // Keep a grabber-button tap a normal click; capture only once it becomes a drag.
-      return;
-    }
     dragStartH = sheetH;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
@@ -130,14 +74,6 @@
   function onCapMove(e: PointerEvent) {
     if (!dragging) return;
     const dy = dragStartY - e.clientY;
-    if (beta) {
-      if (e.pointerId !== dragPointer || (dragHeight === dragStartH && Math.abs(dy) < 5)) return;
-      const cap = e.currentTarget as HTMLElement;
-      if (!cap.hasPointerCapture(e.pointerId)) cap.setPointerCapture(e.pointerId);
-      dragHeight = Math.max(0, Math.min(betaStops().full, dragStartH + dy));
-      document.documentElement.style.setProperty('--app-sheet-h', `${Math.round(dragHeight)}px`);
-      return;
-    }
     const vh = window.innerHeight || 844;
     const next = Math.max(16, Math.min(76, dragStartH + (dy / vh) * 100));
     sheetH = Math.round(next);
@@ -146,23 +82,6 @@
 
   function onCapUp(e: PointerEvent) {
     if (!dragging) return;
-    if (beta) {
-      if (e.pointerId !== dragPointer) return;
-      const cap = e.currentTarget as HTMLElement;
-      if (cap.hasPointerCapture(e.pointerId)) cap.releasePointerCapture(e.pointerId);
-      dragging = false;
-      dragPointer = null;
-      const { compact, full } = betaStops();
-      if (e.type === 'pointercancel' || e.type === 'pointerleave' || Math.abs(e.clientY - dragStartY) < 5) {
-        applyAttrs();
-        fireResize();
-      } else if (dragHeight < compact * 0.5) {
-        showStage(true);
-      } else {
-        resizeBeta(dragHeight >= (compact + full) * 0.5);
-      }
-      return;
-    }
     dragging = false;
     try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch {}
     if (sheetH < 24) {
@@ -180,8 +99,6 @@
 
   onMount(() => {
     const r = document.documentElement;
-    initLayout();
-    beta = getLayout() === 'next';
     const wrap = document.querySelector<HTMLElement>('.wrap');
     if (!wrap) return;
 
@@ -280,7 +197,7 @@
         return;
       }
 
-      layoutTop = Math.max(0, Math.ceil(vis.getBoundingClientRect().top));
+      const layoutTop = Math.max(0, Math.ceil(vis.getBoundingClientRect().top));
       r.style.setProperty('--app-layout-top', `${layoutTop}px`);
 
       const changed = !active || panes.map((p) => p.id).join(',') !== next.map((p) => p.id).join(',');
@@ -304,18 +221,6 @@
     const wrapMo = new MutationObserver(scheduleScan);
     wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 
-    const offLayout = onLayout((layout) => {
-      beta = layout === 'next';
-      stopSnap();
-      expanded = false;
-      dragging = false;
-      dragPointer = null;
-      applyAttrs();
-      scheduleScan();
-    });
-    // Opening the deck creates its tab bar on the next Svelte tick.
-    void tick().then(applyAttrs);
-    window.addEventListener('resize', scheduleScan, { passive: true });
     const rootMo = new MutationObserver(scheduleScan);
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
 
@@ -329,13 +234,9 @@
       clearTimeout(t2);
       wrapMo.disconnect();
       rootMo.disconnect();
-      offLayout();
-      stopSnap();
-      window.removeEventListener('resize', scheduleScan);
       topRo?.disconnect();
       r.removeAttribute('data-app-workspace');
       r.removeAttribute('data-app-deck');
-      r.removeAttribute('data-app-workspace-beta');
       r.style.removeProperty('--app-top-h');
       r.style.removeProperty('--app-layout-top');
       r.style.removeProperty('--app-sheet-h');
@@ -354,30 +255,23 @@
       onpointermove={onCapMove}
       onpointerup={onCapUp}
       onpointercancel={onCapUp}
-      onpointerleave={(e) => { if (beta && !e.currentTarget.hasPointerCapture(e.pointerId)) onCapUp(e); }}
     >
-      {#if beta}
-        <button type="button" class="app-deck-grab app-deck-grab-btn"
-          aria-label={expanded ? 'Collapse ' + activePane.label : 'Expand ' + activePane.label}
-          onclick={() => resizeBeta(!expanded)}><i></i></button>
-      {:else}
-        <div class="app-deck-grab" aria-hidden="true"><i></i></div>
-      {/if}
+      <div class="app-deck-grab" aria-hidden="true"><i></i></div>
       <div class="app-deck-cap-row">
         <b>{activePane.label}</b>
-        <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={() => showStage(true)}>✕</button>
+        <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={showStage}>✕</button>
       </div>
     </div>
   {/if}
 
-  <nav class="app-deck-bar" aria-label="Workspace panels" bind:this={deckBar}>
+  <nav class="app-deck-bar" aria-label="Workspace panels">
     <div class="app-deck-tabs" role="tablist">
       <button
         type="button"
         role="tab"
         class="app-deck-tab"
         aria-selected={openPane === null}
-        onclick={() => showStage()}
+        onclick={showStage}
       >
         {#if stageIcon === 'flask'}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -398,7 +292,7 @@
           role="tab"
           class="app-deck-tab"
           aria-selected={openPane === p.id}
-          onclick={(e) => togglePane(p, e.currentTarget)}
+          onclick={() => togglePane(p)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

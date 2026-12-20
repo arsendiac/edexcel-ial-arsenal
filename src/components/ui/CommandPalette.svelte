@@ -4,7 +4,6 @@
      and works the keys; everything it can do is in lib/control/, loaded once the page has settled. */
   import { onMount, tick } from 'svelte';
   import { focusTrap } from '../../lib/a11y';
-  import { panelVisualViewport, watchMobileBetaPanel } from '../../lib/ui/mobileBetaPanels';
   import type { CmdAction, CmdItem } from '../../lib/searchIndex';
   import type { Session } from '../../lib/control';
 
@@ -12,10 +11,6 @@
   let ctl = $state.raw<Control | null>(null);
   let session = $state.raw<Session | null>(null);
   let open = $state(false);
-  let mobileBeta = $state(false);
-  let overlay = $state<HTMLDivElement>();
-  onMount(() => watchMobileBetaPanel((value) => (mobileBeta = value)));
-  $effect(() => { if (mobileBeta && overlay) return panelVisualViewport(overlay); });
   let q = $state('');
   let sel = $state(0);
   let inputEl = $state<HTMLInputElement>();
@@ -158,7 +153,7 @@
 </button>
 
 {#if open}
-  <div class="modal-bg" class:mobile-beta-command={mobileBeta} bind:this={overlay} role="presentation" onclick={close}>
+  <div class="modal-bg" role="presentation" onclick={close}>
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div class="modal-box glass cmd-modal" role="dialog" aria-modal="true" aria-label="Search and control centre" tabindex="-1" use:focusTrap={escape} onclick={(e) => e.stopPropagation()}>
       <div class="cmd-in">
@@ -185,7 +180,6 @@
           spellcheck="false"
         />
         {#if q}<button type="button" class="cmd-x" aria-label="Clear" onclick={() => { q = ''; typed(); inputEl?.focus(); }}>✕</button>{/if}
-        {#if mobileBeta}<button type="button" class="modal-x" aria-label="Close search" onclick={close}>✕</button>{/if}
         <kbd>Esc</kbd>
       </div>
 
@@ -236,20 +230,3 @@
     </div>
   </div>
 {/if}
-
-<style>
-  .modal-bg.mobile-beta-command{inset:var(--beta-panel-top,0px) 0 auto;height:var(--beta-panel-vh,100dvh);
-    align-items:start;overflow:hidden;background:color-mix(in srgb,var(--shadow) 48%,transparent);overscroll-behavior:contain}
-  .mobile-beta-command .cmd-modal{width:100%;max-height:100%;min-height:0;box-sizing:border-box;
-    border-radius:0 0 var(--r-xl) var(--r-xl);padding-top:env(safe-area-inset-top,0px);padding-bottom:0;
-    background:var(--solid);backdrop-filter:none;-webkit-backdrop-filter:none;
-    animation:beta-command-in 180ms var(--ease-out)}
-  .mobile-beta-command .cmd-in,.mobile-beta-command .cmd-of{flex:none}
-  .mobile-beta-command .cmd-list{flex:1 1 auto;min-height:0;max-height:none;padding-bottom:8px;
-    overscroll-behavior:contain;scrollbar-width:none}
-  .mobile-beta-command .cmd-list::-webkit-scrollbar{display:none}
-  .mobile-beta-command .cmd-row{flex-shrink:0}
-  @keyframes beta-command-in{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
-  :global(:root[data-motion="reduced"]) .mobile-beta-command .cmd-modal{animation:none}
-  @media(prefers-reduced-motion:reduce){.mobile-beta-command .cmd-modal{animation:none}}
-</style>

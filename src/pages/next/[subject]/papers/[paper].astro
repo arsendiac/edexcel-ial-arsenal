@@ -9,11 +9,10 @@
    - no second nav at the bottom: the back link and Browse are at the top, and the marking bar ends the page.
    One question at a time, picked from a question tree like a code editor's file explorer (QuestionTree.svelte): on a
    desktop it's a window of its own on the left, beside the canvas, as the docked booklet is on the right (the page
-   gets <html data-explorer> and flat.css makes room); on tablets it opens as a dropdown, and on phones the
-   same list slides in under the question bar without moving the paper. Biology Unit 5's scientific article opens in the booklet's side panel. */
+   gets <html data-explorer> and flat.css makes room); on phones and tablets it opens as a dropdown from a bar that
+   sticks under the top bar. Biology Unit 5's scientific article opens in the booklet's side panel. */
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
-import '../../../../styles/paper-questions-sheet.css';
 import { NEXT_SUBJECTS } from '../../../../data/paperSubjects';
 import type { Paper } from '../../../../lib/papers/types';
 import { papersFor, papersForUnit, isPublished, seriesName, paperSlug, safeUrl, notesFor, NO_MS_YET } from '../../../../lib/papers/registry';
@@ -83,13 +82,13 @@ const browse = s.units.map((u) => {
   resume={`${p.unit} ${seriesName(p)}`}
 >
   {tree.length > 0 && (
-    <aside class="pq-ex" id="pq-ex" slot="side" data-paper-questions-sheet aria-label="Questions">
+    <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Questions">
       <ExplorerHead cap="Questions" title={`${p.unit} · ${seriesName(p, true)}`} noun="questions" />
       <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
       <div class="pq-ex-body"><QuestionTree client:load questions={tree} /></div>
     </aside>
   )}
-  {tree.length > 0 && <div class="pq-ex-bg" data-paper-questions-bg data-ex-close aria-hidden="true" slot="side"></div>}
+  {tree.length > 0 && <div class="pq-ex-bg" data-ex-close aria-hidden="true" slot="side"></div>}
   {article && <div hidden data-booklet-article={article}></div>}
   {tree.length > 0 && <script is:inline set:html={EX_BOOT}></script>}
 
@@ -126,7 +125,6 @@ const browse = s.units.map((u) => {
     </p>
   </header>
 
-  {tree.length > 0 && <div class="pq-sheet-scrim" aria-hidden="true"></div>}
   <div class="pq-body">
     <h2 class="sr-only">Questions</h2>
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
@@ -143,17 +141,12 @@ const browse = s.units.map((u) => {
   /* The question tree's window: beside the canvas on a desktop, else a dropdown from the question bar (QuestionPager).
      Its docking, hiding and resizing, all remembered, are in explorerDock.ts. */
   import { qnav } from '../../../../lib/papers/paperNav.svelte';
-  import { mountPaperQuestionsSheet } from '../../../../lib/papers/paperQuestionsSheet';
   import { mountExplorerDock } from '../../../../lib/papers/explorerDock';
 
   const root = document.documentElement;
   // on a phone the list of papers that asked a part before starts folded: it could be taller than the question itself
   if (root.dataset.surface === 'phone') for (const d of document.querySelectorAll<HTMLDetailsElement>('.seen-more')) d.open = false;
-  if (document.getElementById('pq-ex')) {
-    const setOpen = (open: boolean) => { qnav.exOpen = open; };
-    mountExplorerDock(setOpen);
-    mountPaperQuestionsSheet(setOpen);
-  }
+  if (document.getElementById('pq-ex')) mountExplorerDock((open) => { qnav.exOpen = open; });
   /* Biology Unit 5: the article opens in the booklet's side panel (DataBooklet.svelte) */
   document.addEventListener('click', (e) => {
     if ((e.target as Element).closest?.('[data-open-article]')) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'article' }));

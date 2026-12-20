@@ -17,7 +17,6 @@
   import { onMount, tick, untrack } from 'svelte';
   import { store } from '../../lib/util';
   import { focusTrap } from '../../lib/a11y';
-  import { panelVisualViewport, watchMobileBetaPanel } from '../../lib/ui/mobileBetaPanels';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
@@ -31,11 +30,6 @@
   let bodyEl = $state<HTMLDivElement>();
   const px = (c: { w: number; h: number }) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
   let open = $state(false);
-  let mobileBeta = $state(false);
-  let overlay = $state<HTMLDivElement>();
-  let openedOnce = false;
-  onMount(() => watchMobileBetaPanel((value) => (mobileBeta = value)));
-  $effect(() => { if (mobileBeta && overlay) return panelVisualViewport(overlay); });
   let tab = $state<Tab>('const');
   let q = $state('');
   let copied = $state('');
@@ -127,27 +121,21 @@
   const onMaths = () => /^\/(next\/)?(papers\/)?maths(\/|$)/.test(location.pathname);
 
   async function show(want?: Tab) {
-    const priorTab = tab;
     if (want) tab = want;
     if (tucked && open) { tucked = false; return; }
-    else if (!open && onMaths() && tab !== 'stats' && (!mobileBeta || (!openedOnce && !want))) tab = 'maths';
-    const y = mobileBeta && tab === priorTab ? bodyY : 0;
-    openedOnce = true;
+    else if (!open && onMaths() && tab !== 'stats') tab = 'maths';
     /* the docked-or-pop-up choice is kept for every page, and this page may have been loaded before it last
        changed (back/forward cache, prerendered on hover, another tab): read it again on each fresh opening */
     if (!open) docked = store.get('booklet-dock', docked);   // storage blocked: keep this visit's choice
     open = true;
     loadKatex();
     await tick();
-    if (mobileBeta) {
-      if (bodyEl) bodyEl.scrollTop = y;
-      boxEl?.focus({ preventScroll: true });
-    } else if (tab !== 'article') inputEl?.focus();
+    if (tab !== 'article') inputEl?.focus();
     // the article has no search box: as a pop-up, focus moves into it so the keyboard stays there
     else if (!dockMounted) document.querySelector<HTMLElement>('.db-modal')?.focus();
   }
 
-  function close() { open = false; tucked = false; if (!mobileBeta) q = ''; }
+  function close() { open = false; tucked = false; q = ''; }
 
   /* Docked, it stays open from page to page: each page has its own copy of this panel, so the last one leaves a note
      (for this tab only) and the next one opens at the same section, search and scroll position. */
@@ -253,17 +241,6 @@
   {/if}
 {/snippet}
 
-{#snippet bookletSearch()}
-        {#if tab !== 'stats' && tab !== 'article'}
-        <div class="search sm db-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-          </svg>
-          <input bind:this={inputEl} type="search" bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} aria-label="Filter data booklet" />
-        </div>
-        {/if}
-{/snippet}
-
 {#snippet panel()}
     <div bind:this={boxEl} class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
       {#if asDock}
@@ -311,7 +288,14 @@
           </div>
           <button type="button" class="car-arrow" data-dir="1" aria-label="Later sections" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
-        {#if !mobileBeta}{@render bookletSearch()}{/if}
+        {#if tab !== 'stats' && tab !== 'article'}
+        <div class="search sm db-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input bind:this={inputEl} type="search" bind:value={q} placeholder={tab === 'maths' ? 'Filter formulae…' : 'Filter constants, equations, elements…'} aria-label="Filter data booklet" />
+        </div>
+        {/if}
       </div>
 
       <div class="modal-body db-body" bind:this={bodyEl} onscroll={() => { if (bodyEl?.isConnected && !tucked) bodyY = bodyEl.scrollTop; }}>
@@ -412,32 +396,13 @@
           </div>
         {/if}
       </div>
-      {#if mobileBeta && tab !== 'stats' && tab !== 'article'}
-        <div class="beta-booklet-tools">{@render bookletSearch()}</div>
-      {/if}
     </div>
 {/snippet}
 
 {#if dockMounted}
   {@render panel()}
 {:else if open && !tucked}
-  <div class="modal-bg" class:mobile-beta-booklet={mobileBeta} bind:this={overlay} role="presentation" onclick={close}>
+  <div class="modal-bg" role="presentation" onclick={close}>
     {@render panel()}
   </div>
 {/if}
-
-<style>
-  .modal-bg.mobile-beta-booklet{inset:var(--beta-panel-top,0px) 0 auto;height:var(--beta-panel-vh,100dvh);
-    overflow:hidden;background:color-mix(in srgb,var(--shadow) 48%,transparent);overscroll-behavior:contain}
-  .mobile-beta-booklet :global(.db-modal){width:100%;height:calc(100% - max(8px,env(safe-area-inset-top,0px)));
-    max-height:none;box-sizing:border-box;background:var(--solid);backdrop-filter:none;-webkit-backdrop-filter:none;
-    animation:beta-booklet-in 180ms var(--ease-out)}
-  .mobile-beta-booklet :global(.db-body){min-height:0;scrollbar-width:none;overscroll-behavior:contain}
-  .mobile-beta-booklet :global(.db-body::-webkit-scrollbar){display:none}
-  .beta-booklet-tools{flex:none;border-top:1px solid var(--line);background:var(--solid);padding:8px 14px 4px}
-  .beta-booklet-tools :global(.db-search){width:100%;max-width:none;box-sizing:border-box}
-  .beta-booklet-tools :global(.db-search input){font-size:16px}
-  @keyframes beta-booklet-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
-  :global(:root[data-motion="reduced"]) .mobile-beta-booklet :global(.db-modal){animation:none}
-  @media(prefers-reduced-motion:reduce){.mobile-beta-booklet :global(.db-modal){animation:none}}
-</style>

@@ -2,9 +2,6 @@
   /* Beginner-friendly, searchable GeoGebra Functions & Commands Guide modal for Graph Lab.
      Offers quick-start tips, Edexcel syntax notes, and one-click Insert or Plot buttons. */
   import { onMount } from 'svelte';
-  import { focusTrap } from '../../lib/a11y';
-  import { isPhoneBeta, rememberSheetScroll } from '../../components/ui/settingsHelpSheet';
-  import '../../styles/settings-help-sheet.css';
   import SearchInput from '../../components/ui/SearchInput.svelte';
   import type { GraphMode } from './engine';
   import { GGB_CATEGORIES, GGB_FUNCTIONS, GGB_QUICKSTART, type GgbCategory, type GgbFunc } from './ggbGuide';
@@ -17,8 +14,6 @@
 
   let q = $state('');
   let cat = $state<'all' | GgbCategory>('all');
-  const rememberScroll = rememberSheetScroll();
-  const trapOnPhone = (node: HTMLElement) => isPhoneBeta() ? focusTrap(node, close) : undefined;
 
   const shown = $derived.by(() => {
     const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -52,14 +47,13 @@
 </script>
 
 {#if open}
-  <div class="modal-bg beta-reference-scrim" role="presentation" onclick={close}>
+  <div class="modal-bg" role="presentation" onclick={close}>
     <div
-      class="modal-box glass gl-guide-modal beta-reference-sheet"
+      class="modal-box glass gl-guide-modal"
       role="dialog"
       aria-modal="true"
       aria-label="GeoGebra functions and commands guide"
       tabindex="-1"
-      use:trapOnPhone
       onclick={(e) => e.stopPropagation()}
       onkeydown={(e) => e.key === 'Escape' && close()}
     >
@@ -81,7 +75,7 @@
         </div>
       </div>
 
-      <div class="modal-body beta-reference-scroll" use:rememberScroll>
+      <div class="modal-body">
         {#if cat === 'all' && !q.trim()}
           <div class="gl-qs-grid">
             {#each GGB_QUICKSTART as tip (tip.title)}
