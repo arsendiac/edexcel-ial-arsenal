@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Equilibrium: dynamic equilibrium and Le Chatelier's principle (spec 9.9, 9.10), and what does and does not change
      K (13.4, 13.5, 13.7). A sealed syringe of N₂O₄ ⇌ 2NO₂ (or H₂ + I₂ ⇌ 2HI) whose molecules really react both ways;
      heat it, cool it, push or pull the plunger, add a gas or a catalyst, and read the rates and concentrations as they
@@ -18,7 +19,7 @@
   import { RM } from '../../lib/util';
   import { frameReady } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: EquilPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: EquilPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -248,7 +249,7 @@
   }
 </script>
 
-<main class="layout kn-equil" hidden={off}>
+<main class="layout kn-equil" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Equilibrium">
     <div class="stage-head">
       <div class="label-chip"><small>{isGas ? S.vessel : 'U-tube demonstration'}</small><span>{isGas ? S.eq : 'ICl(l) + Cl₂(g) ⇌ ICl₃(s)'}</span></div>
@@ -284,6 +285,13 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Change the conditions">
       <div class="ph"><h2>Disturb it</h2></div>
@@ -331,7 +339,9 @@
       {/if}
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   {#if isGas}
     <section class="panel full" aria-label="Graphs">
       <div class="ph"><h2>Concentrations and rates against time</h2></div>
@@ -366,4 +376,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-equil" {controls} {learn} />

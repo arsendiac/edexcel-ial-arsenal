@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Measuring rates (spec 9.3, 11.3, 11.4ii and the Topic 9A practicals). Five reactions on a 3D bench, each followed
      by a method that suits it: a gas syringe, mass loss on a balance, the disappearing cross or a colorimeter. The
      graph grows as the reaction runs; a ruler laid along the curve gives the rate at any moment as a gradient (the
@@ -26,7 +27,7 @@
   import { frameReady } from '../../lib/perf';
   import { untrack } from 'svelte';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: MeasurePrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: MeasurePrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -213,7 +214,7 @@
   }
 </script>
 
-<main class="layout kn-measure" hidden={off}>
+<main class="layout kn-measure" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="The bench">
     <div class="stage-head">
       <div class="label-chip"><small>{METHOD_NAME[setup.method]}</small><span>{rxi.name}</span></div>
@@ -244,6 +245,13 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Reaction">
       <div class="ph"><h2>Reaction</h2></div>
@@ -303,7 +311,9 @@
       </dl>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   {#if !isCross}
     <section class="panel full" aria-label="Graph and tangent">
       <div class="ph"><h2>{run.yLabel} against time: the rate is the gradient</h2></div>
@@ -432,4 +442,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-measure" {controls} {learn} />

@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Catalysts: an alternative route with a lower activation energy (spec 9.5), reaction profiles with the
      intermediate (9.6), catalysts and sustainable industry (9.7), the catalyst on the Maxwell–Boltzmann curve (9.8),
      homogeneous and heterogeneous catalysts (11.1ix), and a solid catalyst for gas reactions providing a surface
@@ -24,7 +25,7 @@
   import { plain } from './consts';
   import { RM } from '../../lib/util';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: CatalystPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: CatalystPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -89,7 +90,7 @@
   export function getState() { return { stage: si, playing, co }; }
 </script>
 
-<main class="layout kn-catalyst" hidden={off}>
+<main class="layout kn-catalyst" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Catalysis on a metal surface">
     <div class="stage-head">
       <div class="label-chip"><small>Heterogeneous catalysis</small><span>{S.equation} on {S.metalName}</span></div>
@@ -118,6 +119,13 @@
     <p class="caption">{S.stages[si].text}</p>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="Kinds of catalyst">
       <div class="ph"><h2>Two kinds of catalyst</h2></div>
@@ -136,7 +144,9 @@
       <p class="why pad2">{S.note}</p>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Reaction profiles">
     <div class="ph phrow"><h2>Reaction profiles</h2>
       <div class="phctl">
@@ -286,4 +296,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-catalyst" {controls} {learn} />

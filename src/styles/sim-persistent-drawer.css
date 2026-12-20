@@ -35,7 +35,7 @@ html body.sim .persistent-drawer-scope > .drawer-persistent-dock button[data-poi
   --dock-pill-size:var(--dock-pill-height,52px);
   --dock-morph-time:.36s;
   --dock-morph-ease:cubic-bezier(.2,.8,.23,1);
-  left:50dvw;right:auto;top:calc(100dvh - var(--dock-pill-bottom) + var(--dock-sheet-lip));bottom:auto;
+  left:var(--dock-sheet-anchor,50dvw);right:auto;top:calc(var(--dock-viewport-bottom,100dvh) - var(--dock-pill-bottom) + var(--dock-sheet-lip));bottom:auto;
   width:var(--dock-pill-width,232px);height:var(--dock-pill-size);
   transform:translate(-50%,-100%);
   padding-bottom:var(--dock-sheet-lip);align-items:center;overflow:hidden;overflow:clip;
@@ -44,6 +44,7 @@ html body.sim .persistent-drawer-scope > .drawer-persistent-dock button[data-poi
   transition:width var(--dock-morph-time) var(--dock-morph-ease),
     height var(--dock-morph-time) var(--dock-morph-ease),
     top var(--dock-morph-time) var(--dock-morph-ease),
+    left var(--dock-morph-time) var(--dock-morph-ease),
     padding-bottom var(--dock-morph-time) var(--dock-morph-ease),
     border-radius var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
 }
@@ -52,6 +53,7 @@ html body.sim .persistent-drawer-scope > .drawer-persistent-dock button[data-poi
 }
 .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet:is(.open,[data-holding-part]){
   --dock-sheet-lip:4px;
+  left:var(--dock-sheet-open-anchor,50dvw);
   width:var(--dock-sheet-width);
   height:calc(max(var(--dock-pill-size),var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom)) + var(--dock-sheet-lip));
   border-radius:24px;pointer-events:auto;transition-delay:0s;

@@ -14,7 +14,7 @@
     external?: {
       id: string; title: string; compactHeight: number; startExpanded?: P;
       showDock?: boolean; persistentDock?: boolean; beforeOpen?: (next: P) => void; keepMountedForPartDrag?: boolean;
-      switcherLabel?: string; preservePanes?: boolean;
+      switcherLabel?: string; preservePanes?: boolean; dockCompanion?: Snippet; scrollPositions?: Map<P, number>; nonModal?: boolean;
     }; content: Snippet<[P]>;
   } = $props();
 
@@ -27,7 +27,8 @@
   let dockSize = $state({ width: 0, height: 0 });
   const persistentDock = $derived(!!external?.persistentDock && !!external.showDock);
   let body = $state<HTMLElement>();
-  const scrollByPane = new Map<P, number>();
+  const localScrollByPane = new Map<P, number>();
+  const scrollByPane = $derived(external?.scrollPositions ?? localScrollByPane);
   let restoreTicket = 0;
   let trigger: HTMLButtonElement | undefined;
   let pointerEntry = false;
@@ -182,6 +183,10 @@
       const target = persistentDock ? dialogScope : sheet;
       if (!target) return;
       const grip = sheet.querySelector<HTMLElement>('.sheet-grab');
+      if (persistentDock && external?.nonModal) {
+        const frame = requestAnimationFrame(() => { if (grip?.isConnected) focusDrawerGrip(grip, fromPointer); });
+        return () => cancelAnimationFrame(frame);
+      }
       const focusFirst = (first: HTMLElement) => {
         if (grip && (persistentDock || first === grip)) focusDrawerGrip(grip, fromPointer);
         else first.focus();
@@ -222,6 +227,9 @@
     style:--dock-pill-height={persistentDock && dockSize.height ? `${dockSize.height}px` : undefined}>
     {#if persistentDock}
       <div class="drawer-dock-tabs" bind:this={dockTabs}>{@render launchTabs()}</div>
+      {#if external?.dockCompanion}
+        <div class="drawer-dock-companion">{@render external.dockCompanion()}</div>
+      {/if}
     {:else}
       {@render launchTabs()}
     {/if}
@@ -280,7 +288,7 @@
 {#if persistentDock}
   <div class="persistent-drawer-scope" bind:this={dialogScope}
     id={external ? `${external.id}-dialog` : undefined}
-    role={presented ? 'dialog' : undefined} aria-modal={presented ? true : undefined}
+    role={presented ? 'dialog' : undefined} aria-modal={presented && !external?.nonModal ? true : undefined}
     aria-label={presented ? external?.title : undefined} tabindex="-1">
     {@render drawerParts()}
   </div>

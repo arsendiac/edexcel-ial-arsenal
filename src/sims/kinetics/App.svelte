@@ -6,6 +6,8 @@
      #equil (dynamic equilibrium, Le Chatelier), #k (Kc and Kp), #industry (compromise, K and temperature,
      ΔStotal = R ln K) and #practice. Each tab owns its prefs and reports its own status numbers. */
   import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
@@ -645,11 +647,16 @@
     },
   ]);
 
+  let phoneDrawer = $state(false);
   onMount(() => {
+    initLayout(); initSurface();
+    const updateDrawer = () => { phoneDrawer = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    updateDrawer();
+    const stopLayout = onLayout(updateDrawer), stopSurface = onSurface(updateDrawer);
     addEventListener('hashchange', fromHash);
     glint('.exbtn,.qpanel');
     const unprovide = kernelTools();
-    return () => { removeEventListener('hashchange', fromHash); unprovide(); };
+    return () => { stopLayout(); stopSurface(); removeEventListener('hashchange', fromHash); unprovide(); };
   });
 </script>
 
@@ -657,13 +664,13 @@
   back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.collide}><Collide bind:this={collideRef} prefs={collide} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>
-<div bind:this={views.catalyst}><Catalyst bind:this={catalystRef} prefs={catalyst} hidden={mode !== 'catalyst'} bind:stats={stats.catalyst} /></div>
-<div bind:this={views.measure}><Measure bind:this={measureRef} prefs={measure} hidden={mode !== 'measure'} bind:stats={stats.measure} /></div>
-<div bind:this={views.orders}><Orders bind:this={ordersRef} prefs={orders} hidden={mode !== 'orders'} bind:stats={stats.orders} /></div>
-<div bind:this={views.cp}><Practicals bind:this={cpRef} prefs={cp} hidden={mode !== 'cp'} bind:stats={stats.cp} /></div>
-<div bind:this={views.mech}><Mechanism bind:this={mechRef} prefs={mech} hidden={mode !== 'mech'} bind:stats={stats.mech} /></div>
-<div bind:this={views.equil}><Equil bind:this={equilRef} prefs={equil} hidden={mode !== 'equil'} bind:stats={stats.equil} /></div>
-<div bind:this={views.k}><Constants bind:this={kRef} prefs={kc} hidden={mode !== 'k'} bind:stats={stats.k} /></div>
-<div bind:this={views.industry}><Industry prefs={industry} hidden={mode !== 'industry'} bind:stats={stats.industry} /></div>
+<div bind:this={views.collide}><Collide {phoneDrawer} bind:this={collideRef} prefs={collide} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>
+<div bind:this={views.catalyst}><Catalyst {phoneDrawer} bind:this={catalystRef} prefs={catalyst} hidden={mode !== 'catalyst'} bind:stats={stats.catalyst} /></div>
+<div bind:this={views.measure}><Measure {phoneDrawer} bind:this={measureRef} prefs={measure} hidden={mode !== 'measure'} bind:stats={stats.measure} /></div>
+<div bind:this={views.orders}><Orders {phoneDrawer} bind:this={ordersRef} prefs={orders} hidden={mode !== 'orders'} bind:stats={stats.orders} /></div>
+<div bind:this={views.cp}><Practicals {phoneDrawer} bind:this={cpRef} prefs={cp} hidden={mode !== 'cp'} bind:stats={stats.cp} /></div>
+<div bind:this={views.mech}><Mechanism {phoneDrawer} bind:this={mechRef} prefs={mech} hidden={mode !== 'mech'} bind:stats={stats.mech} /></div>
+<div bind:this={views.equil}><Equil {phoneDrawer} bind:this={equilRef} prefs={equil} hidden={mode !== 'equil'} bind:stats={stats.equil} /></div>
+<div bind:this={views.k}><Constants {phoneDrawer} bind:this={kRef} prefs={kc} hidden={mode !== 'k'} bind:stats={stats.k} /></div>
+<div bind:this={views.industry}><Industry {phoneDrawer} prefs={industry} hidden={mode !== 'industry'} bind:stats={stats.industry} /></div>
 <div bind:this={views.practice}><Practice {score} bind:topic={topic.t} hidden={mode !== 'practice'} /></div>

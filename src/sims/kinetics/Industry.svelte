@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import KineticsMobileDrawer from './KineticsMobileDrawer.svelte';
   /* Industry: choosing the conditions for an industrial equilibrium (spec 9.11): the yield landscape against
      temperature and pressure from a real K(T), with rate and cost; how K changes with temperature for exothermic and
      endothermic reactions (13.6); and why, in terms of entropy: ΔS_surroundings = −ΔH/T, so ΔS_total = R ln K changes
@@ -21,7 +22,7 @@
   import { PROCS, Kp, yieldAt, rateRel, costRel, entropy, ENDO, R } from './industry';
   import { sci, plain } from './consts';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: { prefs: IndustryPrefs; hidden?: boolean; stats?: [string, string | number][] } = $props();
+  let { prefs, hidden: off = false, phoneDrawer = false, stats = $bindable([]) }: { prefs: IndustryPrefs; hidden?: boolean; phoneDrawer?: boolean; stats?: [string, string | number][] } = $props();
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -91,7 +92,7 @@
   const sgn = (x: number) => (x >= 0 ? '+' : '−') + plain(Math.abs(x), 3);
 </script>
 
-<main class="layout kn-industry" hidden={off}>
+<main class="layout kn-industry" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="Yield landscape">
     <div class="stage-head">
       <div class="label-chip"><small>{p.name} · ΔH = {sgn(p.dH / 1000)} kJ mol⁻¹</small><span>{p.eq}</span></div>
@@ -122,6 +123,13 @@
     </div>
   </section>
 
+  {#if !phoneDrawer || off}
+    {@render controls()}
+    {@render learn()}
+  {/if}
+</main>
+
+{#snippet controls()}
   <aside class="side">
     <section class="panel" aria-label="The chosen conditions">
       <div class="ph"><h2>Your conditions</h2><button class="btn" type="button" onclick={() => { prefs.T = p.real.T; prefs.P = p.real.P; }}>Use the real ones</button></div>
@@ -141,7 +149,9 @@
       <ul class="whys">{#each p.why as w, i (i)}<li>{w}</li>{/each}</ul>
     </section>
   </aside>
+{/snippet}
 
+{#snippet learn()}
   <section class="panel full" aria-label="Slices through the surface">
     <div class="ph"><h2>Yield against temperature and pressure</h2></div>
     <div class="cols2">
@@ -195,4 +205,6 @@
       </div>
     </div>
   </section>
-</main>
+{/snippet}
+
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-industry" {controls} {learn} />
