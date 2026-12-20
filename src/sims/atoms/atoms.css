@@ -72,3 +72,80 @@
 .abfig .ft{font-size:10px;fill:var(--muted)}
 .abfig .ft.mid{text-anchor:middle}
 .ab-practice .big-glyph{font-size:46px}
+
+/* Shares the physical Kinetics/Carbon-family drawer; only Shapes opts in.
+   The Controls pill is the shell's true origin. Adjacent Shapes navigation
+   and the right Presets/Builder capsule are separate hit targets. */
+.atoms-shapes-drawer{
+  --atoms-dock-left:max(12px,env(safe-area-inset-left,0px));
+  --atoms-dock-right:max(12px,env(safe-area-inset-right,0px));
+  --atoms-dock-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+}
+:root[data-lab-ui="flat"] body.sim .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  display:flex;justify-content:flex-start;gap:6px;height:var(--dock-pill-height,52px);
+  left:var(--atoms-dock-left);right:var(--atoms-dock-right);
+  top:calc(var(--dock-viewport-bottom,100dvh) - var(--atoms-dock-bottom) - var(--dock-pill-height,52px));
+  transform:none;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.atoms-shapes-drawer .persistent-drawer-scope > .sheet-bg{pointer-events:none}
+.atoms-shapes-drawer .drawer-dock-companion{display:contents}
+.atoms-shapes-mode-slot:empty{display:none}
+.atoms-shapes-build-pill,.atoms-shapes-mode-slot{
+  display:grid;place-items:center;height:var(--dock-pill-height,52px);min-width:0;
+  border:1px solid var(--rim);border-radius:999px;padding:3px;
+  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
+}
+.atoms-shapes-build-pill{margin-inline-start:auto}
+:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill{
+  padding-inline:10px;margin:0;border:0;background:none;box-shadow:none;
+}
+:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill span{
+  max-width:none;overflow:hidden;text-overflow:ellipsis;
+}
+html body.sim .atoms-shapes-build-pill .seg{
+  display:flex;flex-wrap:nowrap;justify-content:center;padding:0;
+  border:0;background:none;box-shadow:none;pointer-events:auto;
+}
+html body.sim .atoms-shapes-build-pill .seg button{
+  padding-inline:10px;margin:0;font-size:12px;white-space:nowrap;
+}
+html body.sim .atoms-shapes-mode-slot .app-mode-pill{
+  gap:4px;min-width:0;font-size:12px;
+}
+/* The fixed row is completely external to the settled shell. Lift the
+   bottom only; compact/expanded tops keep the same physical snap math. */
+.atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --dock-sheet-anchor:calc(var(--atoms-dock-left) + var(--dock-pill-width,105px) / 2);
+  --sheet-height:min(97dvh,calc(var(--atoms-vh,100dvh) - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
+}
+.atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open{
+  --atoms-sheet-floor:calc(var(--dock-pill-bottom) + var(--dock-pill-size) + 7px);
+  --dock-sheet-lip:0px;
+  top:calc(var(--dock-viewport-bottom,100dvh) - var(--atoms-sheet-floor));
+  height:max(0px,calc(var(--sheet-height) - var(--sheet-cut) - var(--atoms-sheet-floor)));
+  padding-bottom:0;
+}
+.atoms-shapes-drawer .drawer-persistent-sheet .sheet-body{
+  contain:layout paint;overflow-anchor:none;margin-bottom:0;padding:8px 12px 16px;
+}
+.atoms-shapes-controls{min-width:0;display:grid;gap:8px}
+.atoms-shapes-controls > .panel{min-width:0}
+/* Let the original on-stage chips wrap across the available phone width. */
+:root[data-surface="phone"] body.sim .ab-shapes[data-shared-sim-drawer] :is(.picker,.playbar){
+  display:flex;flex-wrap:wrap;gap:6px;margin:0 10px 12px;
+  overflow:visible;scroll-snap-type:none;justify-content:flex-start;white-space:normal;
+}
+.ab-shapes[data-shared-sim-drawer] :is(.picker,.playbar) button{
+  flex:0 0 auto;min-height:44px;padding:6px 10px;border:1px solid var(--rim);
+  border-radius:999px;background:var(--raised);color:var(--ink);
+}
+.ab-shapes[data-shared-sim-drawer] :is(.picker,.playbar) button[aria-pressed="true"]{
+  border-color:var(--accent);background:var(--accent);color:var(--accent-ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .ab-shapes[data-shared-sim-drawer] > .stage{padding-bottom:24px}
+@media (max-width:360px){
+  .atoms-shapes-drawer{--atoms-dock-left:max(8px,env(safe-area-inset-left,0px));--atoms-dock-right:max(8px,env(safe-area-inset-right,0px))}
+  html body.sim .atoms-shapes-drawer .drawer-dock-tabs button{gap:4px;padding-inline:7px;font-size:12px}
+  html body.sim .atoms-shapes-drawer .drawer-dock-tabs button svg{width:15px}
+  html body.sim .atoms-shapes-build-pill .seg button,:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill{padding-inline:7px}
+}
