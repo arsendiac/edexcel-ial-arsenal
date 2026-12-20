@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
+  import './learn-drawer.css';
 
   let { active, variant, controls, learn }: {
     active: boolean; variant: string; controls: Snippet; learn: Snippet;
@@ -80,7 +81,7 @@
 </script>
 
 {#if active}
-  <div class="kinetics-drawer {variant}" bind:this={host} style:--kinetics-vh="{height}px" style:--dock-viewport-bottom="{bottom}px">
+  <div class="kinetics-drawer {variant}" data-kinetics-pane={pane} bind:this={host} style:--kinetics-vh="{height}px" style:--dock-viewport-bottom="{bottom}px">
     <BottomDrawer bind:this={drawer} bind:open bind:pane {panes} snapPoints
       external={{ id: 'kinetics-sheet', title: pane === 'controls' ? 'Kinetics controls' : 'Learn kinetics',
         compactHeight: compact, showDock: true, persistentDock: true, preservePanes: true, nonModal: true,

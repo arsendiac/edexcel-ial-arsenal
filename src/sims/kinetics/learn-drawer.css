@@ -1,0 +1,56 @@
+/* One reading gutter per card. The Kinetics phone Beta launcher is the only
+   caller; desktop Learn, Classic, the stage and the Controls pane keep their
+   existing styles and DOM. Preserve independent scroll on the wide data tables. */
+.kinetics-drawer[data-kinetics-pane="learn"]{
+  --kinetics-learn-inset:clamp(12px,3.6vw,16px);
+  --kinetics-learn-gap:12px;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane:not([hidden]){
+  gap:var(--kinetics-learn-gap);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel>.ph{
+  flex-wrap:wrap;align-items:flex-start;padding:12px var(--kinetics-learn-inset) 8px;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel>.ph h2{
+  min-width:0;line-height:1.35;overflow-wrap:anywhere;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel>:is(.cols2,.ex-body,.cases,.fps,.factors){
+  padding:0 var(--kinetics-learn-inset) var(--kinetics-learn-gap);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel:not(:has(>.ph))>.ex-body{
+  padding-top:var(--kinetics-learn-gap);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel>:is(.ctls,.concl,.exhead){
+  padding-inline:var(--kinetics-learn-inset);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane>.panel>:is(.tscroll,.work,.why.pad2){
+  margin-inline:var(--kinetics-learn-inset);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane :is(.cols2,.cases,.fps,.factors,.techs){
+  grid-template-columns:minmax(0,1fr);gap:var(--kinetics-learn-gap);
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane .cols2>*{min-width:0}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane .ex-body>.cols2.bare{padding:0}
+/* Nested desktop padding used to leave plots and prose on different lines. */
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane :is(.cols2>.plotbox,.cols2 .work){
+  margin:0;padding-inline:0;min-width:0;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane .cols2 .ctls{padding-inline:0}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane .cols2 .facts{margin-block:0}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane .collision-mb-layout :is(.collision-mb-summary,.mbctl,.t2ctl){
+  margin-inline:0;padding-inline:0;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane :is(.why,.cap,.alt,.safety,.facts li){
+  line-height:1.55;overflow-wrap:anywhere;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane :is(.rtab,.ice) th{
+  white-space:normal;overflow-wrap:anywhere;
+}
+.kinetics-drawer[data-kinetics-pane="learn"] .drawer-pane :is(.tabwrap,.tscroll){
+  max-width:100%;min-width:0;
+}
+/* The five-column iodination readings are the only bare table still wider
+   than a 320px Learn card. Keep the numbers intact and reclaim gutter space. */
+@media(max-width:360px){
+  .kinetics-drawer.kn-mech[data-kinetics-pane="learn"] .drawer-pane .rtab :is(th,td){padding-inline:5px}
+}
