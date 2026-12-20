@@ -21,6 +21,8 @@
   let snap = $state<'compact' | 'expanded'>('compact');
   let sheet = $state<HTMLElement>();
   let dialogScope = $state<HTMLDivElement>();
+  let dockTabs = $state<HTMLDivElement>();
+  let dockSize = $state({ width: 0, height: 0 });
   const persistentDock = $derived(!!external?.persistentDock && !!external.showDock);
   let body = $state<HTMLElement>();
   const scrollByPane = new Map<P, number>();
@@ -54,7 +56,11 @@
   export function close(fast = false, fromPointer = false) {
     if (external && open) rememberScroll();
     restoreTicket++;
-    suspended = false; away = fast; open = false; snap = 'compact'; resetDrag();
+    suspended = false; away = fast; open = false;
+    // Keep the last presented geometry for the reverse pill morph. The next
+    // open still picks its own default stop in showFrom().
+    if (!persistentDock) snap = 'compact';
+    resetDrag();
     const opener = trigger;
     if (snapPoints && opener) void tick().then(() => {
       if (open || !opener.isConnected) return;
@@ -143,6 +149,16 @@
     if (sw?.id === e.pointerId) resetDrag();
   }
 
+  $effect(() => {
+    if (!persistentDock || !dockTabs) return;
+    const tabs = dockTabs;
+    const measure = () => { dockSize = { width: tabs.offsetWidth, height: tabs.offsetHeight }; };
+    const resize = new ResizeObserver(measure);
+    measure();
+    resize.observe(tabs);
+    return () => resize.disconnect();
+  });
+
   $effect(() => { document.documentElement.classList.toggle('sheet-open', presented); });
   $effect(() => () => document.documentElement.classList.remove('sheet-open'));
   $effect(() => {
@@ -188,14 +204,10 @@
 
 {#snippet drawerParts()}
 {#if !external || external.showDock}
-  <nav class="dock" class:drawer-persistent-dock={persistentDock} aria-label="Open a drawer" inert={snapPoints && open && !persistentDock}>
+  <nav class="dock" class:drawer-persistent-dock={persistentDock} aria-label="Open a drawer" inert={snapPoints && open && !persistentDock}
+    style:--dock-pill-height={persistentDock && dockSize.height ? `${dockSize.height}px` : undefined}>
     {#if persistentDock}
-      <div class="drawer-dock-tabs">{@render launchTabs()}</div>
-      <button class="drawer-dock-close" type="button" disabled={!presented}
-        aria-hidden={!presented ? true : undefined} aria-label="Close drawer" title="Close drawer"
-        onclick={(e) => close(false, wasPointer(e))}>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg>
-      </button>
+      <div class="drawer-dock-tabs" bind:this={dockTabs}>{@render launchTabs()}</div>
     {:else}
       {@render launchTabs()}
     {/if}
@@ -204,7 +216,10 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="sheet-bg" class:on={presented} onclick={(e) => close(false, wasPointer(e))}></div>
 <section bind:this={sheet} id={external?.id} class="sheet" class:open={presented} class:dragging class:away class:snap-sheet={snapPoints}
-  data-snap={snapPoints && presented ? snap : undefined} data-holding-part={holdingPart ? snap : undefined} style:--dy="{dy}px"
+  data-snap={snapPoints && presented ? snap : undefined} data-dock-snap={persistentDock ? snap : undefined}
+  data-holding-part={holdingPart ? snap : undefined} style:--dy="{dy}px"
+  style:--dock-pill-width={persistentDock && dockSize.width ? `${dockSize.width}px` : undefined}
+  style:--dock-pill-height={persistentDock && dockSize.height ? `${dockSize.height}px` : undefined}
   style:--sheet-compact-height={external ? `${external.compactHeight}px` : undefined}
   aria-hidden={!presented} aria-label={persistentDock ? undefined : external?.title ?? 'Drawer'}
   role={snapPoints && !persistentDock ? 'dialog' : undefined} aria-modal={snapPoints && !holdingPart && !persistentDock ? true : undefined}

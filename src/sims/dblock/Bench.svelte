@@ -39,7 +39,8 @@
   $effect(() => { if (!mobileDrawer) drawerOpen = false; });
 
   function measureDrawer() {
-    if (mobileDrawer && window.innerHeight) viewportHeight = window.innerHeight;
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    if (mobileDrawer && height) viewportHeight = height;
   }
 
   function prepareBench(next: DrawerPane) {

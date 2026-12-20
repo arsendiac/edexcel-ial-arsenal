@@ -122,10 +122,10 @@
 }
 #dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:16px}
 #dblock-bench-sheet .dblock-notebook-reading .log{max-height:none;overflow:visible}
-/* The launcher keeps the same geometry above the drawer; the reserved
-   right slot reveals a separate close button only while the drawer is open. */
+/* A single centered launcher stays fixed above the drawer in every state. */
 .layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock{
-  z-index:72;transform:translateX(-50%);opacity:1;gap:8px;align-items:center;
+  z-index:72;transform:translateX(-50%);opacity:1;gap:0;align-items:center;
+  left:50dvw;top:calc(100dvh - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));bottom:auto;
   padding:0;background:none;border:0;box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;
 }
@@ -142,17 +142,48 @@
 .layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button[data-pointer-drawer-focus]:focus-visible{
   outline:none;box-shadow:none;
 }
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock .drawer-dock-close{
-  display:grid;flex:0 0 44px;place-items:center;width:44px;padding:0;border:1px solid var(--rim);
-  background:var(--panel);color:var(--ink);box-shadow:0 8px 28px -16px var(--shadow);
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock .drawer-dock-close:disabled{
-  visibility:hidden;pointer-events:none;
-}
 .layout[data-dblock-drawer] + .persistent-drawer-scope .sheet-bg{background:transparent}
+
+/* The measured pill is the closed mask, not the sheet's offscreen starting
+   point. The surface and content are revealed together without text scaling.
+   Keep the lower cut tied to the slide offset, so the rounded foot remains
+   at the viewport edge during both snap animation and the live finger drag. */
 #dblock-bench-sheet.snap-sheet{
+  --dock-pill-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  --dock-pill-side:max(0px,calc(50% - var(--dock-pill-width,232px) / 2));
+  --dock-sheet-foot:calc(6px + env(safe-area-inset-bottom,0px));
+  --dock-sheet-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --dock-morph-time:.36s;
+  --dock-morph-ease:cubic-bezier(.2,.8,.23,1);
+  /* A mobile layout's scrollable width can exceed the visible viewport.
+     Use viewport units for both the actual box and the centered pill. */
+  left:var(--dock-sheet-side);right:auto;width:calc(100dvw - 2 * var(--dock-sheet-side));
+  top:calc(100dvh - var(--sheet-height));bottom:auto;
   padding-bottom:calc(var(--sheet-cut) + 72px + env(safe-area-inset-bottom,0px));
+  transform:translateY(var(--sheet-cut));
+  clip-path:inset(
+    max(0px,calc(var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom) - var(--dock-pill-height,52px)))
+    var(--dock-pill-side)
+    calc(var(--sheet-cut) + var(--dock-pill-bottom))
+    var(--dock-pill-side) round 999px
+  );
+  pointer-events:none;
+  transition:transform var(--dock-morph-time) var(--dock-morph-ease),
+    clip-path var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
 }
+#dblock-bench-sheet.snap-sheet[data-dock-snap="compact"]{
+  --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height,min(496px,62.08dvh)));
+}
+#dblock-bench-sheet.snap-sheet.open{
+  clip-path:inset(0 0 calc(var(--sheet-cut) + var(--dock-sheet-foot)) 0 round 24px);
+  pointer-events:auto;
+  transition-delay:0s;
+}
+#dblock-bench-sheet.snap-sheet.dragging{
+  --sheet-cut:var(--dy);transition:none;
+}
+:root[data-motion="reduced"] #dblock-bench-sheet.snap-sheet{transition:none}
+@media (prefers-reduced-motion:reduce){#dblock-bench-sheet.snap-sheet{transition:none}}
 
 /* Leave enough document scroll below the final bench control to clear the floating dock.
    Atlas, Classic and larger screens have no floating d-Block dock and keep their spacing. */
