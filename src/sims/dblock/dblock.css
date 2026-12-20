@@ -109,3 +109,21 @@
 :root[data-surface="phone"] .spcard{padding:6px 12px 12px}
 :root[data-surface="phone"] .sp-f{font-size:21px}
 :root[data-surface="phone"] .idgrid button{min-height:42px;font-size:13.5px}
+
+/* Only the new Stock drawer: keep one independently scrollable vertical list. */
+:root[data-surface="phone"] .dblock-stock-choices .shelf-list{
+  flex-direction:column;overflow:visible;scroll-snap-type:none;
+}
+:root[data-surface="phone"] .dblock-stock-choices .bottle{min-height:44px;scroll-snap-align:none}
+/* With the Stock sheet open on a short landscape phone, fit the same live tube above the compact drawer. */
+@media (orientation:landscape) and (max-height:500px){
+  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{
+    transform:scale(.55);transform-origin:center top;
+  }
+}
+@media (orientation:landscape) and (max-height:430px){
+  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{transform:scale(.4)}
+}
+@media (orientation:landscape) and (max-height:350px){
+  :root[data-surface="phone"] [data-dblock-stock-open] .stage .tile canvas{transform:scale(.28)}
+}

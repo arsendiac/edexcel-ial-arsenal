@@ -175,13 +175,14 @@ button.elab{font:600 11px/1.25 var(--f-mono);cursor:pointer;pointer-events:auto}
 .sheet-grab i{width:42px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 24%,transparent)}
 .sheet-head{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:0 12px 10px;flex:none;touch-action:none;border-bottom:1px solid var(--line)}
 .sheet-head .seg button{padding:7px 14px}
+.sheet-head .sheet-name{margin:0;font-size:15px;color:var(--ink)}
 .sheet-tip{font:600 10px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;flex:1;min-width:0}
 .sheet-body{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 0 18px}
 /* Beta's compact stop still shows scrollable inventory. Trim its scrollport to the visible panel. */
 .sheet.snap-sheet{--sheet-height:97dvh;--sheet-cut:0px;height:var(--sheet-height);box-sizing:border-box;
   padding-bottom:calc(var(--sheet-cut) + env(safe-area-inset-bottom,0px))}
 .sheet.snap-sheet.open{transform:translateY(var(--sheet-cut))}
-.sheet.snap-sheet[data-snap="compact"]{--sheet-cut:calc(var(--sheet-height) - min(496px,62.08dvh))}
+.sheet.snap-sheet[data-snap="compact"]{--sheet-cut:calc(var(--sheet-height) - min(496px,62.08dvh,var(--sheet-compact-limit,496px)))}
 .sheet.snap-sheet.dragging{--sheet-cut:var(--dy)}
 /* Hide the mobile Beta drawer's scroll indicator without disabling touch scrolling. */
 .sheet.snap-sheet .sheet-body{scrollbar-width:none}

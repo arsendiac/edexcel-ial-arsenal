@@ -6,9 +6,10 @@
   import { focusTrap } from '../../lib/a11y';
   import Seg from './Seg.svelte';
 
-  let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, content }: {
+  let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, external, content }: {
     panes: readonly (readonly [P, string, string, (string | number)?])[];
-    open: boolean; pane: P; nudge?: P | null; tip?: string; snapPoints?: boolean; content: Snippet<[P]>;
+    open: boolean; pane: P; nudge?: P | null; tip?: string; snapPoints?: boolean;
+    external?: { id: string; title: string; stageReserve: number }; content: Snippet<[P]>;
   } = $props();
 
   let dy = $state(0), dragging = $state(false), away = $state(false);
@@ -36,9 +37,12 @@
     if (placed) close(true);
     else { away = false; open = true; }
   }
+  export function showFrom(button: HTMLButtonElement) {
+    trigger = button; suspended = false; away = false; snap = 'compact'; open = true;
+  }
   function toggle(p: P, e: MouseEvent) {
     if (open && pane === p) close();
-    else { trigger = e.currentTarget as HTMLButtonElement; pane = p; suspended = false; away = false; snap = 'compact'; open = true; }
+    else { pane = p; showFrom(e.currentTarget as HTMLButtonElement); }
   }
   function toggleSnap(e: MouseEvent) {
     if (e.detail && performance.now() < skipClickUntil) return;
@@ -49,7 +53,9 @@
     if (!open || (snapPoints && (sw || !e.isPrimary || e.button !== 0 || e.target instanceof Element
       && e.target.closest('button:not(.sheet-grab), a, input, select, textarea')))) return;
     const height = sheet?.offsetHeight ?? 0;
-    const compact = height - Math.min(496, height * .64);
+    // An external stage can reserve space without changing any of Carbon's stops.
+    const limit = external ? Math.max(112, height / .97 - external.stageReserve) : 496;
+    const compact = height - Math.min(496, height * .64, limit);
     const from = snap === 'compact' ? compact : 0;
     sw = { y: e.clientY, id: e.pointerId, moving: false, from, compact, height, last: e.clientY, at: e.timeStamp, velocity: 0 };
   }
@@ -95,15 +101,19 @@
 
 <svelte:window onpointermove={move} onpointerup={up} onpointercancel={cancel} onkeydown={(e) => { if (e.key === 'Escape' && open) close(); }} />
 
+{#if !external}
 <nav class="dock" aria-label="Open a drawer" inert={snapPoints && open}>
   {#each panes as [id, label, icon, count] (id)}
     <button type="button" class:nudge={nudge === id && !open} onclick={(e) => toggle(id, e)}>{@html icon}<span>{label}</span>{#if count}<b>{count}</b>{/if}</button>
   {/each}
 </nav>
+{/if}
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="sheet-bg" class:on={open} onclick={() => close()}></div>
-<section bind:this={sheet} class="sheet" class:open class:dragging class:away class:snap-sheet={snapPoints}
-  data-snap={snapPoints && open ? snap : undefined} style:--dy="{dy}px" aria-hidden={!open} aria-label="Drawer"
+<section bind:this={sheet} id={external?.id} class="sheet" class:open class:dragging class:away class:snap-sheet={snapPoints}
+  data-snap={snapPoints && open ? snap : undefined} style:--dy="{dy}px"
+  style:--sheet-compact-limit={external ? `max(112px, calc(100dvh - ${external.stageReserve}px))` : undefined}
+  aria-hidden={!open} aria-label={external?.title ?? 'Drawer'}
   role={snapPoints ? 'dialog' : undefined} aria-modal={snapPoints ? true : undefined}
   tabindex="-1" inert={!open}>
   {#if snapPoints}
@@ -113,7 +123,11 @@
     <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
   {/if}
   <div class="sheet-head" role="group" aria-label="Drawer controls" onpointerdown={down}>
-    <Seg label="Drawer" options={panes.map(([id, label]) => [id, label] as const)} bind:value={pane} />
+    {#if external}
+      <h2 class="sheet-name">{external.title}</h2>
+    {:else}
+      <Seg label="Drawer" options={panes.map(([id, label]) => [id, label] as const)} bind:value={pane} />
+    {/if}
     {#if tip}<span class="sheet-tip">{tip}</span>{/if}
     <button class="btn" type="button" onclick={() => close()}>Done</button>
   </div>

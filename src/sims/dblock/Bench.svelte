@@ -1,6 +1,9 @@
 <script lang="ts">
   /* The bench view: stock shelf (or the unknown-ion panel) | test tube on the white tile + reagent rack | notebook. */
   import { onMount } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
+  import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
   import { chem, ox, supN } from '../../lib/chem';
   import { rgba } from '../../lib/util';
   import { SP, SHELF, RG, RACK, AMT, TY, METAL, liqOf, laOf, dOf, dNote, type ReagentId, type Amount } from './data';
@@ -11,12 +14,40 @@
   let { bench, hidden: offscreen = false }: { bench: Bench; hidden?: boolean } = $props();
 
   let canvas: HTMLCanvasElement, tile: HTMLElement, log: HTMLElement;
+  let workspace: HTMLElement;
+  let drawer = $state<ReturnType<typeof BottomDrawer>>();
+  let stockOpen = $state(false), pane = $state<'stock'>('stock');
+  let beta = $state(false), phone = $state(false);
+  const stockDrawer = $derived(beta && phone && !offscreen);
+  const stockTitle = $derived(bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions');
+
+  $effect(() => { if (!stockDrawer) stockOpen = false; });
+
+  function chooseStock(id: string) {
+    if (bench.busy) return;
+    bench.pickStock(id);
+    if (stockDrawer) drawer?.close();
+  }
   onMount(() => {
+    initLayout(); initSurface();
+    beta = getLayout() === 'next';
+    phone = getSurface().surface === 'phone';
+    const offLayout = onLayout((layout) => (beta = layout === 'next'));
+    const offSurface = onSurface(({ surface }) => (phone = surface === 'phone'));
+    function openStock(e: Event) {
+      const trigger = (e as CustomEvent<unknown>).detail;
+      if (stockDrawer && trigger instanceof HTMLButtonElement) drawer?.showFrom(trigger);
+    }
+    workspace.addEventListener('dblock-stock-open', openStock);
     const tube = new Tube(canvas, tile);
     bench.tube = tube;
     tube.fresh(bench.cur);
     const ro = new ResizeObserver(() => tube.resize()); ro.observe(tile);
-    return () => { ro.disconnect(); tube.destroy(); bench.tube = null; };
+    return () => {
+      offLayout(); offSurface();
+      workspace.removeEventListener('dblock-stock-open', openStock);
+      ro.disconnect(); tube.destroy(); bench.tube = null;
+    };
   });
 
   const H = $derived(bench.hidden);
@@ -30,43 +61,51 @@
   $effect(() => { const n = bench.entries.length; if (n > seen && log) log.scrollTop = 0; seen = n; });
 </script>
 
-<main class="layout" hidden={offscreen}>
+{#snippet stockChoices()}
+  {#if bench.mode !== 'unknown'}
+    <div class="shelf-list">
+      {#each SHELF as [id, ion, nm] (id)}
+        {@const B = SP[id]}
+        <button type="button" class="bottle" aria-pressed={id === bench.start} onclick={() => chooseStock(id)}>
+          <span class="flask" style:--c={rgba(liqOf(B), Math.max(laOf(B), 0.3))}></span>
+          <span><span class="ion">{@html chem(ion)}</span><span class="nm">{nm}</span></span>
+        </button>
+      {/each}
+    </div>
+  {:else}
+    <div class="unk">
+      <div>
+        {#if bench.revealed && bench.unknown}
+          <p>Correct: <b>{@html chem(SP[bench.unknown].f)}</b> after {bench.unkTries} wrong {bench.unkTries === 1 ? 'guess' : 'guesses'}. Equations and reaction types are now shown in the notebook.</p>
+        {:else}
+          <p>Test the mystery solution with the reagents, then name the metal ion. Use “Fresh sample” to start a new test on the same unknown.</p>
+        {/if}
+        <div class="acts">
+          <button class="btn" type="button" disabled={bench.busy} onclick={() => bench.unknown && bench.fresh(bench.unknown)}>Fresh sample</button>
+          <button class="btn primary" type="button" disabled={bench.busy} onclick={() => bench.newUnknown()}>New unknown</button>
+        </div>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><b>It contains…</b></p>
+        <div class="idgrid">
+          {#each SHELF as [id, ion] (id)}
+            <button type="button" disabled={bench.revealed || bench.wrongIds.includes(id)}
+              class:right={bench.revealed && id === bench.unknown} class:wrong={bench.wrongIds.includes(id)}
+              onclick={() => bench.guess(id)}>{@html chem(ion)}</button>
+          {/each}
+        </div>
+      </div>
+    </div>
+  {/if}
+{/snippet}
+
+<main class="layout" hidden={offscreen} bind:this={workspace}
+  data-dblock-stock-drawer={stockDrawer ? '' : undefined}
+  data-dblock-stock-open={stockDrawer && stockOpen ? '' : undefined}>
   <section class="panel shelf" aria-label="Stock solutions">
-    <div class="ph"><h2>{bench.mode === 'unknown' ? 'Identify the unknown' : 'Stock solutions'}</h2></div>
-    {#if bench.mode !== 'unknown'}
-      <div class="shelf-list">
-        {#each SHELF as [id, ion, nm] (id)}
-          {@const B = SP[id]}
-          <button type="button" class="bottle" aria-pressed={id === bench.start} onclick={() => bench.pickStock(id)}>
-            <span class="flask" style:--c={rgba(liqOf(B), Math.max(laOf(B), 0.3))}></span>
-            <span><span class="ion">{@html chem(ion)}</span><span class="nm">{nm}</span></span>
-          </button>
-        {/each}
-      </div>
-    {:else}
-      <div class="unk">
-        <div>
-          {#if bench.revealed && bench.unknown}
-            <p>Correct: <b>{@html chem(SP[bench.unknown].f)}</b> after {bench.unkTries} wrong {bench.unkTries === 1 ? 'guess' : 'guesses'}. Equations and reaction types are now shown in the notebook.</p>
-          {:else}
-            <p>Test the mystery solution with the reagents, then name the metal ion. Use “Fresh sample” to start a new test on the same unknown.</p>
-          {/if}
-          <div class="acts">
-            <button class="btn" type="button" disabled={bench.busy} onclick={() => bench.unknown && bench.fresh(bench.unknown)}>Fresh sample</button>
-            <button class="btn primary" type="button" disabled={bench.busy} onclick={() => bench.newUnknown()}>New unknown</button>
-          </div>
-        </div>
-        <div>
-          <p style="margin-bottom:6px"><b>It contains…</b></p>
-          <div class="idgrid">
-            {#each SHELF as [id, ion] (id)}
-              <button type="button" disabled={bench.revealed || bench.wrongIds.includes(id)}
-                class:right={bench.revealed && id === bench.unknown} class:wrong={bench.wrongIds.includes(id)}
-                onclick={() => bench.guess(id)}>{@html chem(ion)}</button>
-            {/each}
-          </div>
-        </div>
-      </div>
+    {#if !stockDrawer}
+      <div class="ph"><h2>{stockTitle}</h2></div>
+      {@render stockChoices()}
     {/if}
   </section>
 
@@ -165,3 +204,13 @@
     </ol>
   </section>
 </main>
+
+{#if stockDrawer}
+  <BottomDrawer bind:this={drawer} bind:open={stockOpen} bind:pane snapPoints
+    external={{ id: 'dblock-stock-sheet', title: stockTitle, stageReserve: 420 }}
+    panes={[[pane, 'Stock', '']]}>
+    {#snippet content()}
+      <div class="dblock-stock-choices">{@render stockChoices()}</div>
+    {/snippet}
+  </BottomDrawer>
+{/if}
