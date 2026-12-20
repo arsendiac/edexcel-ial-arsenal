@@ -49,8 +49,10 @@
     window.visualViewport?.addEventListener('scroll', measure);
     const element = acidBaseLauncher ? host : undefined;
     const openAcidControls = (event: Event) => {
-      const button = (event as CustomEvent<unknown>).detail;
-      if (owned && acidBaseLauncher && button instanceof HTMLButtonElement) drawer?.showFrom(button, 'controls');
+      const detail = (event as CustomEvent<{ button: HTMLButtonElement; fromPointer: boolean }>).detail;
+      if (owned && acidBaseLauncher && detail?.button instanceof HTMLButtonElement) {
+        drawer?.showFrom(detail.button, 'controls', detail.fromPointer);
+      }
     };
     element?.addEventListener('acid-base-controls-open', openAcidControls);
     return () => {

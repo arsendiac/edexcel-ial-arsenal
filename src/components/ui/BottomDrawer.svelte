@@ -4,7 +4,7 @@
      panes: [id, label, icon SVG, count?]. nudge: the pane to pulse (what the student needs next). */
   import { tick, type Snippet } from 'svelte';
   import { slideOffset, slideStop } from '../../lib/simDrawerMotion';
-  import { focusTrap } from '../../lib/a11y';
+  import { focusDrawerGrip, focusTrap } from '../../lib/a11y';
   import Seg from './Seg.svelte';
 
   let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, external, content }: {
@@ -24,6 +24,7 @@
   const scrollByPane = new Map<P, number>();
   let restoreTicket = 0;
   let trigger: HTMLButtonElement | undefined;
+  let pointerEntry = false;
   let suspended = $state(false);
   const holdingPart = $derived(!!external?.keepMountedForPartDrag && suspended);
   const presented = $derived(open && !holdingPart);
@@ -69,7 +70,8 @@
     if (placed) close(true);
     else { away = false; open = true; }
   }
-  export function showFrom(button: HTMLButtonElement, next: string = pane) {
+  export function showFrom(button: HTMLButtonElement, next: string = pane, fromPointer = false) {
+    pointerEntry = fromPointer;
     const selected = panes.find(([id]) => id === next)?.[0] ?? pane;
     if (!open) external?.beforeOpen?.();
     trigger = button; suspended = false; away = false;
@@ -79,7 +81,7 @@
   }
   function toggle(p: P, e: MouseEvent) {
     if (open && pane === p) close();
-    else showFrom(e.currentTarget as HTMLButtonElement, p);
+    else showFrom(e.currentTarget as HTMLButtonElement, p, e.isTrusted && e.detail > 0);
   }
   function toggleSnap(e: MouseEvent) {
     if (e.detail && performance.now() < skipClickUntil) return;
@@ -124,7 +126,14 @@
   $effect(() => { document.documentElement.classList.toggle('sheet-open', presented); });
   $effect(() => () => document.documentElement.classList.remove('sheet-open'));
   $effect(() => {
-    if (snapPoints && presented && sheet) return focusTrap(sheet, () => close()).destroy;
+    if (snapPoints && presented && sheet) {
+      const fromPointer = pointerEntry;
+      pointerEntry = false;
+      return focusTrap(sheet, () => close(), first => {
+        if (first.classList.contains('sheet-grab')) focusDrawerGrip(first, fromPointer);
+        else first.focus();
+      }).destroy;
+    }
   });
   $effect(() => {
     // A live change of layout must not carry the old drag or expanded height into Classic.

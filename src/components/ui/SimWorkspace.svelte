@@ -6,6 +6,7 @@
      native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
      fused panels, zero DOM reparenting. */
   import { onMount, tick } from 'svelte';
+  import { focusDrawerGrip } from '../../lib/a11y';
   import { slideOffset, slideStop } from '../../lib/simDrawerMotion';
   import './sim-legacy-drawer.css';
   import { getLayout, onLayout } from '../../lib/layoutChoice';
@@ -94,7 +95,7 @@
     cap?.removeAttribute('aria-owns');
   }
 
-  function assignPanelFocus(enter = true) {
+  function assignPanelFocus(enter = true, fromPointer = false) {
     if (!modern || !openPane || closing || !view || !cap) return;
     const children = Array.from(view.children).filter((e): e is HTMLElement => e instanceof HTMLElement && !e.hidden);
     const nextStage = children.find(e => e.classList.contains('stage'));
@@ -114,7 +115,8 @@
     cap.setAttribute('aria-owns', [...activeBodies.map(e => e.id), ...(nav?.id ? [nav.id] : [])].join(' '));
     const scroll = pane === 'learn' ? view : activeBodies[0];
     if (enter && scroll) scroll.scrollTop = paneOffsets.get(view)?.get(pane) ?? 0;
-    if (enter) cap.querySelector<HTMLElement>('.app-deck-handle')?.focus({ preventScroll: true });
+    const grip = enter && cap.querySelector<HTMLElement>('.app-deck-handle');
+    if (grip) focusDrawerGrip(grip, fromPointer);
   }
 
   function keyboard(e: KeyboardEvent) {
@@ -216,10 +218,10 @@
     fireResize();
   }
 
-  function togglePane(p: Pane, button: HTMLButtonElement) {
+  function togglePane(p: Pane, button: HTMLButtonElement, fromPointer: boolean) {
     if (p.id === 'controls' && acidBaseDrawer && view?.hasAttribute('data-acid-base-drawer')) {
       // Keep the established launcher and Stage geometry; the actual Carbon drawer handles everything else.
-      view.dispatchEvent(new CustomEvent('acid-base-controls-open', { detail: button }));
+      view.dispatchEvent(new CustomEvent('acid-base-controls-open', { detail: { button, fromPointer } }));
       return;
     }
     if (modern) {
@@ -228,7 +230,7 @@
       clearTimeout(closeTimer); closing = false;
       opener = button; snap = 'compact'; openPane = p.id;
       applyAttrs();
-      void tick().then(() => assignPanelFocus());
+      void tick().then(() => assignPanelFocus(true, fromPointer));
       return;
     }
     if (openPane === p.id) {
@@ -580,7 +582,7 @@
           aria-haspopup={acidBaseDrawer && p.id === 'controls' ? 'dialog' : undefined}
           aria-expanded={acidBaseDrawer && p.id === 'controls' ? acidBaseOpen : undefined}
           aria-controls={acidBaseDrawer && p.id === 'controls' ? 'acid-base-controls-sheet' : undefined}
-          onclick={(e) => togglePane(p, e.currentTarget)}
+          onclick={(e) => togglePane(p, e.currentTarget, e.isTrusted && e.detail > 0)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

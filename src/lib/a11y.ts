@@ -156,8 +156,28 @@ export function announce(msg: string) {
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),summary';
 
+/** Safari can carry focus-visible to a drawer grip even when its opener was tapped.
+ * Mark only this initial pointer-driven focus; never suppress a later keyboard focus. */
+export function focusDrawerGrip(grip: HTMLElement, fromPointer: boolean) {
+  grip.dispatchEvent(new Event('reset-drawer-entry-focus'));
+  if (fromPointer) {
+    grip.setAttribute('data-pointer-drawer-focus', '');
+    const clear = (event: Event) => {
+      if (event.type === 'keydown' && !event.isTrusted) return;
+      grip.removeAttribute('data-pointer-drawer-focus');
+      grip.removeEventListener('reset-drawer-entry-focus', clear);
+      grip.removeEventListener('blur', clear);
+      grip.removeEventListener('keydown', clear, true);
+    };
+    grip.addEventListener('reset-drawer-entry-focus', clear);
+    grip.addEventListener('blur', clear);
+    grip.addEventListener('keydown', clear, true);
+  }
+  grip.focus({ preventScroll: true });
+}
+
 /** Svelte action: keeps Tab focus inside an open modal dialog, closes on Escape, and restores focus on close. */
-export function focusTrap(node: HTMLElement, onEscape?: () => void) {
+export function focusTrap(node: HTMLElement, onEscape?: () => void, initialFocus?: (el: HTMLElement) => void) {
   const prev = document.activeElement as HTMLElement | null;
   const focusables = () =>
     [...node.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null || el === document.activeElement);
@@ -184,15 +204,17 @@ export function focusTrap(node: HTMLElement, onEscape?: () => void) {
   };
 
   node.addEventListener('keydown', onKey);
-  requestAnimationFrame(() => {
+  const entryFrame = requestAnimationFrame(() => {
     if (!node.contains(document.activeElement)) {
-      const list = focusables();
-      (list[0] ?? node).focus();
+      const first = focusables()[0] ?? node;
+      if (initialFocus) initialFocus(first);
+      else first.focus();
     }
   });
 
   return {
     destroy() {
+      cancelAnimationFrame(entryFrame);
       node.removeEventListener('keydown', onKey);
       if (prev && prev.isConnected && typeof prev.focus === 'function') prev.focus();
     },
