@@ -466,3 +466,20 @@
 .quiz2 .rxc:not(.show) .eq,.quiz2 .rxc:not(.show) .why,.quiz2 .rxc:not(.show) .pname,.quiz2 .tcx:not(.show) .posfor{-webkit-user-select:none;user-select:none}
 .rxc-top .badge{margin-left:auto}
 .quiz2 .rxc:not(.show) .cpy{visibility:hidden}
+
+/* Carbon's card grid is much heavier than the bench. Give the scrollport its
+   destination size once; the morph clips it without resizing it at every frame. */
+#carbon-inventory-sheet.drawer-persistent-sheet{
+  --carbon-scroll-cut:0px;
+}
+#carbon-inventory-sheet.drawer-persistent-sheet[data-dock-snap="compact"]:not(.dragging){
+  --carbon-scroll-cut:calc(var(--sheet-height) - var(--sheet-compact-height));
+}
+#carbon-inventory-sheet.drawer-persistent-sheet > .sheet-body{
+  position:absolute;
+  left:50%;top:36px;
+  transform:translateX(-50%);
+  height:max(0px,calc(var(--sheet-height) - var(--carbon-scroll-cut) - var(--dock-pill-bottom) - 96px));
+  margin-bottom:0;
+  contain:layout paint;
+}
