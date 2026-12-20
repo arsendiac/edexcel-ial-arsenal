@@ -54,3 +54,53 @@ html body.sim .kinetics-drawer .drawer-dock-companion .seg .sm{display:inline}
   html body.sim .kinetics-drawer .drawer-dock-tabs button{gap:5px;padding-inline:8px;font-size:12px}
   html body.sim .kinetics-drawer .drawer-dock-companion .seg button{padding-inline:7px}
 }
+
+/* Flat lab chrome paints ordinary dock wrappers. In Collision only the two
+   individual capsules may paint, including during the shell morph. */
+:root[data-lab-ui="flat"] body.sim .kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-dock{
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+
+/* Collision's Experiment is a separate floating control, not part of the sheet.
+   Keep the full reading width above the dock and cut only the low right wing.
+   The left stem still joins its launcher and ends in the common 4px lip. */
+.kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --experiment-stem:calc(var(--kinetics-dock-left) - var(--dock-sheet-side) + var(--dock-pill-width,232px) + 4px);
+  --experiment-cut:100%;
+  --experiment-corner:0px;
+  clip-path:polygon(0 0,100% 0,
+    100% calc(var(--experiment-cut) - var(--experiment-corner)),
+    calc(100% - var(--experiment-corner)) var(--experiment-cut),
+    calc(var(--experiment-stem) + var(--experiment-corner)) var(--experiment-cut),
+    var(--experiment-stem) calc(var(--experiment-cut) + var(--experiment-corner)),
+    var(--experiment-stem) calc(100% - var(--experiment-corner)),
+    calc(var(--experiment-stem) - var(--experiment-corner)) 100%,0 100%);
+}
+.kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open{
+  /* Six visible pixels above the 52px Experiment pill, plus the 4px lip. */
+  --experiment-cut:calc(100% - var(--dock-pill-size) - 10px);
+  --experiment-corner:5px;
+}
+.kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open::after{
+  /* Continue the settled rim at the two inside edges of the cutout. */
+  background:
+    linear-gradient(var(--rim),var(--rim)) left calc(var(--experiment-stem) + var(--experiment-corner))
+      bottom calc(var(--dock-pill-size) + 10px) / calc(100% - var(--experiment-stem) - 2 * var(--experiment-corner)) 1px no-repeat,
+    linear-gradient(var(--rim),var(--rim)) left calc(var(--experiment-stem) - 1px)
+      bottom var(--experiment-corner) / 1px calc(var(--dock-pill-size) + 10px - 2 * var(--experiment-corner)) no-repeat;
+}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-motion="reduced"]) .kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet:not(.dragging){
+    /* Match the inherited morph and add only the changing clip; no new layout measurements. */
+    transition:width var(--dock-morph-time) var(--dock-morph-ease),
+      height var(--dock-morph-time) var(--dock-morph-ease),
+      top var(--dock-morph-time) var(--dock-morph-ease),
+      left var(--dock-morph-time) var(--dock-morph-ease),
+      padding-bottom var(--dock-morph-time) var(--dock-morph-ease),
+      border-radius var(--dock-morph-time) var(--dock-morph-ease),
+      clip-path var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
+  }
+  :root:not([data-motion="reduced"]) .kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open:not(.dragging){
+    transition-delay:0s;
+  }
+}

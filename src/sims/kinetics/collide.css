@@ -9,6 +9,15 @@
 .kn-collide .dot.s{background:#d8d2c4;border-radius:2px}
 .kn-collide .mbctl{margin:10px 0 0}
 .kn-collide .t2ctl{margin-top:10px}
+
+/* The Beta phone drawer can be narrow in either orientation. Keep the existing
+   chart, comparison controls and explanation in their reading order in one track. */
+.kinetics-drawer.kn-collide .collision-learn-stack{grid-template-columns:minmax(0,1fr)}
+.kinetics-drawer.kn-collide .collision-mb-layout{padding-inline:0}
+.kinetics-drawer.kn-collide .sheet-body .collision-mb-layout>.plotbox{margin-inline:0;padding-inline:0;min-width:0}
+.kinetics-drawer.kn-collide .collision-mb-layout :is(.mbctl,.t2ctl){margin-inline:12px}
+.kinetics-drawer.kn-collide .collision-mb-summary{padding-inline:12px}
+
 .kn-collide .factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:0 16px 16px}
 .kn-collide .factors article{padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--rim);background:color-mix(in srgb,var(--ink) 3%,transparent);transition:border-color .2s,background .2s}
 .kn-collide .factors article.on{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}

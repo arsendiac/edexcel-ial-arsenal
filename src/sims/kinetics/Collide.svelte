@@ -149,7 +149,7 @@
 {#snippet learn()}
   <section class="panel full" aria-label="Maxwell–Boltzmann distribution">
     <div class="ph"><h2>The Maxwell–Boltzmann distribution</h2></div>
-    <div class="cols2">
+    <div class="cols2 collision-learn-stack collision-mb-layout">
       <div class="plotbox">
         <CollideMB T={prefs.T} {T2} {eas} hist={prefs.hist ? energies : null} mag={prefs.mag}
           label="Maxwell–Boltzmann distribution of molecular energies at {prefs.T} K with the activation energy marked" />
@@ -163,7 +163,7 @@
             <input class="slider" type="range" min="200" max="700" step="10" bind:value={prefs.T2} /></label>
         {/if}
       </div>
-      <div>
+      <div class="collision-mb-summary">
         <dl class="reads pad0 nocase">
           <div><dt>Most probable energy, ½RT</dt><dd>{plain(peakE(prefs.T), 3)} kJ mol⁻¹</dd></div>
           <div><dt>Fraction with E ≥ Ea</dt><dd>{plain(above * 100, 3)}%</dd></div>
@@ -213,7 +213,7 @@
   <section class="panel full explain" aria-label="Key facts">
     <div class="ex-body">
       <h3>Collision theory <small>spec 9.1, 9.2, 9.4, 9.8</small></h3>
-      <div class="cols2 bare">
+      <div class="cols2 bare collision-learn-stack">
         <p>For particles to react they must collide, in the right orientation, with at least a minimum energy: the activation energy, Ea, the energy needed to start breaking bonds. Most collisions don’t have enough energy, so the particles just bounce apart. The rate depends on how often successful collisions happen: either more collisions per second, or a larger share of them with E ≥ Ea.</p>
         <div class="facts"><b>Exam phrases</b><ul>
           <li>Concentration, pressure, surface area: “more frequent collisions” (not “more collisions”).</li>
