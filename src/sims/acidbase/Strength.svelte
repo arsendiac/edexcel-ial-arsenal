@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Strong vs Weak Acids/Bases, Ka & Kw(T): 3D dissociation box + live pH calculation (Spec 14.1–14.8). */
   import View3D from './View3D.svelte';
   import type { StrengthLook } from './strength3d';
@@ -44,7 +45,7 @@
   });
 </script>
 
-<main class="layout ac-str" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="3D aqueous dissociation box">
     <div class="stage-head">
       <div class="label-chip">
@@ -95,7 +96,9 @@
       {/if}
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="pH working and key facts">
       <div class="ph"><h2>pH calculation</h2></div>
@@ -136,4 +139,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace layout="layout ac-str" hidden={off} controls={workspaceControls} acidBaseLauncher>
+  {@render stageContent()}
+</SimDrawerWorkspace>

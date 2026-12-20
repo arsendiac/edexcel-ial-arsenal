@@ -22,6 +22,7 @@
   let sheetH = $state(48); // percentage of workspace height (28..80)
   let dragging = $state(false);
   let ownedDrawer = false;
+  let acidBaseDrawer = $state(false), acidBaseOpen = $state(false);
   let modern = $state(false), snap = $state<'compact' | 'expanded'>('compact');
   let cap = $state<HTMLElement>();
   let nav = $state<HTMLElement>();
@@ -216,6 +217,11 @@
   }
 
   function togglePane(p: Pane, button: HTMLButtonElement) {
+    if (p.id === 'controls' && acidBaseDrawer && view?.hasAttribute('data-acid-base-drawer')) {
+      // Keep the established launcher and Stage geometry; the actual Carbon drawer handles everything else.
+      view.dispatchEvent(new CustomEvent('acid-base-controls-open', { detail: button }));
+      return;
+    }
     if (modern) {
       if (openPane === p.id && !closing) { closeModern(); return; }
       if (!closing) rememberPanelScroll();
@@ -351,6 +357,8 @@
         if (modern) closeModern(true, false);
         view = vis ?? null;
       }
+      acidBaseDrawer = document.body.dataset.tool === 'acid-base-lab' && !!vis?.hasAttribute('data-acid-base-drawer');
+      acidBaseOpen = acidBaseDrawer && !!vis?.hasAttribute('data-acid-base-drawer-open');
       ownedDrawer = !!vis?.matches('[data-circuit-drawer], [data-shared-sim-drawer]');
       if (vis && ownedDrawer) {
         // The app has its own dock; keep the same full-screen Stage geometry.
@@ -393,7 +401,7 @@
       const hasInspector = kids.some((el) => el.classList.contains('inspector'));
       const hasShelf = kids.some((el) => el.classList.contains('shelf'));
       const hasNb = kids.some((el) => el.classList.contains('nb'));
-      const hasSide = kids.some((el) => el.classList.contains('side'));
+      const hasSide = acidBaseDrawer || kids.some((el) => el.classList.contains('side'));
 
       if (hasTray && hasInspector) {
         nextStageLabel = 'Board';
@@ -450,7 +458,7 @@
     };
 
     const wrapMo = new MutationObserver(scheduleScan);
-    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-drawer', 'data-circuit-drawer', 'data-shared-sim-drawer'] });
+    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-drawer', 'data-circuit-drawer', 'data-shared-sim-drawer', 'data-acid-base-drawer', 'data-acid-base-drawer-open'] });
 
     const stopLayout = onLayout(scheduleScan);
     const rootMo = new MutationObserver(scheduleScan);
@@ -547,7 +555,7 @@
         type="button"
         role="tab"
         class="app-deck-tab"
-        aria-selected={openPane === null}
+        aria-selected={openPane === null && !acidBaseOpen}
         onclick={showStage}
       >
         {#if stageIcon === 'flask'}
@@ -568,7 +576,10 @@
           type="button"
           role="tab"
           class="app-deck-tab"
-          aria-selected={openPane === p.id}
+          aria-selected={openPane === p.id || (acidBaseOpen && p.id === 'controls')}
+          aria-haspopup={acidBaseDrawer && p.id === 'controls' ? 'dialog' : undefined}
+          aria-expanded={acidBaseDrawer && p.id === 'controls' ? acidBaseOpen : undefined}
+          aria-controls={acidBaseDrawer && p.id === 'controls' ? 'acid-base-controls-sheet' : undefined}
           onclick={(e) => togglePane(p, e.currentTarget)}
         >
           {#if p.icon === 'sliders'}

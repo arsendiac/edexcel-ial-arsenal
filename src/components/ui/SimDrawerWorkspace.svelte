@@ -7,9 +7,9 @@
 
   type Pane = 'controls';
   let { tag = 'main', layout, hidden = false, controls, children, controlsLabel = 'Controls',
-    keyboardAware = false }: {
+    keyboardAware = false, acidBaseLauncher = false }: {
     tag?: 'main' | 'div'; layout: string; hidden?: boolean; controls: Snippet;
-    children: Snippet; controlsLabel?: string; keyboardAware?: boolean;
+    children: Snippet; controlsLabel?: string; keyboardAware?: boolean; acidBaseLauncher?: boolean;
   } = $props();
 
   const sliders = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 4v8m0 4v4m6-16v3m0 4v9m6-16v10m0 4v2M4 12h4m2-5h4m2 7h4"/></svg>';
@@ -21,7 +21,9 @@
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   const owned = $derived(beta && phone && !hidden && !docked);
   const height = $derived(keyboardHeight || viewport);
-  const compact = $derived(Math.round(Math.min(390, height * (height < 510 ? .48 : .47))));
+  const drawerId = $derived(acidBaseLauncher ? 'acid-base-controls-sheet' : 'sim-workspace-sheet');
+  const compact = $derived(Math.round(acidBaseLauncher
+    ? Math.min(496, height * .6208) : Math.min(390, height * (height < 510 ? .48 : .47))));
 
   function measure() {
     viewport = window.innerHeight;
@@ -45,8 +47,15 @@
     window.addEventListener('resize', measure);
     window.visualViewport?.addEventListener('resize', measure);
     window.visualViewport?.addEventListener('scroll', measure);
+    const element = acidBaseLauncher ? host : undefined;
+    const openAcidControls = (event: Event) => {
+      const button = (event as CustomEvent<unknown>).detail;
+      if (owned && acidBaseLauncher && button instanceof HTMLButtonElement) drawer?.showFrom(button, 'controls');
+    };
+    element?.addEventListener('acid-base-controls-open', openAcidControls);
     return () => {
       stopLayout(); stopSurface(); observer.disconnect();
+      element?.removeEventListener('acid-base-controls-open', openAcidControls);
       window.removeEventListener('resize', measure);
       window.visualViewport?.removeEventListener('resize', measure);
       window.visualViewport?.removeEventListener('scroll', measure);
@@ -67,7 +76,9 @@
 </script>
 
 <svelte:element this={tag} class={layout} {hidden} bind:this={host}
-  data-shared-sim-drawer={owned ? '' : undefined}>
+  data-shared-sim-drawer={owned && !acidBaseLauncher ? '' : undefined}
+  data-acid-base-drawer={owned && acidBaseLauncher ? '' : undefined}
+  data-acid-base-drawer-open={owned && acidBaseLauncher && open ? '' : undefined}>
   {@render children()}
   {#if !owned}
     {@render controls()}
@@ -78,8 +89,8 @@
   <div class="sim-workspace-layer" style:--sim-keyboard-height={keyboardHeight ? `${keyboardHeight}px` : undefined}
     style:--sim-keyboard-bottom={keyboardHeight ? `${keyboardBottom}px` : undefined}>
     <BottomDrawer bind:this={drawer} bind:open bind:pane snapPoints {panes}
-      external={{ id: 'sim-workspace-sheet', title: controlsLabel,
-        showDock: true, compactHeight: compact, beforeOpen: measure }}>
+      external={{ id: drawerId, title: controlsLabel,
+        showDock: !acidBaseLauncher, compactHeight: compact, beforeOpen: measure }}>
       {#snippet content()}
         <div class={layout.replace(/(^|\s)layout(?=\s|$)/g, '').trim()} class:sim-workspace-controls={true}>
           {@render controls()}

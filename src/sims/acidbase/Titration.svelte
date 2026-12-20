@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Titration Curves & Indicators: all 4 Edexcel combinations, half-neutralisation pKa & indicator bands (Spec 14.9–14.11). */
   import { TITRATIONS, INDICATORS, titrationPH, indicatorSuitable, type TitrationKind } from './titration';
 
@@ -48,7 +49,7 @@
   })());
 </script>
 
-<main class="layout ac-tit" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="Titration curve">
     <div class="stage-head">
       <div class="label-chip">
@@ -118,7 +119,9 @@
       <button type="button" class="chip" onclick={() => (prefs.vol = 25.0)}>Equivalence (25.0)</button>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
@@ -148,4 +151,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace layout="layout ac-tit" hidden={off} controls={workspaceControls} acidBaseLauncher>
+  {@render stageContent()}
+</SimDrawerWorkspace>

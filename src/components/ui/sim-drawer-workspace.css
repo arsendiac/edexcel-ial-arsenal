@@ -3,7 +3,7 @@
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout[data-shared-sim-drawer]{
   height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 72px - env(safe-area-inset-bottom,0px));
 }
-:root[data-surface="phone"] body.sim .wrap:has(#sim-workspace-sheet.open){z-index:110}
+:root[data-surface="phone"] body.sim .wrap:has(:is(#sim-workspace-sheet,#acid-base-controls-sheet).open){z-index:110}
 #sim-workspace-sheet{--sheet-height:min(97dvh,var(--sim-keyboard-height,97dvh));bottom:var(--sim-keyboard-bottom,0px)}
 #sim-workspace-sheet .sheet-body{padding:6px 10px 18px;overflow-anchor:none}
 #sim-workspace-sheet .sheet-head h2{margin:0;font-size:15px;color:var(--ink)}
@@ -16,3 +16,8 @@
 }
 @media (prefers-reduced-motion:reduce){.sim-workspace-layer .dock{transition:none}}
 :root[data-motion="reduced"] .sim-workspace-layer .dock{transition:none}
+
+/* Acid–Base retains its launcher; the same Carbon sheet holds its existing controls. */
+#acid-base-controls-sheet .sheet-head h2{margin:0;font-size:15px;color:var(--ink)}
+#acid-base-controls-sheet .sheet-body{padding:8px 12px 18px}
+#acid-base-controls-sheet .sim-workspace-controls>.side{min-width:0;max-width:100%}

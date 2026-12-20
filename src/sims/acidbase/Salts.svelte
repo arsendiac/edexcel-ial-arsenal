@@ -7,6 +7,7 @@
 </script>
 
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Conjugate Pairs & Salt Hydrolysis: Brønsted–Lowry proton transfer & why salts aren't always pH 7 (Spec 14.1–14.2). */
   import { CONJUGATES, SALTS } from './salts';
   import { chem } from '../../lib/chem';
@@ -27,7 +28,7 @@
   });
 </script>
 
-<main class="layout ac-salts" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="Brønsted-Lowry conjugate pairs">
     <div class="ph"><h2>Brønsted–Lowry conjugate acid–base pairs</h2></div>
     <div class="picker" role="group" aria-label="Choose a proton-transfer reaction">
@@ -66,7 +67,9 @@
     </dl>
     <p class="note pad">{salt.why}</p>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Definitions and exam rules">
       <div class="ph"><h2>Definitions &amp; exam rules</h2></div>
@@ -83,4 +86,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace layout="layout ac-salts" hidden={off} controls={workspaceControls} acidBaseLauncher>
+  {@render stageContent()}
+</SimDrawerWorkspace>

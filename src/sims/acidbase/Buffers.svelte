@@ -11,6 +11,7 @@
 </script>
 
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Buffers & Blood: 3D HA/A⁻ reservoir, live acid/alkali spike resistance & pure-water comparison (Spec 14.12–14.14). */
   import View3D from './View3D.svelte';
   import type { BufferLook } from './buffers3d';
@@ -50,7 +51,7 @@
   });
 </script>
 
-<main class="layout ac-buf" hidden={off}>
+{#snippet stageContent()}
   <section class="panel stage" aria-label="3D buffer reservoir">
     <div class="stage-head">
       <div class="label-chip">
@@ -96,7 +97,9 @@
       </label>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="side">
     <section class="panel" aria-label="Buffer composition">
       <div class="ph"><h2>Reservoir composition</h2></div>
@@ -134,4 +137,8 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+<SimDrawerWorkspace layout="layout ac-buf" hidden={off} controls={workspaceControls} acidBaseLauncher>
+  {@render stageContent()}
+</SimDrawerWorkspace>
