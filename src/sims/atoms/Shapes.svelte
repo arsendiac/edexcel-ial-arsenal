@@ -189,8 +189,10 @@
 
 {#if mobileDrawer}
   <ShapesMobileDrawer bind:this={mobilePanel} mode={prefs.mode}>
-    {#snippet companion()}
+    {#snippet navigation()}
       <div class="atoms-shapes-mode-slot" bind:this={mobileModeMount}></div>
+    {/snippet}
+    {#snippet companion()}
       <div class="atoms-shapes-build-pill">
         <Seg label="Model mode" options={compactMode} bind:value={prefs.mode} />
       </div>

@@ -2,8 +2,8 @@
   import { tick, type Snippet } from 'svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
 
-  let { mode, controls, companion }: {
-    mode: 'preset' | 'build'; controls: Snippet; companion: Snippet;
+  let { mode, controls, navigation, companion }: {
+    mode: 'preset' | 'build'; controls: Snippet; navigation: Snippet; companion: Snippet;
   } = $props();
 
   const sliders = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-6 1v4"/></svg>';
@@ -83,7 +83,7 @@
 <div class="atoms-shapes-drawer" bind:this={host} style:--atoms-vh="{height}px" style:--dock-viewport-bottom="{bottom}px">
   <BottomDrawer bind:this={drawer} bind:open pane="controls" {panes} snapPoints
     external={{ id: 'atoms-shapes-sheet', title: 'Shapes controls', compactHeight: compact, showDock: true,
-      persistentDock: true, nonModal: true, dockCompanion: companion, beforeOpen: measure }}>
+      persistentDock: true, nonModal: true, dockTabsCompanion: navigation, dockCompanion: companion, beforeOpen: measure }}>
     {#snippet content()}{@render controls()}{/snippet}
   </BottomDrawer>
 </div>

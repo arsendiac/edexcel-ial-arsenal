@@ -14,7 +14,7 @@
     external?: {
       id: string; title: string; compactHeight: number; startExpanded?: P;
       showDock?: boolean; persistentDock?: boolean; beforeOpen?: (next: P) => void; keepMountedForPartDrag?: boolean;
-      switcherLabel?: string; preservePanes?: boolean; dockCompanion?: Snippet; scrollPositions?: Map<P, number>; nonModal?: boolean;
+      switcherLabel?: string; preservePanes?: boolean; dockCompanion?: Snippet; dockTabsCompanion?: Snippet; scrollPositions?: Map<P, number>; nonModal?: boolean;
     }; content: Snippet<[P]>;
   } = $props();
 
@@ -226,7 +226,10 @@
   <nav class="dock" class:drawer-persistent-dock={persistentDock} aria-label="Open a drawer" inert={snapPoints && open && !persistentDock}
     style:--dock-pill-height={persistentDock && dockSize.height ? `${dockSize.height}px` : undefined}>
     {#if persistentDock}
-      <div class="drawer-dock-tabs" bind:this={dockTabs}>{@render launchTabs()}</div>
+      <div class="drawer-dock-tabs" bind:this={dockTabs}>
+        {@render launchTabs()}
+        {#if external?.dockTabsCompanion}{@render external.dockTabsCompanion()}{/if}
+      </div>
       {#if external?.dockCompanion}
         <div class="drawer-dock-companion">{@render external.dockCompanion()}</div>
       {/if}

@@ -3,6 +3,8 @@
      Tabs with hash routes: #shapes, #orbitals, #ie, #lattices, #imf, #massspec, #practice. */
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
+  import { getLayout } from '../../lib/layoutChoice';
+  import { getSurface } from '../../lib/surface';
   import { glint, fadeIn } from '../../lib/motion';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
@@ -25,7 +27,11 @@
   type Mode = 'shapes' | 'orbitals' | 'ie' | 'lattices' | 'imf' | 'massspec' | 'practice';
   type Stats = [string, string | number][];
 
-  const shapes = persisted<ShapesPrefs>('atoms-shapes', SHAPES);
+  // Initialize the Shapes-only fields even if a fresh mobile visit starts on
+  // another Atoms tab. Persisted choices take precedence over these defaults.
+  const mobileShapesDefaults = getLayout() === 'next' && getSurface().surface === 'phone';
+  const shapes = persisted<ShapesPrefs>('atoms-shapes',
+    mobileShapesDefaults ? { ...SHAPES, showLP: true, showAngles: true, showDipoles: true } : SHAPES);
   let shapesRef = $state<ReturnType<typeof Shapes>>();
   let mobileModeMount = $state<HTMLDivElement>();
   const orbitals = persisted<OrbitalsPrefs>('atoms-orbitals', ORBITALS);
