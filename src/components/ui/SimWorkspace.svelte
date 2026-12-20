@@ -536,7 +536,7 @@
       {/if}
       <div class="app-deck-cap-row">
         <b>{activePane.label}</b>
-        <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={showStage}>✕</button>
+        <button type="button" class="app-deck-close" aria-label={modern ? undefined : `Close ${activePane.label}`} onclick={showStage}>{modern ? 'Done' : '✕'}</button>
       </div>
     </div>
   {/if}

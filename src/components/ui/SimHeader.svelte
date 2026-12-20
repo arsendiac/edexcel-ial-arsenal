@@ -74,6 +74,12 @@
     set('--quick-height', Math.max(0, bottom - top));
   }
 
+  function portalQuick(node: HTMLDivElement) {
+    // Only the popup goes above the app; the header opener stays behind any drawer shade.
+    document.body.append(node);
+    return { destroy: () => node.remove() };
+  }
+
   function closeQuick(restore = true, immediate = false) {
     if (!quickOpen) return;
     quickOpen = false;
@@ -81,7 +87,6 @@
       const copy = quickPanel.querySelector<HTMLElement>('.kx-else:has(.kx-else-card.on)');
       if (copy) hideCopyCard(copy);
       quickPanel.toggleAttribute('data-immediate', immediate);
-      if (typeof quickPanel.hidePopover === 'function' && quickPanel.matches(':popover-open')) quickPanel.hidePopover();
     }
     if (restore) moreButton?.focus({ preventScroll: true });
   }
@@ -94,12 +99,9 @@
     if (!quickPanel) return;
     modeSheet = false;
     toolsSheet = false;
-    const native = typeof quickPanel.showPopover === 'function';
-    quickPanel.toggleAttribute('data-fallback', !native);
     quickPanel.removeAttribute('data-immediate');
     placeQuick();
     quickOpen = true;
-    if (native) quickPanel.showPopover({ source: moreButton });
     // Do not open the phone keyboard. Let the user Tab through a normal group of buttons, without a focus trap.
     void tick().then(() => {
       if (quickOpen) quickPanel?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
@@ -129,17 +131,38 @@
     const { signal } = listeners;
     const inside = (target: EventTarget | null) =>
       target instanceof Node && (quickPanel?.contains(target) || moreButton?.contains(target));
+    const fromQuick = (event: Event) => event.composedPath().some(inside);
+
+    // Mobile focus can briefly move into the page between pointerdown and the synthesized click.
+    // Do not remove the tapped row during that sequence. Outside taps and keyboard focus still dismiss.
+    let pointer: { id: number; until: number } | null = null;
+    document.addEventListener('pointerdown', (e) => {
+      pointer = fromQuick(e) ? { id: e.pointerId, until: performance.now() + 1000 } : null;
+    }, { signal, capture: true });
+    document.addEventListener('pointerup', (e) => {
+      if (pointer?.id === e.pointerId) pointer.until = performance.now() + 500;
+    }, { signal, capture: true });
+    document.addEventListener('pointercancel', (e) => {
+      if (pointer?.id === e.pointerId) pointer = null;
+    }, { signal, capture: true });
     document.addEventListener('click', (e) => {
-      if (!quickOpen || inside(e.target)) return;
+      if (!quickOpen) return;
+      if (fromQuick(e)) {
+        const ending = pointer;
+        if (ending) setTimeout(() => { if (pointer === ending) pointer = null; }, 0);
+        return;
+      }
+      pointer = null;
       const otherControl = e.target instanceof Element && e.target.closest('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])');
       closeQuick(!otherControl, true);
     }, { signal, capture: true });
     document.addEventListener('focusin', (e) => {
-      if (!quickOpen || inside(e.target)) return;
+      if (!quickOpen || inside(e.target) || (pointer && performance.now() < pointer.until)) return;
       const clickedCanvas = e.target instanceof Element && e.target.matches('body,body.sim .wrap');
       closeQuick(clickedCanvas, true);
     }, { signal });
     document.addEventListener('keydown', (e) => {
+      pointer = null;
       if (!quickOpen || e.key !== 'Escape' || quickPanel?.querySelector('.kx-else-card.on')) return;
       e.preventDefault();
       e.stopPropagation();
@@ -374,8 +397,8 @@
 
 
 {#if quickEnabled}
-  <div bind:this={quickPanel} id={quickId} class="sim-quick-pop" popover="manual" data-open={quickOpen ? '' : undefined}
-    role="dialog" aria-label="Tools and settings">
+  <div bind:this={quickPanel} use:portalQuick id={quickId} class="sim-quick-pop" data-open={quickOpen ? '' : undefined}
+    role="dialog" aria-label="Tools and settings" inert={!quickOpen}>
     <h2>Tools &amp; Settings</h2>
     {@render toolActions()}
   </div>
@@ -425,31 +448,21 @@
     background: var(--panel);
     box-shadow: 0 10px 30px -14px var(--shadow);
     opacity: 0;
+    visibility: hidden;
     transform: translateY(-4px) scale(.985);
     transform-origin: top right;
     pointer-events: none;
-    transition: opacity .15s ease, transform .15s ease;
-    transition: opacity .15s ease, transform .15s ease, display .15s allow-discrete, overlay .15s allow-discrete;
+    transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
   }
   .sim-quick-pop::-webkit-scrollbar { display: none; }
-  .sim-quick-pop::backdrop { background: transparent; pointer-events: none; }
   .sim-quick-pop:global([data-immediate]) { transition: none; }
-  .sim-quick-pop:not([data-open]) { display: none; }
-  .sim-quick-pop:popover-open,
-  .sim-quick-pop:global([data-fallback][data-open]) {
-    display: block;
+  .sim-quick-pop[data-open] {
     opacity: 1;
+    visibility: visible;
     transform: none;
     pointer-events: auto;
+    transition-delay: 0s;
   }
-  @starting-style {
-    .sim-quick-pop:popover-open,
-  .sim-quick-pop:global([data-fallback][data-open]) {
-      opacity: 0;
-      transform: translateY(-4px) scale(.985);
-    }
-  }
-  :global(body.sim .wrap:has(.sim-quick-pop[data-fallback][data-open])) { z-index: 140; }
   .sim-quick-pop h2 {
     margin: 0;
     padding: 6px 9px;
@@ -473,7 +486,15 @@
   .sim-quick-pop .app-action-i svg { width: 16px; height: 16px; }
   .sim-quick-pop .app-action-txt b { font-size: .875rem; }
   .sim-quick-pop .app-action-txt small { display: none; }
-  .sim-quick-pop :global(.kx-else .btn) { min-width: 44px; min-height: 44px; }
+  .sim-quick-pop .app-action-pair :global(.kx-else > .btn.kx-else-go) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
   div.app-sheet-bg.beta-mode-bg {
     background: rgba(10,12,20,.32);
     -webkit-backdrop-filter: none;

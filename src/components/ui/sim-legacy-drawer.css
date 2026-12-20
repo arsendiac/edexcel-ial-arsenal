@@ -7,6 +7,22 @@
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-cap{
   bottom:calc(var(--legacy-dock-height) + var(--legacy-drawer-height,0px) - var(--legacy-cap-height));
+  padding:2px 12px 4px;
+  border:1px solid var(--rim);border-bottom:1px solid var(--line);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  background:var(--panel);
+  box-shadow:0 -18px 50px -24px var(--shadow);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-cap-row b{
+  font-size:14px;letter-spacing:0;color:var(--ink);
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-grab i{
+  width:42px;height:5px;
+}
+:root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open] .app-deck-close{
+  width:auto;min-width:54px;height:26px;padding:0 10px;
+  border-radius:var(--r-md);border-color:var(--rim);background:var(--surf-2);color:var(--ink);
+  font:650 12px/1 var(--f-body);
 }
 :root[data-legacy-drawer-open] .app-deck-handle{
   border:0;background:transparent;color:inherit;touch-action:none;min-height:14px;cursor:grab;
@@ -17,7 +33,7 @@
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open]:not([data-app-deck="learn"]) body.sim .layout[data-legacy-workspace]:not([hidden])>:not(.stage){
   height:var(--legacy-panel-height);
-  scrollbar-width:none;
+  scrollbar-width:none;background:var(--panel);
 }
 :root[data-legacy-drawer-open] :is(.layout,.layout>:not(.stage))::-webkit-scrollbar{display:none}
 
@@ -27,7 +43,7 @@
   position:fixed;
   inset:calc(100dvh - var(--legacy-dock-height) - var(--legacy-panel-height)) 0 var(--legacy-dock-height);
   height:auto !important;
-  scrollbar-width:none;overflow-anchor:none;z-index:63;
+  scrollbar-width:none;overflow-anchor:none;z-index:63;background:var(--panel);
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>.stage{
   position:fixed;inset:var(--app-layout-top,var(--app-top-h,52px)) 0 var(--legacy-dock-height);
@@ -42,5 +58,5 @@
   content:"";position:fixed;inset:0;z-index:62;background:rgba(10,12,20,.26);pointer-events:none;
 }
 :root[data-surface="phone"][data-app-workspace="1"][data-legacy-drawer-open][data-app-deck="learn"] body.sim .layout[data-legacy-workspace]:not([hidden])>:not(.stage):not(.side){
-  position:relative;z-index:63;background:var(--surf-solid,var(--surf));
+  position:relative;z-index:63;background:var(--panel);
 }

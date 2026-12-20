@@ -556,7 +556,7 @@
   flex:1 1 0;
   min-height:46dvh;
 }
-:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout.build:not([hidden])>.stage .board-box{
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"],[data-legacy-drawer-open]) body.sim .layout.build:not([hidden])>.stage .board-box{
   min-height:170px;
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box .board{
@@ -623,17 +623,17 @@
   margin:0;
   padding-bottom:8px;
 }
-:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage{
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"],[data-legacy-drawer-open]) body.sim .layout:not([hidden])>.stage{
   flex:none;
   height:calc(100% - var(--app-sheet-h,48dvh) - 44px);
 }
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="stage"] body.sim .layout:not([hidden])>.stage .space{
+:root[data-surface="phone"][data-app-workspace="1"]:is([data-app-deck="stage"],[data-legacy-drawer-open]) body.sim .layout:not([hidden])>.stage .space{
   aspect-ratio:auto;
   min-height:240px;
   height:clamp(280px,54dvh,500px);
   max-height:none;
 }
-:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"]) body.sim .layout:not([hidden])>.stage .space{
+:root[data-surface="phone"][data-app-workspace="1"]:not([data-app-deck="stage"],[data-legacy-drawer-open]) body.sim .layout:not([hidden])>.stage .space{
   aspect-ratio:auto;
   min-height:140px;
   height:clamp(145px,24dvh,220px);
