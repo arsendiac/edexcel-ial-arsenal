@@ -12,6 +12,7 @@
     external?: {
       id: string; title: string; compactHeight: number; startExpanded?: P;
       showDock?: boolean; beforeOpen?: () => void; keepMountedForPartDrag?: boolean;
+      switcherLabel?: string;
     }; content: Snippet<[P]>;
   } = $props();
 
@@ -68,10 +69,10 @@
     else { away = false; open = true; }
   }
   export function showFrom(button: HTMLButtonElement, next: string = pane) {
+    const selected = panes.find(([id]) => id === next)?.[0] ?? pane;
     if (!open) external?.beforeOpen?.();
     trigger = button; suspended = false; away = false;
     if (external && open) rememberScroll();
-    const selected = panes.find(([id]) => id === next)?.[0] ?? pane;
     pane = selected; snap = external?.startExpanded === selected ? 'expanded' : 'compact'; open = true;
     if (external) restoreScroll(selected);
   }
@@ -159,10 +160,10 @@
     <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
   {/if}
   <div class="sheet-head" role="group" aria-label="Drawer controls" onpointerdown={down}>
-    {#if external?.keepMountedForPartDrag}
+    {#if external?.keepMountedForPartDrag && panes.length === 1}
       <h2 class="part-drawer-title">{external.title}</h2>
     {:else if external}
-      <Seg label="Bench panels" options={panes.map(([id, label]) => [id, label] as const)} value={pane} onchange={switchExternalPane} />
+      <Seg label={external.switcherLabel ?? 'Bench panels'} options={panes.map(([id, label]) => [id, label] as const)} value={pane} onchange={switchExternalPane} />
     {:else}
       <Seg label="Drawer" options={panes.map(([id, label]) => [id, label] as const)} bind:value={pane} />
     {/if}

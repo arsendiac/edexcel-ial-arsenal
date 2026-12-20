@@ -172,8 +172,19 @@
 :root[data-surface="phone"] .ins-acts .btn{min-height:38px}
 :root[data-surface="phone"] .timebar{margin:10px 8px 0;padding:8px 10px}
 
-/* Mobile New Beta Circuit Parts only: the existing deck opens this draggable dialog. */
+/* Mobile New Beta Circuit: reserve space below the scrollable board for its own floating dock. */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build[data-circuit-drawer]{
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 72px - env(safe-area-inset-bottom,0px));
+}
+#circuit-parts-sheet .circuit-drawer-parts[hidden],
+#circuit-parts-sheet .circuit-drawer-inspector[hidden]{display:none}
+#circuit-parts-sheet .circuit-drawer-inspector .insp{padding:0 4px 8px}
+#circuit-parts-sheet .circuit-drawer-inspector .insp-err{margin-inline:4px}
+#circuit-parts-sheet .sheet-head .seg button{min-height:32px}
 :root[data-surface="phone"] body.sim .wrap:has(#circuit-parts-sheet.open){z-index:110}
+.layout.build[data-circuit-drawer] + .dock:has(~ #circuit-parts-sheet[data-holding-part]){
+  transform:translateX(-50%) translateY(140%);opacity:0;
+}
 #circuit-parts-sheet[data-holding-part]{
   visibility:visible;opacity:0;pointer-events:none;
 }
@@ -181,7 +192,6 @@
 #circuit-parts-sheet[data-holding-part="compact"]{
   --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height));
 }
-#circuit-parts-sheet .part-drawer-title{margin:0;font-size:15px;color:var(--ink)}
 #circuit-parts-sheet .sheet-body{padding:8px 12px 24px;overflow-anchor:none}
 #circuit-parts-sheet .tray-scope{display:flex;padding:2px 0 9px}
 #circuit-parts-sheet .tray-scope .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
@@ -197,13 +207,15 @@
   :root[data-surface="phone"] body.sim .layout.build[data-circuit-parts-open]>.stage>.stage-head{padding:4px 8px}
   #circuit-parts-sheet .sheet-grab{height:20px}
   #circuit-parts-sheet .sheet-head{padding-bottom:4px}
+  #circuit-parts-sheet .sheet-head .seg button{padding-block:4px}
   /* The existing syllabus control and the first complete card row sit alongside
      each other in a short viewport, leaving room for the home indicator. */
-  #circuit-parts-sheet .sheet-body{
+  #circuit-parts-sheet .sheet-body{padding-top:4px;padding-bottom:16px}
+  #circuit-parts-sheet .circuit-drawer-parts:not([hidden]){
     display:grid;grid-template-columns:minmax(140px,27%) minmax(0,1fr);
-    align-content:start;align-items:start;column-gap:9px;padding-top:4px;padding-bottom:16px;
+    align-content:start;align-items:start;column-gap:9px;
   }
-  #circuit-parts-sheet .sheet-body>.ph,#circuit-parts-sheet .sheet-body>.exlist{grid-column:1/-1}
+  #circuit-parts-sheet .circuit-drawer-parts>.ph,#circuit-parts-sheet .circuit-drawer-parts>.exlist{grid-column:1/-1}
   #circuit-parts-sheet .tray-scope{padding:1px 0 4px}
   #circuit-parts-sheet .tray-scope .seg{grid-template-columns:1fr}
   #circuit-parts-sheet .tray-scope .seg>button{min-height:32px}
