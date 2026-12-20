@@ -27,6 +27,8 @@
   score.streak = 0;
 
   let mode = $state<Mode>('strength');
+  let strengthView = $state<ReturnType<typeof Strength>>();
+  let mobileModeMount = $state<HTMLElement>();
   const views: Record<Mode, HTMLElement | undefined> = $state({
     strength: undefined, titration: undefined, burette: undefined, buffers: undefined, salts: undefined, practice: undefined,
   });
@@ -81,10 +83,12 @@
 </script>
 
 <SimHeader title="Acid–Base Lab" eyebrow="Edexcel IAL Chemistry · Units 3 & 4 · Acid–base equilibria & titrations"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  mobileModeMount={mode === 'strength' ? mobileModeMount : undefined}
+  beforeMobileModeOpen={() => strengthView?.closeMobileControls()} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
-<div bind:this={views.strength}><Strength prefs={strength} hidden={mode !== 'strength'} bind:stats={stats.strength} /></div>
+<div bind:this={views.strength}><Strength bind:this={strengthView} prefs={strength} hidden={mode !== 'strength'} bind:stats={stats.strength} bind:mobileModeMount /></div>
 <div bind:this={views.titration}><Titration prefs={titration} hidden={mode !== 'titration'} bind:stats={stats.titration} /></div>
 <div bind:this={views.burette}><Burette prefs={burette} hidden={mode !== 'burette'} bind:stats={stats.burette} /></div>
 <div bind:this={views.buffers}><Buffers prefs={buffers} hidden={mode !== 'buffers'} bind:stats={stats.buffers} /></div>

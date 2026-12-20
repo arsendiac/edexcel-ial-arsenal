@@ -17,9 +17,12 @@
   import { chem } from '../../lib/chem';
   import { isReducedMotion } from '../../lib/perf';
 
-  let { prefs, hidden: off = false, stats = $bindable([]) }: {
-    prefs: StrengthPrefs; hidden?: boolean; stats?: [string, string | number][];
+  let { prefs, hidden: off = false, stats = $bindable([]), mobileModeMount = $bindable() }: {
+    prefs: StrengthPrefs; hidden?: boolean; stats?: [string, string | number][]; mobileModeMount?: HTMLElement;
   } = $props();
+
+  let workspace = $state<ReturnType<typeof SimDrawerWorkspace>>();
+  export function closeMobileControls() { workspace?.dismissControls(); }
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -27,6 +30,8 @@
 
   const sp = $derived(SPECIES.find((s) => s.id === prefs.id) ?? SPECIES[2]);
   const res = $derived(calcStrength(sp, prefs.conc, prefs.tempC));
+  const pauseAtTemperature = $derived(!!mobileModeMount && sp.kind === 'water');
+  const temperatureId = $props.id();
 
   const look = $derived<StrengthLook>({
     key: `${sp.id}:${prefs.conc.toFixed(2)}`,
@@ -45,6 +50,10 @@
   });
 </script>
 
+{#snippet pauseControl()}
+  <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+{/snippet}
+
 {#snippet stageContent()}
   <section class="panel stage" aria-label="3D aqueous dissociation box">
     <div class="stage-head">
@@ -53,7 +62,7 @@
         <span>{sp.name} ({@html chem(sp.formula)})</span>
       </div>
       <div class="stage-tools">
-        <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+        {#if !pauseAtTemperature}{@render pauseControl()}{/if}
       </div>
     </div>
 
@@ -82,7 +91,15 @@
     </div>
 
     <div class="playbar">
-      {#if sp.kind === 'water'}
+      {#if pauseAtTemperature}
+        <div class="ctl scrub acid-temperature-control">
+          <div class="acid-temperature-head">
+            <label class="ctl-l" for={temperatureId}>Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></label>
+            {@render pauseControl()}
+          </div>
+          <input id={temperatureId} class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />
+        </div>
+      {:else if sp.kind === 'water'}
         <label class="ctl scrub">
           <span class="ctl-l">Temperature <b>{prefs.tempC} °C ({prefs.tempC + 273} K)</b></span>
           <input class="slider" type="range" min="0" max="100" step="5" bind:value={prefs.tempC} />
@@ -141,6 +158,10 @@
   </aside>
 {/snippet}
 
-<SimDrawerWorkspace layout="layout ac-str" hidden={off} controls={workspaceControls} acidBaseLauncher>
+{#snippet dockCompanion()}
+  <div class="acid-strength-mode-slot" bind:this={mobileModeMount}></div>
+{/snippet}
+
+<SimDrawerWorkspace bind:this={workspace} layout="layout ac-str" hidden={off} controls={workspaceControls} {dockCompanion} acidBaseLauncher>
   {@render stageContent()}
 </SimDrawerWorkspace>

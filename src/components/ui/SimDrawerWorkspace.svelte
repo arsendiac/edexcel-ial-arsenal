@@ -7,9 +7,9 @@
 
   type Pane = 'controls';
   let { tag = 'main', layout, hidden = false, controls, children, controlsLabel = 'Controls',
-    keyboardAware = false, acidBaseLauncher = false }: {
+    keyboardAware = false, acidBaseLauncher = false, dockCompanion }: {
     tag?: 'main' | 'div'; layout: string; hidden?: boolean; controls: Snippet;
-    children: Snippet; controlsLabel?: string; keyboardAware?: boolean; acidBaseLauncher?: boolean;
+    children: Snippet; controlsLabel?: string; keyboardAware?: boolean; acidBaseLauncher?: boolean; dockCompanion?: Snippet;
   } = $props();
 
   const sliders = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 4v8m0 4v4m6-16v3m0 4v9m6-16v10m0 4v2M4 12h4m2-5h4m2 7h4"/></svg>';
@@ -18,9 +18,36 @@
   let pane = $state<Pane>('controls');
   let viewport = $state(760), keyboardHeight = $state(0), keyboardBottom = $state(0);
   let host = $state<HTMLElement>();
+  let layer = $state<HTMLElement>();
+  let stagePress = false, stagePressAt = 0;
+
+  // Keep the exposed simulation actionable, but retain the first outside
+  // tap's dismissal (including a Quick Tools tap) with no click-through.
+  function strengthAdmits(target: EventTarget | null) {
+    if (!(target instanceof Element)) return false;
+    if (layer?.contains(target)) return true;
+    return !!host?.querySelector(':scope > .stage')?.contains(target)
+      && !!target.closest('button, a, input, select, textarea, label, canvas, [role="button"], [role="slider"]');
+  }
+  function strengthPointerDown(e: PointerEvent) {
+    if (!pairedAcidDock || !open || !e.isPrimary) return;
+    stagePressAt = performance.now();
+    stagePress = strengthAdmits(e.target);
+  }
+  function strengthOutside(e: MouseEvent) {
+    const fromStage = e.detail > 0 && stagePress && performance.now() - stagePressAt < 1200;
+    stagePress = false;
+    if (!pairedAcidDock || !open || strengthAdmits(e.target)) return;
+    if (document.querySelector('.modal-bg:not([hidden]), .perf-scrim, .app-sheet-bg:not(.mode-leaving)')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!fromStage) drawer?.close(false, e.isTrusted && e.detail > 0);
+  }
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   const owned = $derived(beta && phone && !hidden && !docked);
   const height = $derived(keyboardHeight || viewport);
+  // Acid's Strength mode owns its paired opener only when it supplies the live mode mount.
+  const pairedAcidDock = $derived(acidBaseLauncher && !!dockCompanion);
   const drawerId = $derived(acidBaseLauncher ? 'acid-base-controls-sheet' : 'sim-workspace-sheet');
   const compact = $derived(Math.round(acidBaseLauncher
     ? Math.min(496, height * .6208) : Math.min(390, height * (height < 510 ? .48 : .47))));
@@ -55,7 +82,13 @@
       }
     };
     element?.addEventListener('acid-base-controls-open', openAcidControls);
+    if (pairedAcidDock) {
+      window.addEventListener('pointerdown', strengthPointerDown, true);
+      window.addEventListener('click', strengthOutside, true);
+    }
     return () => {
+      window.removeEventListener('pointerdown', strengthPointerDown, true);
+      window.removeEventListener('click', strengthOutside, true);
       stopLayout(); stopSurface(); observer.disconnect();
       element?.removeEventListener('acid-base-controls-open', openAcidControls);
       window.removeEventListener('resize', measure);
@@ -78,9 +111,9 @@
 </script>
 
 <svelte:element this={tag} class={layout} {hidden} bind:this={host}
-  data-shared-sim-drawer={owned && !acidBaseLauncher ? '' : undefined}
-  data-acid-base-drawer={owned && acidBaseLauncher ? '' : undefined}
-  data-acid-base-drawer-open={owned && acidBaseLauncher && open ? '' : undefined}>
+  data-shared-sim-drawer={owned && (!acidBaseLauncher || pairedAcidDock) ? '' : undefined}
+  data-acid-base-drawer={owned && acidBaseLauncher && !pairedAcidDock ? '' : undefined}
+  data-acid-base-drawer-open={owned && acidBaseLauncher && !pairedAcidDock && open ? '' : undefined}>
   {@render children()}
   {#if !owned}
     {@render controls()}
@@ -88,11 +121,12 @@
 </svelte:element>
 
 {#if owned}
-  <div class="sim-workspace-layer" style:--sim-keyboard-height={keyboardHeight ? `${keyboardHeight}px` : undefined}
+  <div class="sim-workspace-layer" bind:this={layer} class:acid-strength-dock={pairedAcidDock} style:--sim-keyboard-height={keyboardHeight ? `${keyboardHeight}px` : undefined}
     style:--sim-keyboard-bottom={keyboardHeight ? `${keyboardBottom}px` : undefined}>
     <BottomDrawer bind:this={drawer} bind:open bind:pane snapPoints {panes}
       external={{ id: drawerId, title: controlsLabel,
-        showDock: !acidBaseLauncher, compactHeight: compact, beforeOpen: measure }}>
+        showDock: !acidBaseLauncher || pairedAcidDock, persistentDock: pairedAcidDock, nonModal: pairedAcidDock,
+        dockCompanion, compactHeight: compact, beforeOpen: measure }}>
       {#snippet content()}
         <div class={layout.replace(/(^|\s)layout(?=\s|$)/g, '').trim()} class:sim-workspace-controls={true}>
           {@render controls()}
