@@ -158,7 +158,7 @@
        }
       }
      ],
-     "text": "(c) A student determined the time period T for different values of the distance D. She obtained the following results. D / m 0.235 0.335 0.445 T / s 0.78 0.94 1.09 She predicts that for these oscillations T µ D Show that her results are consistent with this prediction. (3)",
+     "text": "(c) A student determined the time period T for different values of the distance D. She obtained the following results. D / m 0.235 0.335 0.445 T / s 0.78 0.94 1.09 She predicts that for these oscillations T ∝ D Show that her results are consistent with this prediction. (3)",
      "kindGuessed": "calc"
     }
    ],

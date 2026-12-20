@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "The point R 2 13    lies on C. ,  2 (b) Find the equation of the tangent to C at the point R. Write your answer in the form ax + by + c = 0, where a, b and c are integers to be found. (3)",
+     "text": "The point R 2 13 ( ) lies on C. , 2 (b) Find the equation of the tangent to C at the point R. Write your answer in the form ax + by + c = 0, where a, b and c are integers to be found. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -898,7 +898,7 @@
        }
       }
      ],
-     "text": "(c) (i) Sketch the curve with equation y = f(–x). On your sketch, state the coordinates of the points to which P, Q, R and S are transformed. (ii) Hence find the set of values of x for which f(–x)  6 and x < 0 (4)",
+     "text": "(c) (i) Sketch the curve with equation y = f(–x). On your sketch, state the coordinates of the points to which P, Q, R and S are transformed. (ii) Hence find the set of values of x for which f(–x) ≥ 6 and x < 0 (4)",
      "kindGuessed": "draw"
     }
    ],
@@ -997,7 +997,7 @@
        }
       }
      ],
-     "text": "(a) Calculate \u0007 (i) the exact area of the sector AOBX, (ii) the exact perimeter of the sector AOBX. (5)",
+     "text": "(a) Calculate (i) the exact area of the sector AOBX, (ii) the exact perimeter of the sector AOBX. (5)",
      "kindGuessed": "calc"
     },
     {

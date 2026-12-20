@@ -476,7 +476,7 @@
        }
       }
      ],
-     "text": "8 A student made three statements about the reaction scheme shown. Ag+(aq) H+(aq) Fe2+(aq) Zn(s) Silver(I) chromate(VI) ← CrO4 2– → Cr2O7 2– → Cr3+ → Cr2+ H+(aq) H+(aq) Statement 1 The formula of silver(I) chromate(VI) is Ag2CrO4 Statement 2 The conversion of CrO4 2– to Cr2O7 2– is not a redox reaction Statement 3 \u0007The minimum mass of zinc required to reduce 0.1 mol of Cr3+ to Cr2+ is 3.27 g Of these three statements A only statement 1 is correct B only statements 1 and 2 are correct C only statements 2 and 3 are correct D statements 1, 2 and 3 are correct",
+     "text": "8 A student made three statements about the reaction scheme shown. Ag+(aq) H+(aq) Fe2+(aq) Zn(s) Silver(I) chromate(VI) ← CrO4 2– → Cr2O7 2– → Cr3+ → Cr2+ H+(aq) H+(aq) Statement 1 The formula of silver(I) chromate(VI) is Ag2CrO4 Statement 2 The conversion of CrO4 2– to Cr2O7 2– is not a redox reaction Statement 3 The minimum mass of zinc required to reduce 0.1 mol of Cr3+ to Cr2+ is 3.27 g Of these three statements A only statement 1 is correct B only statements 1 and 2 are correct C only statements 2 and 3 are correct D statements 1, 2 and 3 are correct",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -526,7 +526,7 @@
        }
       }
      ],
-     "text": "9 The reaction between manganate(VII) ions and ethanedioate ions is autocatalytic, with the manganese(II) ions produced acting as the catalyst. – + 5C2O4 2– + 16H+ → 2Mn2+ + 10CO2 + 8H2O 2MnO4 Rate of reaction is plotted against time for this reaction. Which graph would be obtained? Rate of Rate of reaction reaction 0 0 0 0 Time Time Graph 1 Graph 2 Rate of Rate of reaction reaction 0 0 0 0 Time Time Graph 3 Graph 4 A Graph 1 B Graph 2 C Graph 3 D Graph 4",
+     "text": "9 The reaction between manganate(VII) ions and ethanedioate ions is autocatalytic, with the manganese(II) ions produced acting as the catalyst. 2MnO4 – + 5C2O4 2– + 16H+ → 2Mn2+ + 10CO2 + 8H2O Rate of reaction is plotted against time for this reaction. Which graph would be obtained? Rate of Rate of reaction reaction 0 0 0 Time 0 Time Graph 1 Graph 2 Rate of Rate of reaction reaction 0 0 0 Time 0 Time Graph 3 Graph 4 A Graph 1 B Graph 2 C Graph 3 D Graph 4",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -731,7 +731,7 @@
        }
       }
      ],
-     "text": "13 The diagram shows the repeat unit of a polypeptide made from only one amino acid. H O H N C C n C O H C H H O The polypeptide is hydrolysed by excess aqueous alkali. Which is the structure of the organic species formed in this reaction? H O H H N+ C C O– H A C O H C H H O H O H N C C H O– B O– C H C H O H O H N C C H O– C C O H C H H O H O H N C H C H O D C O H C H H O",
+     "text": "13 The diagram shows the repeat unit of a polypeptide made from only one amino acid. H O H N C C n C O H C H H O The polypeptide is hydrolysed by excess aqueous alkali. Which is the structure of the organic species formed in this reaction? H O H H N+ C H C O– A C O H C H H O H O H N C H C O– B C O– H C H O H O H N C H C O– C C O H C H H O H O H N C H H C O D C O H C H H O",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1762,7 +1762,7 @@
        }
       }
      ],
-     "text": "(iii) State the relationship between Ed cell and total entropy change, and how the Ed cell value demonstrates that this reaction is thermodynamically feasible. (3)",
+     "text": "(iii) State the relationship between E⦵ cell and total entropy change, and how the E⦵ cell value demonstrates that this reaction is thermodynamically feasible. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1910,7 +1910,7 @@
        }
       }
      ],
-     "text": "(ii) Justify your answer to (c)(i) using your answer to (b)(ii) and the Ed value for the reduction of Fe(III) to Fe(II) given in your Data Booklet. (3)",
+     "text": "(ii) Justify your answer to (c)(i) using your answer to (b)(ii) and the E⦵ value for the reduction of Fe(III) to Fe(II) given in your Data Booklet. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -2361,7 +2361,7 @@
        }
       }
      ],
-     "text": "(iii) Complete the table with two diagrams and two coordination numbers. Show the three-dimensional structure of the two rhodium complex ions. (4) Complex ion Diagram Coordination number [Rh(CO)2I2]– [Rh(CO)2I3CH3]− 6 – O I C [Rh(CO)I3(COCH3)]− CH3 Rh I CO I",
+     "text": "(iii) Complete the table with two diagrams and two coordination numbers. Show the three-dimensional structure of the two rhodium complex ions. (4) Complex ion Diagram Coordination number [Rh(CO)2I2]– [Rh(CO)2I3CH3]− 6 – O I C [Rh(CO)I3(COCH3)]− Rh CH3 I CO I",
      "kindGuessed": "short"
     },
     {
@@ -2522,7 +2522,7 @@
        }
       }
      ],
-     "text": "(vi) Explain how the proposed mechanism shows that the reaction is zero order with respect to carbon monoxide and methanol, using your answers to both (c)(iv) and (c)(v). Steps 1 to 6 of the proposed mechanism have been replicated for your convenience. CH3OH + HI → CH3I + H2O Step 1 [Rh(CO)2I2]– + CH3I → [Rh(CO)2I3CH3]– Step 2 [Rh(CO)2I3CH3]– → [Rh(CO)I3(COCH3)]– Step 3 [Rh(CO)I3(COCH3)]– + CO → [Rh(CO)2I3(COCH3)]– Step 4 [Rh(CO)2I3(COCH3)]– → [Rh(CO)2I2]– + CH3COI Step 5 CH3COI + H2O → CH3COOH + HI Step 6 (2)",
+     "text": "(vi) Explain how the proposed mechanism shows that the reaction is zero order with respect to carbon monoxide and methanol, using your answers to both (c)(iv) and (c)(v). Steps 1 to 6 of the proposed mechanism have been replicated for your convenience. Step 1 CH3OH + HI → CH3I + H2O Step 2 [Rh(CO)2I2]– + CH3I → [Rh(CO)2I3CH3]– Step 3 [Rh(CO)2I3CH3]– → [Rh(CO)I3(COCH3)]– Step 4 [Rh(CO)I3(COCH3)]– + CO → [Rh(CO)2I3(COCH3)]– Step 5 [Rh(CO)2I3(COCH3)]– → [Rh(CO)2I2]– + CH3COI Step 6 CH3COI + H2O → CH3COOH + HI (2)",
      "kindGuessed": "short"
     }
    ],

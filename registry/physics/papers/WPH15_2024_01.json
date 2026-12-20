@@ -622,7 +622,7 @@
        }
       }
      ],
-     "text": "12 A simple pendulum has a period of 2.00 s on Earth. Calculate what the period would be if the pendulum was on the planet Venus. 24 kg mass of Venus = 4.87 × 10 6 m radius of Venus = 6.05 × 10",
+     "text": "12 A simple pendulum has a period of 2.00 s on Earth. Calculate what the period would be if the pendulum was on the planet Venus. mass of Venus = 4.87 × 10 24 kg radius of Venus = 6.05 × 10 6 m",
      "kindGuessed": "calc"
     }
    ],
@@ -674,7 +674,7 @@
        }
       }
      ],
-     "text": "13 A particular line in the spectrum of light from a source in the laboratory has a frequency 14 Hz. The same line in the spectrum of light from a distant galaxy has a of 6.173 × 10 14 Hz. frequency of 6.142 × 10 Deduce what can be concluded about the distant galaxy. You should include a calculation.",
+     "text": "13 A particular line in the spectrum of light from a source in the laboratory has a frequency of 6.173 × 10 14 Hz. The same line in the spectrum of light from a distant galaxy has a frequency of 6.142 × 10 14 Hz. Deduce what can be concluded about the distant galaxy. You should include a calculation.",
      "kindGuessed": "short"
     }
    ],
@@ -725,7 +725,7 @@
        }
       }
      ],
-     "text": "14 A tyre on a racing bicycle contains nitrogen at a temperature of 22 °C. The nitrogen –4 m 3. The pressure of the nitrogen in the tyre is in the tyre has a volume of 2.85 × 10 5 Pa. 5.75 × 10 Nitrogen is pumped into the tyre. The volume of the tyre remains constant. The total mass of nitrogen in the tyre, including the added nitrogen, is 2.00 g. Calculate the increase in pressure of the nitrogen in the tyre. Assume that the temperature remains constant. –26 kg mass of a nitrogen molecule = 4.67 × 10",
+     "text": "14 A tyre on a racing bicycle contains nitrogen at a temperature of 22 °C. The nitrogen in the tyre has a volume of 2.85 × 10 –4 m 3. The pressure of the nitrogen in the tyre is 5.75 × 10 5 Pa. Nitrogen is pumped into the tyre. The volume of the tyre remains constant. The total mass of nitrogen in the tyre, including the added nitrogen, is 2.00 g. Calculate the increase in pressure of the nitrogen in the tyre. Assume that the temperature remains constant. mass of a nitrogen molecule = 4.67 × 10 –26 kg",
      "kindGuessed": "calc"
     }
    ],
@@ -891,7 +891,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the intensity of radiation from the Sun incident on Pluto. 8 m radius of Sun = 6.96 × 10 surface temperature of Sun = 5800 K (4)",
+     "text": "(a) Calculate the intensity of radiation from the Sun incident on Pluto. radius of Sun = 6.96 × 10 8 m surface temperature of Sun = 5800 K (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1172,7 +1172,7 @@
        }
       }
      ],
-     "text": "(c) NGC 1357 is a spiral galaxy moving away from the Milky Way at a speed of 6 m s –1. The spiral galaxy is 8.70 × 10 23 m from the Earth. 2.02 × 10 Calculate a value for the age of the universe in years. 7 s 1 year = 3.15 × 10 (4)",
+     "text": "(c) NGC 1357 is a spiral galaxy moving away from the Milky Way at a speed of 2.02 × 10 6 m s –1. The spiral galaxy is 8.70 × 10 23 m from the Earth. Calculate a value for the age of the universe in years. 1 year = 3.15 × 10 7 s (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1548,7 +1548,7 @@
        }
       }
      ],
-     "text": "(b) The count rate R recorded after gamma radiation has passed through a thickness x of lead is given by R = R0e –μx where R0 is the count rate with no absorber present, and µ depends upon the energy of the gamma ray photons. The graph below shows how lnR varies with x for a particular source of gamma radiation. 600 500 400 ln (R / s –1) 300 200 100 0 0 1 2 3 4 5 6 7 8 x / cm The graph below shows how the value of µ depends upon the gamma photon energy. 1000 100 –1 μ / cm 10 1 0 100 200 300 400 Photon energy / keV The table shows some sources and their associated photon energy. Source Photon energy / keV 133Xe 80 57Co 122 133Ba 360 Deduce which source was used for the investigation. (5)",
+     "text": "(b) The count rate R recorded after gamma radiation has passed through a thickness x of lead is given by R = R0e –μx where R0 is the count rate with no absorber present, and µ depends upon the energy of the gamma ray photons. The graph below shows how lnR varies with x for a particular source of gamma radiation. 600 500 400 ln (R / s –1) 300 200 100 0 0 1 2 3 4 5 6 7 8 x / cm The graph below shows how the value of µ depends upon the gamma photon energy. 1000 100 μ / cm –1 10 1 0 100 200 300 400 Photon energy / keV The table shows some sources and their associated photon energy. Source Photon energy / keV 133Xe 80 57Co 122 133Ba 360 Deduce which source was used for the investigation. (5)",
      "kindGuessed": "short"
     }
    ],
@@ -1665,7 +1665,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the binding energy per nucleon, in J, of a helium nucleus. 2 mass of proton = 938.28 MeV / c 2 mass of neutron = 939.57 MeV / c 2 mass of helium nucleus = 3727.6 MeV / c (4)",
+     "text": "(i) Calculate the binding energy per nucleon, in J, of a helium nucleus. mass of proton = 938.28 MeV / c 2 mass of neutron = 939.57 MeV / c 2 mass of helium nucleus = 3727.6 MeV / c 2 (4)",
      "kindGuessed": "calc"
     },
     {

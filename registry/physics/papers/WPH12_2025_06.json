@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4: A student sets up the apparatus shown. length l stand pulley string mass m When the string is plucked, it vibrates with a frequency f. Which of the following single changes would increase f ? A decreasing the length l B decreasing the mass m C increasing the cross-sectional area of the string D increasing the mass per unit length of the string",
+     "text": "4: A student sets up the apparatus shown. stand length l pulley string mass m When the string is plucked, it vibrates with a frequency f. Which of the following single changes would increase f ? A decreasing the length l B decreasing the mass m C increasing the cross-sectional area of the string D increasing the mass per unit length of the string",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -852,7 +852,7 @@
        }
       }
      ],
-     "text": "(a) In this piece of concrete, the speed v of ultrasound varies with temperature, as shown. 4250 4200 4150 v / m s–1 4100 4050 4000 0 5 10 15 20 25 30 35 40 Temperature / C A pulse of ultrasound is incident on a crack in this piece of concrete. The crack is a distance of 4.0 cm from the transducer. The temperature of the concrete is 23 °C. Deduce whether the transducer can detect ultrasound reflected from this crack. duration of ultrasound pulse = 200 µs (4)",
+     "text": "(a) In this piece of concrete, the speed v of ultrasound varies with temperature, as shown. 4250 4200 4150 v / m s–1 4100 4050 4000 0 5 10 15 20 25 30 35 40 Temperature / °C A pulse of ultrasound is incident on a crack in this piece of concrete. The crack is a distance of 4.0 cm from the transducer. The temperature of the concrete is 23 °C. Deduce whether the transducer can detect ultrasound reflected from this crack. duration of ultrasound pulse = 200 µs (4)",
      "kindGuessed": "short"
     },
     {
@@ -1165,7 +1165,7 @@
        }
       }
      ],
-     "text": "(ii) A student suggests that the beam of electrons would produce a diffraction pattern if a diffraction grating with 5000 lines per cm was used. screen electron beam diffraction grating Deduce whether a second order maximum would be clearly visible on a screen. The screen is placed about a metre away from the grating. –11 m λ = 1.8 × 10 (3)",
+     "text": "(ii) A student suggests that the beam of electrons would produce a diffraction pattern if a diffraction grating with 5000 lines per cm was used. screen electron beam diffraction grating Deduce whether a second order maximum would be clearly visible on a screen. The screen is placed about a metre away from the grating. λ = 1.8 × 10 –11 m (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1544,7 +1544,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the frequency of the sound produced by the tube. –1 speed of sound in air = 340 m s (3)",
+     "text": "(i) Calculate the frequency of the sound produced by the tube. speed of sound in air = 340 m s –1 (3)",
      "kindGuessed": "calc"
     },
     {

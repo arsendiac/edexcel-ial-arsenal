@@ -223,7 +223,7 @@
        }
       }
      ],
-     "text": "(b) The delocalisation of the π‑bonds in benzene results in various properties or characteristics which are different from those expected of Kekulé benzene. Which property of benzene is not due to the delocalisation of the π‑bonds? (1) A \u0007the enthalpy of hydrogenation is less exothermic than the value calculated for the Kekulé structure B the carbon–carbon bond lengths are all the same C the carbon–hydrogen bond lengths are all the same D \u0007all the carbon–carbon bonds give the same infrared stretching vibration peaks",
+     "text": "(b) The delocalisation of the π‑bonds in benzene results in various properties or characteristics which are different from those expected of Kekulé benzene. Which property of benzene is not due to the delocalisation of the π‑bonds? (1) A the enthalpy of hydrogenation is less exothermic than the value calculated for the Kekulé structure B the carbon–carbon bond lengths are all the same C the carbon–hydrogen bond lengths are all the same D all the carbon–carbon bonds give the same infrared stretching vibration peaks",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -473,7 +473,7 @@
        }
       }
      ],
-     "text": "(a) The relationship between E d cell and the total entropy change is shown. cell = Δ T S E d total nF [Data: \u0007F is the Faraday constant, 96 500 C mol–1 n is the number of electrons transferred T is the temperature in kelvin] Zn(s) + 2H+(aq) → Zn2+(aq) + H2(g) E d cell = +0.76 V at 25 °C What is the numerical value for the total entropy change for this reaction? (1) A 246 B 492 C 2934 D 5867",
+     "text": "(a) The relationship between E ⦵ cell and the total entropy change is shown. cell = Δ T S E ⦵ total nF [Data: F is the Faraday constant, 96 500 C mol–1 n is the number of electrons transferred T is the temperature in kelvin] Zn(s) + 2H+(aq) → Zn2+(aq) + H2(g) E ⦵ cell = +0.76 V at 25 °C What is the numerical value for the total entropy change for this reaction? (1) A 246 B 492 C 2934 D 5867",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -514,7 +514,7 @@
        }
       }
      ],
-     "text": "(b) The relationship between E d cell and the equilibrium constant is shown. ln K = nFE d cell RT [Data: R is the gas constant, 8.31 J mol–1 K–1] 2Fe3+(aq) + 2I–(aq)  2Fe2+(aq) + I2(aq) E d cell = +0.23 V at 298 K What is the numerical value of the equilibrium constant for this reaction? (1) A 6.1 × 107 B 7.8 × 103 C 17.9 D 8.96",
+     "text": "(b) The relationship between E ⦵ cell and the equilibrium constant is shown. ln K = nFE ⦵ cell RT [Data: R is the gas constant, 8.31 J mol–1 K–1] 2Fe3+(aq) + 2I–(aq) ⇌ 2Fe2+(aq) + I2(aq) E ⦵ cell = +0.23 V at 298 K What is the numerical value of the equilibrium constant for this reaction? (1) A 6.1 × 107 B 7.8 × 103 C 17.9 D 8.96",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -618,7 +618,7 @@
        }
       }
      ],
-     "text": "(b) In a hydrogen‑oxygen fuel cell with an alkaline electrolyte, the reduction half‑equation is shown. ½O2(g) + H2O(l) + 2e–  2OH–(aq) The overall equation is shown. ½O2(g) + H2(g)  H2O(l) What is the oxidation half‑equation for this fuel cell? (1) A H2(g) + 2OH–(aq)  2H2O(l) + 2e– B 2OH–(aq)  H2(g) + O2(g) + 2e– C H2O(l) + 2OH–(aq)  2H2(g) + 1½O2(g) + 2e– D H2(g)  2H+(aq) + 2e–",
+     "text": "(b) In a hydrogen‑oxygen fuel cell with an alkaline electrolyte, the reduction half‑equation is shown. ½O2(g) + H2O(l) + 2e– ⇌ 2OH–(aq) The overall equation is shown. ½O2(g) + H2(g) ⇌ H2O(l) What is the oxidation half‑equation for this fuel cell? (1) A H2(g) + 2OH–(aq) ⇌ 2H2O(l) + 2e– B 2OH–(aq) ⇌ H2(g) + O2(g) + 2e– C H2O(l) + 2OH–(aq) ⇌ 2H2(g) + 1½O2(g) + 2e– D H2(g) ⇌ 2H+(aq) + 2e–",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -1405,7 +1405,7 @@
        }
       }
      ],
-     "text": "(i) Identify the metal that can reduce the dioxovanadium(V) ion, VO2 +, to the oxovanadium(IV) ion, VO2+, but no further. Justify your answer with reference to the relevant E d cell values determined from the standard electrode potentials in the Data Booklet. (3)",
+     "text": "(i) Identify the metal that can reduce the dioxovanadium(V) ion, VO2 +, to the oxovanadium(IV) ion, VO2+, but no further. Justify your answer with reference to the relevant E ⦵ cell values determined from the standard electrode potentials in the Data Booklet. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1553,7 +1553,7 @@
        }
       }
      ],
-     "text": "(i) In the first step of the two‑step catalytic sequence, manganese(II) ions reduce the manganate(VII) ions to manganese(III) ions. Step 1 \u00078Mn2+ + 2MnO4 – + 16H+ → 10Mn3+ + 8H2O Deduce the second step of the reaction. (1)",
+     "text": "(i) In the first step of the two‑step catalytic sequence, manganese(II) ions reduce the manganate(VII) ions to manganese(III) ions. Step 1 8Mn2+ + 2MnO4 – + 16H+ → 10Mn3+ + 8H2O Deduce the second step of the reaction. (1)",
      "kindGuessed": "short"
     },
     {
@@ -1816,7 +1816,7 @@
        }
       }
      ],
-     "text": "(b) The Winkler method is used to measure the amount of dissolved oxygen in freshwater and involves a number of steps, which include a redox titration. Step 1 \u0007MnSO4 is added to the water sample and then made alkaline with sodium hydroxide. The reaction shown occurs. 2Mn2+(aq) + 4OH–(aq) + O2(aq) → 2MnO2(s) + 2H2O(l) Step 2 \u0007Acidified potassium iodide is added, which results in the liberation of iodine as shown. MnO2(s) + 2I–(aq) + 4H+(aq) → Mn2+(aq) + I2(aq) + 2H2O(l) Step 3 \u0007Sodium thiosulfate is then used to determine the amount of iodine present by titration using a starch indicator. I2(aq) + 2S2O3 2–(aq) → S4O6 2–(aq) + 2I–(aq) Several 100.0 cm3 water samples were analysed using this method and the mean titre was 11.45 cm3 of a 0.0100 mol dm–3 sodium thiosulfate solution. Calculate the dissolved oxygen content, in mg dm–3, of the water sample. (5)",
+     "text": "(b) The Winkler method is used to measure the amount of dissolved oxygen in freshwater and involves a number of steps, which include a redox titration. Step 1 MnSO4 is added to the water sample and then made alkaline with sodium hydroxide. The reaction shown occurs. 2Mn2+(aq) + 4OH–(aq) + O2(aq) → 2MnO2(s) + 2H2O(l) Step 2 Acidified potassium iodide is added, which results in the liberation of iodine as shown. MnO2(s) + 2I–(aq) + 4H+(aq) → Mn2+(aq) + I2(aq) + 2H2O(l) Step 3 Sodium thiosulfate is then used to determine the amount of iodine present by titration using a starch indicator. I2(aq) + 2S2O3 2–(aq) → S4O6 2–(aq) + 2I–(aq) Several 100.0 cm3 water samples were analysed using this method and the mean titre was 11.45 cm3 of a 0.0100 mol dm–3 sodium thiosulfate solution. Calculate the dissolved oxygen content, in mg dm–3, of the water sample. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1870,7 +1870,7 @@
        }
       }
      ],
-     "text": "(i) The dichromate(VI) ions are in equilibrium with chromate(VI) ions as shown. Cr2O7 2– + H2O  2CrO4 2– + 2H+ Explain the effect on the equilibrium position if the solution is made alkaline and not acidic. (2)",
+     "text": "(i) The dichromate(VI) ions are in equilibrium with chromate(VI) ions as shown. Cr2O7 2– + H2O ⇌ 2CrO4 2– + 2H+ Explain the effect on the equilibrium position if the solution is made alkaline and not acidic. (2)",
      "kindGuessed": "short"
     },
     {

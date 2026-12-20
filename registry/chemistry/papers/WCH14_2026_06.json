@@ -625,7 +625,7 @@
        }
       }
      ],
-     "text": "(a) An experiment is performed in which [I –]  [Fe3+] and the overall order of the reaction is determined under these conditions. What would be the observed overall order? (1) A zero B first C second D third",
+     "text": "(a) An experiment is performed in which [I –] ≫ [Fe3+] and the overall order of the reaction is determined under these conditions. What would be the observed overall order? (1) A zero B first C second D third",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -668,7 +668,7 @@
        }
       }
      ],
-     "text": "(b) A possible mechanism for this reaction is: Step 1 Fe3+ + I – → FeI2+ FeI2+ + I – → Fe2+ + I – Step 2 2 I – 2 + Fe3+ → Fe2+ + I2 Step 3 For this mechanism, which step would have the highest activation energy? (1) A Step 1 B Step 2 C Step 3 D all three steps must have the same activation energy",
+     "text": "(b) A possible mechanism for this reaction is: Step 1 Fe3+ + I – → FeI2+ Step 2 FeI2+ + I – → Fe2+ + I – 2 Step 3 I – 2 + Fe3+ → Fe2+ + I2 For this mechanism, which step would have the highest activation energy? (1) A Step 1 B Step 2 C Step 3 D all three steps must have the same activation energy",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1535,7 +1535,7 @@
        }
       }
      ],
-     "text": "(b) Explain, in terms of the expression for Kp , the effect of increasing pressure on the equilibrium yield of SO3 for this reaction. p ( SO ) 2 = 3 K p 2 p ( SO ) × p ( O ) 2 2 (3)",
+     "text": "(b) Explain, in terms of the expression for Kp , the effect of increasing pressure on the equilibrium yield of SO3 for this reaction. p ( SO ) 2 K = 3 p p ( SO ) 2 × p ( O ) 2 2 (3)",
      "kindGuessed": "short"
     }
    ],
@@ -2144,7 +2144,7 @@
        }
       }
      ],
-     "text": "(c) Lactic acid reacts in condensation reactions to form esters. A condensation polymer, poly(lactic acid), may be formed from lactic acid. Two repeat units of poly(lactic acid) are shown. CH3 H CH3 C O C C O C H O O 2000 monomers are polymerised to form poly(lactic acid). Show that the relative molecular mass of this polymer is 144 018. (2)",
+     "text": "(c) Lactic acid reacts in condensation reactions to form esters. A condensation polymer, poly(lactic acid), may be formed from lactic acid. Two repeat units of poly(lactic acid) are shown. CH3 H CH3 C O C C O C O H O 2000 monomers are polymerised to form poly(lactic acid). Show that the relative molecular mass of this polymer is 144 018. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -2330,7 +2330,7 @@
        }
       }
      ],
-     "text": "(i) State why the value of ΔrH d for Equation 1 is twice that of the standard enthalpy change of formation, ΔfH d , of AlCl3(s). (1)",
+     "text": "(i) State why the value of ΔrH ⦵ for Equation 1 is twice that of the standard enthalpy change of formation, ΔfH ⦵ , of AlCl3(s). (1)",
      "kindGuessed": "short"
     },
     {
@@ -2383,7 +2383,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the entropy change of the system, ΔSd system , in J K–1 mol–1, for Equation 1, using the data shown. (2) Al(s) Cl2(g) AlCl3(s) Species Sd / J K–1 mol–1 28.3 223 109",
+     "text": "(ii) Calculate the entropy change of the system, ΔS⦵ system , in J K–1 mol–1, for Equation 1, using the data shown. (2) Species Al(s) Cl2(g) AlCl3(s) S⦵ / J K–1 mol–1 28.3 223 109",
      "kindGuessed": "calc"
     },
     {
@@ -2491,7 +2491,7 @@
        }
       }
      ],
-     "text": "(iv) Calculate the total entropy change, ΔStotal , in J K–1 mol–1, for Equation 1 at 298 K, using your answer to (a)(ii) and the value for ΔrH d. (3) ΔrH d = –1408 kJ mol–1 Equation 1 2Al(s) + 3Cl2(g) → 2AlCl3(s)",
+     "text": "(iv) Calculate the total entropy change, ΔStotal , in J K–1 mol–1, for Equation 1 at 298 K, using your answer to (a)(ii) and the value for ΔrH ⦵. (3) Equation 1 2Al(s) + 3Cl2(g) → 2AlCl3(s) ΔrH ⦵ = –1408 kJ mol–1",
      "kindGuessed": "calc"
     },
     {

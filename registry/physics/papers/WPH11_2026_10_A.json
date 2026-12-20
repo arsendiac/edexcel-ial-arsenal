@@ -188,7 +188,7 @@
       }
      ],
      "ms": [],
-     "text": "5 A person drops an object of mass m into water. The object accelerates vertically downwards through the water. The forces acting on the object are upthrust U, weight W and drag D. Which of the following expressions gives the acceleration of the object? A m W 3 U 1 D ( ) B m W 3 U 3 D ( ) 1 C W 3 U 1 D ( ) m 1 D W 3 U 3 D ( ) m",
+     "text": "5 A person drops an object of mass m into water. The object accelerates vertically downwards through the water. The forces acting on the object are upthrust U, weight W and drag D. Which of the following expressions gives the acceleration of the object? A m × W − U + D ( ) B m × W − U − D ( ) 1 C × W − U + D ( ) m 1 D × W − U − D ( ) m",
      "kindGuessed": "mcq"
     }
    ],
@@ -223,7 +223,7 @@
       }
      ],
      "ms": [],
-     "text": "6 A solid sphere of brass has a mass of 560 g and a radius of 25 mm. Which of the following expressions gives the density of brass in kg m−3? A ° 3 3 2 ( 25 10 ) 3 3 560 10 4 ° 3 3 3 ( 25 10 ) B 3 3 3 560 10 3 3 560 10 C ° 3 3 2 ( 25 10 ) 3 3 560 10 D 4 ° 3 3 3 ( 25 10 ) 3",
+     "text": "6 A solid sphere of brass has a mass of 560 g and a radius of 25 mm. Which of the following expressions gives the density of brass in kg m−3? A π × × − 3 2 ( 25 10 ) × − 3 560 10 4 × π × × − 3 3 ( 25 10 ) B 3 × − 3 560 10 × − 3 560 10 C π × × − 3 2 ( 25 10 ) × − 3 560 10 D 4 × π × × − 3 3 ( 25 10 ) 3",
      "kindGuessed": "mcq"
     }
    ],
@@ -258,7 +258,7 @@
       }
      ],
      "ms": [],
-     "text": "7 A horse walks in a straight line at a constant speed. The horse then accelerates at 0.5 m s−2 for 8 seconds. The horse moves 40 m while accelerating. Which of the following gives the initial velocity of the horse in m s−1? 40 1 \u001a A 3 \u001b 0 5 . 8 \u0019\u0018 8 2 40 1 \u001a B 1 \u001b 0 5 . 8 \u0019\u0018 8 2 \u001b 1 \u0018 . / 1 C 40 0 5 . 0 5 . 82 \u001a\u0019 \u0017\u0016 2 \u001b 1 \u0018 . / 3 D 40 0 5 . 0 5 . 82 \u001a\u0019 \u0017\u0016 2",
+     "text": "7 A horse walks in a straight line at a constant speed. The horse then accelerates at 0.5 m s−2 for 8 seconds. The horse moves 40 m while accelerating. Which of the following gives the initial velocity of the horse in m s−1? 40 ( 1 ) A − × × 0 5 . 8 8 2 40 ( 1 ) B + × × 0 5 . 8 8 2 ( 1 ) ( ) + C × × × 82 40 0 5 . 0 5 . 2 ( 1 ) ( ) − D × × × 82 40 0 5 . 0 5 . 2",
      "kindGuessed": "mcq"
     }
    ],
@@ -294,7 +294,7 @@
       }
      ],
      "ms": [],
-     "text": "8 A train is moving at a constant speed on a straight track. The forward force from the train engine is 150 kN. The track is inclined at 2° to the horizontal, as shown. Not to scale 150 kN 2° 400 m The train moves a horizontal distance of 400 m. Which of the following gives the work done, in J, by the forward force? A 150 000 × 400 cos(2°) 150 000 400 B . / cos 2 C 150 000 × 400 sin(2°) 150 000 400 D . / sin 2",
+     "text": "8 A train is moving at a constant speed on a straight track. The forward force from the train engine is 150 kN. The track is inclined at 2° to the horizontal, as shown. Not to scale 150 kN 2° 400 m The train moves a horizontal distance of 400 m. Which of the following gives the work done, in J, by the forward force? A 150 000 × 400 cos(2°) × 150 000 400 B ( ) ° cos 2 C 150 000 × 400 sin(2°) × 150 000 400 D ( ) ° sin 2",
      "kindGuessed": "mcq"
     }
    ],
@@ -367,7 +367,7 @@
       }
      ],
      "ms": [],
-     "text": "10 A weighbridge is a device used to determine the weight of a lorry. A weighbridge includes two balances, P and Q, 22 m apart as shown. Not to scale 22 m X centre of gravity of lorry 14 kN 31 kN balance P balance Q When there is no lorry on the weighbridge, the reading on each balance is zero. A lorry drives onto the weighbridge and then stops moving. The reading on balance P is 14 kN and the reading on balance Q is 31 kN. Which of the following gives the horizontal distance X, in m, from balance P to the centre of gravity of the lorry? A 14 22 1 31 14 × B 14 22 31 C 31 22 1 31 14 × D 31 22 14",
+     "text": "10 A weighbridge is a device used to determine the weight of a lorry. A weighbridge includes two balances, P and Q, 22 m apart as shown. Not to scale 22 m X centre of gravity of lorry 14 kN 31 kN balance P balance Q When there is no lorry on the weighbridge, the reading on each balance is zero. A lorry drives onto the weighbridge and then stops moving. The reading on balance P is 14 kN and the reading on balance Q is 31 kN. Which of the following gives the horizontal distance X, in m, from balance P to the centre of gravity of the lorry? × A 14 22 + 31 14 × B 14 22 31 × C 31 22 + 31 14 × D 31 22 14",
      "kindGuessed": "mcq"
     }
    ],

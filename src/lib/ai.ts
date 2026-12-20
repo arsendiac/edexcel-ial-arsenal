@@ -234,10 +234,19 @@ async function askPuter(o: AskOptions): Promise<string> {
   // rounds, or stops without a word, ask once more without tools so the student always gets an answer.
   let history = base;
   const notes: string[] = [];
+  /* Puter's message list has no documented place for pictures, only its chat(text, pictures) form. So once there are
+     pictures, every round is that form with the tool results spelled out, or the later rounds would lose them. */
+  const first = file ? [await dataUrl(file)] : (o.imageUrls ?? []);
+  let pics = first, pictureRounds = 0;
+  const again = (text: string, withTools: boolean) => call((opts) => {
+    const op = withTools ? opts : { ...opts, tools: undefined };
+    return pics.length ? p.ai.chat(folded(text), pics, false, op) : p.ai.chat([...(o.system ? [{ role: 'system', content: o.system }] : []), { role: 'user', content: text }], op);
+  });
   for (let round = 0; ; round++) {
     const { text, calls } = await collectPuter(resp, show);
     if (round === 0 && !calls.length && o.runTool && tools && CLAIMS.test(text)) {
       // it claimed an action without taking it: once, tell it so and let it actually call the tool
+      if (pics.length) { show(''); resp = await again(`${o.prompt}\n\n---\n\nYou answered: ${text}\n\n${NUDGE}`, true); continue; }
       history = [...history, { role: 'assistant', content: text }, { role: 'user', content: NUDGE }];
       const h = history;
       show('');
@@ -247,8 +256,7 @@ async function askPuter(o: AskOptions): Promise<string> {
     if (!o.runTool || (!calls.length && (text.trim() || !notes.length))) return shown + text;
     if (!calls.length || round >= MAX_ROUNDS) {
       if (text) shown += text + '\n\n';
-      const ask = [...(o.system ? [{ role: 'system', content: o.system }] : []), { role: 'user', content: wrapUp(o.prompt, notes, calls.length > 0) }];
-      resp = await call((opts) => p.ai.chat(ask, { ...opts, tools: undefined }));
+      resp = await again(wrapUp(o.prompt, notes, calls.length > 0), false);
       return shown + (await collectPuter(resp, show)).text;
     }
     const results = [];
@@ -261,12 +269,13 @@ async function askPuter(o: AskOptions): Promise<string> {
     }
     if (text) shown += text + '\n\n';
     const images = results.flatMap(({ r }) => r.images ?? []);
-    if (images.length) {
-      // A tool put new images in front of Kernel (it opened a question). Media can't ride in a tool result, so
-      // ask once more with the images attached and the tool results spelled out, and finish there.
-      resp = await call((opts) => p.ai.chat(folded(`${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are what the tools loaded. Now answer the student's message.`), images, false, { ...opts, tools: undefined }));
-      const { text: t2 } = await collectPuter(resp, show);
-      return shown + t2;
+    if (images.length) pictureRounds++;
+    pics = [...pics, ...images.filter((u) => !pics.includes(u))];
+    if (pics.length) {
+      const more = pictureRounds < MAX_PICTURE_ROUNDS;
+      resp = await again(withPictures(o.prompt, notes, first.length, more), more);
+      if (!more) return shown + (await collectPuter(resp, show)).text;
+      continue;
     }
     history = [
       ...history,
@@ -306,8 +315,15 @@ const NUDGE = 'You said you did that, but you did not call any tool, so nothing 
 
 /** How many times one message may go back to the tools before Kernel must answer with what it has. */
 const MAX_ROUNDS = 8;
+/** How many of those may load pictures: they are the costly part of a request, and go along with every later round. */
+const MAX_PICTURE_ROUNDS = 3;
 /** What the tools did this message, for a closing answer asked without tools. */
-const toolNote = (name: string, text: string) => `[${name}] ${text.length > 1500 ? text.slice(0, 1500) + ' …' : text}`;
+const toolNote = (name: string, text: string) => `[${name}] ${text.length > 6000 ? text.slice(0, 6000) + ' …' : text}`;
+/* Pictures can't ride in a tool result, so when a tool loads some (it opened a question) the request is made afresh:
+   the student's message, what the tools said, and every picture so far. Kernel can still use its tools after that. */
+const withPictures = (prompt: string, notes: string[], before: number, more: boolean) =>
+  `${prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are ${before ? `first the ${before} that came with the message, then ` : ''}the ones the tools loaded, in the order above. ` +
+  (more ? 'If you still need another tool for this message, call it (never repeat a call); otherwise answer the student now.' : 'Now answer the student\'s message.');
 const wrapUp = (prompt: string, notes: string[], outOfSteps: boolean) =>
   `${prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\n` +
   (outOfSteps ? 'You have used all your tool steps for this message. ' : '') +
@@ -431,6 +447,8 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
   const show = (t: string) => o.onText?.(shown + t);
   let r = await readInteraction(res, show);
   const notes: string[] = [];
+  let loaded: string[] = [], pictureRounds = 0;   // pictures the tools loaded
+  const sent = [...(o.image ? [o.image] : []), ...(o.images ?? [])];
   for (let round = 0; ; round++) {
     if (round === 0 && !r.calls.length && o.runTool && tools && r.id && CLAIMS.test(r.text)) {
       // it claimed an action without taking it: once, tell it so and let it actually call the tool
@@ -454,15 +472,21 @@ async function askGemini(s: AISettings, o: AskOptions): Promise<string> {
     const images = results.flatMap(({ out }) => out.images ?? []);
     let next: Response;
     if (images.length || !r.id || !results.length) {
-      // A tool put new images in front of Kernel (it opened a question), there's no stored conversation to continue,
-      // or Kernel ran out of steps or stopped without a word: ask afresh without tools, the tool results spelled
-      // out (and the images attached), and finish there.
-      const text = images.length
-        ? `${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are what the tools loaded. Now answer the student's message.`
-        : wrapUp(o.prompt, notes, outOfSteps);
-      next = await post(model, { input: await withImages(text, images, [], o.signal), store: false, tools: undefined });
+      // A tool put new images in front of Kernel (it opened a question): ask afresh with them attached and the tool
+      // results spelled out, tools still on. There's no stored conversation to continue, or Kernel ran out of steps
+      // or stopped without a word: the same without tools, and finish there.
+      if (images.length) pictureRounds++;
+      loaded = [...loaded, ...images.filter((u) => !loaded.includes(u) && !o.imageUrls?.includes(u))];
+      const more = images.length > 0 && pictureRounds < MAX_PICTURE_ROUNDS;
+      const before = (o.imageUrls?.length ?? 0) + sent.length;
+      const text = images.length ? withPictures(o.prompt, notes, before, more) : wrapUp(o.prompt, notes, outOfSteps);
+      // the pictures in the order the text gives: those that came with the message, then the tools'
+      const blobs = [...(await fetchImages(o.imageUrls ?? [], o.signal)), ...sent, ...(await fetchImages(loaded, o.signal))];
+      next = await post(model, { input: await withImages(text, [], blobs, o.signal), store: more, ...(more ? {} : { tools: undefined }) });
       if (!next.ok || !next.body) throw await geminiError(next);
-      return shown + (await readInteraction(next, show)).text;
+      r = await readInteraction(next, show);
+      if (!more) return shown + r.text;
+      continue;
     }
     next = await post(model, {
       previous_interaction_id: r.id,
@@ -700,6 +724,9 @@ export async function listOtherModels(s: AISettings, key: string, signal?: Abort
   }
 }
 
+/** Told to a model that can't read images when a tool has opened a question for it. */
+const CANT_SEE = 'The model you are running on can\'t read images, so you have only the words above, not the question as printed or its mark scheme. Help as far as the words allow, tell the student that plainly, and suggest choosing a model that reads photos in the Kernel settings.';
+
 type ChatMsg = { role: string; content?: unknown; tool_calls?: object[]; tool_call_id?: string };
 
 async function askOther(s: AISettings, o: AskOptions): Promise<string> {
@@ -783,6 +810,8 @@ async function askOther(s: AISettings, o: AskOptions): Promise<string> {
   let history = first;
   let r = await readChat(res, show);
   const notes: string[] = [];
+  let loaded: string[] = [], pictureRounds = 0;   // pictures the tools loaded
+  let canSee = picsSent || !blobs.length;         // false once this model has refused a picture
   for (let round = 0; ; round++) {
     if (round === 0 && !r.calls.length && o.runTool && tools && CLAIMS.test(r.text)) {
       // it claimed an action without taking it: once, tell it so and let it actually call the tool
@@ -794,7 +823,8 @@ async function askOther(s: AISettings, o: AskOptions): Promise<string> {
     if (!o.runTool || (!r.calls.length && (r.text.trim() || !notes.length))) return shown + r.text;
     if (!r.calls.length || round >= MAX_ROUNDS) {
       if (r.text) shown += r.text + '\n\n';
-      return shown + (await next([...sys, { role: 'user', content: wrapUp(o.prompt, notes, r.calls.length > 0) }], false)).text;
+      const pics = canSee ? [...blobs, ...(await fetchImages(loaded, o.signal))] : [];
+      return shown + (await next([...sys, { role: 'user', content: await content(wrapUp(o.prompt, notes, r.calls.length > 0), pics) }], false)).text;
     }
     const results: { c: ToolCall; out: ToolResult }[] = [];
     for (const c of r.calls) {
@@ -806,11 +836,27 @@ async function askOther(s: AISettings, o: AskOptions): Promise<string> {
     }
     if (r.text) shown += r.text + '\n\n';
     const images = results.flatMap(({ out }) => out.images ?? []);
-    if (images.length) {
-      // A tool put new images in front of Kernel (it opened a question). Images can't ride in a tool result, so ask
-      // once more with them attached and the tool results spelled out, and finish there.
-      const text = `${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\nThe attached images are what the tools loaded. Now answer the student's message.`;
-      return shown + (await next([...sys, { role: 'user', content: await content(text, await fetchImages(images, o.signal)) }], false)).text;
+    if (images.length && canSee) {
+      // A tool put new images in front of Kernel (it opened a question): ask afresh with them attached and the tool
+      // results spelled out, and carry on from there with the tools still on.
+      pictureRounds++;
+      loaded = [...loaded, ...images.filter((u) => !loaded.includes(u) && !o.imageUrls?.includes(u))];
+      const more = pictureRounds < MAX_PICTURE_ROUNDS;
+      const pics = [...blobs, ...(await fetchImages(loaded, o.signal))];
+      history = [...sys, { role: 'user', content: await content(withPictures(o.prompt, notes, blobs.length, more), pics) }];
+      const res2 = await post(model, history, more);
+      if (res2.ok && res2.body) {
+        r = await readChat(res2, show);
+        if (!more) return shown + r.text;
+        continue;
+      }
+      const err = await otherError(res2, v);
+      if (res2.status !== 400 || blobs.length) throw err;
+      // this model can't see pictures: the tools gave the question's words too, so it answers from those and says so
+      canSee = false;
+      history = [...sys, { role: 'user', content: `${o.prompt}\n\n---\n\nYou used your tools:\n${notes.slice(-12).join('\n')}\n\n${CANT_SEE}` }];
+      r = await next(history);
+      continue;
     }
     history = [
       ...history,
@@ -925,6 +971,9 @@ export async function prepareImage(file: Blob, max = 1600): Promise<Blob> {
     return file;
   }
 }
+
+/** A picture as a data: URL, the form Puter turns a File into itself. */
+export async function dataUrl(b: Blob): Promise<string> { return `data:${b.type || 'image/jpeg'};base64,${await toBase64(b)}`; }
 
 /** Stacks images (URLs or blobs) one under another into a single JPEG (or PNG, which the clipboard needs), with a
     grey rule between them: Puter takes either one file or a list of URLs, so a photo or handwriting has to travel

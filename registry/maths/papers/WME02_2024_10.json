@@ -244,7 +244,7 @@
        }
       }
      ],
-     "text": "2. A particle Q of mass 3 kg is moving on a smooth horizontal surface. Particle Q is moving with velocity 5 i ms− when it receives a horizontal impulse of 1 magnitude 3 82 Ns. . / Immediately after receiving the impulse, the velocity of Q is x i j ms 1, where x 1 y 3 and y are positive constants. The kinetic energy gained by Q as a result of receiving the impulse is 138 J. Find, in terms of i and j, the velocity of Q immediately after receiving the impulse. (7)",
+     "text": "2. A particle Q of mass 3 kg is moving on a smooth horizontal surface. Particle Q is moving with velocity 5 i ms− when it receives a horizontal impulse of 1 magnitude 3 82 Ns. ( ) Immediately after receiving the impulse, the velocity of Q is x i j ms 1, where x + y − and y are positive constants. The kinetic energy gained by Q as a result of receiving the impulse is 138 J. Find, in terms of i and j, the velocity of Q immediately after receiving the impulse. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -573,7 +573,7 @@
        }
       }
      ],
-     "text": "u sin ¢ 2 2 (a) Show that XY O g (6)",
+     "text": "u sin θ 2 2 (a) Show that XY = g (6)",
      "kindGuessed": "calc"
     },
     {

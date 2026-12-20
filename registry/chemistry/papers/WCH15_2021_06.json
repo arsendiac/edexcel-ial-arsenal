@@ -263,7 +263,7 @@
        }
       }
      ],
-     "text": "3 What is the electronic configuration of a chromium atom? 3d 4s ↑ ↑ ↑ ↑ ↑ ↑ A (Ar) ↑ ↑ ↑ ↑ ⇅ B (Ar) ⇅ ⇅ ↑ ↑ C (Ar) ⇅ ↑ ↑ ⇅ D (Ar)",
+     "text": "3 What is the electronic configuration of a chromium atom? 3d 4s A (Ar) ↑ ↑ ↑ ↑ ↑ ↑ B (Ar) ↑ ↑ ↑ ↑ ⇅ C (Ar) ⇅ ⇅ ↑ ↑ D (Ar) ⇅ ↑ ↑ ⇅",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -363,7 +363,7 @@
        }
       }
      ],
-     "text": "5 Diamminecopper(I) ions are not coloured because A the d orbitals in copper(I) cannot be split B \u0007the energy difference between the split d orbitals is outside the visible region of the spectrum C d—d transitions are not possible because the d orbitals are fully occupied D copper(I) complexes are readily oxidised",
+     "text": "5 Diamminecopper(I) ions are not coloured because A the d orbitals in copper(I) cannot be split B the energy difference between the split d orbitals is outside the visible region of the spectrum C d—d transitions are not possible because the d orbitals are fully occupied D copper(I) complexes are readily oxidised",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -666,7 +666,7 @@
        }
       }
      ],
-     "text": "11 Hydrogen bonds are formed when methylamine dissolves in water. Which structure best represents a hydrogen bond between methylamine and water? H H O A H C N H H H H H H B H C N H O H H H H H H O H C N C H H H H H D O H C N H H H H",
+     "text": "11 Hydrogen bonds are formed when methylamine dissolves in water. Which structure best represents a hydrogen bond between methylamine and water? H H O A H C N H H H H H H B H C N H O H H H H H H C O H C N H H H H H D H O H C N H H H",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }

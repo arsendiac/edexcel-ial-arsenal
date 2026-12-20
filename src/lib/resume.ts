@@ -9,6 +9,7 @@
 
    Everything stays in this browser (localStorage, arsenal-resume), like every other bit of progress on the site. */
 import { store } from './util';
+import { mapPathToLayout } from './layoutChoice';
 
 export interface ResumePoint {
   href: string;      // pathname + search + hash, exactly as it was
@@ -52,6 +53,25 @@ function anchorInView(): { anchor: string; offset: number } | undefined {
   return best;
 }
 
+const trimSlash = (s: string) => s.replace(/\/+$/, '') || '/';
+function canonicalPath(hrefOrPath: string): string {
+  try {
+    const raw = new URL(hrefOrPath, location.href).pathname;
+    const classic = mapPathToLayout(raw, 'classic')?.pathname ?? raw;
+    return trimSlash(classic);
+  } catch {
+    return trimSlash(hrefOrPath);
+  }
+}
+function canonicalHref(href: string): string {
+  try {
+    const u = new URL(href, location.href);
+    return `${canonicalPath(u.pathname)}${u.search}${u.hash}`;
+  } catch {
+    return href;
+  }
+}
+
 /** Scroll back to a saved point, re-applying while late images shift the page, until the student scrolls. */
 function restore(p: ResumePoint): Promise<void> {
   return new Promise((done) => {
@@ -59,6 +79,13 @@ function restore(p: ResumePoint): Promise<void> {
     const cancel = () => { stop = true; };
     const opts = { once: true, passive: true } as const;
     addEventListener('wheel', cancel, opts); addEventListener('touchstart', cancel, opts); addEventListener('keydown', cancel, opts);
+    // On one-question-at-a-time /next/ paper views, activate the saved question card first if it is hidden.
+    const initialEl = p.anchor ? document.querySelector<HTMLElement>(`[data-resume-anchor="${CSS.escape(p.anchor)}"]`) : null;
+    const hiddenCard = initialEl?.closest<HTMLElement>('.pq-one .qcard:not(.on)');
+    if (hiddenCard?.id && location.hash !== `#${hiddenCard.id}`) {
+      history.replaceState(history.state, '', `#${hiddenCard.id}`);
+      dispatchEvent(new HashChangeEvent('hashchange'));
+    }
     const apply = () => {
       if (stop) return;
       const el = p.anchor ? document.querySelector<HTMLElement>(`[data-resume-anchor="${CSS.escape(p.anchor)}"]`) : null;
@@ -77,7 +104,14 @@ export async function trackResume(meta: { title: string; tool?: string }) {
   let go: string | null = null;
   try { go = sessionStorage.getItem(GO); sessionStorage.removeItem(GO); } catch { /* storage blocked */ }
   const saved = readResume();
-  if (go && saved && go === saved.href && location.pathname === new URL(saved.href, location.href).pathname) await restore(saved);
+  if (
+    go &&
+    saved &&
+    canonicalHref(go) === canonicalHref(saved.href) &&
+    canonicalPath(location.pathname) === canonicalPath(saved.href)
+  ) {
+    await restore(saved);
+  }
 
   const save = () => {
     const a = anchorInView();

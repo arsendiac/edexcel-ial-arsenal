@@ -7,8 +7,10 @@
      It renders nothing on the server and appears once mounted, so a returning student never sees "New" flash first. */
   import { onMount } from 'svelte';
   import { TOOLS } from '../../data/tools';
+  import { dayMonth } from '../../lib/fmt';
   import { readProgress } from '../../lib/progress';
   import { readResume, markResumeGo } from '../../lib/resume';
+  import { mapHrefToLayout } from '../../lib/layoutChoice';
 
   let { cls = '' }: { cls?: string } = $props();
   let chip = $state<{ kind: 'continue' | 'new'; href: string; title: string; meta: string } | null>(null);
@@ -29,11 +31,11 @@
         if (lab && lab.total > 0) meta = `${lab.right}/${lab.total} right`;
         else if (lab?.extra) meta = lab.extra;
       }
-      chip = { kind: 'continue', href: r.href, title: r.title, meta };
+      chip = { kind: 'continue', href: mapHrefToLayout(r.href, 'next'), title: r.title, meta };
       return;
     }
     const newest = [...TOOLS].sort((a, b) => b.added.localeCompare(a.added))[0];
-    const meta = new Date(newest.added).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const meta = dayMonth(newest.added);
     chip = { kind: 'new', href: newest.href, title: newest.title, meta };
   });
 </script>

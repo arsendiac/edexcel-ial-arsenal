@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Art from '../components/Art.svelte';
+import Logo from '../components/ui/Logo.astro';
 import ToolFinder from '../components/ToolFinder.svelte';
 import { SUBJECTS } from '../data/subjects';
 import { TOOLS, toolsFor } from '../data/tools';
@@ -45,7 +46,7 @@ const ring = (i: number, r: number) => { const a = (i * 2 * Math.PI) / SUBJECTS.
             const a = (i * Math.PI) / 3; return <circle cx={Math.cos(a) * 104} cy={Math.sin(a) * 104} r="4.5" fill={`var(${c})`} />;
           })}
         </g>
-        <image href="/brand/ial-arsenal-logo-colorful.svg" x="-58" y="-58" width="116" height="116" />
+        <Logo x={-58} y={-58} size={116} />
         <g class="orbit">
           <circle r="150" stroke="transparent" />
           {SUBJECTS.map((s, i) => { const p = ring(i, 150); return (

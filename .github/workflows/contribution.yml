@@ -1,6 +1,8 @@
 # Community contributions (CONTRIBUTING.md, "How suggestions become registry data").
 #
-#   check  An issue from one of the contribution forms is opened or edited: pipeline/contribute.py checks it
+#   check  A suggestion is opened or edited. One sent from the site is an ordinary issue whose first line names its
+#          kind (form_kind in pipeline/contribution_guard.py), so it gets its labels here, in the same job: labels
+#          added with GITHUB_TOKEN don't start another run. Then pipeline/contribute.py checks it
 #          against the registry and the bot replies (one comment, kept up to date) with what it would change
 #          or what to fix. Labels: needs-review | needs-changes, plus manual-fix when a person has to do it.
 #   apply  A maintainer adds the `approved` label: the change is written into registry/ on a branch and a PR
@@ -15,10 +17,7 @@ on:
   issues:
     types: [opened, edited, labeled]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: contribution-${{ github.event.issue.number }}
@@ -29,6 +28,8 @@ env:
   REPO: ${{ github.repository }}
   NUMBER: ${{ github.event.issue.number }}
   AUTHOR: ${{ github.event.issue.user.login }}
+  AUTHOR_TYPE: ${{ github.event.issue.user.type }}
+  CONTRIBUTION_APP_LOGIN: ${{ vars.CONTRIBUTION_APP_LOGIN }}
   BODY: ${{ github.event.issue.body }}
   LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
 
@@ -37,15 +38,36 @@ jobs:
     if: >-
       (github.event.action == 'opened' || github.event.action == 'edited')
       && github.event.issue.state == 'open'
-      && contains(github.event.issue.labels.*.name, 'contribution')
+      && (contains(github.event.issue.labels.*.name, 'contribution')
+        || contains(github.event.issue.body, '<!-- arsenal-form: '))
       && !contains(github.event.issue.labels.*.name, 'pr-open')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Check the suggestion
         run: |
-          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation", "recall") if k in l), ""))')
+          # An edit requires review again; never silently keep an old approval.
+          if [ "$(python3 -c 'import json, os; print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["action"])')" = "edited" ]; then
+            current_labels=$(gh api "repos/$REPO/issues/$NUMBER" -q '.labels[].name')
+            if printf '%s\n' "$current_labels" | grep -Fxq approved; then
+              gh issue edit "$NUMBER" --repo "$REPO" --remove-label approved
+            fi
+          fi
+          # Both values come from a fixed list in contribution_guard.py, never from the issue's own text.
+          read_form='import json, os, sys; from pipeline.contribution_guard import form_kind; kind, add = form_kind(json.loads(os.environ["LABELS"]), os.environ["BODY"]); print(kind if sys.argv[1] == "kind" else "\n".join(add))'
+          kind=$(python3 -c "$read_form" kind)
+          add=$(python3 -c "$read_form" labels)
+          for label in $add; do
+            gh label create "$label" --repo "$REPO" 2> /dev/null || true   # a label that isn't there yet can't be added
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label "$label"
+          done
           if [ -z "$kind" ]; then echo "not a contribution form"; exit 0; fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
           python3 pipeline/contribute.py check --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"
@@ -75,6 +97,8 @@ jobs:
           fi
           if [ "$manual" = "true" ]; then
             gh issue edit "$NUMBER" --repo "$REPO" --add-label manual-fix || true
+          else
+            gh issue edit "$NUMBER" --repo "$REPO" --remove-label manual-fix || true
           fi
 
   apply:
@@ -83,22 +107,39 @@ jobs:
       && github.event.label.name == 'approved'
       && github.event.issue.state == 'open'
       && contains(github.event.issue.labels.*.name, 'contribution')
+      && !contains(github.event.issue.labels.*.name, 'pr-open')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     env:
       SENDER: ${{ github.event.sender.login }}
+      SENDER_TYPE: ${{ github.event.sender.type }}
       BASE: ${{ github.event.repository.default_branch }}
     steps:
       - name: Only maintainers can approve
         run: |
+          if [ "$SENDER_TYPE" != "User" ]; then echo "Only a human maintainer can approve"; exit 1; fi
           perm=$(gh api "repos/$REPO/collaborators/$SENDER/permission" -q .permission)
           case "$perm" in admin|maintain|write) ;; *) echo "$SENDER has $perm access"; exit 1 ;; esac
 
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Write the change
         run: |
-          kind=$(python3 -c 'import json, os; l = json.loads(os.environ["LABELS"]); print(next((k for k in ("correction", "resource", "mcq-explanation", "recall") if k in l), ""))')
-          if [ -z "$kind" ]; then echo "not a contribution form"; exit 1; fi
+          gh api "repos/$REPO/issues/$NUMBER" > "$RUNNER_TEMP/current-issue.json"
+          kind=$(python3 pipeline/contribution_guard.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/current-issue.json")
+          branch="contribution/issue-$NUMBER"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
+            echo "Existing contribution branch; review it manually." >&2; exit 1
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then echo "Cannot verify branch availability." >&2; exit 1; fi
+          fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
           if ! python3 pipeline/contribute.py apply --kind "$kind" --body "$RUNNER_TEMP/body.md" --issue "$NUMBER" --author "$AUTHOR" > "$RUNNER_TEMP/out.json"; then
             python3 - "$RUNNER_TEMP/out.json" "$RUNNER_TEMP/comment.md" <<'PY'
@@ -127,11 +168,22 @@ jobs:
           branch="contribution/issue-$NUMBER"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
+          git checkout -b "$branch"
           git add registry
           if git diff --cached --quiet; then echo "nothing changed"; exit 1; fi
           git commit -F "$RUNNER_TEMP/commit.txt"
-          git push --force origin "$branch"
+          # Recheck the approval after planning. Never rewrite an existing branch.
+          gh api "repos/$REPO/issues/$NUMBER" > "$RUNNER_TEMP/current-issue.json"
+          python3 pipeline/contribution_guard.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/current-issue.json"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
+            echo "Existing contribution branch; review it manually." >&2; exit 1
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then echo "Cannot verify branch availability." >&2; exit 1; fi
+          fi
+          # An explicit empty expected ref is a creation-only lease. Even a
+          # concurrently created ancestor branch must not be advanced.
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           url=$(gh pr list --repo "$REPO" --head "$branch" --state open --json url -q '.[0].url')
           if [ -z "$url" ]; then
             url=$(gh pr create --repo "$REPO" --base "$BASE" --head "$branch" --title "$(cat "$RUNNER_TEMP/title.txt")" --body-file "$RUNNER_TEMP/pr.md" --label contribution)

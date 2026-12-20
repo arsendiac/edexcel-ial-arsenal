@@ -571,7 +571,7 @@
        }
       }
      ],
-     "text": "11 Air is used to inflate a balloon. –3 m 3 and contains 5.15 × 10 22 air The inflated balloon has a volume of 1.77 × 10 5 Pa. molecules. The air inside the balloon exerts a pressure of 1.15 × 10 Calculate the average kinetic energy of the air molecules.",
+     "text": "11 Air is used to inflate a balloon. The inflated balloon has a volume of 1.77 × 10 –3 m 3 and contains 5.15 × 10 22 air molecules. The air inside the balloon exerts a pressure of 1.15 × 10 5 Pa. Calculate the average kinetic energy of the air molecules.",
      "kindGuessed": "calc"
     }
    ],
@@ -878,7 +878,7 @@
        }
       }
      ],
-     "text": "* 15 A student is planning an experiment to investigate how the resistance of a thermistor oC to 100 oC. changes with temperature. The student wants to use the temperature range 0 Describe a method the student could use to determine values of resistance and temperature over this range. You should include one precaution the student should take to ensure accurate measurements. You do not need to draw a circuit diagram.",
+     "text": "* 15 A student is planning an experiment to investigate how the resistance of a thermistor changes with temperature. The student wants to use the temperature range 0 oC to 100 oC. Describe a method the student could use to determine values of resistance and temperature over this range. You should include one precaution the student should take to ensure accurate measurements. You do not need to draw a circuit diagram.",
      "kindGuessed": "short"
     }
    ],
@@ -982,7 +982,7 @@
        }
       }
      ],
-     "text": "oC. (b) The water boils at 100 Calculate the time now taken for 75% of the water to boil away. specific latent heat of vaporisation of water = 2.26 × 10 6 J kg –1 (3)",
+     "text": "(b) The water boils at 100 oC. Calculate the time now taken for 75% of the water to boil away. specific latent heat of vaporisation of water = 2.26 × 10 6 J kg –1 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1086,7 +1086,7 @@
        }
       }
      ],
-     "text": "(b) The average distance of Makemake from the Sun is similar to the average distance of the dwarf planet Pluto from the Sun. A website states: “The time taken by Makemake to complete one orbit of the Sun is 20% greater than the time taken by Pluto to complete one orbit of the Sun.” Assess the accuracy of the website statement. 30 kg mass of Sun = 1.99 × 10 12 m orbit radius of Makemake = 6.80 × 10 orbit time of Pluto = 248 years 7 s 1 year = 3.15 × 10 (6)",
+     "text": "(b) The average distance of Makemake from the Sun is similar to the average distance of the dwarf planet Pluto from the Sun. A website states: “The time taken by Makemake to complete one orbit of the Sun is 20% greater than the time taken by Pluto to complete one orbit of the Sun.” Assess the accuracy of the website statement. mass of Sun = 1.99 × 10 30 kg orbit radius of Makemake = 6.80 × 10 12 m orbit time of Pluto = 248 years 1 year = 3.15 × 10 7 s (6)",
      "kindGuessed": "short"
     }
    ],
@@ -1148,7 +1148,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the force between the asteroid and the Earth at the closest distance. You may assume the asteroid is a sphere. asteroid diameter = 5.65 m –3 asteroid density = 1950 kg m 24 kg mass of Earth = 5.98 × 10 radius of Earth = 6380 km (4)",
+     "text": "(a) Calculate the force between the asteroid and the Earth at the closest distance. You may assume the asteroid is a sphere. asteroid diameter = 5.65 m asteroid density = 1950 kg m –3 mass of Earth = 5.98 × 10 24 kg radius of Earth = 6380 km (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1287,7 +1287,7 @@
        }
       }
      ],
-     "text": "–10 s –1. (a) (i) Show that the decay constant for caesium-137 is about 7.3 × 10 half‑life of caesium-137 = 30.1 years 7 s 1 year = 3.15 × 10 (2)",
+     "text": "(a) (i) Show that the decay constant for caesium-137 is about 7.3 × 10 –10 s –1. half‑life of caesium-137 = 30.1 years 1 year = 3.15 × 10 7 s (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1678,7 +1678,7 @@
        }
       }
      ],
-     "text": "(ii) The Hertzsprung‑Russell diagram shows the positions of some main sequence stars. Add the approximate positions of the Sun and Betelgeuse to the diagram. Mark the positions with labelled crosses. (2) 10 6 L / LSun 4 10 10 2 1 –2 10 10 –4 –6 10 40 000 20 000 10 000 5000 2500 T / K",
+     "text": "(ii) The Hertzsprung‑Russell diagram shows the positions of some main sequence stars. Add the approximate positions of the Sun and Betelgeuse to the diagram. Mark the positions with labelled crosses. (2) 10 6 L / LSun 10 4 10 2 1 10 –2 10 –4 10 –6 40 000 20 000 10 000 5000 2500 T / K",
      "kindGuessed": "short"
     },
     {

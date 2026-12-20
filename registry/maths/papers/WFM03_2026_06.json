@@ -470,7 +470,7 @@
        }
       }
      ],
-     "text": "3. (a) Starting with the definition of sech x in terms of exponentials, show that d . / O 3 sech x sech x tanh x dx (3)",
+     "text": "3. (a) Starting with the definition of sech x in terms of exponentials, show that d ( ) = − sech x sech x tanh x dx (3)",
      "kindGuessed": "calc"
     },
     {
@@ -583,7 +583,7 @@
        }
       }
      ],
-     "text": "(a) Show that O k 4 S 96 π sin θ cos d θ θ 0 (5)",
+     "text": "(a) Show that = ∫ k 4 S 96 π sin θ cos d θ θ 0 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1000,7 +1000,7 @@
        }
       }
      ],
-     "text": "(b) Hence use a hyperbolic substitution to determine 1 x d 2 16 x 3 48 x 1 40 (4)",
+     "text": "(b) Hence use a hyperbolic substitution to determine ∫ 1 x d 2 16 x − 48 x + 40 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1039,7 +1039,7 @@
        }
       }
      ],
-     "text": "1 The region R is bounded by the curve with equation y = , 2 16 x 3 48 x 1 40 the x‑axis, the line with equation x = 41 24 and the line with equation x = 15 8 (c) Using the answer to part (b) and showing all your working, determine the area of R, giving your answer in the form p ln q where p and q are rational numbers. (3)",
+     "text": "1 The region R is bounded by the curve with equation y = , 2 16 x − 48 x + 40 the x‑axis, the line with equation x = 41 24 and the line with equation x = 15 8 (c) Using the answer to part (b) and showing all your working, determine the area of R, giving your answer in the form p ln q where p and q are rational numbers. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1289,7 +1289,7 @@
        }
       }
      ],
-     "text": "(a) Show that, for n > 0 n I 1 I O 3 n n 3 1 n 1 2 1e 2 (3)",
+     "text": "(a) Show that, for n > 0 n I 1 I = − n n − 1 n + 2 1e 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1340,7 +1340,7 @@
        }
       }
      ],
-     "text": "O 1 2 n 2 x J x x n  0 e d n 0 (b) Show that, for n  0 1 J 3 I 2 n x x x n n sinh 2 d O 2 0 (1)",
+     "text": "= ∫ 1 2 n 2 x J x x n ≥ 0 e d n 0 (b) Show that, for n ≥ 0 1 J − I ∫ 2 n x x x n n sinh 2 d = 2 0 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1404,7 +1404,7 @@
        }
       }
      ],
-     "text": "Hence given that, for n > 0 e n J J O 3 n n 3 1 n 1 1 2 2 (c) show that 1 1 k \u0019 2 3 x x x sinh 2 d O 3 e \u001b\u001a \u0018\u0017 16 e 0 where k is an integer to be determined. (5)",
+     "text": "Hence given that, for n > 0 e n J J = − n n − 1 n + 1 2 2 (c) show that 1 ∫ 1 k ( ) 2 3 x x x sinh 2 d = − e 16 e 0 where k is an integer to be determined. (5)",
      "kindGuessed": "calc"
     }
    ],

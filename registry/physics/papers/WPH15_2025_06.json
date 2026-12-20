@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1: Which of the following statements applies to both electric fields and gravitational fields? A Each field causes a force on all particles. B Each field can cause an attractive or repulsive force. C Field strength is proportional to the square of the distance from a point source. D \u0007Field strength is inversely proportional to the square of the distance from a point source.",
+     "text": "1: Which of the following statements applies to both electric fields and gravitational fields? A Each field causes a force on all particles. B Each field can cause an attractive or repulsive force. C Field strength is proportional to the square of the distance from a point source. D Field strength is inversely proportional to the square of the distance from a point source.",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -217,7 +217,7 @@
        }
       }
      ],
-     "text": "4: A megaparsec, Mpc, is a unit of distance used by astronomers. 22 m 1 Mpc = 3.1 × 10 –1 Mpc –1. Recent estimates of the Hubble constant give a value of 74 km s Which of the following gives the age of the universe in seconds? 74 A 1022 . × 3 1 3 74 × 10 B 22 3 1 . × 10 22 C 3 1 . × 10 74 22 . × D 3 1 10 3 74 × 10",
+     "text": "4: A megaparsec, Mpc, is a unit of distance used by astronomers. 1 Mpc = 3.1 × 10 22 m Recent estimates of the Hubble constant give a value of 74 km s –1 Mpc –1. Which of the following gives the age of the universe in seconds? 74 A 3 1 . × 1022 74 × 10 3 B 3 1 . × 10 22 C 3 1 . × 10 22 74 D 3 1 . × 10 22 74 × 10 3",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -319,7 +319,7 @@
        }
       }
      ],
-     "text": "6: In a laboratory, the background count rate is 22 counts per minute. A detector is placed 25 cm from a gamma source. The count rate recorded by the detector is 54 counts per minute. The detector is then placed 50 cm from the source. Which of the following is the expected number of counts per minute? 3 54 22 \u001b A \u001a\u0019 1 22 2 3 54 22 \u001b B \u001a\u0019 1 22 4 54 1 22 \u001b C \u001a\u0019 3 22 2 54 1 22 \u001b D \u001a\u0019 3 22 4",
+     "text": "6: In a laboratory, the background count rate is 22 counts per minute. A detector is placed 25 cm from a gamma source. The count rate recorded by the detector is 54 counts per minute. The detector is then placed 50 cm from the source. Which of the following is the expected number of counts per minute? ( 54 − 22 ) A + 22 2 ( 54 − 22 ) B + 22 4 ( 54 + 22 ) C − 22 2 ( 54 + 22 ) D − 22 4",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -751,7 +751,7 @@
        }
       }
      ],
-     "text": "(b) The satellite is in orbit above the equator. Deduce whether the satellite would appear to be stationary above the surface of the Earth. 4 s period of rotation of Earth about its axis = 8.64 × 10 (4)",
+     "text": "(b) The satellite is in orbit above the equator. Deduce whether the satellite would appear to be stationary above the surface of the Earth. period of rotation of Earth about its axis = 8.64 × 10 4 s (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1136,7 +1136,7 @@
        }
       }
      ],
-     "text": "(a) Water at 0.0 °C is frozen to form the block of ice. The block is cooled to a temperature of –7.5 °C. The block is then sealed in the waterproof bag. Determine the energy transferred to form the ice block and reduce its temperature to –7.5 °C. –3 density of ice = 920 kg m 5 J kg –1 specific latent heat of fusion of water = 3.4 × 10 –1 K –1 specific heat capacity of ice = 2100 J kg (5)",
+     "text": "(a) Water at 0.0 °C is frozen to form the block of ice. The block is cooled to a temperature of –7.5 °C. The block is then sealed in the waterproof bag. Determine the energy transferred to form the ice block and reduce its temperature to –7.5 °C. density of ice = 920 kg m –3 specific latent heat of fusion of water = 3.4 × 10 5 J kg –1 specific heat capacity of ice = 2100 J kg –1 K –1 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1236,7 +1236,7 @@
        }
       }
      ],
-     "text": "5 Pa inside (a) Calculate the mass of nitrogen gas needed to exert a pressure of 1.12 × 10 the globe, at a temperature of 22.0 °C. –26 kg mass of a nitrogen molecule = 4.67 × 10 (5)",
+     "text": "(a) Calculate the mass of nitrogen gas needed to exert a pressure of 1.12 × 10 5 Pa inside the globe, at a temperature of 22.0 °C. mass of a nitrogen molecule = 4.67 × 10 –26 kg (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1664,7 +1664,7 @@
        }
       }
      ],
-     "text": "(b) Aita is a planet in orbit around Tau Ceti. A scientist suggests that Aita receives the same intensity of light from Tau Ceti as the Earth receives from the Sun. Evaluate the accuracy of this suggestion. 8 m radius of Tau Ceti = 5.52 × 10 10 m distance between Aita and Tau Ceti = 8.05 × 10 –2 intensity of light received at the surface of Aita = 1360 W m (5)",
+     "text": "(b) Aita is a planet in orbit around Tau Ceti. A scientist suggests that Aita receives the same intensity of light from Tau Ceti as the Earth receives from the Sun. Evaluate the accuracy of this suggestion. radius of Tau Ceti = 5.52 × 10 8 m distance between Aita and Tau Ceti = 8.05 × 10 10 m intensity of light received at the surface of Aita = 1360 W m –2 (5)",
      "kindGuessed": "short"
     }
    ],
@@ -1831,7 +1831,7 @@
        }
       }
      ],
-     "text": "(ii) When the space probe was launched, the decay of plutonium‑238 produced a power of 550 W. A website states that there was 1.00 kg of plutonium‑238 when the space probe was launched. Deduce whether the website statement is accurate. 23 number of atoms in 0.238 kg of plutonium = 6.00 × 10 half‑life of plutonium‑238 = 87.7 years 7 s 1 year = 3.15 × 10 (5)",
+     "text": "(ii) When the space probe was launched, the decay of plutonium‑238 produced a power of 550 W. A website states that there was 1.00 kg of plutonium‑238 when the space probe was launched. Deduce whether the website statement is accurate. number of atoms in 0.238 kg of plutonium = 6.00 × 10 23 half‑life of plutonium‑238 = 87.7 years 1 year = 3.15 × 10 7 s (5)",
      "kindGuessed": "short"
     },
     {
@@ -1884,7 +1884,7 @@
        }
       }
      ],
-     "text": "(iii) The space probe took 74 months to travel to Jupiter. Calculate the power produced when the space probe arrived at Jupiter, due to the decay of plutonium‑238. 6 s 1 month = 2.63 × 10 (2)",
+     "text": "(iii) The space probe took 74 months to travel to Jupiter. Calculate the power produced when the space probe arrived at Jupiter, due to the decay of plutonium‑238. 1 month = 2.63 × 10 6 s (2)",
      "kindGuessed": "calc"
     },
     {

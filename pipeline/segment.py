@@ -41,8 +41,10 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import markscheme  # noqa: E402
+from crops import erase_frame_line  # noqa: E402
 import reviews  # noqa: E402
 import risks  # noqa: E402
+import symbols  # noqa: E402
 
 pymupdf.TOOLS.mupdf_display_errors(False)
 
@@ -65,6 +67,12 @@ def qp_path(paper_id):
     print(f"!! {ocr.name} was made from another copy of the paper: ignored (run pipeline/ocr.py again)",
           file=sys.stderr)
     return qp
+
+
+def read_words(paper_id):
+    """The paper's lines again, with its maths symbols read right (symbols.py), for text_of(). Never for the layout:
+    mended fonts can break a line in another place, which would move a crop's edge by a point and lapse its review."""
+    return read_lines(symbols.add_maps(pymupdf.open(qp_path(paper_id))), read=symbols.span_text)
 
 
 is_scan = risks.is_scan
@@ -191,9 +199,9 @@ def question_pages(doc):
     return doc.page_count
 
 
-def read_lines(doc, first=0):
+def read_lines(doc, first=0, read=lambda span: span["text"]):
     """Every horizontal text line on every page, minus page furniture, in reading order. From page `first` on,
-    `first` > 0 reads the Answer Book bound after the question paper (see answer_book)."""
+    `first` > 0 reads the Answer Book bound after the question paper (see answer_book). `read` gives a span's text."""
     lines = []
     fr = frames(doc)
     last = question_pages(doc) if not first else doc.page_count
@@ -207,7 +215,7 @@ def read_lines(doc, first=0):
                 if l["dir"] != (1.0, 0.0):          # the rotated 'DO NOT WRITE IN THIS AREA' margins
                     continue
                 # A no-break space can hide anywhere ('Question\xa01' in a 2024 Chemistry total): read it as a space.
-                text = "".join(unshift(s["text"]) for s in l["spans"]).replace("\xa0", " ").strip()
+                text = "".join(unshift(read(s)) for s in l["spans"]).replace("\xa0", " ").strip()
                 x0, y0, x1, y1 = l["bbox"]
                 x0, y0, x1, y1 = fr[pno].to_std(x0, y0, x1, y1)
                 if not text or y0 > FOOTER_Y or y1 < HEADER_Y:
@@ -729,6 +737,7 @@ def render(doc, node, paper_dir, subject, paper_id, suffix=""):
         clip = page_frame(doc[page]).from_std(COL_X0, y0, COL_X1, y1)
         pix = doc[page].get_pixmap(dpi=DPI, clip=clip, colorspace=pymupdf.csGRAY)
         img = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+        erase_frame_line(img)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=QUALITY, method=6)
         (paper_dir / name).write_bytes(buf.getvalue())
@@ -974,7 +983,7 @@ def text_of(node, lines):
     for page, y0, y1 in node.bands:
         out += [l.text for l in lines if l.page == page and y0 <= (l.y0 + l.y1) / 2 <= y1
                 and not ANSWER_LINE.search(l.text)]
-    return " ".join(" ".join(out).split())
+    return symbols.clean(" ".join(out))
 
 
 # A Biology MCQ's options, as text_of() reads them: "(1) A carbon and oxygen B carbon and sulfur C … D …".
@@ -1007,6 +1016,7 @@ def export(doc, questions, lines, paper_id, subject=None):
     ends = [(l.page, l.y0) for l in lines if SECTION_A_END.match(l.text)]
     in_section_a = lambda q: bool(ends) and (q.start.page, q.start.y0) < ends[0]
     book, book_items = answer_book(doc)
+    words = read_words(paper_id)
     claimed = set()                      # Answer Book content already given to a part (book_part)
     # A paper can go out before Pearson's mark scheme does: its parts get no mark-scheme rows and its MCQs no
     # answer key until the mark scheme is out and the paper is cut again (intake.py notices when it is).
@@ -1041,7 +1051,7 @@ def export(doc, questions, lines, paper_id, subject=None):
                     # titration's method, then 'Results' and its table)
                     intro = (render(doc, part, crops_dir, subject, paper_id, "_intro")
                              if part.children else []) + lead_ins[key]
-                text = text_of(leaf, lines)
+                text = text_of(leaf, words)
                 ab = book_part(leaf.label, text, book, book_items, claimed)
                 rows = ms_rows.get(match.get(leaf.label), [])
                 kind = guess_kind(q, leaf, text)

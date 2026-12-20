@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 Which of the following isotopes has the most neutrons in its nucleus? 20 Ne A 10 24 Ne B 10 24 Mg C 12 25 Mg D 12",
+     "text": "1 Which of the following isotopes has the most neutrons in its nucleus? A 20 Ne 10 B 24 Ne 10 C 24 Mg 12 D 25 Mg 12",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 An object moves in a circular path through an angle of 2.3 rad. Which of the following gives this angle in degrees? 2.3 360 A 2 π 2.3 180 B 2 π C 2.3 π 2 180 D 2.3 π 2 360",
+     "text": "2 An object moves in a circular path through an angle of 2.3 rad. Which of the following gives this angle in degrees? 2.3 × 360 A 2 π 2.3 × 180 B 2 π C 2.3 × π 2 180 D 2.3 × π 2 360",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -420,7 +420,7 @@
        }
       }
      ],
-     "text": "8 A cyclist is travelling at 9 m s–1. She uses the brakes to reduce her speed to 0 m s–1 in a time of 3 s. The total mass of the bicycle and cyclist is 80 kg. Which of the following gives the magnitude of the impulse applied by the brakes, in N s? A 80 × (9 – 0) B 80 × 9.81 × (9 – 0) C 80 × (9 – 0) × 3 3 D 80 ( 9 0 ) 3",
+     "text": "8 A cyclist is travelling at 9 m s–1. She uses the brakes to reduce her speed to 0 m s–1 in a time of 3 s. The total mass of the bicycle and cyclist is 80 kg. Which of the following gives the magnitude of the impulse applied by the brakes, in N s? A 80 × (9 – 0) B 80 × 9.81 × (9 – 0) C 80 × (9 – 0) × 3 × − D 80 ( 9 0 ) 3",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -670,7 +670,7 @@
        }
       }
      ],
-     "text": "12 A space station travels through space. A spacecraft moves towards the space station, as shown. space station 1.70 m s–1 2.00 m s–1 30.0 spacecraft The spacecraft joins with the space station, and they move off together, as shown below. v θ combined spacecraft and space station Calculate the speed v and angle θ of the combined spacecraft and space station. mass of spacecraft = 5.20 × 104 kg mass of space station = 4.50 × 105 kg",
+     "text": "12 A space station travels through space. A spacecraft moves towards the space station, as shown. space station 1.70 m s–1 2.00 m s–1 30.0° spacecraft The spacecraft joins with the space station, and they move off together, as shown below. v θ combined spacecraft and space station Calculate the speed v and angle θ of the combined spacecraft and space station. mass of spacecraft = 5.20 × 104 kg mass of space station = 4.50 × 105 kg",
      "kindGuessed": "calc"
     }
    ],

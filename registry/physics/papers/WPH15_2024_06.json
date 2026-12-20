@@ -648,7 +648,7 @@
        }
       }
      ],
-     "text": "12 The planet Uranus has nearly thirty moons. Titania is the largest of these moons. 5 m. The mass of Titania is 3.40 × 10 21 kg. The radius of Titania is 7.88 × 10 Scientists plan to use a vehicle with a mass of 210 kg to explore Titania. Calculate the weight of this vehicle on the surface of Titania.",
+     "text": "12 The planet Uranus has nearly thirty moons. Titania is the largest of these moons. The radius of Titania is 7.88 × 10 5 m. The mass of Titania is 3.40 × 10 21 kg. Scientists plan to use a vehicle with a mass of 210 kg to explore Titania. Calculate the weight of this vehicle on the surface of Titania.",
      "kindGuessed": "calc"
     }
    ],
@@ -952,7 +952,7 @@
        }
       }
      ],
-     "text": "5 kg. (a) An ice floe has a mass of 3.53 × 10 11 J. Show that the energy required to melt this ice floe is about 1.3 × 10 initial temperature of ice = –18.0 °C final temperature of ice = 0.0 °C 3 J kg –1 K –1 specific heat capacity of ice = 2.09 × 10 5 J kg –1 specific latent heat of ice = 3.36 × 10 (3)",
+     "text": "(a) An ice floe has a mass of 3.53 × 10 5 kg. Show that the energy required to melt this ice floe is about 1.3 × 10 11 J. initial temperature of ice = –18.0 °C final temperature of ice = 0.0 °C specific heat capacity of ice = 2.09 × 10 3 J kg –1 K –1 specific latent heat of ice = 3.36 × 10 5 J kg –1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -992,7 +992,7 @@
        }
       }
      ],
-     "text": "–2. (b) At the top of the atmosphere, the intensity of radiation from the Sun is 1370 W m As radiation passes through the atmosphere, 44% is absorbed or reflected by the atmosphere. A scientist claims that, even with continuous sunshine, the time taken for the ice floe to melt completely would be greater than 7 days. Deduce whether this claim is correct. average thickness of ice floe = 0.85 m 3 volume of ice floe = 385 m 4 s 1 day = 8.64 × 10 (6)",
+     "text": "(b) At the top of the atmosphere, the intensity of radiation from the Sun is 1370 W m –2. As radiation passes through the atmosphere, 44% is absorbed or reflected by the atmosphere. A scientist claims that, even with continuous sunshine, the time taken for the ice floe to melt completely would be greater than 7 days. Deduce whether this claim is correct. average thickness of ice floe = 0.85 m volume of ice floe = 385 m 3 1 day = 8.64 × 10 4 s (6)",
      "kindGuessed": "short"
     }
    ],
@@ -1059,7 +1059,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the wavelength, λmax , corresponding to the peak intensity of emission of radiation from ε-Eridani. 16 m distance of ε-Eridani from the Earth = 9.94 × 10 8 m radius of ε-Eridani = 5.12 × 10 (5)",
+     "text": "(a) Calculate the wavelength, λmax , corresponding to the peak intensity of emission of radiation from ε-Eridani. distance of ε-Eridani from the Earth = 9.94 × 10 16 m radius of ε-Eridani = 5.12 × 10 8 m (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1160,7 +1160,7 @@
        }
       }
      ],
-     "text": "131I. (a) Complete the nuclear equation for the decay of (2) 131 − + 0 53I → 0νe",
+     "text": "(a) Complete the nuclear equation for the decay of 131I. (2) 131 53I → − + 0 0νe",
      "kindGuessed": "short"
     },
     {
@@ -1199,7 +1199,7 @@
        }
       }
      ],
-     "text": "(b) (i) For one treatment, the suggested activity to be used is 51.8 MBq kg –1. The mass of the patient is 65 kg. 131I required to treat this patient. Calculate the mass of 131I = 122 GeV/c 2 mass of an atom of 131I = 8.02 days half-life of (6) Mass of",
+     "text": "(b) (i) For one treatment, the suggested activity to be used is 51.8 MBq kg –1. The mass of the patient is 65 kg. Calculate the mass of 131I required to treat this patient. mass of an atom of 131I = 122 GeV/c 2 half-life of 131I = 8.02 days (6) Mass of",
      "kindGuessed": "calc"
     },
     {
@@ -1238,7 +1238,7 @@
        }
       }
      ],
-     "text": "131I with an activity of 2.35 GBq is required. (ii) For another treatment, a sample of The sample is prepared 24 hours before it is required. Calculate the activity of the sample when it is prepared. (2)",
+     "text": "(ii) For another treatment, a sample of 131I with an activity of 2.35 GBq is required. The sample is prepared 24 hours before it is required. Calculate the activity of the sample when it is prepared. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1306,7 +1306,7 @@
        }
       }
      ],
-     "text": "(a) One law related the orbital time T of a planet to its average distance r from the Sun. Show that 4π 2 r 3 T 2 O GM where M is the solar mass. (3)",
+     "text": "(a) One law related the orbital time T of a planet to its average distance r from the Sun. Show that 4π 2 r 3 T 2 = GM where M is the solar mass. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1359,7 +1359,7 @@
        }
       }
      ],
-     "text": "(i) A star in one of the outer arms of the galaxy is orbiting the centre of the galaxy. 20 m from the centre of the galaxy. The star is 5.7 × 10 15 s. Show that the orbital period of the star should be about 8 × 10 30 kg solar mass = 1.99 × 10 (2)",
+     "text": "(i) A star in one of the outer arms of the galaxy is orbiting the centre of the galaxy. The star is 5.7 × 10 20 m from the centre of the galaxy. Show that the orbital period of the star should be about 8 × 10 15 s. solar mass = 1.99 × 10 30 kg (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1724,7 +1724,7 @@
        }
       }
      ],
-     "text": "(ii) The dimensions of the lead box are 5.20 m by 5.20 m by 0.90 m. Calculate the stiffness of the spring system that attaches the lead box to the supports. –3 density of lead = 11 300 kg m (4)",
+     "text": "(ii) The dimensions of the lead box are 5.20 m by 5.20 m by 0.90 m. Calculate the stiffness of the spring system that attaches the lead box to the supports. density of lead = 11 300 kg m –3 (4)",
      "kindGuessed": "calc"
     },
     {

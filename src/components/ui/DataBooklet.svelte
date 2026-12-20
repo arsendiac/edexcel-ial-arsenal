@@ -4,7 +4,8 @@
      On a desktop it can also dock: instead of a modal over the page it rests as a side window on the right and the
      page makes room for it (<html data-booklet-docked>), so a student can keep a paper or a tool open beside it.
      Docked, it's a second window inside the frame, the same height as the page's canvas, and each scrolls on its own
-     (flat.css makes the canvas the page's scroller while docked). Its hide button tucks it away without losing its
+     (flat.css makes the canvas the page's scroller while docked). It shares that place with Kernel, as two tabs; the
+     docking itself is in lib/ui/sideWindow.svelte.ts. Its hide button tucks it away without losing its
      place (tab, search, scroll); the booklet button brings it back. The gutter between the two windows is the resize
      handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
      The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
@@ -13,11 +14,14 @@
      A page can lend the panel something to read beside it: the redesigned paper page puts Biology Unit 5's scientific
      article in an element with data-booklet-article (its question number and page images), which becomes the first
      tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there. */
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { store } from '../../lib/util';
+  import { focusTrap } from '../../lib/a11y';
   import { carousel } from '../../lib/ui/jumpCarousel';
   import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
   import { MATHS_UNITS, MATHS_BOOKLET_URL } from '../../data/mathsbooklet';
+  import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
+  import SideTabs from './SideTabs.svelte';
   import MathsTables from './MathsTables.svelte';
 
   type Tab = 'article' | 'const' | 'phys' | 'chem' | 'pt' | 'maths' | 'stats';
@@ -31,72 +35,16 @@
   let copied = $state('');
   let inputEl = $state<HTMLInputElement>();
   let docked = $state(false);
-  let canDock = $state(false);
   let tucked = $state(false);   // docked and hidden: still mounted, so its place is kept
-  const dockMounted = $derived(open && docked && canDock);
+  const dockMounted = $derived(open && docked && side.can);
   const asDock = $derived(dockMounted && !tucked);
-  // Docking swaps the page's scroller (the window <-> the canvas), so the reading position is carried across, and the
-  // panel's top is lined up with the canvas's (below the contribute ribbon, if it's showing).
-  let wasDock = false;
-  $effect(() => {
-    const d = asDock;
-    if (d === wasDock) return;
-    wasDock = d;
-    const r = document.documentElement;
-    const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-    // only when the scroller really changes: a page's own side window may already have made the canvas scroll
-    const scrolls = () => !!canvas && getComputedStyle(canvas).overflowY === 'auto';
-    const before = scrolls();
-    const y = before ? canvas!.scrollTop : scrollY;
-    if (d) r.setAttribute('data-booklet-docked', ''); else r.removeAttribute('data-booklet-docked');
-    if (scrolls() !== before) { if (scrolls()) canvas!.scrollTop = y; else scrollTo(0, y); }
-  });
-  $effect(() => {
-    if (!asDock) return;
-    const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-    if (!canvas) return;
-    const place = () => document.documentElement.style.setProperty('--db-dock-top', `${canvas.getBoundingClientRect().top}px`);
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(canvas);
-    return () => ro.disconnect();
-  });
+  // the side window is shared with Kernel: whichever was opened last is in front, and the other tucks itself away
+  $effect(() => { const d = asDock; untrack(() => (d ? takeSide('booklet') : leaveSide('booklet'))); });
+  $effect(() => { if (side.show === 'kernel' && asDock) tucked = true; });
+  $effect(() => { if (asDock) return lineUp(); });
   function hide() { tucked = true; }
   // the section tabs scroll with arrows when they don't fit on one line (they don't, docked)
   const tabArrows = (track: HTMLElement) => { const c = carousel(track, { list: '.db-tabs', arrow: '.car-arrow' }); return () => c.destroy(); };
-  // Docked width in px; 0 means the CSS default (--db-dock-w in controls.css). Clamped so neither side gets unusable.
-  let dockW = $state(0);
-  const clampW = (w: number) => Math.round(Math.min(Math.max(w, 320), Math.min(760, innerWidth * 0.6)));
-  $effect(() => {
-    const r = document.documentElement;
-    if (asDock && dockW) r.style.setProperty('--db-dock-w', `${clampW(dockW)}px`);
-    else r.style.removeProperty('--db-dock-w');
-  });
-  let dragging = $state(false);
-  function startResize(e: PointerEvent) {
-    e.preventDefault();
-    const h = e.currentTarget as HTMLElement;
-    h.setPointerCapture(e.pointerId);
-    dragging = true;
-    const move = (ev: PointerEvent) => { dockW = clampW(innerWidth - ev.clientX - 8); };
-    const up = () => {
-      dragging = false;
-      h.removeEventListener('pointermove', move);
-      store.set('booklet-dock-w', dockW);
-    };
-    h.addEventListener('pointermove', move);
-    h.addEventListener('pointerup', up, { once: true });
-    h.addEventListener('pointercancel', up, { once: true });
-  }
-  function keyResize(e: KeyboardEvent) {
-    const cur = dockW || (e.currentTarget as HTMLElement).parentElement!.offsetWidth;
-    const step = e.shiftKey ? 80 : 24;
-    if (e.key === 'ArrowLeft') dockW = clampW(cur + step);
-    else if (e.key === 'ArrowRight') dockW = clampW(cur - step);
-    else return;
-    e.preventDefault();
-    store.set('booklet-dock-w', dockW);
-  }
   function toggleDock() { docked = !docked; store.set('booklet-dock', docked); }
 
   /* KaTeX is loaded the first time the booklet opens; until then each formula shows its plain-text fallback. */
@@ -170,7 +118,7 @@
     needle ? ELEMENTS.filter((e) => `${e.z} ${e.sym} ${e.name} ${e.ar}`.toLowerCase().includes(needle)) : ELEMENTS
   );
 
-  const onMaths = () => /^\/(papers\/)?maths(\/|$)/.test(location.pathname);
+  const onMaths = () => /^\/(next\/)?(papers\/)?maths(\/|$)/.test(location.pathname);
 
   async function show(want?: Tab) {
     if (want) tab = want;
@@ -189,6 +137,37 @@
 
   function close() { open = false; tucked = false; q = ''; }
 
+  /* Docked, it stays open from page to page: each page has its own copy of this panel, so the last one leaves a note
+     (for this tab only) and the next one opens at the same section, search and scroll position. */
+  const KEEP = 'arsenal-booklet-open';
+  let bodyY = 0;   // followed as it scrolls: by the time the page is swapped out, the panel itself reads 0
+  interface Kept { tab: Tab; q: string; tucked: boolean; y: number; unit: string }
+  function keep() {
+    try {
+      if (dockMounted) sessionStorage.setItem(KEEP, JSON.stringify({ tab, q, tucked, y: bodyY, unit: mUnit } satisfies Kept));
+      else sessionStorage.removeItem(KEEP);
+    } catch { /* no storage: it just closes with the page */ }
+  }
+  async function reopen() {
+    let k: Kept | null = null;
+    try { k = JSON.parse(sessionStorage.getItem(KEEP) ?? 'null'); } catch { /* nothing kept */ }
+    if (!k || !docked || !side.can) return;
+    tab = k.tab === 'article' && !article ? 'const' : k.tab;
+    q = k.q; tucked = k.tucked; mUnit = k.unit;
+    open = true;
+    loadKatex();
+    await tick();
+    if (bodyEl) bodyEl.scrollTop = k.y;
+  }
+
+  // as a pop-up it's a modal, so Tab stays inside it and closing it gives the focus back; docked, it's part of the page
+  let boxEl = $state<HTMLDivElement>();
+  $effect(() => {
+    if (!open || dockMounted || !boxEl) return;
+    const t = focusTrap(boxEl);
+    return () => t.destroy();
+  });
+
   function copyVal(sym: string, val: string, unit: string) {
     navigator.clipboard?.writeText(`${val} ${unit}`).catch(() => {});
     copied = sym;
@@ -201,13 +180,11 @@
       const a = document.querySelector<HTMLElement>('[data-booklet-article]')?.dataset.bookletArticle;
       if (a) { article = JSON.parse(a); tab = 'article'; }
     } catch { /* no article: the booklet as usual */ }
-    dockW = store.get('booklet-dock-w', 0);
-    const fit = () => {
-      const r = document.documentElement;
-      canDock = r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= 1100;
-    };
-    fit();
-    addEventListener('resize', fit);
+    startSide();
+    if (!(document as { prerendering?: boolean }).prerendering) void reopen();
+    else document.addEventListener('prerenderingchange', () => void reopen(), { once: true });
+    sideReady('booklet');
+    addEventListener('pagehide', keep);
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent).detail;
       if (d === null) {
@@ -231,9 +208,9 @@
     window.addEventListener('arsenal-booklet', onOpen);
     document.addEventListener('keydown', onKey);
     return () => {
-      removeEventListener('resize', fit);
-      document.documentElement.removeAttribute('data-booklet-docked');
-      document.documentElement.style.removeProperty('--db-dock-w');
+      keep();
+      removeEventListener('pagehide', keep);
+      // docked, the side window is left as it is: the next page's copy opens in it again, so the page keeps its room
       window.removeEventListener('arsenal-booklet', onOpen);
       document.removeEventListener('keydown', onKey);
     };
@@ -253,7 +230,7 @@
     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
   </svg>
   <!-- the redesign's bar shows this label; elsewhere it stays hidden (controls.css) -->
-  <span class="db-lbl" aria-hidden="true">Formula and Data booklet</span>
+  <span class="db-lbl" aria-hidden="true">Formula &amp; Data booklet</span>
 </button>
 
 {#snippet formula(plain: string, parts: string[])}
@@ -265,14 +242,15 @@
 {/snippet}
 
 {#snippet panel()}
-    <div class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
+    <div bind:this={boxEl} class="modal-box glass db-modal" class:db-dock={dockMounted} class:db-tucked={tucked} role="dialog" aria-modal={!asDock} aria-label="Edexcel IAL Formula and Data Booklet" tabindex="-1" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && (asDock ? hide() : close())}>
       {#if asDock}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-        <div class="db-resize" class:on={dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
-          aria-valuenow={dockW || undefined} tabindex="0" onpointerdown={startResize} onkeydown={keyResize}></div>
+        <div class="db-resize" class:on={side.dragging} role="separator" aria-orientation="vertical" aria-label="Resize the booklet (left and right arrow keys)"
+          aria-valuenow={side.w || undefined} tabindex="0" onpointerdown={(e) => sideDrag(e, boxEl!)} onkeydown={(e) => sideKey(e, boxEl!)}></div>
       {/if}
       <div class="modal-head">
-        <div>
+        {#if asDock}<SideTabs me="booklet" />{/if}
+        <div class:sr-only={asDock}>
           {#if tab === 'article' && article}
             <span class="eyebrow">For question {article.q}</span>
             <h3>Scientific article</h3>
@@ -282,11 +260,11 @@
           {/if}
         </div>
         <div class="db-head-r">
-          {#if canDock}
+          {#if side.can}
             <button type="button" class="modal-x db-dock-btn" aria-pressed={docked} onclick={toggleDock}
               aria-label={docked ? 'Open as a pop-up instead' : 'Keep it open beside the page'} title={docked ? 'Pop-up' : 'Dock to the side'}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M14 4v16" />{#if docked}<path d="M10 10l-2 2 2 2" />{:else}<path d="M7 10l2 2-2 2" />{/if}
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />{#if docked}<rect x="11" y="11" width="7" height="6" rx="1" />{:else}<path d="M14 4v16M7 10l2 2-2 2" />{/if}
               </svg>
             </button>
           {/if}
@@ -320,7 +298,7 @@
         {/if}
       </div>
 
-      <div class="modal-body db-body" bind:this={bodyEl}>
+      <div class="modal-body db-body" bind:this={bodyEl} onscroll={() => { if (bodyEl?.isConnected && !tucked) bodyY = bodyEl.scrollTop; }}>
         {#if tab === 'article' && article}
           <p class="db-article-note">You get this article a few weeks before the exam. Question {article.q} points to its paragraphs.</p>
           {#each article.pages as c, i}

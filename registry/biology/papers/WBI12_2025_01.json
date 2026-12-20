@@ -862,7 +862,7 @@
        }
       }
      ],
-     "text": "(c) The diagram shows the relative proportions of the time spent in each stage of the cell cycle. In these cells, cytokinesis takes 20 minutes. cytokinesis (15 ) mitosis (75 ) interphase (270 ) Calculate how long interphase would take in these cells. Give your answer in hours. (1)",
+     "text": "(c) The diagram shows the relative proportions of the time spent in each stage of the cell cycle. In these cells, cytokinesis takes 20 minutes. cytokinesis (15°) mitosis (75°) interphase (270°) Calculate how long interphase would take in these cells. Give your answer in hours. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1040,7 +1040,7 @@
        }
       }
      ],
-     "text": "(c) The photograph shows a bee on a peony flower. leaf of peony plant peony ﬂower bee (Source: © Boris Zhitkov / Alamy Stock Photo) Pollen grains from the leg of the bee are transferred onto this flower. The pollen grains will germinate and the pollen tubes will start to grow. Describe the growth of a pollen tube and the process of fertilisation. (5)",
+     "text": "(c) The photograph shows a bee on a peony flower. leaf of peony plant peony flower bee (Source: © Boris Zhitkov / Alamy Stock Photo) Pollen grains from the leg of the bee are transferred onto this flower. The pollen grains will germinate and the pollen tubes will start to grow. Describe the growth of a pollen tube and the process of fertilisation. (5)",
      "kindGuessed": "short"
     },
     {
@@ -1149,7 +1149,7 @@
        }
       }
      ],
-     "text": "(ii) The width of peony leaves is an example of polygenic inheritance. Which row is correct for the width of peony leaves? (1) Leaf width is One gene determines determined by Leaf width shows leaf width multiple alleles for continuous variation several genes A    B    C    D   ",
+     "text": "(ii) The width of peony leaves is an example of polygenic inheritance. Which row is correct for the width of peony leaves? (1) Leaf width is One gene determines determined by Leaf width shows leaf width multiple alleles for continuous variation several genes A ✓ ✓ ✗ B ✓ ✗ ✓ C ✗ ✓ ✓ D ✗ ✗ ✗",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -2192,7 +2192,7 @@
        }
       }
      ],
-     "text": "(i) An index of diversity (D) is calculated using the formula: D = N(N 3 1 ) n(n 3 1 ) Calculate the index of diversity for habitat 1. Use the table and formula to help you. Give your answer to two decimal places. (3)",
+     "text": "(i) An index of diversity (D) is calculated using the formula: D = N(N − 1 ) ∑ n(n − 1 ) Calculate the index of diversity for habitat 1. Use the table and formula to help you. Give your answer to two decimal places. (3)",
      "kindGuessed": "calc"
     },
     {

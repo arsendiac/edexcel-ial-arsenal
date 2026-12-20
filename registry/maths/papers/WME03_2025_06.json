@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "2: O a 30 P Figure 2 One end of a light inextensible string of length a is attached to a fixed point O which lies above a smooth horizontal table. The other end is attached to a particle P of mass m. g The particle P moves on the table in a horizontal circle with constant angular speed 2 a and with the string taut. The string makes a constant angle of 30° with the table, as shown in Figure 2. Find, in terms of m and g, the magnitude of the force exerted on P by the table. (7)",
+     "text": "2: O a 30° P Figure 2 One end of a light inextensible string of length a is attached to a fixed point O which lies above a smooth horizontal table. The other end is attached to a particle P of mass m. g The particle P moves on the table in a horizontal circle with constant angular speed 2 a and with the string taut. The string makes a constant angle of 30° with the table, as shown in Figure 2. Find, in terms of m and g, the magnitude of the force exerted on P by the table. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -865,7 +865,7 @@
        }
       }
      ],
-     "text": "3L (a) Show that P moves with simple harmonic motion with centre E and period ° g (7)",
+     "text": "3L (a) Show that P moves with simple harmonic motion with centre E and period π g (7)",
      "kindGuessed": "calc"
     },
     {

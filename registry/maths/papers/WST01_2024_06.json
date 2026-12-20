@@ -572,7 +572,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the width and the height of the bar representing the class 30  x < 32 (3)",
+     "text": "(a) Calculate the width and the height of the bar representing the class 30 ≤ x < 32 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -650,7 +650,7 @@
        }
       }
      ],
-     "text": "The weight, w grams, of each of the 50 pebbles is coded using 10y = w – 20 These coded data are summarised by 2 y O 104 y O 233 54 . (c) Show that the mean of w is 40.8 (2)",
+     "text": "The weight, w grams, of each of the 50 pebbles is coded using 10y = w – 20 These coded data are summarised by ∑ ∑ 2 y = 104 y = 233 54 . (c) Show that the mean of w is 40.8 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1178,7 +1178,7 @@
        }
       }
      ],
-     "text": "The time, T minutes, taken by adults to complete round two is modelled by a normal distribution with mean µ Given that P(µ – 10 < T < µ + 10) = 0.95 (c) find P(T > µ – 5 ½ T > µ – 10) (5)",
+     "text": "The time, T minutes, taken by adults to complete round two is modelled by a normal distribution with mean µ Given that P(µ – 10 < T < µ + 10) = 0.95 (c) find P(T > µ – 5 | T > µ – 10) (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1372,7 +1372,7 @@
        }
       }
      ],
-     "text": "(d) Find (i) P((C ∪ S) ∩ G¢) (1)",
+     "text": "(d) Find (i) P((C ∪ S) ∩ G′) (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1411,7 +1411,7 @@
        }
       }
      ],
-     "text": "(ii) P(C ½ (S ∩ G)) (2)",
+     "text": "(ii) P(C | (S ∩ G)) (2)",
      "kindGuessed": "calc"
     },
     {

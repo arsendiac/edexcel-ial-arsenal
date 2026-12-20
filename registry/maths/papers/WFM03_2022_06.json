@@ -495,7 +495,7 @@
        }
       }
      ],
-     "text": "x + a y = artanh cos   4.   x − a cos where a is a non‑zero constant. Show that d y x = k tan x d where k is a constant to be determined. (4)",
+     "text": "x + a y = artanh cos ( ) 4. x − a cos where a is a non‑zero constant. Show that d y x = k tan x d where k is a constant to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -543,7 +543,7 @@
        }
       }
      ],
-     "text": "5. A curve has parametric equations 1 2t 0  t  4 x = 4e y = et – t The curve is rotated through 2π radians about the x‑axis. Show that the area of the curved surface generated is π(e8 + Ae4 + B) where A and B are constants to be determined. (7)",
+     "text": "5. A curve has parametric equations 1 2t 0 ≤ t ≤ 4 x = 4e y = et – t The curve is rotated through 2π radians about the x‑axis. Show that the area of the curved surface generated is π(e8 + Ae4 + B) where A and B are constants to be determined. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -728,7 +728,7 @@
        }
       }
      ],
-     "text": "(a) Show that 1 2 nIn = 10(n – 1)In – 2 – xn – 1(10 – x2) n  2 (6)",
+     "text": "(a) Show that 1 2 nIn = 10(n – 1)In – 2 – xn – 1(10 – x2) n ≥ 2 (6)",
      "kindGuessed": "calc"
     },
     {

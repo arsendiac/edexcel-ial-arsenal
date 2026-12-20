@@ -369,7 +369,7 @@
        }
       }
      ],
-     "text": "7 Star cluster P is twice as far from Earth as star cluster Q. The intensity of light from a standard candle in P is IP. The intensity of light from the same type of standard candle in Q is IQ. I P Which of the following is equal to the ratio Q ? I A 1 4 B 1 2 C 2 D 4",
+     "text": "7 Star cluster P is twice as far from Earth as star cluster Q. The intensity of light from a standard candle in P is IP. The intensity of light from the same type of standard candle in Q is IQ. I Which of the following is equal to the ratio Q ? P I A 1 4 B 1 2 C 2 D 4",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -620,7 +620,7 @@
        }
       }
      ],
-     "text": "12 A student pours 210 g of a solution of dilute acid into a beaker. She adds 95 g of a solution of dilute alkali. The initial temperature of both solutions is 18.2 °C. The temperature of the mixture in the beaker increases to 27.5 °C. Calculate the total energy change as the temperature increases. –1 K –1 specific heat capacity of each solution = 4180 J kg",
+     "text": "12 A student pours 210 g of a solution of dilute acid into a beaker. She adds 95 g of a solution of dilute alkali. The initial temperature of both solutions is 18.2 °C. The temperature of the mixture in the beaker increases to 27.5 °C. Calculate the total energy change as the temperature increases. specific heat capacity of each solution = 4180 J kg –1 K –1",
      "kindGuessed": "calc"
     }
    ],
@@ -671,7 +671,7 @@
        }
       }
      ],
-     "text": "13 Many cars have airbags that fill with nitrogen gas if the car stops suddenly. An airbag contains 0.0875 kg of nitrogen gas at a temperature of 22 °C. The pressure in the airbag is 103 kPa. Calculate the volume of the airbag. –26 kg mass of a nitrogen molecule = 4.67 × 10",
+     "text": "13 Many cars have airbags that fill with nitrogen gas if the car stops suddenly. An airbag contains 0.0875 kg of nitrogen gas at a temperature of 22 °C. The pressure in the airbag is 103 kPa. Calculate the volume of the airbag. mass of a nitrogen molecule = 4.67 × 10 –26 kg",
      "kindGuessed": "calc"
     }
    ],
@@ -876,7 +876,7 @@
        }
       }
      ],
-     "text": "(b) The amplitude of the oscillation is 2.5 cm. Calculate the maximum kinetic energy of the sphere. –2 kg mass of sphere = 9.5 × 10 (4)",
+     "text": "(b) The amplitude of the oscillation is 2.5 cm. Calculate the maximum kinetic energy of the sphere. mass of sphere = 9.5 × 10 –2 kg (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -937,7 +937,7 @@
        }
       }
      ],
-     "text": "16 In 18th century England, salt was extracted on a large scale by heating salt water in open pans. The pans were heated by burning coal, as shown. salt water pan burning coal (Source: © The Print Collector/Alamy Stock Photo) Each pan was 24 m long and 9.1 m wide. The salt water was maintained at a temperature of 66 °C. The graph shows how the latent heat of vaporisation L of salt water varies with temperature θ. 2.50 2.45 2.40 L / MJ kg–1 2.35 2.30 2.25 0 20 40 60 80 100 θ / C The following information is given in historical records: ‘\u0007The pan is filled with salt water to a depth of 0.50 m. 6000 kg of coal is burned to evaporate half the water in the pan.’ Evaluate the accuracy of this information. energy released by burning 1 kg of coal = 24 MJ –3 density of salt water = 1200 kg m",
+     "text": "16 In 18th century England, salt was extracted on a large scale by heating salt water in open pans. The pans were heated by burning coal, as shown. salt water pan burning coal (Source: © The Print Collector/Alamy Stock Photo) Each pan was 24 m long and 9.1 m wide. The salt water was maintained at a temperature of 66 °C. The graph shows how the latent heat of vaporisation L of salt water varies with temperature θ. 2.50 2.45 2.40 L / MJ kg–1 2.35 2.30 2.25 0 20 40 60 80 100 θ / °C The following information is given in historical records: ‘The pan is filled with salt water to a depth of 0.50 m. 6000 kg of coal is burned to evaporate half the water in the pan.’ Evaluate the accuracy of this information. energy released by burning 1 kg of coal = 24 MJ density of salt water = 1200 kg m –3",
      "kindGuessed": "short"
     }
    ],
@@ -1041,7 +1041,7 @@
        }
       }
      ],
-     "text": "(b) The ISS moves in an approximately circular orbit and has a mean height of 420 km above the surface of the Earth. Calculate the number of complete orbits of the Earth, by the ISS, in 1 day. 24 kg mass of Earth = 6.0 × 10 6 m radius of Earth = 6.4 × 10 1 day = 86 400 s (5)",
+     "text": "(b) The ISS moves in an approximately circular orbit and has a mean height of 420 km above the surface of the Earth. Calculate the number of complete orbits of the Earth, by the ISS, in 1 day. mass of Earth = 6.0 × 10 24 kg radius of Earth = 6.4 × 10 6 m 1 day = 86 400 s (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1156,7 +1156,7 @@
        }
       }
      ],
-     "text": "(i) Deduce whether Trappist‑1 is a typical red dwarf star. 23 W luminosity of Trappist‑1 = 2.13 × 10 8 m radius of Sun = 6.96 × 10 (4)",
+     "text": "(i) Deduce whether Trappist‑1 is a typical red dwarf star. luminosity of Trappist‑1 = 2.13 × 10 23 W radius of Sun = 6.96 × 10 8 m (4)",
      "kindGuessed": "short"
     },
     {
@@ -1315,7 +1315,7 @@
        }
       }
      ],
-     "text": "(i) The exoplanet has a radius that is 92% of the radius of the Earth. Calculate the value of the gravitational field strength at the surface of the exoplanet. 6 m radius of Earth = 6.4 × 10 24 kg mass of exoplanet = 4.15 × 10 (2)",
+     "text": "(i) The exoplanet has a radius that is 92% of the radius of the Earth. Calculate the value of the gravitational field strength at the surface of the exoplanet. radius of Earth = 6.4 × 10 6 m mass of exoplanet = 4.15 × 10 24 kg (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1604,7 +1604,7 @@
        }
       }
      ],
-     "text": "(i) Complete the nuclear equation for the decay of lead‑210. (2) 0v– 210 – + 0 82 Pb → e",
+     "text": "(i) Complete the nuclear equation for the decay of lead‑210. (2) 0v– 210 82 Pb → – + 0 e",
      "kindGuessed": "short"
     },
     {
@@ -1827,7 +1827,7 @@
        }
       }
      ],
-     "text": "(ii) In the final stage of landing, InSight moved from a height of 124 km down to the surface of Mars. Determine the change in gravitational potential energy of InSight. 6 m radius of Mars = 3.40 × 10 mass of InSight = 358 kg (3)",
+     "text": "(ii) In the final stage of landing, InSight moved from a height of 124 km down to the surface of Mars. Determine the change in gravitational potential energy of InSight. radius of Mars = 3.40 × 10 6 m mass of InSight = 358 kg (3)",
      "kindGuessed": "calc"
     },
     {

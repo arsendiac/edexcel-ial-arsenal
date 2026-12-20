@@ -80,7 +80,7 @@
        }
       }
      ],
-     "text": "CH2(g) + HI(g) → (CH3)3CI(g) (a) (CH3)2C (1) A colorimetry B measurement of change in volume C measurement of change in mass D quenching with ice‑cold water followed by titrating with acid",
+     "text": "(a) (CH3)2C CH2(g) + HI(g) → (CH3)3CI(g) (1) A colorimetry B measurement of change in volume C measurement of change in mass D quenching with ice‑cold water followed by titrating with acid",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -328,7 +328,7 @@
        }
       }
      ],
-     "text": "4 The graph shown can be used to obtain a value for the activation energy, Ea, of a reaction. 1 / K–1 T ln(rate constant) The activation energy is related to the rate constant by the equation ln(rate constant) = – E a × 1 + constant R T From the graph, the Ea is equal to ( −gradient ) A R −gradient ( ) B RT C (–gradient) × R D (–gradient) × RT",
+     "text": "4 The graph shown can be used to obtain a value for the activation energy, Ea, of a reaction. 1 / K–1 T ln(rate constant) The activation energy is related to the rate constant by the equation ln(rate constant) = – E a × 1 + constant R T From the graph, the Ea is equal to ( −gradient ) A R ( −gradient ) B RT C (–gradient) × R D (–gradient) × RT",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -482,7 +482,7 @@
        }
       }
      ],
-     "text": "6 Heating copper(II) nitrate results in the equilibrium shown. 2Cu(NO3)2(s)  2CuO(s) + 4NO2(g) + O2(g) Which is the expression for Kp? A Kp = 2( CuO) p × 4( NO ) p × ( O ) p 2 2 2( Cu(NO ) ) p 3 2 2 × 4 × B Kp = ( CuO) p ( NO ) p ( O ) p 2 2 ( Cu(NO ) ) p 2 3 2 C Kp = 4( pNO2) × ( pO2) D Kp = ( pNO2)4 × ( pO2)",
+     "text": "6 Heating copper(II) nitrate results in the equilibrium shown. 2Cu(NO3)2(s) ⇌ 2CuO(s) + 4NO2(g) + O2(g) Which is the expression for Kp? A Kp = 2( CuO) p × 4( NO ) p × ( O ) p 2 2 2( Cu(NO ) ) p 3 2 B Kp = ( CuO) p 2 × ( NO ) p 4 × ( O ) p 2 2 ( Cu(NO ) ) p 2 3 2 C Kp = 4( pNO2) × ( pO2) D Kp = ( pNO2)4 × ( pO2)",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -533,7 +533,7 @@
        }
       }
      ],
-     "text": "7 When concentrated hydrochloric acid is added to methanoic acid, an acid‑base reaction occurs. HCl + HCOOH  Cl– + HCOOH2 + What are the Brønsted‑Lowry acid‑base conjugate pairs in this equilibrium? Conjugate base Conjugate base Acid 1 Acid 2 of Acid 1 of Acid 2 A HCl HCOOH HCOOH2 + Cl– B HCl HCOOH2 + HCOOH HCOOH2 + C HCl Cl– HCOOH HCOOH2 + D HCl Cl– HCOOH2 + HCOOH",
+     "text": "7 When concentrated hydrochloric acid is added to methanoic acid, an acid‑base reaction occurs. HCl + HCOOH ⇌ Cl– + HCOOH2 + What are the Brønsted‑Lowry acid‑base conjugate pairs in this equilibrium? Conjugate base Conjugate base Acid 1 Acid 2 of Acid 1 of Acid 2 A HCl HCOOH HCOOH2 + Cl– B HCl HCOOH2 + HCOOH HCOOH2 + C HCl Cl– HCOOH HCOOH2 + D HCl Cl– HCOOH2 + HCOOH",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -872,7 +872,7 @@
        }
       }
      ],
-     "text": "11 Which diagram shows two repeat units of the polymer formed by the polymerisation of propane‑1,3‑diol and benzene‑1,4‑dicarboxylic acid? O O A O CH2CH2CH2 O C C O O B O CH2CH2CH2 O C C O CH2CH2CH2 O O O O C O C CH2CH2CH2 C O O C CH2CH2CH2 C O O O O O D O CH2CH2CH2 O C C O CH2CH2CH2 O C C",
+     "text": "11 Which diagram shows two repeat units of the polymer formed by the polymerisation of propane‑1,3‑diol and benzene‑1,4‑dicarboxylic acid? O O [ A O CH2CH2CH2 O C C O O ] B O CH2CH2CH2 O C C O CH2CH2CH2 O O O O [ C O C CH2CH2CH2 C O O C CH2CH2CH2 C O O O O O ] D O CH2CH2CH2 O C C O CH2CH2CH2 O C C",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1128,7 +1128,7 @@
        }
       }
      ],
-     "text": "(ii) Complete the mechanism for this two‑step reaction, showing the structure of the intermediate and including curly arrows, and relevant lone pairs and dipoles. (4) H O –C Step 1 C N H C H H + HCN Step 2 H C N CH3CH(OH)CN + CN–",
+     "text": "(ii) Complete the mechanism for this two‑step reaction, showing the structure of the intermediate and including curly arrows, and relevant lone pairs and dipoles. (4) H O Step 1 C –C N H C H H + HCN Step 2 H C N CH3CH(OH)CN + CN–",
      "kindGuessed": "short"
     },
     {
@@ -1566,7 +1566,7 @@
        }
       }
      ],
-     "text": "(iv) A student proposed the mechanism shown for this reaction. 2NO  N2O2 slow N2O2 + O2 → 2NO2 fast Justify whether or not this mechanism is consistent with the overall equation for the reaction and with the rate equation. (2)",
+     "text": "(iv) A student proposed the mechanism shown for this reaction. 2NO ⇌ N2O2 slow N2O2 + O2 → 2NO2 fast Justify whether or not this mechanism is consistent with the overall equation for the reaction and with the rate equation. (2)",
      "kindGuessed": "short"
     }
    ],

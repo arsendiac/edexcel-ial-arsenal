@@ -327,7 +327,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the value of Chi squared (χ2) using the formula: O ( O 3 E ) 2 χ 2 E (2)",
+     "text": "(ii) Calculate the value of Chi squared (χ2) using the formula: = ∑ ( O − E ) 2 χ 2 E (2)",
      "kindGuessed": "calc"
     },
     {
@@ -684,7 +684,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the correlation coefficient, rs, using the formula: (2) 3 . / \u001b 6 d 2 r s O 1 . / n n 2 3 1 Where: ∑ = the sum of d = the difference between each pair of ranks n = the size of the sample (number of pairs of values)",
+     "text": "(ii) Calculate the correlation coefficient, rs, using the formula: (2) −( ) ∑ 6 d 2 r s = 1 ( ) n n 2 − 1 Where: ∑ = the sum of d = the difference between each pair of ranks n = the size of the sample (number of pairs of values)",
      "kindGuessed": "calc"
     },
     {

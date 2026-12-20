@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "1. The hyperbola H is defined by the equation x 2 y 2 3 O 1 b 2 48 where b is a positive constant. . /, determine Given that H has a focus at the point 8 0 , (i) the value of b, (ii) the exact value of the eccentricity of H. (5)",
+     "text": "1. The hyperbola H is defined by the equation x 2 y 2 − = 1 b 2 48 where b is a positive constant. ( ), determine Given that H has a focus at the point 8 0 , (i) the value of b, (ii) the exact value of the eccentricity of H. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -295,7 +295,7 @@
        }
       }
      ],
-     "text": "3. (a) Using the appropriate definitions of hyperbolic functions in terms of exponentials, show that 4 x 1 2 x 3 e 4 e 1 sinh x 1 sech x O 3 x 1 x 2 e 2 e (4)",
+     "text": "3. (a) Using the appropriate definitions of hyperbolic functions in terms of exponentials, show that 4 x + 2 x − e 4 e 1 sinh x + sech x = 3 x + x 2 e 2 e (4)",
      "kindGuessed": "calc"
     },
     {
@@ -334,7 +334,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve the equation O 1 x 1 x x sinh sech 2 e Give the answer in the form a ln where a is a rational number and b is an integer. b (Solutions relying on calculator technology are not acceptable.) (4)",
+     "text": "(b) Hence solve the equation = 1 x + x x sinh sech 2 e Give the answer in the form a ln where a is a rational number and b is an integer. b (Solutions relying on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -448,7 +448,7 @@
        }
       }
      ],
-     "text": ". / (b) a b c (2)",
+     "text": "( ) (b) a b c • × (2)",
      "kindGuessed": "calc"
     },
     {
@@ -615,7 +615,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 2 d x d y \u001b\u001a 1 n m t \u001b\u001a O cosh d t d t where m and n are integers to be determined. (5)",
+     "text": "(a) Show that 2 2 d x d y ( ) + ( ) n m t = cosh d t d t where m and n are integers to be determined. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -781,7 +781,7 @@
        }
       }
      ],
-     "text": "1 \u001b \u0019 is an eigenvector of M, stating the corresponding eigenvalue. (a) Show that 0 \u0019\u0019 3 1 \u001a (3)",
+     "text": "( 1 ) is an eigenvector of M, stating the corresponding eigenvalue. (a) Show that 0 − 1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -861,7 +861,7 @@
        }
       }
      ],
-     "text": "is represented by the matrix M. The transformation M :  3 →  3 (c) Determine a Cartesian equation for the image under M of the line with equation y 1 O 3 1 z x 3 O 1 2 3 (4)",
+     "text": "is represented by the matrix M. The transformation M : ℝ 3 → ℝ 3 (c) Determine a Cartesian equation for the image under M of the line with equation y + = − 1 z x −= 1 2 3 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -960,7 +960,7 @@
        }
       }
      ],
-     "text": "(a) Use integration to prove that, for n 1 e° k I O 3 n I 3 I n 1 n n 3 1 1 n where k is a constant to be determined. (4)",
+     "text": "(a) Use integration to prove that, for n ≥1 eπ k I = − n I − I n + n n − 1 1 n where k is a constant to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1125,7 +1125,7 @@
        }
       }
      ],
-     "text": "(a) Use calculus to show that an equation for the normal to E at P is given by x ¢ 3 y ¢ O ¢ ¢ 4 sin 3 cos 7 sin cos (4)",
+     "text": "(a) Use calculus to show that an equation for the normal to E at P is given by x θ − y θ = θ θ 4 sin 3 cos 7 sin cos (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1290,7 +1290,7 @@
        }
       }
      ],
-     "text": "(a) Show that d y 1 O x d 1 1 x 2 (4)",
+     "text": "(a) Show that d y 1 = x d 1 + x 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1330,7 +1330,7 @@
        }
       }
      ],
-     "text": "(b) Hence, by integrating the result in part (a), prove that \u001b x x artanh \u0019 O arsinh 1 x 2 1 \u001a (2)",
+     "text": "(b) Hence, by integrating the result in part (a), prove that ( ) x x artanh = arsinh + x 2 1 (2)",
      "kindGuessed": "calc"
     }
    ],

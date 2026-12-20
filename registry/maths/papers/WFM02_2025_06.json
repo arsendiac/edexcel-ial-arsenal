@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "2 – (2 6 ) i in the form re iθ where –π < θ  π 1: (a) Express –2 (3)",
+     "text": "2 – (2 6 ) i in the form re iθ where –π < θ ≤ π 1: (a) Express –2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -107,7 +107,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve 2 – (2 6 ) i z 5 = –2 Give your answers in the form pe iθ where p ∈  + and –π < θ  π (3)",
+     "text": "(b) Hence solve 2 – (2 6 ) i z 5 = –2 Give your answers in the form pe iθ where p ∈ ℤ + and –π < θ ≤ π (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -182,7 +182,7 @@
        }
       }
      ],
-     "text": "2 d y d y 2 2: 3 3 y 2 O x 3 9 4 5 e 2 x d x d Given that y = 2 and d y = –1 at x = 3 , determine a Taylor series for y in ascending d x 3 powers of (x – 3) , up to and including the term in (x – 3) (5)",
+     "text": "2 d y d y 2 2: − − y 2 = x − 9 4 5 e 2 x d x d Given that y = 2 and d y = –1 at x = 3 , determine a Taylor series for y in ascending d x 3 powers of (x – 3) , up to and including the term in (x – 3) (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -297,7 +297,7 @@
        }
       }
      ],
-     "text": "The transformation T from the z–plane, where z = x + iy , to the w–plane, where w = u + iv , is given by z w = 9 i 3 i z ≠ –1 z 1 1 Given that the image under T of the locus of P in the z–plane, where z ≠ –1 , is the line l in the w–plane, (b) determine, in simplest form, a Cartesian equation for l (5)",
+     "text": "The transformation T from the z–plane, where z = x + iy , to the w–plane, where w = u + iv , is given by z w = 9 i − i z ≠ –1 z + 1 Given that the image under T of the locus of P in the z–plane, where z ≠ –1 , is the line l in the w–plane, (b) determine, in simplest form, a Cartesian equation for l (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -624,7 +624,7 @@
        }
       }
      ],
-     "text": "(b) Use the answer to part (a) and the method of differences to show that n O n n a 2 ( 1 ) O 1 r r r n b n c ( 1 1 )( 1 2 ) 2 ( 1 )( 1 ) r where a, b and c are integers to be determined. (5)",
+     "text": "(b) Use the answer to part (a) and the method of differences to show that n =∑ n n a 2 ( + ) = 1 r r r n b n c ( + 1 )( + 2 ) 2 ( + )( + ) r where a, b and c are integers to be determined. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -664,7 +664,7 @@
        }
       }
      ],
-     "text": "(c) Hence form and solve a quadratic inequality to determine the smallest value of n for which n O 2 7 > 1 r r 1 r 1 ( 1 )( 2 ) 15 r (3)",
+     "text": "(c) Hence form and solve a quadratic inequality to determine the smallest value of n for which n =∑ 2 7 > 1 r r + r + ( 1 )( 2 ) 15 r (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -750,7 +750,7 @@
        }
       }
      ],
-     "text": "6: (a) Show that the substitution z = 1 2y transforms the differential equation π d y 2 1 (cot ) x y 1 (tan sec ) x x y 3 O 0 0 < x < 2 (I) x d into the differential equation π d z 3 x z O tan sec x x (cot ) 0 < x < 2 (II) x d (3)",
+     "text": "6: (a) Show that the substitution z = 1 2y transforms the differential equation π d y 2 + (cot ) x y + (tan sec ) x x y 3 = 0 0 < x < 2 (I) x d into the differential equation π d z − x z = tan sec x x (cot ) 0 < x < 2 (II) x d (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1080,7 +1080,7 @@
        }
       }
      ],
-     "text": "(a) Use algebra to determine the exact values of x for which 15 x x 3 2 > x 1 4 (6)",
+     "text": "(a) Use algebra to determine the exact values of x for which 15 x x − 2 > x + 4 (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1120,7 +1120,7 @@
        }
       }
      ],
-     "text": "(b) Hence use algebra to determine the exact values of x for which x 15 x 3 2 > x 1 4 (4)",
+     "text": "(b) Hence use algebra to determine the exact values of x for which x 15 x − 2 > x + 4 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1247,7 +1247,7 @@
        }
       }
      ],
-     "text": "kπ (b) Hence determine the possible exact values of sin 2 where k ∈  5 \u001b \u001a (4)",
+     "text": "kπ ( ) (b) Hence determine the possible exact values of sin 2 where k ∈ ℤ 5 (4)",
      "kindGuessed": "calc"
     }
    ],

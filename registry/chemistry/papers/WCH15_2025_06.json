@@ -1146,7 +1146,7 @@
        }
       }
      ],
-     "text": "(c) The electrode system for the titanium ions is shown. Ti 3+(aq) + e –  Ti 2+(aq) Ed = −0.37 V Calculate the Ed cell value. Use your Data Booklet. (2)",
+     "text": "(c) The electrode system for the titanium ions is shown. Ti 3+(aq) + e – ⇌ Ti 2+(aq) E⦵ = −0.37 V Calculate the E⦵ cell value. Use your Data Booklet. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1329,7 +1329,7 @@
        }
       }
      ],
-     "text": "(c) In human cells, the two chloride ions are replaced by water molecules in a ligand exchange reaction as shown. PtCl2(NH3)2 + 2H2O  [Pt(NH3)2(H2O)2 ] 2+ + 2Cl − Suggest why this occurs. (2)",
+     "text": "(c) In human cells, the two chloride ions are replaced by water molecules in a ligand exchange reaction as shown. PtCl2(NH3)2 + 2H2O ⇌ [Pt(NH3)2(H2O)2 ] 2+ + 2Cl − Suggest why this occurs. (2)",
      "kindGuessed": "short"
     },
     {

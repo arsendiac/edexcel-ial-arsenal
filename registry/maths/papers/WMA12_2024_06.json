@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. (a) Find the first four terms, in ascending powers of x, of the binomial expansion of 9 1 \u001b 1 3 x \u001a\u0019 6 giving each term in simplest form. (3)",
+     "text": "1. (a) Find the first four terms, in ascending powers of x, of the binomial expansion of 9 ( 1 ) 1 − x 6 giving each term in simplest form. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -105,7 +105,7 @@
        }
       }
      ],
-     "text": "3 in the expansion of (b) Hence find the coefficient of x 9 1 \u001b \u0018 . / x 1 3 x 10 3 1 \u001a\u0019 \u0017\u0016 6 giving the answer in simplest form. (2)",
+     "text": "3 in the expansion of (b) Hence find the coefficient of x 9 1 ( ) ( ) x + − x 10 3 1 6 giving the answer in simplest form. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -714,7 +714,7 @@
        }
       }
      ],
-     "text": "x 2 2.3 2.6 2.9 3.2 3.5 y 0 0.3246 0.8629 1.6643 2.7896 4.3137 The table shows corresponding values of x and y for y = 2 x – 2x with the values of y given to 4 decimal places as appropriate. Using the trapezium rule with all the values of y in the given table, 3 5 . . / (b) obtain an estimate for x d , giving your answer to 2 decimal places. 2 3 2 x x 2 (3)",
+     "text": "x 2 2.3 2.6 2.9 3.2 3.5 y 0 0.3246 0.8629 1.6643 2.7896 4.3137 The table shows corresponding values of x and y for y = 2 x – 2x with the values of y given to 4 decimal places as appropriate. Using the trapezium rule with all the values of y in the given table, 3 5 . ∫ ( ) (b) obtain an estimate for x d , giving your answer to 2 decimal places. 2 − 2 x x 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -766,7 +766,7 @@
        }
       }
      ],
-     "text": "(c) Using your answer to part (b) and making your method clear, estimate 3 5 . . / (i) x 1 x x 2 2 d 2 3 5 . \u001b . / 1 3 (ii) x 1 x x 2 4 d 2 (3)",
+     "text": "(c) Using your answer to part (b) and making your method clear, estimate 3 5 . ∫ ( ) (i) x + x x 2 2 d 2 3 5 . ∫ ( ) + − (ii) x 1 x x 2 4 d 2 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -968,7 +968,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0 < x  π, the equation 5 sin x tan x + 13 = cos x giving your answer in radians to 3 significant figures. (5)",
+     "text": "(i) Solve, for 0 < x ≤ π, the equation 5 sin x tan x + 13 = cos x giving your answer in radians to 3 significant figures. (5)",
      "kindGuessed": "calc"
     },
     {

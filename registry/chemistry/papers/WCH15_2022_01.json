@@ -601,7 +601,7 @@
        }
       }
      ],
-     "text": "5 The infrared spectrum of a compound X is shown. 100 90 80 70 60 % Transmittance 50 40 30 20 4000 3500 3000 2500 2000 1500 1000 500 Wavenumber / cm−1 Which could be compound X? O A OH OH B O C H O D CH3",
+     "text": "5 The infrared spectrum of a compound X is shown. 100 90 80 70 % Transmittance 60 50 40 30 20 4000 3500 3000 2500 2000 1500 1000 500 Wavenumber / cm−1 Which could be compound X? O A OH OH B O C H O D CH3",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1415,7 +1415,7 @@
        }
       }
      ],
-     "text": "(c) A student suggested that the final step in the synthesis of chlorpheniramine starts with the reaction between monodesmethylchlorpheniramine and chloromethane. Assuming the reaction is similar to that between ammonia and chloromethane, complete the mechanism for this proposed reaction. Some of the organic structures shown have been simplified. Include curly arrows, and any relevant dipoles and lone pairs of electrons. (4) H H Cl C HN + R H monodesmethyl- chlorpheniramine chloromethane H H N R C + HCl H",
+     "text": "(c) A student suggested that the final step in the synthesis of chlorpheniramine starts with the reaction between monodesmethylchlorpheniramine and chloromethane. Assuming the reaction is similar to that between ammonia and chloromethane, complete the mechanism for this proposed reaction. Some of the organic structures shown have been simplified. Include curly arrows, and any relevant dipoles and lone pairs of electrons. (4) H H Cl HN + C R H monodesmethyl- chlorpheniramine chloromethane H N H R C + HCl H",
      "kindGuessed": "short"
     }
    ],
@@ -1520,7 +1520,7 @@
        }
       }
      ],
-     "text": "(b) The diagram shows a repeat unit of an addition polymer used in some food wraps. It is formed from two different monomers. Cl Cl H H C C C C Cl H H H Deduce the structures of the two monomers that produce this polymer. (2)",
+     "text": "(b) The diagram shows a repeat unit of an addition polymer used in some food wraps. It is formed from two different monomers. Cl H Cl H C C C C Cl H H H Deduce the structures of the two monomers that produce this polymer. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1560,7 +1560,7 @@
        }
       }
      ],
-     "text": "(c) A synthetic rubber polymer has the structure shown. H2 H H2 H C C C C C C H H2 The molar mass of the synthetic rubber is approximately 300 000 g mol−1. Calculate the approximate number of repeat units in the polymer. (2)",
+     "text": "(c) A synthetic rubber polymer has the structure shown. H2 H H2 C C C H C C C H H2 The molar mass of the synthetic rubber is approximately 300 000 g mol−1. Calculate the approximate number of repeat units in the polymer. (2)",
      "kindGuessed": "calc"
     }
    ],

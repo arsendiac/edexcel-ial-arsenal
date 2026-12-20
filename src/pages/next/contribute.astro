@@ -1,0 +1,10 @@
+---
+/* The Beta guide shares the forms, while Shell retains its own design and noindex policy. */
+import Shell from '../../layouts/Shell.astro';
+import ContributionGuide from '../../components/contribute/ContributionGuide.astro';
+import { contributionGuideData, CONTRIBUTION_DESCRIPTION } from '../../lib/contributionGuide';
+const { people, stats } = contributionGuideData();
+---
+<Shell prose title="Contribute" description={CONTRIBUTION_DESCRIPTION} stats={stats}>
+  <ContributionGuide people={people} flat />
+</Shell>

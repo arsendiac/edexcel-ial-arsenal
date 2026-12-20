@@ -243,7 +243,7 @@
        }
       }
      ],
-     "text": "4 When the magnetic flux density is 0.024 T, the force on the wire is 4.8 × 10 –4 N. The length of wire in the field is 0.010 m. Which of the following gives the current, in amps, in the wire? A 4.8 × 10 –4 × 0.010 × 0.024 0 024 . B 0 010 . 4 8 . 10 3 4 4 8 . 10 3 4 C 0 010 . 0 024 . D 0 024 . 0 010 . 4 8 . 10 3 4",
+     "text": "4 When the magnetic flux density is 0.024 T, the force on the wire is 4.8 × 10 –4 N. The length of wire in the field is 0.010 m. Which of the following gives the current, in amps, in the wire? A 4.8 × 10 –4 × 0.010 × 0.024 0 024 . B 0 010 . × 4 8 . × 10 − 4 4 8 . × 10 − 4 C 0 010 . × 0 024 . D 0 024 . × 0 010 . 4 8 . × 10 − 4",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -293,7 +293,7 @@
        }
       }
      ],
-     "text": "5 Cyclotrons use electric fields and magnetic fields to give particles very high energy. Which of the following statements is true for charged particles in cyclotrons? A The particles are accelerated by electric fields and magnetic fields. B The particles follow circular paths of constant radius. C \u0007The electric field changes direction when the particles are in the gap between the dees. D \u0007The magnetic field changes direction when the particles are in the gap between the dees.",
+     "text": "5 Cyclotrons use electric fields and magnetic fields to give particles very high energy. Which of the following statements is true for charged particles in cyclotrons? A The particles are accelerated by electric fields and magnetic fields. B The particles follow circular paths of constant radius. C The electric field changes direction when the particles are in the gap between the dees. D The magnetic field changes direction when the particles are in the gap between the dees.",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -343,7 +343,7 @@
        }
       }
      ],
-     "text": "6 A capacitor of capacitance C is charged to a potential difference of V0. The capacitor then discharges through a resistor of resistance R. After time t the potential difference across the capacitor is V. Which of the following gives the time constant for this circuit? 3 t A . / ln V 3 V 0 3 t B ln V 1 ln V 0 3 t C V \u001b ln \u0019\u0019 ln V \u001a 0 3 t D V \u001b ln \u0019\u0019 V \u001a 0",
+     "text": "6 A capacitor of capacitance C is charged to a potential difference of V0. The capacitor then discharges through a resistor of resistance R. After time t the potential difference across the capacitor is V. Which of the following gives the time constant for this circuit? − t A ( ) ln V − V 0 − t B ln V + ln V 0 − t C ( V ) ln ln V 0 − t D ( V ) ln V 0",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }

@@ -1,6 +1,10 @@
 <p align="center">
   <a href="https://ial-arsenal.thecodeheist.is-a.dev">
-    <img src="assets/readme-banner.svg" width="100%" alt="Edexcel IAL Arsenal: by students, for students, making study reachable to all">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner2-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner2-light.svg">
+      <img src="assets/readme-banner2-light.svg" width="100%" alt="Edexcel IAL Arsenal: by students, for students, making study reachable to all">
+    </picture>
   </a>
 </p>
 
@@ -104,7 +108,9 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 
 - **Seven colour themes** (Catppuccin, Tokyo Night, Nord, Rosé Pine, Gruvbox, Everforest and our own grayscale **Monochrome**), each with light and dark modes. Pick one once and every tool follows it.
 - **A formula and data booklet** one keypress away (Alt+B): Physics equations, Chemistry data, the periodic table, and the full IAL Maths formula book with its statistical tables (normal, binomial, Poisson, χ², correlation).
-- **A command palette** (Ctrl+K or ⌘K) to jump straight to any lab, lab section or past-paper hub.
+- **A control centre** (Ctrl+K or ⌘K): one box that finds any lab, paper or topic, changes any setting ("dark", "bigger text"), runs commands ("mock p1 45 min", "timer 25", "wph11 jan 2019 q3"), answers sums, unit conversions and molar masses, and passes anything else to Kernel.
+- **Study packs for your own AI**: "Use in your own AI" on any paper, topic or question bank search makes one PDF of the questions and official mark schemes to attach in Claude, ChatGPT or Gemini, and gives you instructions that set the app up as a tutor.
+- **Ready for your browser's own AI**: the site supports [WebMCP](https://webmachinelearning.github.io/webmcp/), a new web standard still in testing. Where the browser has it, its AI can find papers, open questions, build mocks and drive the labs here.
 - **Works offline.** Install it as an app (it's a PWA), and the pages you've visited keep working with no signal.
 - **Revision progress** across every lab, with a backup file you can export and import to move it to another device.
 - **Performance settings** for older phones and laptops: a flat UI mode, 3D quality, bloom and frame-rate controls, and auto-tuning that picks sensible defaults for your device.
@@ -147,14 +153,16 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | `src/data/` | Tools, subjects, units and palettes. **`tools.ts` lists every tool**, and the cards, subject pages, unit maps and stats all read from it |
 | `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `hub.css` (hub pages) or `sim.css` (simulation building blocks) |
 | `src/lib/` | Shared TypeScript: `theme` (palette engine), `motion` (sliding indicators, crossfades, staggers, glint), `perf` + `bloom` (performance settings and lazy 3D bloom), `progress` (revision progress and backup), `chem` (formula formatting), `molecule` (SMILES → SVG), `stats` (statistical tables), `papers/` (registry, crops, solving and marking, question bank, mock builder and PDFs, insights), `util`, `persist.svelte` (scores saved to the browser) |
-| `src/lib/ai.ts`, `src/lib/kernel/` | Kernel: `ai.ts` talks to Puter or Gemini; `kernel/` holds the chat store, the site-wide tools (`tools.ts`), the live-tool registry labs plug into (`live.ts`) and the Markdown/KaTeX renderer |
+| `src/lib/ai.ts`, `src/lib/kernel/` | Kernel: `ai.ts` talks to Puter or Gemini; `kernel/` holds the chat store, the site-wide tools (`tools.ts`), the live-tool registry labs plug into (`live.ts`), the same tools for a browser's own AI (`webmcp.ts`) and the Markdown/KaTeX renderer |
+| `src/lib/control/` | What the control centre (Ctrl+K) can do: places, settings, commands, the open page's actions, sums and units |
 | `src/components/ui/` | Shared Svelte bits: `SimHeader`, `StatusLine`, `ThemePicker`, `PerfPicker`, `CommandPalette`, `DataBooklet`, `MathsTables`, `ProgressModal`, `Seg`, `SubTabs`, `FilterRow`, `SearchInput`, `QuizBox`, `CopyButton`, `Flowchart`, `BottomDrawer` |
 | `src/components/` | Hub components (`ToolCard`, `ToolFinder`, `Art`), the past-paper components in `papers/` and the Kernel chat window in `kernel/` |
 | `src/layouts/` | `Base.astro` (hub pages) and `Sim.astro` (simulation pages) |
 | `src/sims/<name>/` | One folder per simulation: `data.ts` (pure science data), state (`*.svelte.ts`), Svelte views, its own CSS, and usually a `kernel.ts` with the tools it lends Kernel |
 | `src/pages/` | Routes: `/`, `/[subject]/`, `/about/`, `/contribute/`, `/papers/…`, one page per tool under `/chemistry/`, `/physics/` and `/maths/`, and the static `/kernel/*.json` files Kernel reads |
 | `registry/` | The past-paper registry: sources, topics, and per-paper question data, plus community data (`<subject>/resources.json`, `<subject>/mcq-why/`, `contributors.json`) |
-| `.github/`, `src/lib/contribute.ts` | Community contributions: the issue forms, the workflow that checks them and opens PRs (via `pipeline/contribute.py`), and the site's "Suggest" links. See [CONTRIBUTING.md](CONTRIBUTING.md) |
+| `gateway/` | The suggestion gateway: a small Cloudflare Worker for sending suggestions without a GitHub account. Separate from the site |
+| `.github/`, `src/lib/contribute.ts` | Community contributions: the site's one form and its links, the workflow that checks posts and opens PRs (via `pipeline/contribute.py`). See [CONTRIBUTING.md](CONTRIBUTING.md) |
 | `pipeline/` | Offline Python tools that build the registry from PDFs |
 | `design-system/` | The original design-system export and brand book (`DESIGN.md`, `PALETTES.md`) |
 
@@ -185,11 +193,11 @@ One theme for the whole site. The palette and mode are saved in `localStorage` a
 
 This is a student project and it's always happy to have more hands. Some ways to help:
 
-- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens on GitHub with the paper and question filled in, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
-- 🎥 **Found a video that made a topic click?** Press **Suggest a resource** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
+- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens with the paper and question filled in, you send it with one press, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
+- 🎥 **Found a video that made a topic click?** Press **Share a video or notes** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
 - ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
 - 🧬 **Took Biology?** We'd love a co-maintainer for that side. Its past papers are up, but nobody here has taken it, and we'd rather not guess at its tools.
-- 💡 **Got an idea for a tool?** Whatever topic made you want to throw your textbook, tell us about it.
+- 💡 **Got an idea for a tool?** Whatever topic made you want to throw your textbook, [tell us about it](https://ial-arsenal.thecodeheist.is-a.dev/contribute/?do=feedback).
 - 🔧 **Want to code?** Fork it, branch it, send a pull request. New tools, fixes and polish are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code, and how the no-code suggestions turn into registry data. Coding with an AI agent? Point it at [AGENTS.md](AGENTS.md). Not sure what to pick up? [docs/STATUS.md](docs/STATUS.md) has what's done, what's on hold and an ideas list.
 
 The project is maintained by [TheCodeHeist](https://github.com/TheCodeHeist) and [arsendiac](https://github.com/arsendiac).
@@ -246,7 +254,7 @@ The code is released under the [MIT Licence](LICENSE), so you can use it, remix 
 ---
 
 <p align="center">
-  <img src="assets/ial-arsenal-logo-colorful.svg" width="64" alt=""><br><br>
+  <img src="assets/ial-arsenal-logo2-colorful.svg" width="64" alt=""><br><br>
   <b>Crafted with love, stubborn passion and one big dream 💜</b><br>
   by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a> (TheCodeHeist)
 </p>

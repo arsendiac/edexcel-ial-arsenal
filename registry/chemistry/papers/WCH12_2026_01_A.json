@@ -68,7 +68,7 @@
        }
       }
      ],
-     "text": "1 A large amount of P is added to a small amount of Q. A reversible reaction occurs in which P reacts to form Q. P  Q Which graph shows how the concentrations of P and Q change as the reaction reaches equilibrium? Q A P Time P Q B Time P Q C Time P Q D Time",
+     "text": "1 A large amount of P is added to a small amount of Q. A reversible reaction occurs in which P reacts to form Q. P ⇌ Q Which graph shows how the concentrations of P and Q change as the reaction reaches equilibrium? Q A P Time P Q B Time P Q C Time P Q D Time",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 Which equilibrium shifts to the right-hand side when the pressure in the system decreases at constant temperature? A N2(g) + 3H2(g)  2NH3(g) B F2(g) + H2(g)  2HF(g) C C6H6(g) + 3H2(g)  C6H12(g) D 2NOCl(g)  2NO(g) + Cl2(g)",
+     "text": "3 Which equilibrium shifts to the right-hand side when the pressure in the system decreases at constant temperature? A N2(g) + 3H2(g) ⇌ 2NH3(g) B F2(g) + H2(g) ⇌ 2HF(g) C C6H6(g) + 3H2(g) ⇌ C6H12(g) D 2NOCl(g) ⇌ 2NO(g) + Cl2(g)",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 The chlorate(I) ion, ClO–(aq) , is formed when chlorine gas dissolves in water. Cl2(g) + H2O(l)  2H+(aq) + Cl–(aq) + ClO–(aq) The concentration of chlorate(I) ions could be increased by the addition of A solid potassium hydroxide B concentrated hydrochloric acid C solid sodium chloride D solid potassium sulfate",
+     "text": "4 The chlorate(I) ion, ClO–(aq) , is formed when chlorine gas dissolves in water. Cl2(g) + H2O(l) ⇌ 2H+(aq) + Cl–(aq) + ClO–(aq) The concentration of chlorate(I) ions could be increased by the addition of A solid potassium hydroxide B concentrated hydrochloric acid C solid sodium chloride D solid potassium sulfate",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }

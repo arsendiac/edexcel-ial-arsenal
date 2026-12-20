@@ -268,7 +268,7 @@
        }
       }
      ],
-     "text": "5 The graph shows how displacement varies with time for a particular point as a wave passes. Displacement 5 10 15 Time / ms 0 Which of the following statements is not correct? A The time period can be determined directly from the graph. B The wavelength can be determined directly from the graph. C The wave could be longitudinal. D The wave could be transverse.",
+     "text": "5 The graph shows how displacement varies with time for a particular point as a wave passes. Displacement 5 10 15 0 Time / ms Which of the following statements is not correct? A The time period can be determined directly from the graph. B The wavelength can be determined directly from the graph. C The wave could be longitudinal. D The wave could be transverse.",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -496,7 +496,7 @@
        }
       }
      ],
-     "text": "9 The diagram shows some of the energy levels for a hydrogen atom. Energy / × 10 –19 J 0 –1.36 –2.42 –5.42 Which of the following expressions is equal to the lowest frequency of light possible from a transition between these energy levels? 3 19 5 42 . 10 A 3 34 6 63 . 10 3 19 B 1 36 . 10 3 34 6 63 . 10 3 19 3 19 2 42 . 10 1 1 36 . 10 C 3 34 6 63 . 10 3 19 3 19 2 42 . 10 3 1 36 . 10 D 3 34 6 63 . 10",
+     "text": "9 The diagram shows some of the energy levels for a hydrogen atom. Energy / × 10 –19 J 0 –1.36 –2.42 –5.42 Which of the following expressions is equal to the lowest frequency of light possible from a transition between these energy levels? 5 42 . × 10 − 19 A 6 63 . × 10 − 34 B 1 36 . × 10 − 19 6 63 . × 10 − 34 2 42 . × 10 − 19 + 1 36 . × 10 − 19 C 6 63 . × 10 − 34 2 42 . × 10 − 19 − 1 36 . × 10 − 19 D 6 63 . × 10 − 34",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1034,7 +1034,7 @@
        }
       }
      ],
-     "text": "–16 J. (i) Show that the work done on each electron is about 4 × 10 (2)",
+     "text": "(i) Show that the work done on each electron is about 4 × 10 –16 J. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1246,7 +1246,7 @@
        }
       }
      ],
-     "text": "(b) White light is incident perpendicular to the surface of the coating. Calculate the wavelength that would be missing from the final reflected beam. Assume the refractive index is 2.3 for all visible wavelengths. –8 m d = 6.5 × 10 (4)",
+     "text": "(b) White light is incident perpendicular to the surface of the coating. Calculate the wavelength that would be missing from the final reflected beam. Assume the refractive index is 2.3 for all visible wavelengths. d = 6.5 × 10 –8 m (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1286,7 +1286,7 @@
        }
       }
      ],
-     "text": "(c) A solar cell array is placed on the roof of a house as shown. 2. The roof of the house slopes at an angle of The area of the solar cell array is 8.7 m 60° to the horizontal as shown below. roof solar cell array 60° When the intensity of radiation from the Sun perpendicular to the surface of the –2, the output of the solar cell array is 5.4 × 10 6 J per hour. Earth is 1.1 kW m Calculate the efficiency of the solar cell array. (4)",
+     "text": "(c) A solar cell array is placed on the roof of a house as shown. The area of the solar cell array is 8.7 m 2. The roof of the house slopes at an angle of 60° to the horizontal as shown below. roof solar cell array 60° When the intensity of radiation from the Sun perpendicular to the surface of the Earth is 1.1 kW m –2, the output of the solar cell array is 5.4 × 10 6 J per hour. Calculate the efficiency of the solar cell array. (4)",
      "kindGuessed": "calc"
     }
    ],

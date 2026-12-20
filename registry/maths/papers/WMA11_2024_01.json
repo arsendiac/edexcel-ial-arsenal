@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. Find x 3 x 1 x 1 x ( 2 5 3 )( 2 2 )( 5 ) d writing your answer in simplest form. (5)",
+     "text": "1. Find ∫ x − x + x + x ( 2 5 3 )( 2 2 )( 5 ) d writing your answer in simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -819,7 +819,7 @@
        }
       }
      ],
-     "text": "7. (a) Sketch the graph of the curve C with equation 4 y O x 3 k where k is a positive constant. Show on your sketch • the coordinates of any points where C cuts the coordinate axes • the equation of the vertical asymptote to C (4)",
+     "text": "7. (a) Sketch the graph of the curve C with equation 4 y = x − k where k is a positive constant. Show on your sketch • the coordinates of any points where C cuts the coordinate axes • the equation of the vertical asymptote to C (4)",
      "kindGuessed": "draw"
     },
     {

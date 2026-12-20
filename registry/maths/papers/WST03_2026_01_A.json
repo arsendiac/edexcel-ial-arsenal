@@ -667,7 +667,7 @@
        }
       }
      ],
-     "text": "O E 3 2 ( ) The value of for the given values for the number of births 0, 1, 2, 3 and 4 E is 9.86 (b) Using a 5% significance level, test whether or not this Poisson model is suitable. Show your working clearly, stating your hypotheses, test statistic and critical value. (7)",
+     "text": "O E − 2 ( ) ∑ The value of for the given values for the number of births 0, 1, 2, 3 and 4 E is 9.86 (b) Using a 5% significance level, test whether or not this Poisson model is suitable. Show your working clearly, stating your hypotheses, test statistic and critical value. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -1148,7 +1148,7 @@
        }
       }
      ],
-     "text": "(ii) A simple random sample, X1 , X2 , X3 , X4 , is taken from a normal population with mean μ and standard deviation σ Given that X 1 X 1 X 1 X X O 1 2 3 4 4 and that P(X1 > X– + kσ) = 0.1 where k is a constant, find the value of k, giving your answer correct to 3 significant figures. You should show all stages of your working. (7)",
+     "text": "(ii) A simple random sample, X1 , X2 , X3 , X4 , is taken from a normal population with mean μ and standard deviation σ Given that X + X + X + X X = 1 2 3 4 4 and that P(X1 > X– + kσ) = 0.1 where k is a constant, find the value of k, giving your answer correct to 3 significant figures. You should show all stages of your working. (7)",
      "kindGuessed": "calc"
     }
    ],

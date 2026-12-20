@@ -4,12 +4,14 @@
   var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
+  if (g('layout', null) === 'next') r.setAttribute('data-lab-ui', 'flat');   // the redesign's look (src/styles/flat-lab.css)
   var sp = g('surface', 'auto'), w = window.innerWidth, sf = 'desktop', dm = false;
   if (sp === 'app') sf = w <= 680 ? 'phone' : 'tablet';
   else if (sp !== 'desktop') {
     var c = matchMedia('(pointer: coarse)').matches, sw = Math.min(screen.width || w, screen.height || w), ua = navigator.userAgent || '';
     var ip = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-    if ((sw < 600 && w >= 800) || (c && !ip && w >= 980 && !/Android|iPhone|iPad|iPod|Mobile/i.test(ua))) { sf = 'desktop'; dm = true; }
+    if (c && sw < 600 && w > window.innerHeight && w <= Math.max(screen.width || 0, screen.height || 0)) sf = 'phone';   // turned sideways (surface.ts)
+    else if ((sw < 600 && w >= 800) || (c && !ip && w >= 980 && !/Android|iPhone|iPad|iPod|Mobile/i.test(ua))) { sf = 'desktop'; dm = true; }
     else if (w <= 640 || (c && w <= 760)) sf = 'phone';
     else if (c && w <= 1180) sf = 'tablet';
   }

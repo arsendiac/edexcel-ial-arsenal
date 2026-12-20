@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) Show that, for r  2 2 r r 3 2 O 3 2 r r 3 1 (2)",
+     "text": "(a) Show that, for r ≥ 2 2 r r − 2 = − 2 r r − + (2)",
      "kindGuessed": "calc"
     },
     {
@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "(b) Hence use the method of differences to determine n O 2 r r 2 1 3 r 2 giving your answer in simplest form. (3)",
+     "text": "(b) Hence use the method of differences to determine n =∑ 2 r r 2 + − r 2 giving your answer in simplest form. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -157,7 +157,7 @@
        }
       }
      ],
-     "text": "(c) Hence show that 50 O 2 O A 1 B 1 C 2 3 r r 3 2 1 r 4 where A, B and C are integers to be determined. (2)",
+     "text": "(c) Hence show that 50 =∑ 2 = A + B + C 2 3 r r − 2 + r 4 where A, B and C are integers to be determined. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -232,7 +232,7 @@
        }
       }
      ],
-     "text": "(a) Without using your calculator show that 2π 2π z O cos 1 isin 1 3 3 (4)",
+     "text": "(a) Without using your calculator show that 2π 2π z = cos + isin 1 3 3 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "(b) Shade, on a single Argand diagram, the region R defined by ½z – z1½  1 and 0  arg(z – z1)  3π 4 (4)",
+     "text": "(b) Shade, on a single Argand diagram, the region R defined by |z – z1| ≤ 1 and 0 ≤ arg(z – z1) ≤ 3π 4 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -410,7 +410,7 @@
        }
       }
      ],
-     "text": "(a) show that (x + 4)(x – 1)( px 2 + qx + r)  0 where p, q and r are expressions in terms of k to be determined. (3)",
+     "text": "(a) show that (x + 4)(x – 1)( px 2 + qx + r) ≤ 0 where p, q and r are expressions in terms of k to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -462,7 +462,7 @@
        }
       }
      ],
-     "text": "(b) Hence, or otherwise, determine the values for x for which x + 2 x 4  x + x − 3 ( 1 ) (4)",
+     "text": "(b) Hence, or otherwise, determine the values for x for which x + 2 x 4 ≤ x + x − 3 ( 1 ) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -536,7 +536,7 @@
        }
       }
      ],
-     "text": "4. (a) Determine the general solution of the differential equation 2 y y d d 2 3 8 1 16 y O 48 x 3 34 2 d x d x (5)",
+     "text": "4. (a) Determine the general solution of the differential equation 2 y y d d 2 − 8 + 16 y = 48 x − 34 2 d x d x (5)",
      "kindGuessed": "calc"
     },
     {
@@ -876,7 +876,7 @@
        }
       }
      ],
-     "text": "(a) show that 3 y d . / 2 O sec tan x x p sec x 1 q x 3 d where p and q are integers to be determined. (4)",
+     "text": "(a) show that 3 y d ( ) 2 = sec tan x x p sec x + q x 3 d where p and q are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -915,7 +915,7 @@
        }
       }
      ],
-     "text": "π of sec x in ascending (b) Hence determine the Taylor series expansion about 3 3 π π powers of x 3 , up to and including the term in , giving each x 3 \u001b \u001b 3 \u001a \u0019 3 \u001a \u0019 coefficient in simplest form. (3)",
+     "text": "π of sec x in ascending (b) Hence determine the Taylor series expansion about 3 3 ( π ) ( π ) powers of x − , up to and including the term in , giving each x − 3 3 coefficient in simplest form. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -954,7 +954,7 @@
        }
       }
      ],
-     "text": "(c) Use the answer to part (b) to determine, to four significant figures, an approximate 7π value of sec 24 \u001b \u001a (2)",
+     "text": "(c) Use the answer to part (b) to determine, to four significant figures, an approximate ( 7π ) value of sec 24 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1040,7 +1040,7 @@
        }
       }
      ],
-     "text": "7. (a) Show that the substitution z = y –2 transforms the differential equation x y d 3 ln x > 0 (I) 2 1 y 1 4 x y x O 0 x d into the differential equation z z d 2 x > 0 (II) 3 O 8 ln x x d x x (5)",
+     "text": "7. (a) Show that the substitution z = y –2 transforms the differential equation x y d 3 ln x > 0 (I) 2 + y + 4 x y x = 0 x d into the differential equation z z d 2 x > 0 (II) − = 8 ln x x d x x (5)",
      "kindGuessed": "calc"
     },
     {

@@ -1,0 +1,27 @@
+/* The labs in the redesign's look, for students who chose the new design (boot-sim.js sets <html data-lab-ui="flat">).
+   Only the surfaces change: solid cards with a hairline on one calm background, no glass, no drifting glow. Where
+   things are and how each lab works stays the same in both designs, so the labs need no second version.
+   It isn't data-ui="flat": that also turns on things made for the redesigned pages' own bar, like docking the booklet. */
+:root[data-lab-ui="flat"]{
+  --panel:var(--surf); --raised:var(--surf); --solid:var(--surf);
+  --rim:color-mix(in srgb,var(--ink) 11%,transparent); --sheen:transparent; --hl:transparent;
+}
+:root[data-lab-ui="flat"][data-mode="dark"]{
+  --panel:color-mix(in srgb,var(--surf) 55%,var(--bg)); --raised:color-mix(in srgb,var(--surf) 72%,var(--bg)); --solid:var(--panel);
+}
+:root[data-lab-ui="flat"] body{background:
+  radial-gradient(60% 420px at 0 0,color-mix(in srgb,var(--b1) 16%,transparent),transparent 75%),
+  radial-gradient(55% 420px at 100% 0,color-mix(in srgb,var(--b2) 13%,transparent),transparent 75%),
+  color-mix(in srgb,var(--surf) 45%,var(--bg));background-repeat:no-repeat}
+:root[data-lab-ui="flat"][data-mode="dark"] body{background-color:var(--bg)}
+:root[data-lab-ui="flat"] .aurora{display:none}
+/* no blur anywhere, as on the redesign's pages (flat.css says why); what sits over content gets a solid fill */
+:root[data-lab-ui="flat"] :is(.hud,.zb,.dock,.sheet,.app-sheet-bg,.board-selbar,.app-deck-bar,.app-tabbar),
+:root[data-lab-ui="flat"] .top::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root[data-lab-ui="flat"][data-lab-ui][data-mode] :is(.dock,.sheet,.app-sheet,.app-deck-bar,.app-tabbar),:root[data-lab-ui="flat"]:is([data-surface="phone"],[data-surface="tablet"]) .top::before{background:var(--panel)}
+:root[data-lab-ui="flat"] :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);border-color:var(--rim);box-shadow:none}
+:root[data-lab-ui="flat"] :is(.theme-pop,.perf-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel);
+  box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
+:root[data-lab-ui="flat"] :is(.seg>.ind,.tabs>.ind,.tabs>a>.ind){box-shadow:none}
+:root[data-lab-ui="flat"] .btn{box-shadow:none}

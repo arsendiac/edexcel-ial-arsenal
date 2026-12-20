@@ -687,7 +687,7 @@
        }
       }
      ],
-     "text": "(a) Which of the following statements must be correct? (1) A the reactions stop B \u0007the sum of the masses of sulfur(IV) oxide and oxygen is equal to the mass of sulfur(VI) oxide C \u0007the rate of formation of sulfur(VI) oxide is equal to the rate of its decomposition D \u0007the concentration of sulfur(IV) oxide is equal to the concentration of sulfur(VI) oxide",
+     "text": "(a) Which of the following statements must be correct? (1) A the reactions stop B the sum of the masses of sulfur(IV) oxide and oxygen is equal to the mass of sulfur(VI) oxide C the rate of formation of sulfur(VI) oxide is equal to the rate of its decomposition D the concentration of sulfur(IV) oxide is equal to the concentration of sulfur(VI) oxide",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -940,7 +940,7 @@
        }
       }
      ],
-     "text": "(a) The rate was fastest for 1-iodobutane and slowest for 1-chlorobutane. Which is the best explanation for this result? (1) A \u0007the bond strength of the hydrogen halide molecule decreases going down the group B the carbon-halogen bond polarity decreases going down the group C \u0007the first ionisation energy of the halogen decreases going down the group D the carbon-halogen bond strength decreases going down the group",
+     "text": "(a) The rate was fastest for 1-iodobutane and slowest for 1-chlorobutane. Which is the best explanation for this result? (1) A the bond strength of the hydrogen halide molecule decreases going down the group B the carbon-halogen bond polarity decreases going down the group C the first ionisation energy of the halogen decreases going down the group D the carbon-halogen bond strength decreases going down the group",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -1464,7 +1464,7 @@
        }
       }
      ],
-     "text": "(b) Chlorine is used to treat drinking water. Cl2(g) + H2O(l)  HClO(aq) + HCl(aq) By considering oxidation numbers, show that this equation represents a disproportionation reaction. (2)",
+     "text": "(b) Chlorine is used to treat drinking water. Cl2(g) + H2O(l) ⇌ HClO(aq) + HCl(aq) By considering oxidation numbers, show that this equation represents a disproportionation reaction. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2018,7 +2018,7 @@
        }
       }
      ],
-     "text": "(a) The value of n in a sample of a hydrated magnesium carbonate, MgCO3∙nH2O , can be determined by the reaction with hydrochloric acid. The equation for the reaction is shown. MgCO3∙nH2O(s) + 2HCl(aq) → MgCl2(aq) + CO2(g) + (n+1)H2O(l) Procedure Step 1 \u0007Add 0.0600 mol of hydrochloric acid (an excess) to a 2.35 g sample of the hydrated magnesium carbonate. Step 2 \u0007When the reaction is complete, transfer the resulting solution to a 250 cm3 volumetric flask, make up to the mark with deionised water, and mix thoroughly. Step 3 \u0007Titrate 25.0 cm3 portions of the solution with sodium hydroxide solution of concentration 0.0960 mol dm–3 . Data The mean titre volume = 27.15 cm3 Determine the value of n in the hydrated salt. (7)",
+     "text": "(a) The value of n in a sample of a hydrated magnesium carbonate, MgCO3∙nH2O , can be determined by the reaction with hydrochloric acid. The equation for the reaction is shown. MgCO3∙nH2O(s) + 2HCl(aq) → MgCl2(aq) + CO2(g) + (n+1)H2O(l) Procedure Step 1 Add 0.0600 mol of hydrochloric acid (an excess) to a 2.35 g sample of the hydrated magnesium carbonate. Step 2 When the reaction is complete, transfer the resulting solution to a 250 cm3 volumetric flask, make up to the mark with deionised water, and mix thoroughly. Step 3 Titrate 25.0 cm3 portions of the solution with sodium hydroxide solution of concentration 0.0960 mol dm–3 . Data The mean titre volume = 27.15 cm3 Determine the value of n in the hydrated salt. (7)",
      "kindGuessed": "calc"
     },
     {
@@ -2286,7 +2286,7 @@
        }
       }
      ],
-     "text": "(ii) Methanol can be produced from the captured carbon dioxide by reaction with hydrogen using a copper catalyst. The equation for the reaction is shown. CO2(g) + 3H2(g)  CH3OH(g) + H2O(g) ΔH = –49.5 kJ mol–1 Explain why the conditions for the industrial production of methanol are a pressure of 50 atmospheres and a temperature of 250 °C. (4)",
+     "text": "(ii) Methanol can be produced from the captured carbon dioxide by reaction with hydrogen using a copper catalyst. The equation for the reaction is shown. CO2(g) + 3H2(g) ⇌ CH3OH(g) + H2O(g) ΔH = –49.5 kJ mol–1 Explain why the conditions for the industrial production of methanol are a pressure of 50 atmospheres and a temperature of 250 °C. (4)",
      "kindGuessed": "short"
     }
    ],

@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 A homogeneous equilibrium is shown. W + X  2Y + Z What is the Kc expression for this equilibrium? Ä ÇÄ Ç A Kc = 2 Y Z Ä ÇÄ Ç W X Ä Ç Ä Ç 2 B Kc = Y Z Ä ÇÄ Ç W X Ä ÇÄ Ç C Kc = W X Ä ÇÄ Ç 2 Y Z Ä ÇÄ Ç D Kc = W X Ä Ç Ä Ç 2 Y Z",
+     "text": "1 A homogeneous equilibrium is shown. W + X ⇌ 2Y + Z What is the Kc expression for this equilibrium? [ ][ ] A Kc = 2 Y Z [ ][ ] W X [ ] [ ] 2 B Kc = Y Z [ ][ ] W X [ ][ ] C Kc = W X [ ][ ] 2 Y Z [ ][ ] D Kc = W X [ ] [ ] 2 Y Z",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "2 The reaction shown occurs at 360 °C and 1 atm. CO + H2O  CO2 + H2 ΔH = –41.2 kJ mol–1 What is the type of equilibrium and how is Kc affected by an increase in temperature? Effect of increasing Type of equilibrium temperature on Kc A heterogeneous decreases B homogeneous decreases C heterogeneous increases D homogeneous increases",
+     "text": "2 The reaction shown occurs at 360 °C and 1 atm. CO + H2O ⇌ CO2 + H2 ΔH = –41.2 kJ mol–1 What is the type of equilibrium and how is Kc affected by an increase in temperature? Effect of increasing Type of equilibrium temperature on Kc A heterogeneous decreases B homogeneous decreases C heterogeneous increases D homogeneous increases",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 What are the units of Kp for the equilibrium shown? N2(g) + 3H2(g)  2NH3(g) A atm–1 B atm C atm–2 D atm2",
+     "text": "3 What are the units of Kp for the equilibrium shown? N2(g) + 3H2(g) ⇌ 2NH3(g) A atm–1 B atm C atm–2 D atm2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -425,7 +425,7 @@
        }
       }
      ],
-     "text": "7 The decomposition of hydrogen peroxide is catalysed by iodide ions. I– 2H2O2(aq) 2H2O(l) + O2(g) The mechanism for this reaction is shown. Step 1: H2O2(aq) + I–(aq)  IO–(aq) + H2O(l) fast Step 2: H2O2(aq) + IO–(aq) → I–(aq) + H2O(l) + O2(g) slow What is the rate equation for this reaction? A rate = k[H2O2]2[I–] B rate = k[H2O2][I–] C rate = k[H2O2]2[I–][IO–] D rate = k[H2O2][IO–]",
+     "text": "7 The decomposition of hydrogen peroxide is catalysed by iodide ions. I– 2H2O2(aq) 2H2O(l) + O2(g) The mechanism for this reaction is shown. Step 1: H2O2(aq) + I–(aq) ⇌ IO–(aq) + H2O(l) fast Step 2: H2O2(aq) + IO–(aq) → I–(aq) + H2O(l) + O2(g) slow What is the rate equation for this reaction? A rate = k[H2O2]2[I–] B rate = k[H2O2][I–] C rate = k[H2O2]2[I–][IO–] D rate = k[H2O2][IO–]",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1239,7 +1239,7 @@
        }
       }
      ],
-     "text": "(i) Complete the energy cycle including labelled arrows. (2) ΔsolH Ca2+(aq) + 2Cl–(aq) CaCl2(s)",
+     "text": "(i) Complete the energy cycle including labelled arrows. (2) ΔsolH CaCl2(s) Ca2+(aq) + 2Cl–(aq)",
      "kindGuessed": "short"
     },
     {
@@ -1293,7 +1293,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the enthalpy change of solution, ΔsolH, for calcium chloride using the data given and the completed energy cycle in (d)(i). (2) Energy change / kJ mol–1 Data LE (CaCl2(s)) –2258 ΔhydH (Ca2+(g)) –1579 ΔhydH (Cl–(g)) –378",
+     "text": "(ii) Calculate the enthalpy change of solution, ΔsolH, for calcium chloride using the data given and the completed energy cycle in (d)(i). (2) Data Energy change / kJ mol–1 LE (CaCl2(s)) –2258 ΔhydH (Ca2+(g)) –1579 ΔhydH (Cl–(g)) –378",
      "kindGuessed": "calc"
     }
    ],
@@ -2088,7 +2088,7 @@
        }
       }
      ],
-     "text": "(a) Complete the table for hexane-2,5-dione. Name the organic product formed if a reaction takes place. (2) Reaction Reagent and conditions Name of organic product (if formed) ( / ) refluxed with excess acidified potassium dichromate(VI) excess lithium tetrahydridoaluminate(III) in dry ether",
+     "text": "(a) Complete the table for hexane-2,5-dione. Name the organic product formed if a reaction takes place. (2) Reaction Reagent and conditions Name of organic product (if formed) (✓ / ✗) refluxed with excess acidified potassium dichromate(VI) excess lithium tetrahydridoaluminate(III) in dry ether",
      "kindGuessed": "short"
     },
     {

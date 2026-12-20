@@ -68,7 +68,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Use calculus to show that an equation of the normal to H at the point P with . / is coordinates 2 ¢ ¢ sec , 3 tan 2 x tan ¢ 1 3 y sec ¢ O k tan ¢ sec ¢ where k is a constant to be determined. (4)",
+     "text": "(a) Use calculus to show that an equation of the normal to H at the point P with ( ) is coordinates 2 θ θ sec , 3 tan 2 x tan θ + 3 y sec θ = k tan θ sec θ where k is a constant to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -95,7 +95,7 @@
       }
      ],
      "ms": [],
-     "text": ". / meets H again at the point R. The normal to H at the point Q 4 3 , (b) Determine the coordinates of R. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
+     "text": "( ) meets H again at the point R. The normal to H at the point Q 4 3 , (b) Determine the coordinates of R. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -147,7 +147,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Use integration to show that 1 x x c x d O artanh 1 < 1 1 3 x 2 where c is an arbitrary constant. (3)",
+     "text": "(a) Use integration to show that 1 ∫ x x c x d = artanh + < 1 1 − x 2 where c is an arbitrary constant. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -174,7 +174,7 @@
       }
      ],
      "ms": [],
-     "text": "The curve with equation 1 y x x x O artanh2 3 8 arctan 4 0 < < 2 has a stationary point P. (b) Determine (i) the exact x coordinate of P (ii) the exact y coordinate of P, giving the answer in the form 1 . / 1 ° r ln p 1 q 3 2 3 where p, q and r are integers. (5)",
+     "text": "The curve with equation 1 y x x x = artanh2 − 8 arctan 4 0 < < 2 has a stationary point P. (b) Determine (i) the exact x coordinate of P (ii) the exact y coordinate of P, giving the answer in the form 1 ( ) + π r ln p + q 3 2 3 where p, q and r are integers. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -226,7 +226,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) show that 1 . / ó 3 3 4 ó 2 f k ó 1 6 k 1 36 O 0 where f k. / is a function to be determined. (3)",
+     "text": "(a) show that + ( ) λ 3 − 4 λ 2 f k λ + 6 k + 36 = 0 where f k( ) is a function to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -252,7 +252,7 @@
       }
      ],
      "ms": [],
-     "text": "Given that 2 is an eigenvalue of M (b) use the answer to part (a) to show that k O 31 (2)",
+     "text": "Given that 2 is an eigenvalue of M (b) use the answer to part (a) to show that k = −1 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -355,7 +355,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Show that / . 2 arsinhx O ln x 1 x 1 1 (3)",
+     "text": "(a) Show that ) ( 2 arsinhx = ln x + x + 1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -382,7 +382,7 @@
       }
      ],
      "ms": [],
-     "text": "The curve C has equation . / y x x x O sinh 3 3 cosh 3 6 A sketch of C is shown in Figure 1. (b) Determine the exact range of values of x for which C is decreasing, giving the answer in terms of simplified natural logarithms. (6)",
+     "text": "The curve C has equation ( ) y x x x = sinh − 3 cosh − 6 A sketch of C is shown in Figure 1. (b) Determine the exact range of values of x for which C is decreasing, giving the answer in terms of simplified natural logarithms. (6)",
      "kindGuessed": "draw"
     }
    ],
@@ -486,7 +486,7 @@
       }
      ],
      "ms": [],
-     "text": ". / O The points O, Q and R are in the plane Π 2 which has equation r i j k . 12 3 1 10 0 . / Given that the point S has coordinates 3 3 4 , 3 2 , (c) determine the perpendicular distance from S to Π 2, giving the answer in the form k 5 where k is a fully simplified rational number. (2)",
+     "text": "( ) = The points O, Q and R are in the plane Π 2 which has equation r i j k . 12 − + 10 0 ( ) Given that the point S has coordinates − − 4 , 3 2 , (c) determine the perpendicular distance from S to Π 2, giving the answer in the form k 5 where k is a fully simplified rational number. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -564,7 +564,7 @@
       }
      ],
      "ms": [],
-     "text": "The transformation represented by A transforms the point with position vector i j k 2 1 3 5 to the point with position vector 16 i + j 7 (b) Show that p = 4 (1)",
+     "text": "The transformation represented by A transforms the point with position vector i j k 2 + − 5 to the point with position vector 16 i + j 7 (b) Show that p = 4 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -591,7 +591,7 @@
       }
      ],
      "ms": [],
-     "text": "The transformation represented by A transforms the point B to the point with coordinates . / where q is a constant. ,q 3 2 , 1 (c) Use the answer to part (a) with p = 4 to determine the coordinates of B. Give the answer in simplest form in terms of q. (3)",
+     "text": "The transformation represented by A transforms the point B to the point with coordinates ( ) where q is a constant. ,q − 2 , 1 (c) Use the answer to part (a) with p = 4 to determine the coordinates of B. Give the answer in simplest form in terms of q. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -669,7 +669,7 @@
       }
      ],
      "ms": [],
-     "text": "The curve C has parametric equations x = t y = t t 2 cosh 2 8 sinh > 0 (b) Show that a Cartesian equation for C is y 2 O 16 x 3 32 y 0 > (3)",
+     "text": "The curve C has parametric equations x = t y = t t 2 cosh 2 8 sinh > 0 (b) Show that a Cartesian equation for C is y 2 = 16 x − 32 y 0 > (3)",
      "kindGuessed": "calc"
     },
     {
@@ -696,7 +696,7 @@
       }
      ],
      "ms": [],
-     "text": "The curve C • intersects E at the point A • intersects a directrix of E at the point B The arc AB of C is rotated through 2π radians about the x-axis. (c) Use the result in part (b) and algebraic integration to determine the area of the surface generated, giving the answer in the form p ° . / q q 3 r r 3 where p, q and r are integers. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
+     "text": "The curve C • intersects E at the point A • intersects a directrix of E at the point B The arc AB of C is rotated through 2π radians about the x-axis. (c) Use the result in part (b) and algebraic integration to determine the area of the surface generated, giving the answer in the form p π ( ) q q − r r 3 where p, q and r are integers. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -747,7 +747,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Show that d y . / n n 3 2 x n n x O 3 1 sin 3 sin d x (2)",
+     "text": "(a) Show that d y ( ) n n − 2 x n n x = − 1 sin − sin d x (2)",
      "kindGuessed": "calc"
     },
     {
@@ -773,7 +773,7 @@
       }
      ],
      "ms": [],
-     "text": "O e 6 sin I x n x x n 0 d n (b) Use integration by parts to show that, for n 2 . / . / 1 . / n 2 I 6 x n 3 1 x x n x n n I 1 36 O e sin 6 sin 3 cos 3 1 n n 3 2 (5)",
+     "text": "= ∫e 6 sin I x n x x n ≥0 d n (b) Use integration by parts to show that, for n ≥2 ( ) ( ) + ( ) n 2 I 6 x n − 1 x x n x n n I + 36 = e sin 6 sin − cos − 1 n n − 2 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -799,7 +799,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) Hence show that ° . / 6 1 . / 1 x ° e 6 sin 2 x x d O e p 1 q 3 r 240 0 where p, q and r are integers to be determined. (4)",
+     "text": "(c) Hence show that π ∫ ( ) 6 1 ( ) + x π e 6 sin 2 x x d = e p + q 3 r 240 0 where p, q and r are integers to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],

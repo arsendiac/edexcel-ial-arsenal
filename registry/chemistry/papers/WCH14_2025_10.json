@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 A series of experiments was carried out to determine the effect of temperature on the rate of the reaction between peroxodisulfate ions and iodide ions. S2O 8 2– + 2I – → 2SO 4 2– + I2 A student plotted a graph of ln k against 1 ÷ T and used the gradient of the line of best fit to determine the activation energy, Ea , using the Arrhenius equation. ln k = – E a + a constant RT The graph is shown. 1 ÷ T / K–1 0.0029 0.0030 0.0031 0.0032 0.0033 0.0034 –3.00 –3.50 –4.00 ln k –1.23 –4.50 –5.00 2.7 × 10–4 –5.50 Which is the expression for the activation energy for this reaction? A – (–1.23 ÷ 2.7 × 10–4) × 8.31 ( 1.23 3 2.7 10 ) 3 4 B 3 8.31 C – (2.7 × 10–4 ÷ –1.23) × 8.31 (2.7 10 3 4 3 1.23) D 3 8.31",
+     "text": "2 A series of experiments was carried out to determine the effect of temperature on the rate of the reaction between peroxodisulfate ions and iodide ions. S2O 8 2– + 2I – → 2SO 4 2– + I2 A student plotted a graph of ln k against 1 ÷ T and used the gradient of the line of best fit to determine the activation energy, Ea , using the Arrhenius equation. ln k = – E a + a constant RT The graph is shown. 1 ÷ T / K–1 0.0029 0.0030 0.0031 0.0032 0.0033 0.0034 –3.00 –3.50 –4.00 ln k –1.23 –4.50 –5.00 2.7 × 10–4 –5.50 Which is the expression for the activation energy for this reaction? A – (–1.23 ÷ 2.7 × 10–4) × 8.31 ( 1.23 − ÷ 2.7 × 10 ) − 4 B − 8.31 C – (2.7 × 10–4 ÷ –1.23) × 8.31 (2.7 × 10 − 4 ÷ − 1.23) D − 8.31",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -329,7 +329,7 @@
        }
       }
      ],
-     "text": "(a) Sodium chloride dissolves in water. NaCl(s) + (aq) → Na+(aq) + Cl–(aq) ΔsolH(NaCl) = +1.0 kJ mol–1 Which expression gives the enthalpy change of hydration for Cl–, ΔhydH(Cl–)? [Data: \u0007Lattice energy of NaCl = ΔLEH(NaCl) Enthalpy change of hydration for Na+ = ΔhydH(Na+)] (1) A ΔhydH(Cl–) = ΔsolH(NaCl) – ΔhydH(Na+) + ΔLEH(NaCl) B ΔhydH(Cl–) = ΔsolH(NaCl) + ΔhydH(Na+) + ΔLEH(NaCl) C ΔhydH(Cl–) = –ΔsolH(NaCl) – ΔhydH(Na+) – ΔLEH(NaCl) D ΔhydH(Cl–) = –ΔsolH(NaCl) – ΔhydH(Na+) + ΔLEH(NaCl)",
+     "text": "(a) Sodium chloride dissolves in water. NaCl(s) + (aq) → Na+(aq) + Cl–(aq) ΔsolH(NaCl) = +1.0 kJ mol–1 Which expression gives the enthalpy change of hydration for Cl–, ΔhydH(Cl–)? [Data: Lattice energy of NaCl = ΔLEH(NaCl) Enthalpy change of hydration for Na+ = ΔhydH(Na+)] (1) A ΔhydH(Cl–) = ΔsolH(NaCl) – ΔhydH(Na+) + ΔLEH(NaCl) B ΔhydH(Cl–) = ΔsolH(NaCl) + ΔhydH(Na+) + ΔLEH(NaCl) C ΔhydH(Cl–) = –ΔsolH(NaCl) – ΔhydH(Na+) – ΔLEH(NaCl) D ΔhydH(Cl–) = –ΔsolH(NaCl) – ΔhydH(Na+) + ΔLEH(NaCl)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -1063,7 +1063,7 @@
        }
       }
      ],
-     "text": "(a) (i) Calculate the entropy change of the system, ΔS d system , at 298 K. Include a sign and units in your answer. [Data: S d values (J K–1 mol–1) \u0007CoCl2•6H2O = +343 CoCl2 = +109.2 H2O = +69.9] (2)",
+     "text": "(a) (i) Calculate the entropy change of the system, ΔS ⦵ system , at 298 K. Include a sign and units in your answer. [Data: S ⦵ values (J K–1 mol–1) CoCl2•6H2O = +343 CoCl2 = +109.2 H2O = +69.9] (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1142,7 +1142,7 @@
        }
       }
      ],
-     "text": "(b) The standard enthalpy change of the reaction, ΔrHd , is +88.1 kJ mol–1. Calculate the entropy change of the surroundings, ΔS d surroundings , at 298 K for this reaction. Include a sign and units in your answer. (2)",
+     "text": "(b) The standard enthalpy change of the reaction, ΔrH⦵ , is +88.1 kJ mol–1. Calculate the entropy change of the surroundings, ΔS ⦵ surroundings , at 298 K for this reaction. Include a sign and units in your answer. (2)",
      "kindGuessed": "calc"
     },
     {

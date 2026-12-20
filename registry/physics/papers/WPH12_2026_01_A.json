@@ -219,7 +219,7 @@
        }
       }
      ],
-     "text": "4 The de Broglie wavelength for a moving electron is 5.47 × 10–10 m Which of the following expressions gives the speed of the electron in ms–1? . / 6 63 . 10 3 34 A . /. / 9 11 . 10 3 31 5 47 . 10 3 10 . / 6 63 . 10 3 34 B . /. / 1 60 . 10 3 19 5 47 . 10 3 10 . /. / 9 11 . 10 3 31 5 47 . 10 3 10 C 6 63 . 10 3 34 . /. / 1 60 . 10 3 19 5 47 . 10 3 10 D . / 6 63 . 10 3 34",
+     "text": "4 The de Broglie wavelength for a moving electron is 5.47 × 10–10 m Which of the following expressions gives the speed of the electron in ms–1? ( ) 6 63 . × 10 − 34 A ( )( ) 9 11 . × 10 − 31 5 47 . × 10 − 10 ( ) 6 63 . × 10 − 34 B ( )( ) 1 60 . × 10 − 19 5 47 . × 10 − 10 ( )( ) 9 11 . × 10 − 31 5 47 . × 10 − 10 C 6 63 . × 10 − 34 ( )( ) 1 60 . × 10 − 19 5 47 . × 10 − 10 D ( ) 6 63 . × 10 − 34",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -397,7 +397,7 @@
        }
       }
      ],
-     "text": "7 The resistance of the variable resistor is R. Which of the following gives the current in the cell? ε A R ε B r ε C ( R 1 r ) ε D ( R 3 r )",
+     "text": "7 The resistance of the variable resistor is R. Which of the following gives the current in the cell? ε A R ε B r ε C ( R + r ) ε D ( R − r )",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -447,7 +447,7 @@
        }
       }
      ],
-     "text": "8 Which of the following statements is correct for plane polarised light? A The oscillations are in a single plane, including the direction of energy transfer. B \u0007The oscillations are in a single plane, which is perpendicular to the direction of energy transfer. C \u0007The oscillations are in many planes, which are perpendicular to the direction of energy transfer. D The oscillations are in many planes, which include the direction of energy transfer.",
+     "text": "8 Which of the following statements is correct for plane polarised light? A The oscillations are in a single plane, including the direction of energy transfer. B The oscillations are in a single plane, which is perpendicular to the direction of energy transfer. C The oscillations are in many planes, which are perpendicular to the direction of energy transfer. D The oscillations are in many planes, which include the direction of energy transfer.",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }

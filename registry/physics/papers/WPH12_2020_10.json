@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 A diffraction grating has 300 lines per mm. When laser light is directed towards the diffraction grating, a diffraction pattern is observed on a screen. The position of a first order maximum on the screen is shown in the diagram. screen Not to scale diffraction grating laser 2.00 m 0.40 m first order maximum Which of the following calculations should be used to determine the wavelength, in mm, of the laser light used? where θ = sin−1 0 40 . A 300sin θ 2 00 . where θ = tan−1 0 40 . B 300sin θ 2 00 . θ where θ = sin−1 0 40 . C sin 2 00 . 300 θ where θ = tan−1 0 40 . D sin 2 00 . 300",
+     "text": "3 A diffraction grating has 300 lines per mm. When laser light is directed towards the diffraction grating, a diffraction pattern is observed on a screen. The position of a first order maximum on the screen is shown in the diagram. screen diffraction grating Not to scale laser 2.00 m 0.40 m first order maximum Which of the following calculations should be used to determine the wavelength, in mm, of the laser light used? where θ = sin−1 0 40 ( . A 300sin θ 2 00 . where θ = tan−1 0 40 ( . B 300sin θ 2 00 . C sin θ where θ = sin−1 0 40 ( . 300 2 00 . D sin θ where θ = tan−1 0 40 ( . 300 2 00 .",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }

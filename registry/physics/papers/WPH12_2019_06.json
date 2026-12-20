@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 Which of the following has the largest de Broglie wavelength? A an electron travelling at 3.0 × 105 m sí\u0014 B an electron travelling at 4.0 × 105 m sí\u0014 C a neutron travelling at 3.0 × 105 m sí\u0014 D a neutron travelling at 4.0 × 105 m sí\u0014",
+     "text": "4 Which of the following has the largest de Broglie wavelength? A an electron travelling at 3.0 × 105 m s−1 B an electron travelling at 4.0 × 105 m s−1 C a neutron travelling at 3.0 × 105 m s−1 D a neutron travelling at 4.0 × 105 m s−1",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -370,7 +370,7 @@
        }
       }
      ],
-     "text": "7 An ultrasound transducer is placed on the surface of a solid object as shown. transducer solid object 10 cm A pulse of ultrasound is transmitted into the object. The pulse is received at the transducer 50 ȝs after it is emitted. Which of the following can be used to calculate the speed of sound in this object? 0 10 . A 10 6 − 50 × 0 10 . B 10 6 − 25 × 0 10 . C 10 6 − 100 × 0 20 . D 10 6 − 25 ×",
+     "text": "7 An ultrasound transducer is placed on the surface of a solid object as shown. transducer solid object 10 cm A pulse of ultrasound is transmitted into the object. The pulse is received at the transducer 50 μs after it is emitted. Which of the following can be used to calculate the speed of sound in this object? 0 10 . A 50 × 10 6 − 0 10 . B 25 × 10 6 − 0 10 . C 100 × 10 6 − 0 20 . D 25 × 10 6 −",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -572,7 +572,7 @@
        }
       }
      ],
-     "text": "11 A student carried out an experiment to determine the resistivity of a metal in the form of a wire. She made the following measurements: length of wire = 0.20 m resistance of wire 50 mȍ diameter of wire = 0.36 mm Determine the metal of the wire using information from the table below. Metal Resistivity / ȍ m 2.7 × 10í\u001b aluminium tungsten 5.6 × 10í\u001b 1.0 × 10í\u001a iron (3)",
+     "text": "11 A student carried out an experiment to determine the resistivity of a metal in the form of a wire. She made the following measurements: length of wire = 0.20 m resistance of wire = 50 mΩ diameter of wire = 0.36 mm Determine the metal of the wire using information from the table below. Metal Resistivity / Ω m aluminium 2.7 × 10−8 tungsten 5.6 × 10−8 iron 1.0 × 10−7 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -672,7 +672,7 @@
        }
       }
      ],
-     "text": "(b) A copper wire has a cross-sectional area of 2.64 × 10í\u001a m2 and carries a current of 1.31 A. Calculate the drift velocity of the electrons in this copper wire. n 8.49 × 10\u0015\u001b mí\u0016 (2)",
+     "text": "(b) A copper wire has a cross-sectional area of 2.64 × 10−7 m2 and carries a current of 1.31 A. Calculate the drift velocity of the electrons in this copper wire. n = 8.49 × 1028 m−3 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -733,7 +733,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the minimum distance between the Earth and the Sun. power of the Sun 3.83 × 1026 W (3)",
+     "text": "(a) Calculate the minimum distance between the Earth and the Sun. power of the Sun = 3.83 × 1026 W (3)",
      "kindGuessed": "calc"
     },
     {
@@ -772,7 +772,7 @@
        }
       }
      ],
-     "text": "(b) As Mars orbits the Sun, the intensity of radiation received at the top of its atmosphere varies from 491 W mí\u0015 to 711 W mí\u0015. Explain two differences between the orbits of Mars and Earth that can be deduced from this data. (3)",
+     "text": "(b) As Mars orbits the Sun, the intensity of radiation received at the top of its atmosphere varies from 491 W m−2 to 711 W m−2. Explain two differences between the orbits of Mars and Earth that can be deduced from this data. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -923,7 +923,7 @@
        }
       }
      ],
-     "text": "(b) The diagram shows a circuit that includes a resistor combination. The battery has negligible internal resistance. R 6.0 ȍ 8.0 ȍ 16.0 ȍ A 7.0 V The ammeter displays a current of 0.50 A. Calculate the resistance R. (3)",
+     "text": "(b) The diagram shows a circuit that includes a resistor combination. The battery has negligible internal resistance. R 6.0 Ω 8.0 Ω 16.0 Ω A 7.0 V The ammeter displays a current of 0.50 A. Calculate the resistance R. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -977,7 +977,7 @@
        }
       }
      ],
-     "text": "(i) In normal daylight, this particular type of LDR has a resistance of 670 ȍ. Calculate the power dissipated in the fixed resistor in normal daylight. resistance of fixed resistor 8.00 k (3)",
+     "text": "(i) In normal daylight, this particular type of LDR has a resistance of 670 Ω. Calculate the power dissipated in the fixed resistor in normal daylight. resistance of fixed resistor = 8.00 kΩ (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1172,7 +1172,7 @@
        }
       }
      ],
-     "text": "(c) Light from the tube was directed through a diffraction grating, labelled as having 300 lines per mm. The diffraction pattern produced was displayed on a flat screen. The student measured the distance s between the central maximum and the first-order maximum on the screen. He also measured the distance D from the diffraction grating to the screen. Determine whether the labelling of the diffraction grating as having 300 lines per mm was correct. s = 0.234 m D = 1.30 m Ȝ 589 nm (3)",
+     "text": "(c) Light from the tube was directed through a diffraction grating, labelled as having 300 lines per mm. The diffraction pattern produced was displayed on a flat screen. The student measured the distance s between the central maximum and the first-order maximum on the screen. He also measured the distance D from the diffraction grating to the screen. Determine whether the labelling of the diffraction grating as having 300 lines per mm was correct. s = 0.234 m D = 1.30 m λ = 589 nm (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1521,7 +1521,7 @@
        }
       }
      ],
-     "text": "(c) The diagram shows a ray of light being totally internally reflected at one side of a glass fibre and then refracting as it leaves the end of the fibre. The angle of incidence at the boundary between the glass fibre and air is equal to the critical angle C for the glass-air interface. The ray enters water as it leaves the glass fibre. air (refractive index 1.00) C air glass (refractive index 1.50) water water (refractive ș index 1.30) Not to scale Determine the angle ș between the emerging ray and the normal. (4)",
+     "text": "(c) The diagram shows a ray of light being totally internally reflected at one side of a glass fibre and then refracting as it leaves the end of the fibre. The angle of incidence at the boundary between the glass fibre and air is equal to the critical angle C for the glass-air interface. The ray enters water as it leaves the glass fibre. air (refractive index 1.00) C air glass (refractive index 1.50) water θ water (refractive index 1.30) Not to scale Determine the angle θ between the emerging ray and the normal. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1583,7 +1583,7 @@
        }
       }
      ],
-     "text": "(a) Complete the diagram below to show a circuit that could be used in order to determine İ and r for the potato cell. (2) potato cell",
+     "text": "(a) Complete the diagram below to show a circuit that could be used in order to determine ε and r for the potato cell. (2) potato cell",
      "kindGuessed": "short"
     },
     {
@@ -1623,7 +1623,7 @@
        }
       }
      ],
-     "text": "(b) The student completed the experiment and plotted a graph showing the relationship between potential difference V and current I as shown. 0.30 0.25 0.20 V / V 0.15 0.10 0.05 0 0 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 I / mA Use the graph to determine values for İ and r. (4)",
+     "text": "(b) The student completed the experiment and plotted a graph showing the relationship between potential difference V and current I as shown. 0.30 0.25 0.20 V / V 0.15 0.10 0.05 0 0 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 I / mA Use the graph to determine values for ε and r. (4)",
      "kindGuessed": "short"
     },
     {

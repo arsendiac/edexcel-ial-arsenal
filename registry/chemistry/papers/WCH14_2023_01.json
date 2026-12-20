@@ -439,7 +439,7 @@
        }
       }
      ],
-     "text": "(a) Which energy change in the cycle does y represent? (1) A the first electron affinity of oxygen B the second electron affinity of oxygen C the sum of the first and second electron affinities of oxygen D \u0007the sum of the enthalpy change of atomisation of oxygen and the first and second electron affinities of oxygen",
+     "text": "(a) Which energy change in the cycle does y represent? (1) A the first electron affinity of oxygen B the second electron affinity of oxygen C the sum of the first and second electron affinities of oxygen D the sum of the enthalpy change of atomisation of oxygen and the first and second electron affinities of oxygen",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -594,7 +594,7 @@
        }
       }
      ],
-     "text": "(a) What is the equilibrium constant expression for this reaction? (1) × 4 A Kc = [ Fe O ] [ H ] 3 4 2 3 × 4 [ Fe] [ H O ] 2 × 4 B Kc = [ Fe O ] [ H ] 3 4 2 4 [ H O ] 2 4 [ H ] C Kc = 2 3 × 4 [ Fe] [ H O ] 2 4 D Kc = [ H ] 2 4 [ H O ] 2",
+     "text": "(a) What is the equilibrium constant expression for this reaction? (1) A Kc = [ Fe O ] × [ H ] 4 3 4 2 [ Fe] 3 × [ H O ] 4 2 B Kc = [ Fe O ] × [ H ] 4 3 4 2 [ H O ] 4 2 [ H ] 4 C Kc = 2 [ Fe] 3 × [ H O ] 4 2 D Kc = [ H ] 4 2 [ H O ] 4 2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -687,7 +687,7 @@
        }
       }
      ],
-     "text": "10 Equal amounts of ethanoic acid and methanoic acid are mixed. [pKa values: ethanoic acid = 4.8 methanoic acid = 3.8] What are the conjugate acid‑base pairs in the mixture? acid 1 base 1 acid 2 base 2 A HCOO– + HCOOH CH3COOH2 CH3COOH B CH3COO– + CH3COOH HCOOH2 HCOOH C + HCOO– HCOOH CH3COOH CH3COOH2 D + CH3COO– CH3COOH HCOOH HCOOH2",
+     "text": "10 Equal amounts of ethanoic acid and methanoic acid are mixed. [pKa values: ethanoic acid = 4.8 methanoic acid = 3.8] What are the conjugate acid‑base pairs in the mixture? acid 1 base 1 acid 2 base 2 A HCOOH HCOO– CH3COOH2 + CH3COOH B CH3COOH CH3COO– HCOOH2 + HCOOH C HCOOH CH3COOH CH3COOH2 + HCOO– D CH3COOH HCOOH HCOOH2 + CH3COO–",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1178,7 +1178,7 @@
        }
       }
      ],
-     "text": "(ii) The student’s results are shown. [H2O2(aq)] / mol dm–3 [I–(aq)] / mol dm–3 [H+(aq)] / mol dm–3 Rate / mol dm–3 s–1 Run 1 0.0210 0.0198 0.00105 0.00181 2 0.0105 0.0400 0.00105 0.00181 3 0.0105 0.0797 0.00099 0.00364 4 0.0210 0.0801 0.00201 0.00730 Deduce the rate equation for this reaction. (3)",
+     "text": "(ii) The student’s results are shown. Run [H2O2(aq)] / mol dm–3 [I–(aq)] / mol dm–3 [H+(aq)] / mol dm–3 Rate / mol dm–3 s–1 1 0.0210 0.0198 0.00105 0.00181 2 0.0105 0.0400 0.00105 0.00181 3 0.0105 0.0797 0.00099 0.00364 4 0.0210 0.0801 0.00201 0.00730 Deduce the rate equation for this reaction. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1818,7 +1818,7 @@
        }
       }
      ],
-     "text": "(a) (i) Calculate the entropy change in the system, ΔS d system , for the cracking of butane. Include a sign and units with your answer. (2)",
+     "text": "(a) (i) Calculate the entropy change in the system, ΔS ⦵ system , for the cracking of butane. Include a sign and units with your answer. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1857,7 +1857,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the enthalpy change of reaction, ΔrH d, for the cracking of butane. Include a sign and units with your answer. (2)",
+     "text": "(ii) Calculate the enthalpy change of reaction, ΔrH ⦵, for the cracking of butane. Include a sign and units with your answer. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1896,7 +1896,7 @@
        }
       }
      ],
-     "text": "(iii) Calculate the entropy change in the surroundings, ΔS d surroundings, at 298 K for the cracking of butane, using your answer to (a)(ii). Include a sign and units with your answer. (2)",
+     "text": "(iii) Calculate the entropy change in the surroundings, ΔS ⦵ surroundings, at 298 K for the cracking of butane, using your answer to (a)(ii). Include a sign and units with your answer. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1935,7 +1935,7 @@
        }
       }
      ],
-     "text": "(iv) Calculate the total entropy change, ΔS d total, at 298 K for the cracking of butane, using your answers to (a)(i) and (a)(iii). Include a sign and units with your answer. (1)",
+     "text": "(iv) Calculate the total entropy change, ΔS ⦵ total, at 298 K for the cracking of butane, using your answers to (a)(i) and (a)(iii). Include a sign and units with your answer. (1)",
      "kindGuessed": "calc"
     },
     {

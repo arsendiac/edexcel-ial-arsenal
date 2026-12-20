@@ -120,7 +120,7 @@
        }
       }
      ],
-     "text": "(b) x (2x – 5)  63 (3)",
+     "text": "(b) x (2x – 5) ≤ 63 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -159,7 +159,7 @@
        }
       }
      ],
-     "text": "(c) 4(x – 5) < 2x – 9 and x (2x – 5)  63 (1)",
+     "text": "(c) 4(x – 5) < 2x – 9 and x (2x – 5) ≤ 63 (1)",
      "kindGuessed": "calc"
     }
    ],
@@ -234,7 +234,7 @@
        }
       }
      ],
-     "text": "(i) Using the laws of indices, solve the equation y 32 4 1 O 2 y 1 4 2 (3)",
+     "text": "(i) Using the laws of indices, solve the equation y 32 4 + = 2 y 1 4 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -273,7 +273,7 @@
        }
       }
      ],
-     "text": "(ii) Solve the equation x 6 x 27 1 21 O 3 writing the answer in the form a b where a and b are integers. (4)",
+     "text": "(ii) Solve the equation x 6 x 27 + 21 = 3 writing the answer in the form a b where a and b are integers. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -678,7 +678,7 @@
        }
       }
      ],
-     "text": "1 \u001b (a) State the coordinates of the minimum point of the curve with equation y x O f \u001a\u0019 4 (1)",
+     "text": "1 ( ) (a) State the coordinates of the minimum point of the curve with equation y x = f 4 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1341,7 +1341,7 @@
        }
       }
      ],
-     "text": "9. Given that k is a constant, 0 < k < 1, state the number of solutions of the equation (a) sin x = k in the interval 0 < x  π (b) tan x = k in the interval 0 < x  π (c) cos 2x = k in the interval 0 < x  100π (d) sin x = k + 1 in the interval –100π < x  100π (4)",
+     "text": "9. Given that k is a constant, 0 < k < 1, state the number of solutions of the equation (a) sin x = k in the interval 0 < x ≤ π (b) tan x = k in the interval 0 < x ≤ π (c) cos 2x = k in the interval 0 < x ≤ 100π (d) sin x = k + 1 in the interval –100π < x ≤ 100π (4)",
      "kindGuessed": "calc"
     }
    ],

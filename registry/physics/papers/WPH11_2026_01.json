@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 An apple falls freely from rest until it reaches the ground. The apple falls a distance s in a time t. Which of the following gives the relationship between s and t? A s µ t –1 B s µ t C s µ t D s µ t 2",
+     "text": "2 An apple falls freely from rest until it reaches the ground. The apple falls a distance s in a time t. Which of the following gives the relationship between s and t? A s ∝ t –1 B s ∝ t C s ∝ t D s ∝ t 2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "5 A force of 20 N and a force of 35 N act at a point. The forces act at right angles to each other, as shown. 35 N 20 N Which of the following expressions gives the magnitude of the resultant of these forces in N? A 20 + 35 B + 20 35 C 20 2 + 35 2 D 2 2 ( 20 + 35 )",
+     "text": "5 A force of 20 N and a force of 35 N act at a point. The forces act at right angles to each other, as shown. 35 N 20 N Which of the following expressions gives the magnitude of the resultant of these forces in N? A 20 + 35 B 20 + 35 C 20 2 + 35 2 D ( 20 2 + 35 2 )",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -420,7 +420,7 @@
        }
       }
      ],
-     "text": "8 A student applied a tensile force to a metal wire of length x and cross‑sectional area A. The extension of the wire was Δx. The student applied the same force to a second wire made of the same material. The extension of the second wire was Δ x. 2 Which row of the table could show the length and cross‑sectional area of the second wire? Length Cross-sectional area A x 0.5A B 2A x C 2x 0.5A D 2x 2A",
+     "text": "8 A student applied a tensile force to a metal wire of length x and cross‑sectional area A. The extension of the wire was Δx. The student applied the same force to a second wire made of the same material. The extension of the second wire was Δ x. 2 Which row of the table could show the length and cross‑sectional area of the second wire? Length Cross-sectional area A x 0.5A B x 2A C 2x 0.5A D 2x 2A",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -471,7 +471,7 @@
        }
       }
      ],
-     "text": "9 The force‑extension graph for a spring is shown. 400 300 Force / N 200 100 0 0 1 2 3 4 5 6 7 8 Extension / mm A tensile force of 50 N is applied to the spring. An additional tensile force of 300 N is then applied to the spring. Which expression gives the change in elastic strain energy, in J, when the additional force is applied? − 3 300 6 10 × × A 2 3 3 ( 300 1 50 ) 6 10 × × B 2 3 3 C ( 300 1 50 1 50 ) 6 10 × × 2 3 3 D ( 300 1 50 ) 7 10 × × 2",
+     "text": "9 The force‑extension graph for a spring is shown. 400 300 Force / N 200 100 0 0 1 2 3 4 5 6 7 8 Extension / mm A tensile force of 50 N is applied to the spring. An additional tensile force of 300 N is then applied to the spring. Which expression gives the change in elastic strain energy, in J, when the additional force is applied? 300 6 10 − 3 × × A 2 ( 300 + 50 ) 6 10 − 3 × × B 2 C ( 300 + 50 + 50 ) 6 10 − 3 × × 2 D ( 300 + 50 ) 7 10 − 3 × × 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -732,7 +732,7 @@
        }
       }
      ],
-     "text": "(b) Before the collision, stone A had a kinetic energy of 3.8 J. Stone B was stationary. –1. After the collision, stone B moved with a speed of 0.45 m s Stone A will slide past the target if the momentum of stone A after the collision is –1. greater than 5.5 kg m s Deduce whether stone A will slide past the target. mass of stone A = 18 kg mass of stone B = 17 kg (5)",
+     "text": "(b) Before the collision, stone A had a kinetic energy of 3.8 J. Stone B was stationary. After the collision, stone B moved with a speed of 0.45 m s –1. Stone A will slide past the target if the momentum of stone A after the collision is greater than 5.5 kg m s –1. Deduce whether stone A will slide past the target. mass of stone A = 18 kg mass of stone B = 17 kg (5)",
      "kindGuessed": "short"
     }
    ],
@@ -834,7 +834,7 @@
        }
       }
      ],
-     "text": "(b) A screw in the wall exerts a force F on the horizontal bar, as shown. 0.28 m 0.16 m Not to scale F 55 P The weight of the container is 34 N. The mass of the bracket is negligible. Determine force F. You should take moments about point P. (4)",
+     "text": "(b) A screw in the wall exerts a force F on the horizontal bar, as shown. 0.28 m 0.16 m Not to scale F 55° P The weight of the container is 34 N. The mass of the bracket is negligible. Determine force F. You should take moments about point P. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -976,7 +976,7 @@
        }
       }
      ],
-     "text": "(c) When the can is shaken, the ball bearing moves. This causes the paint and the solvent to form a mixture. The viscosity of the mixture is different from the viscosity of the paint. The ball bearing falls through the mixture at terminal velocity. Calculate the viscous drag due to the mixture on the ball bearing. –5 kg mass of ball bearing = 2.4 × 10 3 kg m –3 density of mixture = 1.5 × 10 radius of ball bearing = 0.90 mm (5)",
+     "text": "(c) When the can is shaken, the ball bearing moves. This causes the paint and the solvent to form a mixture. The viscosity of the mixture is different from the viscosity of the paint. The ball bearing falls through the mixture at terminal velocity. Calculate the viscous drag due to the mixture on the ball bearing. mass of ball bearing = 2.4 × 10 –5 kg density of mixture = 1.5 × 10 3 kg m –3 radius of ball bearing = 0.90 mm (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1116,7 +1116,7 @@
        }
       }
      ],
-     "text": "(c) The table shows the Young modulus of different materials used to make string for tennis rackets. Material Young modulus / GPa gut 6.0 nylon 5.0 polyester 0.92 –6 m 2. The string used by the student had a cross‑sectional area of 1.2 × 10 The initial length of the string was 1.6 m. When the student increased the force on the string by 15 N, the length of the string increased by 4.2 mm. Deduce which material the string was made from. (4)",
+     "text": "(c) The table shows the Young modulus of different materials used to make string for tennis rackets. Material Young modulus / GPa gut 6.0 nylon 5.0 polyester 0.92 The string used by the student had a cross‑sectional area of 1.2 × 10 –6 m 2. The initial length of the string was 1.6 m. When the student increased the force on the string by 15 N, the length of the string increased by 4.2 mm. Deduce which material the string was made from. (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1191,7 +1191,7 @@
        }
       }
      ],
-     "text": "(a) One track forms an inclined plane at an angle of 22° to the horizontal. A box of mass 5.0 kg is placed on the track, as shown. Not to scale 22 The box slides down the track from rest. Friction acting on the box is negligible. Calculate the velocity of the box when it has moved 2.5 m along the track. (4)",
+     "text": "(a) One track forms an inclined plane at an angle of 22° to the horizontal. A box of mass 5.0 kg is placed on the track, as shown. Not to scale 22° The box slides down the track from rest. Friction acting on the box is negligible. Calculate the velocity of the box when it has moved 2.5 m along the track. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1363,7 +1363,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the speed of the projectile as it reached the surface of the Moon. –2. Assume the acceleration due to gravity is constant and has a value of 1.63 m s (4)",
+     "text": "(ii) Calculate the speed of the projectile as it reached the surface of the Moon. Assume the acceleration due to gravity is constant and has a value of 1.63 m s –2. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1471,7 +1471,7 @@
        }
       }
      ],
-     "text": "(ii) The student used the equations of motion to calculate the speed of the projectile –2 for the at the surface of the Earth. The student used a value of 9.81 m s acceleration of the projectile. Give two reasons why the student’s value for the speed would not be accurate. (2)",
+     "text": "(ii) The student used the equations of motion to calculate the speed of the projectile at the surface of the Earth. The student used a value of 9.81 m s –2 for the acceleration of the projectile. Give two reasons why the student’s value for the speed would not be accurate. (2)",
      "kindGuessed": "short"
     }
    ],
@@ -1587,7 +1587,7 @@
        }
       }
      ],
-     "text": "–1. (i) Show that the stiffness of each spring is about 6 N m (3)",
+     "text": "(i) Show that the stiffness of each spring is about 6 N m –1. (3)",
      "kindGuessed": "calc"
     },
     {

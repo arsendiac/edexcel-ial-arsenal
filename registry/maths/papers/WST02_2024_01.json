@@ -761,7 +761,7 @@
        }
       }
      ],
-     "text": "/ . . / | (b) Find P  G  G  1 2 6 2 (4)",
+     "text": ") ( ( ) | (b) Find P ≤ G ≤ G ≤ 1 2 6 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -801,7 +801,7 @@
        }
       }
      ],
-     "text": "The continuous random variable H is such that E(H) = 12 and Var(H) = 2.4 . / (c) Find E 2 H 1 G 1 2 3 3 Show your working clearly. (Solutions relying on calculator technology are not acceptable.) (6)",
+     "text": "The continuous random variable H is such that E(H) = 12 and Var(H) = 2.4 ( ) (c) Find E 2 H + G + 2 3 3 Show your working clearly. (Solutions relying on calculator technology are not acceptable.) (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -915,7 +915,7 @@
        }
       }
      ],
-     "text": "O 3 Given that P( W b P ) 5 (b) (i) find the value of b (2)",
+     "text": "= 3 Given that P( W b > ) 5 (b) (i) find the value of b (2)",
      "kindGuessed": "calc"
     },
     {
@@ -954,7 +954,7 @@
        }
       }
      ],
-     "text": "b \u001b (ii) find P 3 < W < 12 \u001a\u0019 2 (2)",
+     "text": "b ( ) (ii) find P − < W < 12 2 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1107,7 +1107,7 @@
        }
       }
      ],
-     "text": "A random sample of n sets of 4 counters is taken. The random variable Y represents the number of these n sets that have a total score of exactly 14 (b) Calculate the minimum value of n such that P( Y 1 > ) 0 95 . (3)",
+     "text": "A random sample of n sets of 4 counters is taken. The random variable Y represents the number of these n sets that have a total score of exactly 14 (b) Calculate the minimum value of n such that P( Y ≥1 > ) 0 95 . (3)",
      "kindGuessed": "calc"
     }
    ],

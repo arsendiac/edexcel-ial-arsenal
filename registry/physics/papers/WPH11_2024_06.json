@@ -347,7 +347,7 @@
        }
       }
      ],
-     "text": "6 Which of the following expressions gives the work done stretching the spring from its original length p to length q? p × R A 2 . / q 3 p R B 2 . / q 1 p R C 2 . / D q 3 p R",
+     "text": "6 Which of the following expressions gives the work done stretching the spring from its original length p to length q? p × R A 2 ( ) × q − p R B 2 ( ) × q + p R C 2 ( ) × D q − p R",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -447,7 +447,7 @@
        }
       }
      ],
-     "text": "8 A student is determining the acceleration of free-fall, g. The student uses a stopwatch to measure the time taken for a ball bearing to fall a measured distance. –2. The student calculates a value of g that is greater than 9.81 m s Which of the following could be an explanation for the student’s result? A The ball bearing is moving downwards when the student starts the stopwatch. B The ball bearing is moving upwards when the student starts the stopwatch. C The student starts the stopwatch before the ball bearing is dropped. D The student stops the stopwatch after the ball bearing lands.",
+     "text": "8 A student is determining the acceleration of free-fall, g. The student uses a stopwatch to measure the time taken for a ball bearing to fall a measured distance. The student calculates a value of g that is greater than 9.81 m s –2. Which of the following could be an explanation for the student’s result? A The ball bearing is moving downwards when the student starts the stopwatch. B The ball bearing is moving upwards when the student starts the stopwatch. C The student starts the stopwatch before the ball bearing is dropped. D The student stops the stopwatch after the ball bearing lands.",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -547,7 +547,7 @@
        }
       }
      ],
-     "text": "10 A ship has a mass of 1.2 × 10 7 kg and has an acceleration of 0.03 m s –2. 5 N. The force produced by the ship’s engine is 8.0 × 10 Which of the following expressions gives the magnitude of the drag force, in N, on the ship? A 8.0 × 10 5 – (0.03 × 1.2 × 10 7 ) B 8.0 × 10 5 + (0.03 × 1.2 × 10 7 ) C 8.0 × 10 5 ÷ (0.03 × 1.2 × 10 7 ) D 8.0 × 10 5 × (0.03 × 1.2 × 10 7 )",
+     "text": "10 A ship has a mass of 1.2 × 10 7 kg and has an acceleration of 0.03 m s –2. The force produced by the ship’s engine is 8.0 × 10 5 N. Which of the following expressions gives the magnitude of the drag force, in N, on the ship? A 8.0 × 10 5 – (0.03 × 1.2 × 10 7 ) B 8.0 × 10 5 + (0.03 × 1.2 × 10 7 ) C 8.0 × 10 5 ÷ (0.03 × 1.2 × 10 7 ) D 8.0 × 10 5 × (0.03 × 1.2 × 10 7 )",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -723,7 +723,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the weight of the block of ice. 3 kg m –3 density of seawater = 1.03 × 10 (3)",
+     "text": "(a) Calculate the weight of the block of ice. density of seawater = 1.03 × 10 3 kg m –3 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1247,7 +1247,7 @@
        }
       }
      ],
-     "text": "(b) Another student attaches a weight of 5.0 N to a copper wire of diameter 0.56 mm. Calculate the extension of the wire. length of wire = 2.5 m 11 Pa Young modulus of copper = 1.1 × 10 (4)",
+     "text": "(b) Another student attaches a weight of 5.0 N to a copper wire of diameter 0.56 mm. Calculate the extension of the wire. length of wire = 2.5 m Young modulus of copper = 1.1 × 10 11 Pa (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1388,7 +1388,7 @@
        }
       }
      ],
-     "text": "(c) The inside of the tyre is 0.8 m in diameter and is 3.9 m from the side of the water, as shown. Not to scale 6.3 m s–1 55 child 1.25 m tyre 0.8 m surface of water 3.9 m Deduce whether the stone thrown by the child lands inside the tyre. (4)",
+     "text": "(c) The inside of the tyre is 0.8 m in diameter and is 3.9 m from the side of the water, as shown. Not to scale 6.3 m s–1 55° child 1.25 m tyre 0.8 m surface of water 3.9 m Deduce whether the stone thrown by the child lands inside the tyre. (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1450,7 +1450,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the magnitudes of the forces P and Q. You should take moments about point X. 5 N force from lorry = 4.2 × 10 5 N weight of bridge = 9.8 × 10 (5)",
+     "text": "(a) Calculate the magnitudes of the forces P and Q. You should take moments about point X. force from lorry = 4.2 × 10 5 N weight of bridge = 9.8 × 10 5 N (5)",
      "kindGuessed": "calc"
     },
     {

@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. Given that (3pq2)4 ×2p q8 º apbqc find the values of the constants a, b and c. (3)",
+     "text": "1. Given that (3pq2)4 ×2p q8 ≡ apbqc find the values of the constants a, b and c. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -535,7 +535,7 @@
        }
       }
      ],
-     "text": "y (ii) 3 p q O x Figure 3 Figure 3 shows a sketch of the curve with equation π    0  x  2π y = k cos x +    6 where k is a constant. The curve meets the y‑axis at the point (0, 3 ) and passes through the points ( p, 0) and (q, 0). Find (a) the value of k, (b) the exact value of p and the exact value of q. (3)",
+     "text": "y (ii) 3 p q O x Figure 3 Figure 3 shows a sketch of the curve with equation π ( ) 0 ≤ x ≤ 2π y = k cos x + 6 where k is a constant. The curve meets the y‑axis at the point (0, 3 ) and passes through the points ( p, 0) and (q, 0). Find (a) the value of k, (b) the exact value of p and the exact value of q. (3)",
      "kindGuessed": "draw"
     }
    ],

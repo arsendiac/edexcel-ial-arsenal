@@ -130,7 +130,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that, for n  5 n =∑ 2 r + 1 n + an + b 2 = ( ) ( ) 2 2 r r + c n + 1 1 2 r 5 where a, b and c are integers to be determined. (4)",
+     "text": "(b) Hence show that, for n ≥ 5 n =∑ 2 r + 1 n + an + b 2 = ( ) ( ) 2 2 r r + c n + 1 1 2 r 5 where a, b and c are integers to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -645,7 +645,7 @@
        }
       }
      ],
-     "text": "π   (a) Show that the polar coordinates of A are 6 , 3 a     (6)",
+     "text": "π ( ) (a) Show that the polar coordinates of A are 6 , 3 a (6)",
      "kindGuessed": "calc"
     },
     {

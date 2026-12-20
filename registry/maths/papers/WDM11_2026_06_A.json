@@ -1413,7 +1413,7 @@
        }
       }
      ],
-     "text": "The constraints for the problem are 2x + 7y  70 6x + 7y  210 7x + 3y  105 x  3y x, y  0 (b) Draw the constraints on the grid in the answer book, shading to leave the feasible region, which should be labelled R. (3)",
+     "text": "The constraints for the problem are 2x + 7y ≥ 70 6x + 7y ≤ 210 7x + 3y ≥ 105 x ≤ 3y x, y ≥ 0 (b) Draw the constraints on the grid in the answer book, shading to leave the feasible region, which should be labelled R. (3)",
      "kindGuessed": "draw"
     },
     {

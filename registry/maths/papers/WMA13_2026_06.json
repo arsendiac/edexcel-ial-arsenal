@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "Given that the equation f′(x) = 0 can be written as x 1 2 2 5 x O x 1 2e 4 6 (c) use the iteration formula x 1 2 2 5 with x1 = 0 x 1 O n n xn 1 1 2 4 e 6 to find, to 4 decimal places, (i) the value of x3 (ii) the value of α (3)",
+     "text": "Given that the equation f′(x) = 0 can be written as x + 2 2 5 x = x + 2e 4 6 (c) use the iteration formula x + 2 2 5 with x1 = 0 x + = n n xn + 1 2 4 e 6 to find, to 4 decimal places, (i) the value of x3 (ii) the value of α (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -530,7 +530,7 @@
        }
       }
      ],
-     "text": "(a) Find f′(x), giving the answer in the form ax 1 bx 1 c 2 x 3 2 ( 3 ) where a, b and c are constants. (4)",
+     "text": "(a) Find f′(x), giving the answer in the form ax + bx + c 2 x − 2 ( 3 ) where a, b and c are constants. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -644,7 +644,7 @@
        }
       }
      ],
-     "text": "\u001b The point P 5 , 3 \u001a\u0019 lies on C. 10 2 (c) Find the coordinates of the point to which P is mapped, when the curve with equation y = f (x) is transformed to the curve with equation y = f (2x) + 3 (2)",
+     "text": "( ) The point P 5 , − lies on C. 10 2 (c) Find the coordinates of the point to which P is mapped, when the curve with equation y = f (x) is transformed to the curve with equation y = f (2x) + 3 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -694,7 +694,7 @@
        }
       }
      ],
-     "text": "4. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Using algebraic integration, find the exact value of ° 12 x 1 x x 2 (sin3 cos3 ) d ° 18 (5)",
+     "text": "4. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Using algebraic integration, find the exact value of π ∫ 12 x + x x 2 (sin3 cos3 ) d π 18 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -957,7 +957,7 @@
        }
       }
      ],
-     "text": "6. The curve C has equation y 2 6 x O y 3 \u001b 3sin 2 \u001a π \u0019 \u0018 Given that π lies on C • the point P with y coordinate 4 • the tangent to C at P cuts the x-axis at the point Q use calculus to find the x coordinate of Q (6)",
+     "text": "6. The curve C has equation y 2 ( ) 6 x = y − 3sin 2 π Given that π lies on C • the point P with y coordinate 4 • the tangent to C at P cuts the x-axis at the point Q use calculus to find the x coordinate of Q (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -1146,7 +1146,7 @@
        }
       }
      ],
-     "text": "The selling price of a van is monitored over the same 15-year period. The selling price PV of the van, in thousands of pounds, t years after monitoring began, is modelled by the equation PV = 4 + me –0.2t 0  t  15 where m is a constant. Use the equations of these models to answer parts (c) and (d). Given that PV = 36 when t = 0 (c) (i) state the value of m (ii) find the difference between the initial selling price of the car and the initial selling price of the van. (3)",
+     "text": "The selling price of a van is monitored over the same 15-year period. The selling price PV of the van, in thousands of pounds, t years after monitoring began, is modelled by the equation PV = 4 + me –0.2t 0 ≤ t ≤ 15 where m is a constant. Use the equations of these models to answer parts (c) and (d). Given that PV = 36 when t = 0 (c) (i) state the value of m (ii) find the difference between the initial selling price of the car and the initial selling price of the van. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1284,7 +1284,7 @@
        }
       }
      ],
-     "text": "(a) Show that θ θ sec cosec θ cos2 θ 4cosec4 (2)",
+     "text": "(a) Show that θ θ sec cosec ≡ θ cos2 θ 4cosec4 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1400,7 +1400,7 @@
        }
       }
      ],
-     "text": "(c) Hence, solve for 0 < x < 180°, x ≠ (45n)°, n ∈ , the equation 4(5 cos 2 x – 9) cosec 4x = 3(1 + tan 2 2x) sec x cosec x giving the answers to one decimal place. (4)",
+     "text": "(c) Hence, solve for 0 < x < 180°, x ≠ (45n)°, n ∈ ℕ, the equation 4(5 cos 2 x – 9) cosec 4x = 3(1 + tan 2 2x) sec x cosec x giving the answers to one decimal place. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1473,7 +1473,7 @@
        }
       }
      ],
-     "text": "\u0017 \u001b 11 x 3 (a) Find 1 3 x \u0016\u0015 4 e d \u001a\u0019 x 1 2 5 (2)",
+     "text": "∫ ( ) 11 x − (a) Find + 3 x 4 e d x + 2 5 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1524,7 +1524,7 @@
        }
       }
      ],
-     "text": "Figure 2 shows a sketch of part of the curve C1 and part of the graph C2 The curve C1 has equation 11 x 3 3 y O 1 4 e x 1 2 5 The graph C2 has equation y = a – ½ bx – 1 ½ where a and b are positive integers. (b) State, in terms of a and/or b, the coordinates of the maximum point of C2 (2)",
+     "text": "Figure 2 shows a sketch of part of the curve C1 and part of the graph C2 The curve C1 has equation 11 x − 3 y = + 4 e x + 2 5 The graph C2 has equation y = a – | bx – 1 | where a and b are positive integers. (b) State, in terms of a and/or b, the coordinates of the maximum point of C2 (2)",
      "kindGuessed": "draw"
     },
     {

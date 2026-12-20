@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. Using algebra, solve the inequality 1 P 2 x 1 3 x 1 2 (5)",
+     "text": "1. Using algebra, solve the inequality 1 > 2 x + 3 x + 2 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -152,7 +152,7 @@
        }
       }
      ],
-     "text": "(a) (i) Determine the modulus of z (ii) Show that the argument of z is 3 ° 3 (3)",
+     "text": "(a) (i) Determine the modulus of z (ii) Show that the argument of z is −π 3 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -279,7 +279,7 @@
        }
       }
      ],
-     "text": "3. (a) Show that for r 1 / . r A r r r r ( 1 1 ) 3 ( 3 1 ) r r ( 1 1 ) 1 r r ( 3 1 ) where A is a constant to be determined. (2)",
+     "text": "3. (a) Show that for r ≥1 ) ( r A r r r r ≡ ( + 1 ) − ( − 1 ) r r ( + 1 ) + r r ( − 1 ) where A is a constant to be determined. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "(b) Hence use the method of differences to determine a simplified expression for O n r r r ( 1 1 ) 1 r r ( 3 1 ) r 1 (3)",
+     "text": "(b) Hence use the method of differences to determine a simplified expression for =∑ n r r r ( + 1 ) + r r ( − 1 ) r 1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -358,7 +358,7 @@
        }
       }
      ],
-     "text": "(c) Determine, as a surd in simplest form, the constant k such that n n kr O r r r r r ( 1 1 ) 1 ( 3 1 ) r O 1 r O 1 (2)",
+     "text": "(c) Determine, as a surd in simplest form, the constant k such that ∑ n ∑ n kr = r r r r r ( + 1 ) + ( − 1 ) r = 1 r = 1 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -420,7 +420,7 @@
        }
       }
      ],
-     "text": "3 \u001b \u001b ° ° (a) Determine, in ascending powers of x 3 up to and including the term in x 3 , \u0019 \u0019 6 6 \u001a \u001a the Taylor series expansion about π of 6 \u001b tan 3 x y O \u0019 2 \u001a giving each coefficient in simplest form. (7)",
+     "text": "3 ( ) ( ) π π (a) Determine, in ascending powers of x − up to and including the term in x − , 6 6 the Taylor series expansion about π of 6 ( ) tan 3 x y = 2 giving each coefficient in simplest form. (7)",
      "kindGuessed": "calc"
     },
     {
@@ -459,7 +459,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that tan 3 ° ° ° 2 ° 3 1 1 1 1 8 4 A B where A and B are integers to be determined. (2)",
+     "text": "(b) Hence show that tan 3 π π π 2 π 3 ≈+ 1 + + 8 4 A B where A and B are integers to be determined. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -507,7 +507,7 @@
        }
       }
      ],
-     "text": "5. P R O Initial line Figure 1 Figure 1 shows a sketch of the curve with polar equation ° < r O 10 cos ¢ 1 tan ¢ 0 ¢ 2 ° The point P lies on the curve where ¢ O 3 The region R, shown shaded in Figure 1, is bounded by the initial line, the curve and the line OP, where O is the pole. Use algebraic integration to show that the exact area of R is . / 1 a b c ° 1 3 1 12 where a, b and c are integers to be determined. (9)",
+     "text": "5. P R O Initial line Figure 1 Figure 1 shows a sketch of the curve with polar equation π ≤ < r = 10 cos θ + tan θ 0 θ 2 π The point P lies on the curve where θ = 3 The region R, shown shaded in Figure 1, is bounded by the initial line, the curve and the line OP, where O is the pole. Use algebraic integration to show that the exact area of R is ( ) 1 a b c π + 3 + 12 where a, b and c are integers to be determined. (9)",
      "kindGuessed": "draw"
     }
    ],
@@ -921,7 +921,7 @@
        }
       }
      ],
-     "text": "(b) Show that the substitution y 2 = w sin 2x, where w is a function of x, transforms the differential equation y y π d 2 tan x d 1 y x O sin x 0 (I) < < x 2 into the differential equation w π d x 1 2 w cosec 2 x O sec x 0 < < (II) d x 2 (4)",
+     "text": "(b) Show that the substitution y 2 = w sin 2x, where w is a function of x, transforms the differential equation y y π d 2 tan x d + y x = sin x 0 (I) < < x 2 into the differential equation w π d x + 2 w cosec 2 x = sec x 0 < < (II) d x 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -961,7 +961,7 @@
        }
       }
      ],
-     "text": "(c) By solving differential equation (II), determine a general solution of differential 2 = f(x), where f(x) is a function in terms of cos x equation (I) in the form y \u001b \u0019 1 \u001a \u0017 You may use without proof cosec 2 x x d O ln tan x ( 1 constant) 2 \u001a \u0017 \u0018 (6)",
+     "text": "(c) By solving differential equation (II), determine a general solution of differential 2 = f(x), where f(x) is a function in terms of cos x equation (I) in the form y [ ∫ ] 1 You may use without proof cosec 2 x x d = ln tan x ( + constant) 2 (6)",
      "kindGuessed": "calc"
     }
    ],

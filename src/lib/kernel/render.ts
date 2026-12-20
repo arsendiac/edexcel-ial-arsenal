@@ -11,6 +11,7 @@ import katex from 'katex';
 // \ce{...} for chemical formulae and equations, in Kernel's replies and in students' typed answers
 import 'katex/contrib/mhchem';
 import DOMPurify from 'dompurify';
+import { getLayout, mapHrefToLayout } from '../layoutChoice';
 import 'katex/dist/katex.min.css';
 
 const MATH = /(```[\s\S]*?(?:```|$)|`[^`\n]*`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$(?=\S)([^$\n`]+?)(?<=\S)\$(?!\d)/g;
@@ -18,12 +19,19 @@ const SLOT = /kxmath(\d+)xk/g;
 const KATEX_TAGS = { ADD_TAGS: ['semantics', 'annotation'], ADD_ATTR: ['encoding'] };
 
 let hooked = false;
+let here = false;
 
-export function renderKernel(src: string): string {
+/** `sameTab`: links to this site open in this tab, in the student's design. For the Kernel panel, which stays open from
+    page to page. Elsewhere (feedback on a paper being solved) they open in a new tab, so nobody loses their place. */
+export function renderKernel(src: string, sameTab = false): string {
+  here = sameTab;
   if (!hooked) {
-    // links from the model open in a new tab and can't reach back into the page
+    // links to other sites open in a new tab and can't reach back into the page
     DOMPurify.addHook('afterSanitizeAttributes', (n) => {
-      if (n.tagName === 'A') { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer'); }
+      if (n.tagName !== 'A') return;
+      const path = here ? ownPath(n.getAttribute('href')) : null;
+      if (path) { n.setAttribute('href', mapHrefToLayout(path, getLayout())); n.removeAttribute('target'); }
+      else { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer'); }
     });
     hooked = true;
   }
@@ -45,6 +53,15 @@ export function renderKernel(src: string): string {
   if (!root) return ''; // newer DOMPurify types say this can be null; nothing safe to show then
   if (math.length) putMathBack(root, math);
   return DOMPurify.sanitize(root.innerHTML, KATEX_TAGS);
+}
+
+/** The path of a link to this site, or null for anything else. */
+function ownPath(href: string | null): string | null {
+  if (!href) return null;
+  try {
+    const u = new URL(href, location.href);
+    return u.origin === location.origin ? u.pathname + u.search + u.hash : null;
+  } catch { return null; }
 }
 
 /** Swaps each placeholder for its KaTeX HTML where it sits in text, and for its plain TeX where it sits in an attribute. */

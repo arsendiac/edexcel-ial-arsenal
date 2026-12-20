@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "(a) What materials will be used for the electrodes in this cell? (1) 2− , Cr3+ TiO2+ , Ti3+ Cr2O7 A chromium titanium B chromium platinum C platinum titanium D platinum platinum",
+     "text": "(a) What materials will be used for the electrodes in this cell? (1) Cr2O7 2− , Cr3+ TiO2+ , Ti3+ A chromium titanium B chromium platinum C platinum titanium D platinum platinum",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -222,7 +222,7 @@
        }
       }
      ],
-     "text": "2− ions and Ti3+ ions has E cell = +1.14 V. (b) The reaction between Cr2O7 2− , Cr3+ electrode system is +1.33 V. The standard electrode potential for the Cr2O7 What is the standard electrode potential for the TiO2+ , Ti3+ electrode system? (1) A −2.47 V B −0.19 V C +0.19 V D +2.47 V",
+     "text": "(b) The reaction between Cr2O7 2− ions and Ti3+ ions has E cell = +1.14 V. The standard electrode potential for the Cr2O7 2− , Cr3+ electrode system is +1.33 V. What is the standard electrode potential for the TiO2+ , Ti3+ electrode system? (1) A −2.47 V B −0.19 V C +0.19 V D +2.47 V",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -276,7 +276,7 @@
        }
       }
      ],
-     "text": "4 The possibility of a reaction between potassium dichromate(VI) and hydrochloric acid may be assessed using standard electrode potentials but also depends on the activation energy, Ea , of the reaction. 2− + 14H+ + 6Cl− → 2Cr3+ + 7H2O + 3Cl2 E cell = −0.03 V Cr2O7 When potassium dichromate(VI) and hydrochloric acid are mixed, very little chlorine is formed under standard conditions but a significant amount of chlorine is produced when concentrated hydrochloric acid is used. What is the effect on Ecell and on Ea of using concentrated hydrochloric acid? Ecell Ea A less positive decreased B less positive unchanged C more positive decreased D more positive unchanged",
+     "text": "4 The possibility of a reaction between potassium dichromate(VI) and hydrochloric acid may be assessed using standard electrode potentials but also depends on the activation energy, Ea , of the reaction. Cr2O7 2− + 14H+ + 6Cl− → 2Cr3+ + 7H2O + 3Cl2 E cell = −0.03 V When potassium dichromate(VI) and hydrochloric acid are mixed, very little chlorine is formed under standard conditions but a significant amount of chlorine is produced when concentrated hydrochloric acid is used. What is the effect on Ecell and on Ea of using concentrated hydrochloric acid? Ecell Ea A less positive decreased B less positive unchanged C more positive decreased D more positive unchanged",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -378,7 +378,7 @@
        }
       }
      ],
-     "text": "6 What is the electronic configuration of the Fe2+ ion? A ↑ ↑ ↑ ↑ ↑ ↑ [Ar] B ↑↓ ↑ ↑ ↑ ↑ [Ar] C ↑ ↑ ↑ ↑ ↑↓ [Ar] D ↑↓ ↑↓ ↑ ↑ [Ar] 3d 4s",
+     "text": "6 What is the electronic configuration of the Fe2+ ion? A [Ar] ↑ ↑ ↑ ↑ ↑ ↑ B [Ar] ↑↓ ↑ ↑ ↑ ↑ C [Ar] ↑ ↑ ↑ ↑ ↑↓ D [Ar] ↑↓ ↑↓ ↑ ↑ 3d 4s",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -428,7 +428,7 @@
        }
       }
      ],
-     "text": "7 Platinum forms a complex with the formula Pt(NH3)2Cl2 which is used in cancer treatment. Three possible structures of this complex are shown. Cl Cl NH NH3 Cl NH NH3 Pt Pt Pt Pt Pt Pt Cl H3N Cl NH NH3 H3N Cl NH NH3 X Y Z The complex used in cancer treatment contains A structure X only B structure Y only C structure Z only D an equimolar mixture of structures X and Y only",
+     "text": "7 Platinum forms a complex with the formula Pt(NH3)2Cl2 which is used in cancer treatment. Three possible structures of this complex are shown. Cl Cl NH NH3 Cl NH NH3 Pt Pt Pt Pt Pt Pt Cl Cl NH NH3 H3N Cl H3N NH NH3 X Y Z The complex used in cancer treatment contains A structure X only B structure Y only C structure Z only D an equimolar mixture of structures X and Y only",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -732,7 +732,7 @@
        }
       }
      ],
-     "text": "(b) What is the structure of isoleucine in a solution of pH = 2? (1) O O A B O− OH NH2 NH3 + O O C D + OH2 O− NH2 NH3 +",
+     "text": "(b) What is the structure of isoleucine in a solution of pH = 2? (1) O O A O− B OH NH2 NH3 + O O C + D OH2 O− NH2 NH3 +",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -883,7 +883,7 @@
        }
       }
      ],
-     "text": "15 The structure of crotonamide is shown. O H C NH2 C C CH3 H What is the repeat unit of the polymer formed from crotonamide? NH2 H H H H C O C C C A B C C H H C O CH3 H NH2 H H O H H H O C D C C C N C C C C N CH3 H H H H H H",
+     "text": "15 The structure of crotonamide is shown. O H C NH2 C C CH3 H What is the repeat unit of the polymer formed from crotonamide? NH2 H H H H C O C C C A B C C C O H H CH3 H NH2 H H O H H H O C C C C N D C C C C N CH3 H H H H H H",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1418,7 +1418,7 @@
        }
       }
      ],
-     "text": "(d) In the manufacture of sulfuric acid, vanadium(V) oxide, V2O5 , is the catalyst used in the conversion of sulfur dioxide to sulfur trioxide: 2SO2 + O2  2SO3 Write two equations to show a possible mechanism for this reaction. State symbols are not required. (2)",
+     "text": "(d) In the manufacture of sulfuric acid, vanadium(V) oxide, V2O5 , is the catalyst used in the conversion of sulfur dioxide to sulfur trioxide: 2SO2 + O2 ⇌ 2SO3 Write two equations to show a possible mechanism for this reaction. State symbols are not required. (2)",
      "kindGuessed": "short"
     }
    ],

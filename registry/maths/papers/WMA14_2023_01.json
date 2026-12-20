@@ -420,7 +420,7 @@
        }
       }
      ],
-     "text": "3. y R O x 5 5 Figure 1 In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Figure 1 shows a sketch of the curve with equation x 3 y = x  0 x + 2 3 5 The finite region R, shown shaded in Figure 1, is bounded by the curve, the x-axis and the lines with equations x = 5 and x = 5 The region R is rotated through 360° about the x-axis. Use integration to find the exact volume of the solid generated. Give your answer in the form a ln b, where a is an irrational number and b is a prime number. (5)",
+     "text": "3. y R O x 5 5 Figure 1 In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Figure 1 shows a sketch of the curve with equation x 3 y = x ≥ 0 x + 2 3 5 The finite region R, shown shaded in Figure 1, is bounded by the curve, the x-axis and the lines with equations x = 5 and x = 5 The region R is rotated through 360° about the x-axis. Use integration to find the exact volume of the solid generated. Give your answer in the form a ln b, where a is an irrational number and b is a prime number. (5)",
      "kindGuessed": "draw"
     }
    ],
@@ -927,7 +927,7 @@
        }
       }
      ],
-     "text": "At time t seconds, the volume of the balloon is increasing according to the differential equation V d 900 t  0 = t t + 3 2 d ( 2 ) Given that V = 0 when t = 0 (b) (i) solve this differential equation to show that t 300 V = t + 2 3 (ii) Hence find the upper limit to the volume of the balloon. (5)",
+     "text": "At time t seconds, the volume of the balloon is increasing according to the differential equation V d 900 t ≥ 0 = t t + 3 2 d ( 2 ) Given that V = 0 when t = 0 (b) (i) solve this differential equation to show that t 300 V = t + 2 3 (ii) Hence find the upper limit to the volume of the balloon. (5)",
      "kindGuessed": "calc"
     },
     {

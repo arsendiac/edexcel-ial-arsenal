@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "5 A racing car passes point P at a speed of 35 m s −1. The car accelerates uniformly and after 5.0 s passes point Q at a speed of 50 m s −1, as shown. P Q t = 0.0 s t = 5.0 s 35 m s –1 50 m s –1 s Which of the following expressions gives the distance s, in metres, between the two points? 50 2 3 35 2 A 2 × 5 B (35 × 5) + (0.5 × 9.81 × 5 2) C 0.5 × (35 + 50) × 5 D 35 + (9.81 × 5)",
+     "text": "5 A racing car passes point P at a speed of 35 m s −1. The car accelerates uniformly and after 5.0 s passes point Q at a speed of 50 m s −1, as shown. P Q t = 0.0 s t = 5.0 s 35 m s –1 50 m s –1 s Which of the following expressions gives the distance s, in metres, between the two points? 50 2 − 35 2 A 2 × 5 B (35 × 5) + (0.5 × 9.81 × 5 2) C 0.5 × (35 + 50) × 5 D 35 + (9.81 × 5)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }

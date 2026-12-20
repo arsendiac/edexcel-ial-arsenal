@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. Find 2 \u0018 2 \u001b 3 x 1 d x \u001a\u0019 x giving the answer in simplest form. (5)",
+     "text": "1. Find 2 ∫ ( 2 ) 3 x + d x x giving the answer in simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -143,7 +143,7 @@
        }
       }
      ],
-     "text": "(a) Find an equation for l2 writing the answer in the form ax 1 by 1 c O 0 , where a, b and c are integers. (3)",
+     "text": "(a) Find an equation for l2 writing the answer in the form ax + by + c = 0 , where a, b and c are integers. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "(a) show that sin¢ O 4 5 (1)",
+     "text": "(a) show that sinθ° = 4 5 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -308,7 +308,7 @@
        }
       }
      ],
-     "text": "Given also that ¢ is the largest angle in the triangle, (b) find the length of the side BC, in metres, to 3 significant figures, (3)",
+     "text": "Given also that θ° is the largest angle in the triangle, (b) find the length of the side BC, in metres, to 3 significant figures, (3)",
      "kindGuessed": "calc"
     },
     {
@@ -435,7 +435,7 @@
        }
       }
      ],
-     "text": "(a) Solve the equation ∑ f ( ) x O 0 (5)",
+     "text": "(a) Solve the equation ′ f ( ) x = 0 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -488,7 +488,7 @@
        }
       }
      ],
-     "text": "(b) (i) Show that the equation ∑∑ x f ( ) O 66 can be written as 1 x 3 x 3 O 4 5 44 0 2 (ii) Hence, using algebra, show that x = 16 is the only solution of the equation ∑∑ f ( ) x O 66 (5)",
+     "text": "(b) (i) Show that the equation ′′ x f ( ) = 66 can be written as 1 x − x − = 4 5 44 0 2 (ii) Hence, using algebra, show that x = 16 is the only solution of the equation ′′ f ( ) x = 66 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -562,7 +562,7 @@
        }
       }
      ],
-     "text": ". / 1 2 2 in the form a x 1 b c (a) Write 3 2 x 1 12 x 1 7 , where a, b and c are constants. (3)",
+     "text": "( ) + 2 2 in the form a x + b c (a) Write − 2 x + 12 x + 7 , where a, b and c are constants. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -783,7 +783,7 @@
        }
       }
      ],
-     "text": ". / and at two further points, P and Q. The line with equation y O 2 x 3 12 cuts C at 0 , 3 12 (b) Use algebra to find the exact x coordinates of P and Q. Give each answer in simplest form. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
+     "text": "( ) and at two further points, P and Q. The line with equation y = 2 x − 12 cuts C at 0 , − 12 (b) Use algebra to find the exact x coordinates of P and Q. Give each answer in simplest form. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1011,7 +1011,7 @@
        }
       }
      ],
-     "text": "(a) (i) find the value of k (ii) find the equation of the normal to C at P. Give the answer in the form y mx c O 1 , where m and c are constants. (6)",
+     "text": "(a) (i) find the value of k (ii) find the equation of the normal to C at P. Give the answer in the form y mx c = + , where m and c are constants. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1152,7 +1152,7 @@
        }
       }
      ],
-     "text": "(b) State the number of roots of the equation ° ° \u001b \u001b x 1 sin \u001a\u0019 O sin \u001a\u0019 8 8 in the interval 0 x N ° , giving a reason for your answer. 101 (2)",
+     "text": "(b) State the number of roots of the equation π π ( ) ( ) x + sin = sin 8 8 in the interval 0 ≤x < π , giving a reason for your answer. 101 (2)",
      "kindGuessed": "short"
     },
     {
@@ -1192,7 +1192,7 @@
        }
       }
      ],
-     "text": "° \u0019 The curve C2 has equation y x O 3 5 sin 1 \u001b\u001a \u0018\u0017 8 The point Q is the minimum turning point on C2 in the interval 0 x N 2 ° (c) State the coordinates of Q. (2)",
+     "text": "π ( ) The curve C2 has equation y x = − 5 sin + 8 The point Q is the minimum turning point on C2 in the interval 0 ≤x < 2 π (c) State the coordinates of Q. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1332,7 +1332,7 @@
        }
       }
      ],
-     "text": "The line l has equation x y 1 O 12 Given that l is a tangent to C, (b) show that k 2 3 15 k 1 36 O 0 (4)",
+     "text": "The line l has equation x y + = 12 Given that l is a tangent to C, (b) show that k 2 − 15 k + 36 = 0 (4)",
      "kindGuessed": "calc"
     },
     {

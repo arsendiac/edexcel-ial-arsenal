@@ -811,7 +811,7 @@
        }
       }
      ],
-     "text": "(b) Show that the equation fʹ(x) = 0 can be written as k   x = k arctan   x where k is an integer to be found. (2)",
+     "text": "(b) Show that the equation fʹ(x) = 0 can be written as k ( ) x = k arctan x where k is an integer to be found. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -850,7 +850,7 @@
        }
       }
      ],
-     "text": "(c) Starting with x1 = 2.5 use the iteration formula   k x + = k arctan   n 1 x n with the value of k found in part (b), to calculate the values of x2 and x6 giving your answers to 3 decimal places. (2)",
+     "text": "(c) Starting with x1 = 2.5 use the iteration formula ( ) k x + = k arctan n 1 x n with the value of k found in part (b), to calculate the values of x2 and x6 giving your answers to 3 decimal places. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -964,7 +964,7 @@
        }
       }
      ],
-     "text": "7. (a) Prove that x x nπ sin 2 cos2 Z + ≡ cosec x x ≠ n ∈ cos x sin x 2 (3)",
+     "text": "7. (a) Prove that x x nπ sin 2 cos2 ℤ + ≡ cosec x x ≠ n ∈ cos x sin x 2 (3)",
      "kindGuessed": "calc"
     },
     {

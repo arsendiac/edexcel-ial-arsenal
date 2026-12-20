@@ -143,7 +143,7 @@
        }
       }
      ],
-     "text": "At time T seconds, T  0 , P is moving in the direction of the vector i + j (b) Find the exact acceleration of P when t = T (4)",
+     "text": "At time T seconds, T ≥ 0 , P is moving in the direction of the vector i + j (b) Find the exact acceleration of P when t = T (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -596,7 +596,7 @@
        }
       }
      ],
-     "text": "The distance of the centre of mass of the template from AF is d. 108 3 18 π (b) Show that d O a 32 3 3 π (5)",
+     "text": "The distance of the centre of mass of the template from AF is d. 108 − 18 π (b) Show that d = a 32 − 3 π (5)",
      "kindGuessed": "calc"
     },
     {

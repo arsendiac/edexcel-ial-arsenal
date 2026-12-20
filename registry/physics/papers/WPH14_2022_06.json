@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 Two equally-charged ions exert a force of 4.0 × 10−9 N on each other. The distance between the centres of the ions is 2.4 × 10−10 m. Which of the following is equal to the charge on each ion? . / 2 4 0 . × 10 3 9 × 2 4 . × 10 3 10 A 8 99 . × 10 9 ( ) 2 4.0 × 10 − 9 × 2.4 × 10 − 10 B 4 × π × 8.85 × 10 − 12 . / 2 C 4 0 . × 10 3 9 × 2 4 . × 10 3 10 8 99 . × 10 9 ( ) 2 4.0 × 10 − 9 × 2.4 × 10 − 10 D 4 × π × 8.85 × 10 − 12",
+     "text": "4 Two equally-charged ions exert a force of 4.0 × 10−9 N on each other. The distance between the centres of the ions is 2.4 × 10−10 m. Which of the following is equal to the charge on each ion? ( ) 2 4 0 . × 10 − 9 × 2 4 . × 10 − 10 A 8 99 . × 10 9 ( ) 2 4.0 × 10 − 9 × 2.4 × 10 − 10 B 4 × π × 8.85 × 10 − 12 ( ) 2 C 4 0 . × 10 − 9 × 2 4 . × 10 − 10 8 99 . × 10 9 ( ) 2 4.0 × 10 − 9 × 2.4 × 10 − 10 D 4 × π × 8.85 × 10 − 12",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1156,7 +1156,7 @@
        }
       }
      ],
-     "text": "(iii) Show that VC is given by the equation t VC = 5 – 5e– RC \u0007where R is the resistance of the resistor and C is the capacitance of the capacitor. (2)",
+     "text": "(iii) Show that VC is given by the equation t VC = 5 – 5e– RC where R is the resistance of the resistor and C is the capacitance of the capacitor. (2)",
      "kindGuessed": "calc"
     },
     {

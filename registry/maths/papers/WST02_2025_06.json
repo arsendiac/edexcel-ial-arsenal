@@ -805,7 +805,7 @@
        }
       }
      ],
-     "text": "A random sample of n sets of 3 beads is taken. The random variable Y represents the number of these n sets that have a total of exactly 9 points. (b) Calculate the minimum value of n such that P (Y  1) > 0.95 (3)",
+     "text": "A random sample of n sets of 3 beads is taken. The random variable Y represents the number of these n sets that have a total of exactly 9 points. (b) Calculate the minimum value of n such that P (Y ≥ 1) > 0.95 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1204,7 +1204,7 @@
        }
       }
      ],
-     "text": "\u001b (e) find P 3 2 X 3 b a > \u001a\u0019 (2)",
+     "text": "( ) (e) find P 3 2 X − b a > (2)",
      "kindGuessed": "calc"
     }
    ],

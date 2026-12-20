@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "(b) Find P(A ∩ B ∩ C¢) (1)",
+     "text": "(b) Find P(A ∩ B ∩ C′) (1)",
      "kindGuessed": "calc"
     },
     {
@@ -157,7 +157,7 @@
        }
       }
      ],
-     "text": "(c) Find P(A ∪ B ∪ C¢) (2)",
+     "text": "(c) Find P(A ∪ B ∪ C′) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -648,7 +648,7 @@
        }
       }
      ],
-     "text": "One of these 24 days is selected at random. The random variable D represents the number of deliveries made by Pat on this day. The random variable X = D –125 (d) Find P(D > 118½X < 0) (2)",
+     "text": "One of these 24 days is selected at random. The random variable D represents the number of deliveries made by Pat on this day. The random variable X = D –125 (d) Find P(D > 118|X < 0) (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -723,7 +723,7 @@
        }
       }
      ],
-     "text": "(a) Find P(2  W < 3.5) (1)",
+     "text": "(a) Find P(2 ≤ W < 3.5) (1)",
      "kindGuessed": "calc"
     },
     {

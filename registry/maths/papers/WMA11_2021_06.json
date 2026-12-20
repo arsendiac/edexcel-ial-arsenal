@@ -1384,7 +1384,7 @@
        }
       }
      ],
-     "text": "A copy of Figure 4, labelled Diagram 1, is shown on the next page. (b) (i) On Diagram 1, sketch the curve with equation y = 1 x + 1 –2π  x  2π stating the equation of the horizontal asymptote of this curve. (ii) Hence, giving a reason, state the number of solutions of the equation tan x = 1 x + 1 in the region –2π  x  2π (4) y l O x Diagram 1",
+     "text": "A copy of Figure 4, labelled Diagram 1, is shown on the next page. (b) (i) On Diagram 1, sketch the curve with equation y = 1 x + 1 –2π ≤ x ≤ 2π stating the equation of the horizontal asymptote of this curve. (ii) Hence, giving a reason, state the number of solutions of the equation tan x = 1 x + 1 in the region –2π ≤ x ≤ 2π (4) y l O x Diagram 1",
      "kindGuessed": "draw"
     },
     {
@@ -1448,7 +1448,7 @@
        }
       }
      ],
-     "text": "(c) State the number of solutions of the equation tan x = 1 x + 1 in the region (i) 0  x  40π (ii) –10π  x  5 2π (2)",
+     "text": "(c) State the number of solutions of the equation tan x = 1 x + 1 in the region (i) 0 ≤ x ≤ 40π (ii) –10π ≤ x ≤ 5 2π (2)",
      "kindGuessed": "short"
     }
    ],

@@ -257,7 +257,7 @@
        }
       }
      ],
-     "text": "2 The equation for a redox reaction is 5Fe2+(aq) + MnO 4 –(aq) + 8H+(aq) → 5Fe3+(aq) + Mn2+(aq) + 4H2O(l) Which is the correct cell diagram to measure E d cell for this reaction? A Fe | Fe2+, Fe3+ || [MnO 4 – + 8H+], [Mn2+ + 4H2O] | Mn B Fe | Fe2+, Fe3+ || [Mn2+ + 4H2O], [MnO 4 – + 8H+] | Mn C Pt | Fe2+, Fe3+ || [MnO 4 – + 8H+], [Mn2+ + 4H2O] | Pt D Pt | Fe2+, Fe3+ || [Mn2+ + 4H2O], [MnO 4 – + 8H+] | Pt",
+     "text": "2 The equation for a redox reaction is 5Fe2+(aq) + MnO 4 –(aq) + 8H+(aq) → 5Fe3+(aq) + Mn2+(aq) + 4H2O(l) Which is the correct cell diagram to measure E ⦵ cell for this reaction? A Fe | Fe2+, Fe3+ || [MnO 4 – + 8H+], [Mn2+ + 4H2O] | Mn B Fe | Fe2+, Fe3+ || [Mn2+ + 4H2O], [MnO 4 – + 8H+] | Mn C Pt | Fe2+, Fe3+ || [MnO 4 – + 8H+], [Mn2+ + 4H2O] | Pt D Pt | Fe2+, Fe3+ || [Mn2+ + 4H2O], [MnO 4 – + 8H+] | Pt",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -307,7 +307,7 @@
        }
       }
      ],
-     "text": "3 Some standard electrode potentials are shown. Electrode system E d / V Bk3+ + e–  Bk2+ –2.80 Cu2+ + e–  Cu+ +0.15 Bk4+ + e–  Bk3+ +1.67 Au+ + e–  Au +1.69 Au2+ + e–  Au+ +1.80 Ag3+ + e–  Ag2+ +1.80 Ag2+ + e–  Ag+ +1.98 Cu3+ + e–  Cu2+ +2.40 Which of these disproportionation reactions is thermodynamically feasible under standard conditions? A 2Bk3+ → Bk2+ + Bk4+ B 2Cu2+ → Cu+ + Cu3+ C 2Au+ → Au + Au2+ D 2Ag2+ → Ag+ + Ag3+",
+     "text": "3 Some standard electrode potentials are shown. Electrode system E ⦵ / V Bk3+ + e– ⇌ Bk2+ –2.80 Cu2+ + e– ⇌ Cu+ +0.15 Bk4+ + e– ⇌ Bk3+ +1.67 Au+ + e– ⇌ Au +1.69 Au2+ + e– ⇌ Au+ +1.80 Ag3+ + e– ⇌ Ag2+ +1.80 Ag2+ + e– ⇌ Ag+ +1.98 Cu3+ + e– ⇌ Cu2+ +2.40 Which of these disproportionation reactions is thermodynamically feasible under standard conditions? A 2Bk3+ → Bk2+ + Bk4+ B 2Cu2+ → Cu+ + Cu3+ C 2Au+ → Au + Au2+ D 2Ag2+ → Ag+ + Ag3+",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -911,7 +911,7 @@
        }
       }
      ],
-     "text": "15 How many different amino acids form the repeat unit of the polymer shown?      O O O A 3 B 4 C 5 D 6",
+     "text": "15 How many different amino acids form the repeat unit of the polymer shown? [ O O O A 3 B 4 C 5 D 6",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1273,7 +1273,7 @@
        }
       }
      ],
-     "text": "(f) Complete the table, using  as appropriate, to identify the type of each reaction. (2) Neutralisation Ligand exchange Redox Reaction 2 Reaction 3",
+     "text": "(f) Complete the table, using ✓ as appropriate, to identify the type of each reaction. (2) Neutralisation Ligand exchange Redox Reaction 2 Reaction 3",
      "kindGuessed": "short"
     }
    ],
@@ -2063,7 +2063,7 @@
        }
       }
      ],
-     "text": "(iii) Write the overall ionic equation for the titration reaction using your answer to (c) (ii) and the relevant half‑equations from the list below. (2) TiO2+ + 2H+ + e–  Ti3+ + H2O E d = +0.10 V – + 2H+ + e–  NO3 NO2 + H2O E d = +0.80 V – + 3H+ + 2e–  NO3 HNO2 + H2O E d = +0.94 V – + 4H+ + 3e–  NO3 NO + 2H2O E d = +0.96 V",
+     "text": "(iii) Write the overall ionic equation for the titration reaction using your answer to (c) (ii) and the relevant half‑equations from the list below. (2) TiO2+ + 2H+ + e– ⇌ Ti3+ + H2O E ⦵ = +0.10 V – + 2H+ + e– ⇌ NO3 NO2 + H2O E ⦵ = +0.80 V – + 3H+ + 2e– ⇌ NO3 HNO2 + H2O E ⦵ = +0.94 V – + 4H+ + 3e– ⇌ NO3 NO + 2H2O E ⦵ = +0.96 V",
      "kindGuessed": "short"
     },
     {
@@ -2116,7 +2116,7 @@
        }
       }
      ],
-     "text": "(iv) Use the electrode potential data provided to calculate E d cell for the overall titration reaction. (1)",
+     "text": "(iv) Use the electrode potential data provided to calculate E ⦵ cell for the overall titration reaction. (1)",
      "kindGuessed": "short"
     },
     {

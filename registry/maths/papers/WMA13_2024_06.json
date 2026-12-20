@@ -245,7 +245,7 @@
        }
       }
      ],
-     "text": "(a) Write g (x) in the form C Ax 1 B 1 x 3 2 where A, B and C are integers to be found. (3)",
+     "text": "(a) Write g (x) in the form C Ax + B + x −2 where A, B and C are integers to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -297,7 +297,7 @@
        }
       }
      ],
-     "text": "(b) Hence use algebraic integration to show that 8 x x α β g( )d O 1 ln3 4 where α and β are integers to be found. (4)",
+     "text": "(b) Hence use algebraic integration to show that 8 ∫ x x α β g( )d = + ln3 4 where α and β are integers to be found. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1036,7 +1036,7 @@
        }
       }
      ],
-     "text": "(b) Hence or otherwise, solve, for 0  θ < 180° 2 sin (2θ) = cos (2θ – 105°) (4)",
+     "text": "(b) Hence or otherwise, solve, for 0 ≤ θ < 180° 2 sin (2θ) = cos (2θ – 105°) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1188,7 +1188,7 @@
        }
       }
      ],
-     "text": "(b) Show that the maximum value of h occurs when \u001a 150 x O \u001b \u0019\u0018 50 ln x 1 50 (4)",
+     "text": "(b) Show that the maximum value of h occurs when ( ) 150 x = 50 ln x + 50 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1239,7 +1239,7 @@
        }
       }
      ],
-     "text": "Using the iteration formula \u001a 150 x 1 O x O 50 ln with 30 \u001b \u0019\u0018 n x 1 1 1 50 n (c) (i) find the value of x2 to 2 decimal places, (ii) find, by repeated iteration, the horizontal distance travelled by the golf ball before it reaches its maximum height. Give your answer to 2 decimal places. (3)",
+     "text": "Using the iteration formula ( ) 150 x + = x = 50 ln with 30 n x + 1 1 50 n (c) (i) find the value of x2 to 2 decimal places, (ii) find, by repeated iteration, the horizontal distance travelled by the golf ball before it reaches its maximum height. Give your answer to 2 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1366,7 +1366,7 @@
        }
       }
      ],
-     "text": "(b) (i) Find d x y in terms of y d y (ii) Hence show that d 1 O x x 1 3 x d 2 1 3 (6)",
+     "text": "(b) (i) Find d x y in terms of y d y (ii) Hence show that d 1 = x x + − x d 2 1 3 (6)",
      "kindGuessed": "calc"
     },
     {

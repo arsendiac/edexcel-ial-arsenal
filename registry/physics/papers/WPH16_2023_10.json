@@ -171,7 +171,7 @@
        }
       }
      ],
-     "text": "(c) The student plotted a graph of his readings as shown. 1.2 1.0 0.8 m / g 0.6 0.4 0.2 0.0 0 1 2 3 4 5 6 I / A The relationship between m and I is given by O \u001b BL m I \u001a\u0019 g where B is the magnetic flux density between the magnets L is the length of the copper wire between the magnets. The student concludes that his readings support the relationship. Explain why the student’s conclusion may not be correct. Your answer should refer to the readings taken by the student. (4)",
+     "text": "(c) The student plotted a graph of his readings as shown. 1.2 1.0 0.8 m / g 0.6 0.4 0.2 0.0 0 1 2 3 4 5 6 I / A The relationship between m and I is given by = ( BL ) m I g where B is the magnetic flux density between the magnets L is the length of the copper wire between the magnets. The student concludes that his readings support the relationship. Explain why the student’s conclusion may not be correct. Your answer should refer to the readings taken by the student. (4)",
      "kindGuessed": "short"
     }
    ],
@@ -236,7 +236,7 @@
        }
       }
      ],
-     "text": "(a) Show that the relationship between T and h can be written as 2 2 H h 4π 4π 2 T O 3 g g (2)",
+     "text": "(a) Show that the relationship between T and h can be written as 4π 2 H 4π 2 h T 2 = − g g (2)",
      "kindGuessed": "calc"
     },
     {

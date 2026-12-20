@@ -890,7 +890,7 @@
        }
       }
      ],
-     "text": "(a) Which statement is correct? (1) A position X represents the mean energy of the particles B activation energy, Ea , is the mean energy of the particles that react C \u0007the area under the curve to the right of the activation energy, Ea , represents the number of particles with enough energy to react D adding a catalyst moves the activation energy, Ea , to the right",
+     "text": "(a) Which statement is correct? (1) A position X represents the mean energy of the particles B activation energy, Ea , is the mean energy of the particles that react C the area under the curve to the right of the activation energy, Ea , represents the number of particles with enough energy to react D adding a catalyst moves the activation energy, Ea , to the right",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -1096,7 +1096,7 @@
        }
       }
      ],
-     "text": "(a) In the first experiment, the student determines the enthalpy change when hydrated copper(II) sulfate dissolves in water. CuSO4·5H2O(s) + aq → CuSO4(aq) 10.68 g of hydrated copper(II) sulfate is added to distilled water in a polystyrene cup to give 55.0 g of solution. The mixture is stirred and the temperature change determined. Results Initial temperature = 21.0 °C Minimum temperature = 18.5 °C Calculate the enthalpy change for this reaction. Give your answer to an appropriate number of significant figures. Include a sign and units. Data: \u0007Specific heat capacity of the solution = 3.70 J g−1 °C−1 Molar mass CuSO4·5H2O = 249.6 g mol−1 (4)",
+     "text": "(a) In the first experiment, the student determines the enthalpy change when hydrated copper(II) sulfate dissolves in water. CuSO4·5H2O(s) + aq → CuSO4(aq) 10.68 g of hydrated copper(II) sulfate is added to distilled water in a polystyrene cup to give 55.0 g of solution. The mixture is stirred and the temperature change determined. Results Initial temperature = 21.0 °C Minimum temperature = 18.5 °C Calculate the enthalpy change for this reaction. Give your answer to an appropriate number of significant figures. Include a sign and units. Data: Specific heat capacity of the solution = 3.70 J g−1 °C−1 Molar mass CuSO4·5H2O = 249.6 g mol−1 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1336,7 +1336,7 @@
        }
       }
      ],
-     "text": "(ii) Step 2 is a reversible reaction. 2SO2(g) + O2(g)  2SO3(g) ∆H = −196 kJ mol−1 State the effect on the position of equilibrium when the temperature and pressure are increased. Justify your answers. (4) Increasing temperature at constant pressure Increasing pressure at constant temperature",
+     "text": "(ii) Step 2 is a reversible reaction. 2SO2(g) + O2(g) ⇌ 2SO3(g) ∆H = −196 kJ mol−1 State the effect on the position of equilibrium when the temperature and pressure are increased. Justify your answers. (4) Increasing temperature at constant pressure Increasing pressure at constant temperature",
      "kindGuessed": "short"
     },
     {

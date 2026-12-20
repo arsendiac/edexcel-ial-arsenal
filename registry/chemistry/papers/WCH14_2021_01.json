@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "2 The entropy change of the surroundings, ¨Ssurroundings , and the entropy change of the system, ¨Ssystem , for four different reactions are given. ¨Ssurroundings ¨Ssystem Reaction / J K−1 mol−1 / J K−1 mol−1 P +245 +34 Q +350 −276 R −482 +65 S −563 −128 Which of these is thermodynamically feasible? A reaction P only B reactions P and Q only C reaction R only D reactions R and S only",
+     "text": "2 The entropy change of the surroundings, ΔSsurroundings , and the entropy change of the system, ΔSsystem , for four different reactions are given. ΔSsurroundings ΔSsystem Reaction / J K−1 mol−1 / J K−1 mol−1 P +245 +34 Q +350 −276 R −482 +65 S −563 −128 Which of these is thermodynamically feasible? A reaction P only B reactions P and Q only C reaction R only D reactions R and S only",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "3 Which equation represents the standard enthalpy change of atomisation, ¨atH , of bromine? A ½ Br2(l) → Br(g) B Br2(l) → 2Br(g) C ½ Br2(g) → Br(g) D Br2(g) → 2Br(g)",
+     "text": "3 Which equation represents the standard enthalpy change of atomisation, ΔatH , of bromine? A ½ Br2(l) → Br(g) B Br2(l) → 2Br(g) C ½ Br2(g) → Br(g) D Br2(g) → 2Br(g)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -374,7 +374,7 @@
        }
       }
      ],
-     "text": "6 The total entropy change, ¨Stotal , of a reaction at 298 K is −85.0 J K−1 mol−1. What is the value of the equilibrium constant for this reaction at 298 K? [R = 8.31 J mol−1 K−1] A 3.61 × 10−5 B 9.07 × 10−1 C 9.66 × 10−1 D 2.77 × 104",
+     "text": "6 The total entropy change, ΔStotal , of a reaction at 298 K is −85.0 J K−1 mol−1. What is the value of the equilibrium constant for this reaction at 298 K? [R = 8.31 J mol−1 K−1] A 3.61 × 10−5 B 9.07 × 10−1 C 9.66 × 10−1 D 2.77 × 104",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -426,7 +426,7 @@
        }
       }
      ],
-     "text": "7 Propanone reacts with iodine in the presence of a catalyst of dilute hydrochloric acid. The reaction occurs in aqueous solution. CH3COCH3 + I2 → CH3COCH2I + HI The rate equation for this reaction is rate = k[CH3COCH3][H+] Which is a possible mechanism for the reaction? + H)CH3 A CH3COCH3 + H+ U CH3C(O fast + H)CH3 CH2 + H+ CH3C(O → CH3C(OH) slow CH2 + I2 → CH3COCH2I + HI CH3C(OH) fast + H)CH3 B CH3COCH3 + H+ U CH3C(O fast + H)CH3 CH2 + H+ CH3C(O → CH3C(OH) fast CH2 + I2 → CH3COCH2I + HI CH3C(OH) slow − + H+ C CH3COCH3 → CH3COCH2 slow I2 → ,௘+ + ,௘− slow − + I+ → CH3COCH2I CH3COCH2 fast D I2 → ,௘+ + ,௘− slow CH3COCH3 + ,௘− − + HI → CH3COCH2 slow − + ,௘+ → CH3COCH2I CH3COCH2 fast",
+     "text": "7 Propanone reacts with iodine in the presence of a catalyst of dilute hydrochloric acid. The reaction occurs in aqueous solution. CH3COCH3 + I2 → CH3COCH2I + HI The rate equation for this reaction is rate = k[CH3COCH3][H+] Which is a possible mechanism for the reaction? + H)CH3 A CH3COCH3 + H+ ⇌ CH3C(O fast + H)CH3 CH3C(O → CH3C(OH) CH2 + H+ slow CH3C(OH) CH2 + I2 → CH3COCH2I + HI fast + H)CH3 B CH3COCH3 + H+ ⇌ CH3C(O fast + H)CH3 CH3C(O → CH3C(OH) CH2 + H+ fast CH3C(OH) CH2 + I2 → CH3COCH2I + HI slow C CH3COCH3 → CH3COCH2 − + H+ slow I2 → I + + I − slow CH3COCH2 − + I+ → CH3COCH2I fast D I2 → I + + I − slow CH3COCH3 + I − → CH3COCH2 − + HI slow CH3COCH2 − + I + → CH3COCH2I fast",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -583,7 +583,7 @@
        }
       }
      ],
-     "text": "(b) Which is the acid-conjugate base pair in the reaction between ethanoic acid and chloroethanoic acid? (1) Acid Conjugate base CH3COO− A CH3COOH + B CH3COOH CH3COOH2 CH2ClCOOH CH2ClCOO− C CH2ClCOOH CH2ClCOOH2 + D",
+     "text": "(b) Which is the acid-conjugate base pair in the reaction between ethanoic acid and chloroethanoic acid? (1) Acid Conjugate base A CH3COOH CH3COO− B CH3COOH CH3COOH2 + C CH2ClCOOH CH2ClCOO− D CH2ClCOOH CH2ClCOOH2 +",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -780,7 +780,7 @@
        }
       }
      ],
-     "text": "11 A diprotic acid, H2A, was titrated with sodium hydroxide solution. H2A(aq) + 2NaOH(aq) o Na2A(aq) + 2H2O(l) A 25.0 cm3 portion of 0.100 mol dm−3 sodium hydroxide solution required 12.80 cm3 of the solution of the diprotic acid for complete neutralisation. What is the concentration of H2A in mol dm−3? A 2.56 × 10−2 B 9.77 × 10−2 C 1.95 × 10−1 D 3.91 × 10−1",
+     "text": "11 A diprotic acid, H2A, was titrated with sodium hydroxide solution. H2A(aq) + 2NaOH(aq) → Na2A(aq) + 2H2O(l) A 25.0 cm3 portion of 0.100 mol dm−3 sodium hydroxide solution required 12.80 cm3 of the solution of the diprotic acid for complete neutralisation. What is the concentration of H2A in mol dm−3? A 2.56 × 10−2 B 9.77 × 10−2 C 1.95 × 10−1 D 3.91 × 10−1",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -831,7 +831,7 @@
        }
       }
      ],
-     "text": "12 A sample of a bromoalkane, RBr, containing a single optical isomer reacts with hydroxide ions in an SN1 mechanism. RBr + OH− o ROH + Br− The alcohol formed is a racemic mixture. From this information, it can be deduced that RBr is most likely to be A primary only B secondary only C tertiary only D primary, secondary or tertiary",
+     "text": "12 A sample of a bromoalkane, RBr, containing a single optical isomer reacts with hydroxide ions in an SN1 mechanism. RBr + OH− → ROH + Br− The alcohol formed is a racemic mixture. From this information, it can be deduced that RBr is most likely to be A primary only B secondary only C tertiary only D primary, secondary or tertiary",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1258,7 +1258,7 @@
        }
       }
      ],
-     "text": "(b) A reaction scheme involving butanoic acid is shown. O O acidified K2Cr2O7 reagent Y alcohol X Cl OH heat under reflux butanoic acid CH3NH2 compound Z Identify X, Y and Z by name or formula. (3) Alcohol X Reagent Y Compound Z",
+     "text": "(b) A reaction scheme involving butanoic acid is shown. O O acidified K2Cr2O7 reagent Y alcohol X OH Cl heat under reflux butanoic acid CH3NH2 compound Z Identify X, Y and Z by name or formula. (3) Alcohol X Reagent Y Compound Z",
      "kindGuessed": "short"
     },
     {
@@ -1509,7 +1509,7 @@
        }
       }
      ],
-     "text": "(iv) Data from the high resolution proton NMR spectrum of E is shown. Chemical shift, į Peak Splitting pattern Relative peak area / ppm for TMS A 4.02 triplet 2 B 2.05 singlet 3 C 1.65 sextet 2 D 0.95 triplet 3 Deduce the structure of E. Justify your answer by labelling the protons responsible for each peak. (3)",
+     "text": "(iv) Data from the high resolution proton NMR spectrum of E is shown. Chemical shift, δ Peak Splitting pattern Relative peak area / ppm for TMS A 4.02 triplet 2 B 2.05 singlet 3 C 1.65 sextet 2 D 0.95 triplet 3 Deduce the structure of E. Justify your answer by labelling the protons responsible for each peak. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1909,7 +1909,7 @@
        }
       }
      ],
-     "text": "(iii) In an aqueous solution of sulfuric acid, the following equilibria exist. H2SO4(aq) + H2O(l) U H3O+(aq) + HSO4 −(aq) Ka very large −(aq) + H2O(l) U H3O+(aq) + SO4 2−(aq) Ka = 0.012 mol dm−3 HSO4 Explain, in terms of these equilibria, why the concentration of hydrogen ions in a 0.10 mol dm−3 solution of sulfuric acid is not 0.20 mol dm−3. No calculation is required. (2)",
+     "text": "(iii) In an aqueous solution of sulfuric acid, the following equilibria exist. H2SO4(aq) + H2O(l) ⇌ H3O+(aq) + HSO4 −(aq) Ka very large HSO4 −(aq) + H2O(l) ⇌ H3O+(aq) + SO4 2−(aq) Ka = 0.012 mol dm−3 Explain, in terms of these equilibria, why the concentration of hydrogen ions in a 0.10 mol dm−3 solution of sulfuric acid is not 0.20 mol dm−3. No calculation is required. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1962,7 +1962,7 @@
        }
       }
      ],
-     "text": "− and SO4 2− ions to show how this (i) Write two ionic equations involving HSO4 solution acts as a buffer. State symbols are not required. (2)",
+     "text": "(i) Write two ionic equations involving HSO4 − and SO4 2− ions to show how this solution acts as a buffer. State symbols are not required. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2015,7 +2015,7 @@
        }
       }
      ],
-     "text": "(ii) A buffer solution is formed by mixing 25.0 cm3 of a solution that is 0.150 mol dm−3 with respect to SO4 2− ions with 75.0 cm3 of a solution that is 0.100 mol dm−3 with respect to HSO4 − ions. Calculate the pH of this buffer solution. − ions = 0.012 mol dm−3] [Ka for HSO4 (5)",
+     "text": "(ii) A buffer solution is formed by mixing 25.0 cm3 of a solution that is 0.150 mol dm−3 with respect to SO4 2− ions with 75.0 cm3 of a solution that is 0.100 mol dm−3 with respect to HSO4 − ions. Calculate the pH of this buffer solution. [Ka for HSO4 − ions = 0.012 mol dm−3] (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -2407,7 +2407,7 @@
        }
       }
      ],
-     "text": "(a) Potassium bromate(V) decomposes to form potassium bromide and oxygen. 2KBrO3(s) o 2KBr(s) + 3O2(g) ¨rH = −67.2 kJ mol−1 The standard molar entropies of these substances are given in the table. Substance KBrO3(s) KBr(s) O2(g) S / J K−1 mol−1 149.2 95.9 205.0 Calculate the total entropy change, ¨Stotal , for this reaction at 298 K. (5)",
+     "text": "(a) Potassium bromate(V) decomposes to form potassium bromide and oxygen. 2KBrO3(s) → 2KBr(s) + 3O2(g) ΔrH = −67.2 kJ mol−1 The standard molar entropies of these substances are given in the table. Substance KBrO3(s) KBr(s) O2(g) S / J K−1 mol−1 149.2 95.9 205.0 Calculate the total entropy change, ΔStotal , for this reaction at 298 K. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -2462,7 +2462,7 @@
        }
       }
      ],
-     "text": "(i) Experiment 1 The concentration of Br− ions is determined at different times. − ions and H+ ions are in large excess and The concentrations of BrO3 effectively constant. The graph of concentration of Br− ions against time is shown. 0.10 0.08 0.06 [Br−(aq)] / mol dm−3 0.04 0.02 0 0 200 400 600 800 1000 Time / s Determine the order of the reaction with respect to bromide ions. Show your working on the graph. (3)",
+     "text": "(i) Experiment 1 The concentration of Br− ions is determined at different times. The concentrations of BrO3 − ions and H+ ions are in large excess and effectively constant. The graph of concentration of Br− ions against time is shown. 0.10 0.08 0.06 [Br−(aq)] / mol dm−3 0.04 0.02 0 0 200 400 600 800 1000 Time / s Determine the order of the reaction with respect to bromide ions. Show your working on the graph. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2515,7 +2515,7 @@
        }
       }
      ],
-     "text": "(ii) Experiment 2 − ions and H+ ions are changed and the initial The initial concentrations of BrO3 rate of reaction is determined. The initial concentration of Br− ions is constant and in large excess. −(aq)] [H+(aq)] [BrO3 Initial rate Run / mol dm−3 / mol dm−3 / mol dm−3 s−1 3.6 × 10−3 1 0.1 0.1 7.2 × 10−3 2 0.2 0.1 4.3 × 10−2 3 0.3 0.2 − ions and to H+ ions. Determine the order of reaction with respect to BrO3 You must explain your working. (3)",
+     "text": "(ii) Experiment 2 The initial concentrations of BrO3 − ions and H+ ions are changed and the initial rate of reaction is determined. The initial concentration of Br− ions is constant and in large excess. [BrO3 −(aq)] [H+(aq)] Initial rate Run / mol dm−3 / mol dm−3 / mol dm−3 s−1 1 0.1 0.1 3.6 × 10−3 2 0.2 0.1 7.2 × 10−3 3 0.3 0.2 4.3 × 10−2 Determine the order of reaction with respect to BrO3 − ions and to H+ ions. You must explain your working. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2631,7 +2631,7 @@
        }
       }
      ],
-     "text": "(c) The rate constant for the reaction between bromoalkane and cyanide ions is determined at five different temperatures. The results are given in the table. Temperature (T ) 1/Temperature (1/T ) Rate constant (k) ln k / K−1 / s−1 / K 3.33 × 10−3 3.72 × 10−5 300 −10.20 3.23 × 10−3 1.34 × 10−4 310 −8.92 3.13 × 10−3 5.48 × 10−4 320 −7.51 3.03 × 10−3 2.01 × 10−3 330 −6.21 2.93 × 10−3 7.23 × 10−3 340 −4.93 Plot a graph of ln k against 1/T and use it to determine the activation energy, Ea . Include the sign and units of the gradient and the activation energy. (7) The Arrhenius equation can be expressed as ln k = −E a × 1 T + constant R [R = 8.31 J mol−1 K−1]",
+     "text": "(c) The rate constant for the reaction between bromoalkane and cyanide ions is determined at five different temperatures. The results are given in the table. Temperature (T ) 1/Temperature (1/T ) Rate constant (k) ln k / K / K−1 / s−1 300 3.33 × 10−3 3.72 × 10−5 −10.20 310 3.23 × 10−3 1.34 × 10−4 −8.92 320 3.13 × 10−3 5.48 × 10−4 −7.51 330 3.03 × 10−3 2.01 × 10−3 −6.21 340 2.93 × 10−3 7.23 × 10−3 −4.93 Plot a graph of ln k against 1/T and use it to determine the activation energy, Ea . Include the sign and units of the gradient and the activation energy. (7) The Arrhenius equation can be expressed as ln k = −E a × 1 T + constant R [R = 8.31 J mol−1 K−1]",
      "kindGuessed": "short"
     }
    ],

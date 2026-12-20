@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "2 Some standard electrode potentials are shown. Right-hand electrode system E / V Mg2+ + 2e–  Mg –2.37 Ce3+ + 3e–  Ce –2.33 –1.19 Mn2+ + 2e–  Mn Mn3+ + e–  Mn2+ +1.49 Ce4+ + e–  Ce3+ +1.70 Which reaction is thermodynamically feasible? A 2Ce + 3Mg2+ → 2Ce3+ + 3Mg B 4Ce3+ → Ce + 3Ce4+ C 3Mn2+ → Mn + 2Mn3+ D Mg + 2Ce4+ → Mg2+ + 2Ce3+",
+     "text": "2 Some standard electrode potentials are shown. Right-hand electrode system E / V Mg2+ + 2e– ⇌ Mg –2.37 Ce3+ + 3e– ⇌ Ce –2.33 Mn2+ + 2e– ⇌ Mn –1.19 Mn3+ + e– ⇌ Mn2+ +1.49 Ce4+ + e– ⇌ Ce3+ +1.70 Which reaction is thermodynamically feasible? A 2Ce + 3Mg2+ → 2Ce3+ + 3Mg B 4Ce3+ → Ce + 3Ce4+ C 3Mn2+ → Mn + 2Mn3+ D Mg + 2Ce4+ → Mg2+ + 2Ce3+",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 In a chemical reaction, Ecell is directly proportional to A Kc B rH C Ssystem D Stotal",
+     "text": "3 In a chemical reaction, Ecell is directly proportional to A Kc B ΔrH C ΔSsystem D ΔStotal",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -627,7 +627,7 @@
        }
       }
      ],
-     "text": "12 Aqueous ammonia is added in excess to an aqueous solution of Cu2+. What is the equation for the overall reaction? A [Cu(H2O)6]2+ + 2NH3 → [Cu(H2O)4(OH)2] + 2NH4 + 2+ + 2H2O B [Cu(H2O)6]2+ + 2NH3 → [Cu(NH3)2(H2O)4] C [Cu(H2O)6]2+ + 4NH3 → [Cu(NH3)4(H2O)2]2+ + 4H2O D [Cu(H2O)6]2+ + 6NH3 → [Cu(NH3)6]2+ + 6H2O",
+     "text": "12 Aqueous ammonia is added in excess to an aqueous solution of Cu2+. What is the equation for the overall reaction? A [Cu(H2O)6]2+ + 2NH3 → [Cu(H2O)4(OH)2] + 2NH4 + B [Cu(H2O)6]2+ + 2NH3 → [Cu(NH3)2(H2O)4] 2+ + 2H2O C [Cu(H2O)6]2+ + 4NH3 → [Cu(NH3)4(H2O)2]2+ + 4H2O D [Cu(H2O)6]2+ + 6NH3 → [Cu(NH3)6]2+ + 6H2O",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -979,7 +979,7 @@
        }
       }
      ],
-     "text": "19 Four amino acids are dissolved in deionised water to form separate 0.05 mol dm–3 solutions. Which amino acid will give the solution with the lowest pH? O A HO OH NH2 O O B HO OH NH2 O H2N C OH NH2 O D OH NH2 NH",
+     "text": "19 Four amino acids are dissolved in deionised water to form separate 0.05 mol dm–3 solutions. Which amino acid will give the solution with the lowest pH? O A HO OH NH2 O O B HO OH NH2 O H2N C OH NH2 O D OH NH NH2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1748,7 +1748,7 @@
        }
       }
      ],
-     "text": "*23 Some thermochemical, X-ray diffraction and bromination information on benzene and cyclohexene is shown. Thermochemical data Enthalpy of hydrogenation / kJ mol–1 Compound benzene –208 cyclohexene –120 X-ray diffraction data a a f e a a f d a a f e Benzene bond a Cyclohexene bond d e f Bond length / pm 139 Bond length / pm 129 150 153 Bromination Compound Reaction conditions Organic product benzene FeBr3 , heat bromobenzene cyclohexene room temperature 1,2-dibromocyclohexane Explain how all this information provides evidence that the electrons in the π-bonds of benzene are delocalised. (6)",
+     "text": "*23 Some thermochemical, X-ray diffraction and bromination information on benzene and cyclohexene is shown. Thermochemical data Compound Enthalpy of hydrogenation / kJ mol–1 benzene –208 cyclohexene –120 X-ray diffraction data a a f e a a f d a a f e Benzene bond a Cyclohexene bond d e f Bond length / pm 139 Bond length / pm 129 150 153 Bromination Compound Reaction conditions Organic product benzene FeBr3 , heat bromobenzene cyclohexene room temperature 1,2-dibromocyclohexane Explain how all this information provides evidence that the electrons in the π-bonds of benzene are delocalised. (6)",
      "kindGuessed": "extended"
     }
    ],

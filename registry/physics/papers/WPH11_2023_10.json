@@ -220,7 +220,7 @@
        }
       }
      ],
-     "text": "4 A ball falls through air from rest. Which of the following shows the graph of displacement against time for the ball? Displacement Displacement Time 0 Time 0 A B Displacement Displacement Time 0 Time 0 C D A B C D",
+     "text": "4 A ball falls through air from rest. Which of the following shows the graph of displacement against time for the ball? Displacement Displacement 0 Time 0 Time A B Displacement Displacement 0 Time 0 Time C D A B C D",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -372,7 +372,7 @@
        }
       }
      ],
-     "text": "7 A power station provides an electrical output power of 2.1 GW. The power station transfers thermal energy to the surroundings at a rate of 3.4 GW. Which of the following gives the efficiency of the power station? 2 1 . A 3 4 . + 2 1 . 3 4 . B 3 4 . + 2 1 . − C 3 4 . 2 1 . 2 1 . D 3 4 . − 2 1 . 3 4 .",
+     "text": "7 A power station provides an electrical output power of 2.1 GW. The power station transfers thermal energy to the surroundings at a rate of 3.4 GW. Which of the following gives the efficiency of the power station? 2 1 . A 3 4 . + 2 1 . 3 4 . B 3 4 . + 2 1 . C 3 4 . − 2 1 . 2 1 . D 3 4 . − 2 1 . 3 4 .",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -588,7 +588,7 @@
        }
       }
      ],
-     "text": "7 N. (a) The rocket’s engines give a total upward thrust of 7.3 × 10 Calculate the initial acceleration of the rocket. 6 kg mass of rocket = 5.0 × 10 (3)",
+     "text": "(a) The rocket’s engines give a total upward thrust of 7.3 × 10 7 N. Calculate the initial acceleration of the rocket. mass of rocket = 5.0 × 10 6 kg (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1486,7 +1486,7 @@
        }
       }
      ],
-     "text": "–2. (b) (i) When the balloon is released, the initial upward acceleration is 4.80 m s Show that the weight of the balloon and equipment is about 13 N. 3 volume of balloon and equipment = 1.63 m –3 density of air at ground level = 1.23 kg m (3)",
+     "text": "(b) (i) When the balloon is released, the initial upward acceleration is 4.80 m s –2. Show that the weight of the balloon and equipment is about 13 N. volume of balloon and equipment = 1.63 m 3 density of air at ground level = 1.23 kg m –3 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1741,7 +1741,7 @@
        }
       }
      ],
-     "text": "(ii) The ball‑bearing had a diameter of 1.6 mm. The difference between the upthrust on the ball‑bearing and the weight of the –4 N. ball‑bearing is 1.45 × 10 Calculate the viscosity of the liquid. Assume that Stokes’ law applies. (4)",
+     "text": "(ii) The ball‑bearing had a diameter of 1.6 mm. The difference between the upthrust on the ball‑bearing and the weight of the ball‑bearing is 1.45 × 10 –4 N. Calculate the viscosity of the liquid. Assume that Stokes’ law applies. (4)",
      "kindGuessed": "calc"
     },
     {

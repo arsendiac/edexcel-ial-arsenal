@@ -1369,7 +1369,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the activation energy for the reaction, using the gradient of the graph and the Arrhenius equation shown. Give your answer to an appropriate number of significant figures, including a sign and units. E 1 l n k O 3 a 1 l n( collision factor ) R O 8 31 . Jmol K 3 1 3 1 R T (3)",
+     "text": "(i) Calculate the activation energy for the reaction, using the gradient of the graph and the Arrhenius equation shown. Give your answer to an appropriate number of significant figures, including a sign and units. E 1 l n k = − a × + l n( collision factor ) R = 8 31 . Jmol K − 1 − 1 R T (3)",
      "kindGuessed": "calc"
     },
     {

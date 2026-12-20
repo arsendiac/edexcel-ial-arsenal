@@ -143,7 +143,7 @@
        }
       }
      ],
-     "text": "x 5 (b) x d x 1 2 4 1 (2)",
+     "text": "x ∫ 5 (b) x d x + 2 4 1 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -183,7 +183,7 @@
        }
       }
      ],
-     "text": "(ii) Given that a 1 t 2 1 a > 0 t O d ln 7 t a find the exact value of constant a. (Solutions relying on calculator technology are not acceptable.) (4)",
+     "text": "(ii) Given that a + t ∫ 2 1 a > 0 t = d ln 7 t a find the exact value of constant a. (Solutions relying on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -311,7 +311,7 @@
        }
       }
      ],
-     "text": "The iterative formula 3 x 1 O . / n x 1 x 1 2 4sin n n can be used to find an approximation for α. (b) Taking x1 = 0.7, find the values of x2 and x3, giving each answer to 4 decimal places. (2)",
+     "text": "The iterative formula 3 x + = ( ) n x + x 1 2 4sin n n can be used to find an approximation for α. (b) Taking x1 = 0.7, find the values of x2 and x3, giving each answer to 4 decimal places. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -437,7 +437,7 @@
        }
       }
      ],
-     "text": "(a) Given that x x x x B 4 1 3 3 2 1 3 7 8 48 x 1 A 1 2 x x 1 x 3 3 2 12 3 find the values of the constants A and B. (4)",
+     "text": "(a) Given that x x x x B 4 + 3 − 2 + − 7 8 48 ≡ x + A + 2 x x + x − − 2 12 3 find the values of the constants A and B. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -682,7 +682,7 @@
        }
       }
      ],
-     "text": "(a) Prove that nπ 2 cosec 2A – cot A ≡ tan A A n ∈  2 (4)",
+     "text": "(a) Prove that nπ 2 cosec 2A – cot A ≡ tan A A ≠ n ∈ ℤ 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -734,7 +734,7 @@
        }
       }
      ],
-     "text": "° (b) Hence solve, for 0  θ  2 (i) 2 cosec 4θ – cot 2θ = 3 (ii) tan θ + cot θ = 5 Give your answers to 3 significant figures. (5)",
+     "text": "π (b) Hence solve, for 0 ≤ θ ≤ 2 (i) 2 cosec 4θ – cot 2θ = 3 (ii) tan θ + cot θ = 5 Give your answers to 3 significant figures. (5)",
      "kindGuessed": "calc"
     }
    ],

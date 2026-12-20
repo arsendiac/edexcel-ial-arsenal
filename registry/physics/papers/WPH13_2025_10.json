@@ -631,7 +631,7 @@
        }
       }
      ],
-     "text": "(ii) The student attached a 500 g mass to the metre rule at a distance L from the centre of the strain gauge. The strain ε can be calculated using the formula 6WL ε O 2 Ebt where W is the weight of the 500 g mass E is the Young modulus of the wood b is the width of the metre rule t is the thickness of the metre rule. Show that ε is about 1.5 × 10 –3 E = 11.9 GPa L = 0.513 m b = 25.3 mm t = 5.8 mm (3)",
+     "text": "(ii) The student attached a 500 g mass to the metre rule at a distance L from the centre of the strain gauge. The strain ε can be calculated using the formula 6WL ε = Ebt 2 where W is the weight of the 500 g mass E is the Young modulus of the wood b is the width of the metre rule t is the thickness of the metre rule. Show that ε is about 1.5 × 10 –3 E = 11.9 GPa L = 0.513 m b = 25.3 mm t = 5.8 mm (3)",
      "kindGuessed": "calc"
     },
     {
@@ -686,7 +686,7 @@
        }
       }
      ],
-     "text": "(iii) The student added more masses to the metre rule. For each mass he recorded the reading V on the voltmeter and determined the corresponding value of ε. The student recorded the following data to plot a graph of ε against V. Mass / g ε V / mV 500 520 –3 1.5 × 10 750 –3 372 2.24 × 10 1000 494 3 × 10 –3 Criticise the recording of the data. (3)",
+     "text": "(iii) The student added more masses to the metre rule. For each mass he recorded the reading V on the voltmeter and determined the corresponding value of ε. The student recorded the following data to plot a graph of ε against V. Mass / g ε V / mV 500 1.5 × 10 –3 520 750 2.24 × 10 –3 372 1000 3 × 10 –3 494 Criticise the recording of the data. (3)",
      "kindGuessed": "short"
     },
     {

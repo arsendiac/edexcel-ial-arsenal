@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. Find, in simplest form, ∫ 3x  8 1  d − − x 5   3 x 2 (4)",
+     "text": "1. Find, in simplest form, ∫ 3x ( 8 1 ) d − − x 5 3 x 2 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1270,7 +1270,7 @@
        }
       }
      ],
-     "text": "(b) Hence or otherwise  1  (i) find the values of x for which f x = 0  4 (ii) find the value of the constant p such that the curve with equation y = f(x) + p passes through the origin. (2)",
+     "text": "(b) Hence or otherwise ( 1 ) (i) find the values of x for which f x = 0 4 (ii) find the value of the constant p such that the curve with equation y = f(x) + p passes through the origin. (2)",
      "kindGuessed": "calc"
     },
     {

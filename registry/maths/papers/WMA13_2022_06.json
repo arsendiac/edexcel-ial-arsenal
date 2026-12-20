@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "  1 Given that the point P  lies on C,  3 1 , (b) find the equation of the normal to C at P. Write your answer in the form ax + by + c = 0 where a, b and c are integers to be found. (4)",
+     "text": "( ) 1 Given that the point P lies on C, 3 1 , (b) find the equation of the normal to C at P. Write your answer in the form ax + by + c = 0 where a, b and c are integers to be found. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -284,7 +284,7 @@
        }
       }
      ],
-     "text": "(c) Solve the equation 1   f  = g(a + 3)  a (4)",
+     "text": "(c) Solve the equation 1 ( ) f = g(a + 3) a (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -753,7 +753,7 @@
        }
       }
      ],
-     "text": "(b) Find, in terms of k, the range of values of x that satisfy the inequality ½kx – 9½ – 2 < 0 (3)",
+     "text": "(b) Find, in terms of k, the range of values of x that satisfy the inequality |kx – 9| – 2 < 0 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -903,7 +903,7 @@
        }
       }
      ],
-     "text": "(a) Show that f′(x) = k x 1 x 3 2 ( 5 9 2 ) 1 x 1 ( 4 9 ) 2 where k is an integer to be found. (4)",
+     "text": "(a) Show that f′(x) = k x + x − 2 ( 5 9 2 ) 1 x + ( 4 9 ) 2 where k is an integer to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1020,7 +1020,7 @@
        }
       }
      ],
-     "text": "The function g is defined by – 9 g(x) = 2f(x) + 4 4  x  0 (d) Find the range of g (3)",
+     "text": "The function g is defined by – 9 g(x) = 2f(x) + 4 4 ≤ x ≤ 0 (d) Find the range of g (3)",
      "kindGuessed": "calc"
     }
    ],

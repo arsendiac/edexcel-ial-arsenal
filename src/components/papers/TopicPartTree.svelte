@@ -51,7 +51,9 @@
       if (n === undefined) return;
       if (!qnav.order.includes(n)) n = parts[0].n;
       if (qnav.hidden.includes(n)) n = qnav.order.find((x) => !qnav.hidden.includes(x)) ?? n;
-      openQuestion(n, undefined, { scroll });
+      // no #q in the link: leave the URL alone. Writing one while the page is still loading makes the browser jump to
+      // that question, past the title, Solve and the paper's credit.
+      openQuestion(n, undefined, { scroll, hash: !!m });
     };
     const onHash = () => fromHash(true);
     const onFilter = () => {

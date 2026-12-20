@@ -131,7 +131,7 @@
        }
       }
      ],
-     "text": "The point P 1 5 \u001b\u001a lies on C. , 4 2 (b) Find the equation of the tangent to C at P, writing your answer in the form y = mx + c where m and c are integers. (3)",
+     "text": "The point P 1 5 ( ) lies on C. , 4 2 (b) Find the equation of the tangent to C at P, writing your answer in the form y = mx + c where m and c are integers. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -194,7 +194,7 @@
        }
       }
      ],
-     "text": "2. Find 2 ( x 3 3 ) ( 2 x 1 5 ) d x writing the answer in simplest form. (5)",
+     "text": "2. Find ∫ 2 ( x − 3 ) ( 2 x + 5 ) d x writing the answer in simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -395,7 +395,7 @@
        }
       }
      ],
-     "text": "(i) Using the laws of indices, solve p3 O 1 2 5 3 27 9 (3)",
+     "text": "(i) Using the laws of indices, solve 1 p−= 2 5 3 27 9 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -435,7 +435,7 @@
        }
       }
      ],
-     "text": "(ii) Find the real roots of the equation 36 2 x 1 O 1 x 2 3 4 (4)",
+     "text": "(ii) Find the real roots of the equation 36 2 x + = 1 x 2 − 4 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -689,7 +689,7 @@
        }
       }
      ],
-     "text": "6. (a) Sketch the graph of the curve C with equation k 4 y O x 3 k 2 where k is a positive constant. On your sketch show • the coordinates of any points where C cuts the coordinate axes • the equation of the vertical asymptote to C (4)",
+     "text": "6. (a) Sketch the graph of the curve C with equation k 4 y = x − k 2 where k is a positive constant. On your sketch show • the coordinates of any points where C cuts the coordinate axes • the equation of the vertical asymptote to C (4)",
      "kindGuessed": "draw"
     },
     {
@@ -1217,7 +1217,7 @@
        }
       }
      ],
-     "text": "° (i) y O f x 3 \u001b \u001a 6 \u0019 \u0018 (2)",
+     "text": "π ( ) (i) y = f x − 6 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1271,7 +1271,7 @@
        }
       }
      ],
-     "text": "O 3 1 (ii) y 2 f ( ) x (2)",
+     "text": "= −1 (ii) y 2 f ( ) x (2)",
      "kindGuessed": "calc"
     }
    ],

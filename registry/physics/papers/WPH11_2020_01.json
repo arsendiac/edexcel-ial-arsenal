@@ -268,7 +268,7 @@
        }
       }
      ],
-     "text": "5 Two objects P and Q are at the same position at time t = 0 s. The graphs show how the velocity v varies with time t for each object. v / m s−1 v / m s−1 1 1 t / s t / s 0 0 1 2 3 4 1 2 3 4 −1 −1 object P object Q Which of the following statements describes the positions of P and Q at t = 4 s? A P and Q are both at the initial position. B P and Q are the same distance from the initial position. C P is further from the initial position than Q. D Q is further from the initial position than P.",
+     "text": "5 Two objects P and Q are at the same position at time t = 0 s. The graphs show how the velocity v varies with time t for each object. v / m s−1 v / m s−1 1 1 0 t / s 0 t / s 1 2 3 4 1 2 3 4 −1 −1 object P object Q Which of the following statements describes the positions of P and Q at t = 4 s? A P and Q are both at the initial position. B P and Q are the same distance from the initial position. C P is further from the initial position than Q. D Q is further from the initial position than P.",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "6 A ball is travelling horizontally at a speed of 7.0 m s−1. The ball hits a vertical wall and rebounds along its initial path at a speed of 5.0 m s−1. The ball has an acceleration of 300 m s−2 while in contact with the wall. Which of the following expressions gives the time of contact t between the ball and the wall? A t = −− 5 7 − 300 − B t = 5 7 − 300 C t = −− 5 7 300 − D t = 5 7 300",
+     "text": "6 A ball is travelling horizontally at a speed of 7.0 m s−1. The ball hits a vertical wall and rebounds along its initial path at a speed of 5.0 m s−1. The ball has an acceleration of 300 m s−2 while in contact with the wall. Which of the following expressions gives the time of contact t between the ball and the wall? A t = −− 5 7 − 300 B t = 5 − 7 − 300 C t = −− 5 7 300 D t = 5 − 7 300",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -881,7 +881,7 @@
        }
       }
      ],
-     "text": "*14 When concrete is placed under stress, cracks may form. Scientists are investigating ways to prevent cracks from spreading through the concrete. One way to do this is by adding very small capsules containing glue to the concrete mix. As a crack spreads through the concrete, some capsules break, releasing glue which fills the crack, as shown. crack capsules containing glue glue concrete Two samples of concrete, of identical size, were placed under stress. Sample A consisted of concrete only, Sample B consisted of concrete with capsules containing glue. The stress-strain graphs for the samples up to the maximum stress before fracture are shown. \u0007sample A only concrete \u0007sample B concrete with capsules containing glue Strain Explain how adding capsules containing glue changes the properties of the concrete. (6)",
+     "text": "*14 When concrete is placed under stress, cracks may form. Scientists are investigating ways to prevent cracks from spreading through the concrete. One way to do this is by adding very small capsules containing glue to the concrete mix. As a crack spreads through the concrete, some capsules break, releasing glue which fills the crack, as shown. crack capsules containing glue glue concrete Two samples of concrete, of identical size, were placed under stress. Sample A consisted of concrete only, Sample B consisted of concrete with capsules containing glue. The stress-strain graphs for the samples up to the maximum stress before fracture are shown. sample A only concrete sample B concrete with capsules containing glue Strain Explain how adding capsules containing glue changes the properties of the concrete. (6)",
      "kindGuessed": "extended"
     }
    ],

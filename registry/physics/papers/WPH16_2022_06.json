@@ -689,7 +689,7 @@
        }
       }
      ],
-     "text": "(c) A scientist named Henry Moseley suggested that Z µ f 0.5 Explain whether the graph supports this suggestion. (2)",
+     "text": "(c) A scientist named Henry Moseley suggested that Z ∝ f 0.5 Explain whether the graph supports this suggestion. (2)",
      "kindGuessed": "short"
     }
    ],
@@ -916,7 +916,7 @@
        }
       }
      ],
-     "text": "(b) The student was given a different size metal nut. She measured the distances shown. d s She calculated the shaded area A of the metal using the formula 2 s2 – π 3 4d 2 A = s = 16.83 mm ± 0.02 mm d = 8.55 mm ± 0.04 mm A = 1.88 cm2 Show that the uncertainty in A is about 0.01 cm2. (4)",
+     "text": "(b) The student was given a different size metal nut. She measured the distances shown. d s She calculated the shaded area A of the metal using the formula 2 s2 – π 3 A = 4d 2 s = 16.83 mm ± 0.02 mm d = 8.55 mm ± 0.04 mm A = 1.88 cm2 Show that the uncertainty in A is about 0.01 cm2. (4)",
      "kindGuessed": "calc"
     },
     {

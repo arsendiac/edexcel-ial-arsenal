@@ -686,7 +686,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the Chi-squared value using the formula: (3) O ( O 3 E ) 2 χ 2 E",
+     "text": "(i) Calculate the Chi-squared value using the formula: (3) =∑ ( O − E ) 2 χ 2 E",
      "kindGuessed": "calc"
     },
     {

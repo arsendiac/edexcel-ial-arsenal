@@ -267,7 +267,7 @@
        }
       }
      ],
-     "text": "5 An electron is travelling horizontally at velocity v through a uniform magnetic field of magnetic flux density B. The magnetic field is at an angle of 24° to the vertical, as shown. Not to scale B 24 X Y There is a force F acting on the electron due to the magnetic field. The force F is acting into the page. Which row of the table gives the magnitude and direction of v? Magnitude of v Direction of v F A from X to Y B e sin 24 F B from Y to X B e sin 24 F C from X to Y B e sin 66 F D from Y to X B e sin 66",
+     "text": "5 An electron is travelling horizontally at velocity v through a uniform magnetic field of magnetic flux density B. The magnetic field is at an angle of 24° to the vertical, as shown. Not to scale B 24° X Y There is a force F acting on the electron due to the magnetic field. The force F is acting into the page. Which row of the table gives the magnitude and direction of v? Magnitude of v Direction of v F A from X to Y B × e × sin 24° F B from Y to X B × e × sin 24° F C from X to Y B × e × sin 66° F D from Y to X B × e × sin 66°",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -317,7 +317,7 @@
        }
       }
      ],
-     "text": "6 An electron has a kinetic energy of 3.5 × 10–28 J. Which of the following gives the momentum of the electron in kg m s–1? 3 28 2 (3.5 10 ) A 3 31 2 9.11 10 B ( . 9 11 10 3 31 2 ) 2 3 5 . 10 3 28 C 3 19 3 28 2 1.6 10 3.5 10 D 3 31 3 28 2 9.11 10 3.5 10",
+     "text": "6 An electron has a kinetic energy of 3.5 × 10–28 J. Which of the following gives the momentum of the electron in kg m s–1? × − 28 2 (3.5 10 ) A × × − 31 2 9.11 10 B ( . 9 11 × 10 − 31 2 ) 2 × 3 5 . × 10 − 28 C × × − 19 × × − 28 2 1.6 10 3.5 10 D × × − 31 × × − 28 2 9.11 10 3.5 10",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -519,7 +519,7 @@
        }
       }
      ],
-     "text": "10 A proton and an anti-proton travel in opposite directions towards each other. Each particle has energy of 450 GeV. When the particles collide, they annihilate and create a particle-antiparticle pair. Which of the following expressions gives the maximum mass, in kg, of the antiparticle produced? 6 3 19 450 10 1.6 10 A 8 2 2 (3.00 10 ) 6 3 19 450 10 1.6 10 B 8 2 (3.00 10 ) 9 3 19 450 10 1.6 10 C 8 2 (3.00 10 ) 9 3 19 2 450 10 1.6 10 D 8 2 (3.00 10 )",
+     "text": "10 A proton and an anti-proton travel in opposite directions towards each other. Each particle has energy of 450 GeV. When the particles collide, they annihilate and create a particle-antiparticle pair. Which of the following expressions gives the maximum mass, in kg, of the antiparticle produced? × 6 × × − 19 450 10 1.6 10 A × × 8 2 2 (3.00 10 ) × 6 × × − 19 450 10 1.6 10 B × 8 2 (3.00 10 ) × 9 × × − 19 450 10 1.6 10 C × 8 2 (3.00 10 ) × × 9 × × − 19 2 450 10 1.6 10 D × 8 2 (3.00 10 )",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1651,7 +1651,7 @@
        }
       }
      ],
-     "text": "(ii) Show that the angle θ of the thread to the vertical is given by v 2 θ O tan rg (3)",
+     "text": "(ii) Show that the angle θ of the thread to the vertical is given by v 2 θ = tan rg (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1926,7 +1926,7 @@
        }
       }
      ],
-     "text": "(iii) The diagram shows the directions of the three particles involved in the decay. Not to scale θ 65 n \u001a+ Σ+ Determine the magnitude and direction of the momentum of the neutron. momentum of Σ + particle = 3.67 × 10–19 kg m s–1 magnitude of momentum of π+ = 1.07 × 10–19 kg m s–1 (6)",
+     "text": "(iii) The diagram shows the directions of the three particles involved in the decay. Not to scale θ 65° n π+ Σ+ Determine the magnitude and direction of the momentum of the neutron. momentum of Σ + particle = 3.67 × 10–19 kg m s–1 magnitude of momentum of π+ = 1.07 × 10–19 kg m s–1 (6)",
      "kindGuessed": "calc"
     },
     {

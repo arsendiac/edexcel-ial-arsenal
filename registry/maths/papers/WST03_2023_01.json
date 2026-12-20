@@ -249,7 +249,7 @@
        }
       }
      ],
-     "text": "(e) Explain why the use of σ 2 O s is reasonable in this situation. 2 (1)",
+     "text": "(e) Explain why the use of σ 2 = s is reasonable in this situation. 2 (1)",
      "kindGuessed": "short"
     }
    ],
@@ -581,7 +581,7 @@
        }
       }
      ],
-     "text": "The 4 classes of customers aged between 17 and 50 give a value of ( O 3 E ) 2 O 7 123 correct to 3 decimal places. . E (b) Test, at the 1% level of significance, whether or not making a claim is independent of age. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
+     "text": "The 4 classes of customers aged between 17 and 50 give a value of ( O − E ) 2 ∑ = 7 123 correct to 3 decimal places. . E (b) Test, at the 1% level of significance, whether or not making a claim is independent of age. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -737,7 +737,7 @@
        }
       }
      ],
-     "text": "The research student uses the probability from part (b) to calculate a new set of expected frequencies, none of which are less than 5 . / 2 O 3 E The statistic is evaluated and found to be 2.47 E (c) Test, at the 5% significance level, whether using a binomial distribution is suitable to model the number of children who are girls in a family of 4 children. You should state your hypotheses and the critical value used. (4)",
+     "text": "The research student uses the probability from part (b) to calculate a new set of expected frequencies, none of which are less than 5 ( ) 2 O − E ∑ The statistic is evaluated and found to be 2.47 E (c) Test, at the 5% significance level, whether using a binomial distribution is suitable to model the number of children who are girls in a family of 4 children. You should state your hypotheses and the critical value used. (4)",
      "kindGuessed": "calc"
     }
    ],

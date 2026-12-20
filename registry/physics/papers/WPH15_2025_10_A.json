@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "6 Star X and star Y have the same luminosity. The distance of star Y from the Earth is d. When viewed from Earth, the intensity of star X is four times the intensity of star Y. Which of the following is a possible value for the distance of star X from the Earth? d A 4 \u0007d B 2 C 2d D \u00074d",
+     "text": "6 Star X and star Y have the same luminosity. The distance of star Y from the Earth is d. When viewed from Earth, the intensity of star X is four times the intensity of star Y. Which of the following is a possible value for the distance of star X from the Earth? d A 4 d B 2 C 2d D 4d",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -724,7 +724,7 @@
        }
       }
      ],
-     "text": "(b) Sagittarius A* is a black hole at the centre of our galaxy. Nothing can escape from a black hole, not even light. Calculate the maximum radius of Sagittarius A*. mass of Sun M = 1.99 × 10 30 kg mass of Sagittarius A* = 4.30 × 10 6 M (2)",
+     "text": "(b) Sagittarius A* is a black hole at the centre of our galaxy. Nothing can escape from a black hole, not even light. Calculate the maximum radius of Sagittarius A*. mass of Sun M☉ = 1.99 × 10 30 kg mass of Sagittarius A* = 4.30 × 10 6 M☉ (2)",
      "kindGuessed": "calc"
     }
    ],

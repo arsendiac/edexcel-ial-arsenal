@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 Which equation represents the standard enthalpy change of formation, ΔfH d, for aluminium oxide? A 2Al(s) + 1½O2(g) → Al2O3(s) B 2Al(s) + 3O(g) → Al2O3(s) C 4Al(s) + 3O2(g) → 2Al2O3(s) D 4Al(s) + 6O(g) → 2Al2O3(s)",
+     "text": "1 Which equation represents the standard enthalpy change of formation, ΔfH ⦵, for aluminium oxide? A 2Al(s) + 1½O2(g) → Al2O3(s) B 2Al(s) + 3O(g) → Al2O3(s) C 4Al(s) + 3O2(g) → 2Al2O3(s) D 4Al(s) + 6O(g) → 2Al2O3(s)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -777,7 +777,7 @@
        }
       }
      ],
-     "text": "11 A mixture of hydrogen and iodine is left in a sealed container at 300 °C until equilibrium is established. H2(g) + I2(g)  2HI(g) The equilibrium mixture is then cooled and the colour of the mixture darkens. Which is correct? Change in position of Enthalpy change of equilibrium when the forward reaction system is cooled A left endothermic B left exothermic C right endothermic D right exothermic",
+     "text": "11 A mixture of hydrogen and iodine is left in a sealed container at 300 °C until equilibrium is established. H2(g) + I2(g) ⇌ 2HI(g) The equilibrium mixture is then cooled and the colour of the mixture darkens. Which is correct? Change in position of Enthalpy change of equilibrium when the forward reaction system is cooled A left endothermic B left exothermic C right endothermic D right exothermic",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -2271,7 +2271,7 @@
        }
       }
      ],
-     "text": "(d) Ethanol can be manufactured by reacting ethene with steam. C2H4(g) + H2O(g)  C2H5OH(g) ΔrH = −45 kJ mol−1 This reaction is usually carried out in industry at 300 °C and 70 atm pressure using a catalyst. Explain the effect on the equilibrium position and the equilibrium yield of ethanol if the reaction is carried out at 300 °C and 200 atm pressure. (2)",
+     "text": "(d) Ethanol can be manufactured by reacting ethene with steam. C2H4(g) + H2O(g) ⇌ C2H5OH(g) ΔrH = −45 kJ mol−1 This reaction is usually carried out in industry at 300 °C and 70 atm pressure using a catalyst. Explain the effect on the equilibrium position and the equilibrium yield of ethanol if the reaction is carried out at 300 °C and 200 atm pressure. (2)",
      "kindGuessed": "short"
     }
    ],

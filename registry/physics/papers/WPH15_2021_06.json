@@ -468,7 +468,7 @@
        }
       }
      ],
-     "text": "9 An object oscillates with simple harmonic motion. The period of oscillation is 0.55 s and the amplitude is 0.25 m. Which of the following shows a correct calculation of the maximum velocity of the object? A 2π × 0.55 × 0.25 2π B 0.55 × 0.25 C (2π × 0.55)2 × 0.25 2  2π  D  × 0.25    0.55",
+     "text": "9 An object oscillates with simple harmonic motion. The period of oscillation is 0.55 s and the amplitude is 0.25 m. Which of the following shows a correct calculation of the maximum velocity of the object? A 2π × 0.55 × 0.25 2π B 0.55 × 0.25 C (2π × 0.55)2 × 0.25 2 ( 2π ) D × 0.25 0.55",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1631,7 +1631,7 @@
        }
       }
      ],
-     "text": "(d) Calculate, in MeV, the binding energy per nucleon for a nucleus of 236 92U. Mass / GeV/c2 92U 219.8750 236 n 0.93956 p 0.93827 (2)",
+     "text": "(d) Calculate, in MeV, the binding energy per nucleon for a nucleus of 236 92U. Mass / GeV/c2 236 92U 219.8750 n 0.93956 p 0.93827 (2)",
      "kindGuessed": "calc"
     },
     {

@@ -130,7 +130,7 @@
        }
       }
      ],
-     "text": "(b) Shade, on an Argand diagram, the region defined by z 3 3 3 4 i z 1 1 1 i You do not need to determine the coordinates of any intercepts on the coordinate axes. (1)",
+     "text": "(b) Shade, on an Argand diagram, the region defined by ≤ z −− 3 4 i z + + 1 i You do not need to determine the coordinates of any intercepts on the coordinate axes. (1)",
      "kindGuessed": "calc"
     }
    ],
@@ -205,7 +205,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 d 3 y d y d 2 y \u001b . / x O ay \u001a\u0019 1 by 2 1 c d x 3 d x d x 2 where a, b and c are integers to be determined. (4)",
+     "text": "(a) Show that 2 d 3 y d y d 2 y ( ) ( ) x = ay + by 2 + c d x 3 d x d x 2 where a, b and c are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -307,7 +307,7 @@
        }
       }
      ],
-     "text": "3. (a) Express 1 . / . / n n 1 3 1 5 in partial fractions. (2)",
+     "text": "3. (a) Express 1 ( ) ( ) n n + 3 + 5 in partial fractions. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -346,7 +346,7 @@
        }
       }
      ],
-     "text": "(b) Hence, using the method of differences, show that for all positive integer values of n, O\u001b n . / n pn 1 q 1 O . / . / . / . / r 1 r 1 n 1 n 1 3 5 40 4 5 r 1 where p and q are integers to be determined. (4)",
+     "text": "(b) Hence, using the method of differences, show that for all positive integer values of n, =∑ n ( ) n pn + q 1 = ( ) ( ) ( ) ( ) r + r + n + n + 3 5 40 4 5 r 1 where p and q are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -385,7 +385,7 @@
        }
       }
      ],
-     "text": "(c) Use the answer to part (b) to determine, as a simplified fraction, the value of 1 1 1 1 1 ... 1 9 11 10 12 24 26 (2)",
+     "text": "(c) Use the answer to part (b) to determine, as a simplified fraction, the value of 1 1 1 + + ... + 9 11 × 10 12 × 24 26 × (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -447,7 +447,7 @@
        }
       }
      ],
-     "text": "1 4. (a) Show that the substitution y 2 = transforms the differential equation t y d 1 y O xy 3 (I) x d into the differential equation d t 3 2 t O 3 2 x (II) d x (3)",
+     "text": "1 4. (a) Show that the substitution y 2 = transforms the differential equation t y d + y = xy 3 (I) x d into the differential equation d t − 2 t = − 2 x (II) d x (3)",
      "kindGuessed": "calc"
     },
     {
@@ -574,7 +574,7 @@
        }
       }
      ],
-     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use algebra to determine the values of x for which x 1 1 2  1 3 . / . / x x x 3 3 1 2 3 3 (6)",
+     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use algebra to determine the values of x for which x + 1 2 ≤ 1 − ( ) ( ) x x x − 3 + 2 − 3 (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -673,7 +673,7 @@
        }
       }
      ],
-     "text": "6. The transformation T from the z‑plane to the w‑plane is given by z 3 i w O z 3 1 z 1 1 Given that T maps the imaginary axis in the z‑plane to the circle C in the w‑plane, determine (i) the coordinates of the centre of C (ii) the radius of C (7)",
+     "text": "6. The transformation T from the z‑plane to the w‑plane is given by z − i w = z ≠− 1 z + 1 Given that T maps the imaginary axis in the z‑plane to the circle C in the w‑plane, determine (i) the coordinates of the centre of C (ii) the radius of C (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -849,7 +849,7 @@
        }
       }
      ],
-     "text": "8. (a) Given that t = ln x, where x > 0, show that 2 y 2 y y \u001a d d d O e 3 2 t 3 \u001b \u0019\u0018 x 2 t 2 t d d d (3)",
+     "text": "8. (a) Given that t = ln x, where x > 0, show that 2 y ( 2 y y ) d d d = e − 2 t − x 2 t 2 t d d d (3)",
      "kindGuessed": "calc"
     },
     {
@@ -888,7 +888,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that the transformation t = ln x, where x > 0, transforms the differential equation 2 y d 3 . / 2 x 2 3 2 y O 1 1 4 ln x 2 ln x (I) x 2 d into the differential equation 2 y y d d 3 3 2 y O 1 1 4 t 3 2 t 2 (II) t 2 t d d (1)",
+     "text": "(b) Hence show that the transformation t = ln x, where x > 0, transforms the differential equation 2 y d −( ) 2 x 2 − 2 y = + 1 4 ln x 2 ln x (I) x 2 d into the differential equation 2 y y d d − − 2 y = + 1 4 t − 2 t 2 (II) t 2 t d d (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1231,7 +1231,7 @@
        }
       }
      ],
-     "text": "The finite region R, shown shaded in Figure 1, is bounded by C, the initial line and l. (b) Use algebraic integration to show that the area of R is p ° 1 q 3 1 r where p, q and r are simplified rational numbers to be determined. (7)",
+     "text": "The finite region R, shown shaded in Figure 1, is bounded by C, the initial line and l. (b) Use algebraic integration to show that the area of R is p π + q 3 + r where p, q and r are simplified rational numbers to be determined. (7)",
      "kindGuessed": "calc"
     }
    ],

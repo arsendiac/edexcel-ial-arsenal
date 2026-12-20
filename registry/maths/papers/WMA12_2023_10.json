@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "(b) Find the value of rO 100 ur 1 (2)",
+     "text": "(b) Find the value of r=∑ 100 ur 1 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -257,7 +257,7 @@
        }
       }
      ],
-     "text": "(a) Solve, for 0 < θ  360° the equation 2 tan θ + 3 sin θ = 0 giving your answers, as appropriate, to one decimal place. (5)",
+     "text": "(a) Solve, for 0 < θ ≤ 360° the equation 2 tan θ + 3 sin θ = 0 giving your answers, as appropriate, to one decimal place. (5)",
      "kindGuessed": "calc"
     },
     {

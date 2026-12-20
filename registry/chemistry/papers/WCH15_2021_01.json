@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 The standard hydrogen electrode uses an electrode of platinum coated in a finely divided form of the metal called platinum black. What is the purpose of this coating? A \u0007to increase the rate of the equilibrium between the hydrogen gas and the hydrogen ions B to provide an inert protective coating for the electrode C to increase the electrical conductivity of the electrode D to ensure that the conditions remain standard",
+     "text": "2 The standard hydrogen electrode uses an electrode of platinum coated in a finely divided form of the metal called platinum black. What is the purpose of this coating? A to increase the rate of the equilibrium between the hydrogen gas and the hydrogen ions B to provide an inert protective coating for the electrode C to increase the electrical conductivity of the electrode D to ensure that the conditions remain standard",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -221,7 +221,7 @@
        }
       }
      ],
-     "text": "(b) The standard electrode potential for the Fe / Fe2+ electrode system is −0.44 V and E d cell for the reaction is +0.30 V. What is the standard electrode potential for the Sn / Sn2+ electrode system? (1) A −0.74 V B −0.14 V C +0.14 V D +0.74 V",
+     "text": "(b) The standard electrode potential for the Fe / Fe2+ electrode system is −0.44 V and E ⦵ cell for the reaction is +0.30 V. What is the standard electrode potential for the Sn / Sn2+ electrode system? (1) A −0.74 V B −0.14 V C +0.14 V D +0.74 V",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -832,7 +832,7 @@
        }
       }
      ],
-     "text": "14 The repeat unit of a polymer is shown. n NH2 O What is the structure of the monomer? O A NH2 O B NH2 O C NH2 O D NH2",
+     "text": "14 The repeat unit of a polymer is shown. n O NH2 What is the structure of the monomer? O A NH2 O B NH2 O C NH2 O D NH2",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -883,7 +883,7 @@
        }
       }
      ],
-     "text": "15 The repeat unit of a polymer is shown. O H O H H H H H C C C C N C C N CH3 H H H This polymer could be A both a polypeptide and a polyamide B neither a polypeptide nor a polyamide C a polypeptide but not a polyamide D a polyamide but not a polypeptide",
+     "text": "15 The repeat unit of a polymer is shown. O H O H H H H H C C C N C C C N CH3 H H H This polymer could be A both a polypeptide and a polyamide B neither a polypeptide nor a polyamide C a polypeptide but not a polyamide D a polyamide but not a polypeptide",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1684,7 +1684,7 @@
        }
       }
      ],
-     "text": "(a) Deduce the formulae of the ions responsible for the colours of F and G, using the standard electrode potential and E d given, and the values in the Data Booklet. (2)",
+     "text": "(a) Deduce the formulae of the ions responsible for the colours of F and G, using the standard electrode potential and E ⦵ given, and the values in the Data Booklet. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1929,7 +1929,7 @@
        }
       }
      ],
-     "text": "23 Compare and contrast the mechanism of the action of platinum as a catalyst in the * removal of pollutants from car engine exhaust fumes with that of vanadium(V) oxide as a catalyst in the Contact Process for the manufacture of sulfuric acid. General definitions of catalysts are not required. (6)",
+     "text": "* 23 Compare and contrast the mechanism of the action of platinum as a catalyst in the removal of pollutants from car engine exhaust fumes with that of vanadium(V) oxide as a catalyst in the Contact Process for the manufacture of sulfuric acid. General definitions of catalysts are not required. (6)",
      "kindGuessed": "short"
     }
    ],
@@ -2285,7 +2285,7 @@
        }
       }
      ],
-     "text": "(ii) Deduce the structure of quinic acid which combines with caffeic acid to form chlorogenic acid. (1) O H O OH caﬀeic acid OH OH H O O O H O O OH OH OH chlorogenic acid quinic acid",
+     "text": "(ii) Deduce the structure of quinic acid which combines with caffeic acid to form chlorogenic acid. (1) O H O OH caffeic acid OH OH H O O O H O O OH OH OH chlorogenic acid quinic acid",
      "kindGuessed": "short"
     },
     {

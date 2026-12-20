@@ -1,0 +1,21 @@
+---
+/* Unit, paper and question lists for the contribution form (src/lib/paperPicker.ts fills them in). Students don't know
+   our paper ids, so they pick from names. */
+import { PAPER_SUBJECTS } from '../../data/paperSubjects';
+import { mcqUnits } from '../../lib/papers/registry';
+
+interface Props { mcq?: boolean }   // only units with multiple-choice questions
+const { mcq = false } = Astro.props;
+const subjects = PAPER_SUBJECTS.map((s) => ({ name: s.name, units: s.units.filter((u) => !mcq || mcqUnits().has(u.code)) })).filter((s) => s.units.length);
+---
+<div class="paper-picker" data-picker>
+  <p class="correction-context" data-known hidden><span data-known-text></span> <button type="button" class="picker-change" data-change>Change</button></p>
+  <div class="picker-row">
+    <label>Unit<select data-unit required><option value="">Choose a unit</option>
+      {subjects.map((s) => <optgroup label={s.name}>{s.units.map((u) => <option value={u.code}>{u.code} {u.title}</option>)}</optgroup>)}
+    </select></label>
+    <label>Paper<select name="paper" required><option value="">Choose a unit first</option></select></label>
+    <label>{mcq ? 'Question' : 'Question or part'}<select name="part" required><option value="">Choose a paper first</option></select></label>
+  </div>
+  <p class="field-error" data-list-problem hidden>The list of papers didn't load. Check your connection. <button type="button" class="picker-change" data-list-retry>Try again</button></p>
+</div>

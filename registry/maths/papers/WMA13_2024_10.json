@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Solve, for 0 < θ  360° , the equation 2 θ + 7 sec θ – 3 = 0 3 tan giving your answers to one decimal place. (5)",
+     "text": "1. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Solve, for 0 < θ ≤ 360° , the equation 2 θ + 7 sec θ – 3 = 0 3 tan giving your answers to one decimal place. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -321,7 +321,7 @@
        }
       }
      ],
-     "text": "(b) Find the set of values of x for which | f (x) |  5 2 x (4)",
+     "text": "(b) Find the set of values of x for which | f (x) | ≥ 5 2 x (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -615,7 +615,7 @@
        }
       }
      ],
-     "text": "(b) Hence or otherwise, solve, for 0 < θ  360° , the equation 2 sin 3θ = 5 sin 2θ giving your answers, in degrees, to one decimal place as appropriate. (4)",
+     "text": "(b) Hence or otherwise, solve, for 0 < θ ≤ 360° , the equation 2 sin 3θ = 5 sin 2θ giving your answers, in degrees, to one decimal place as appropriate. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -867,7 +867,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 2 . / f′ (x) = kx x 1 3 4 x 1 7 where k is a constant to be found. (4)",
+     "text": "(a) Show that 2 2 ( ) f′ (x) = kx x + 3 4 x + 7 where k is a constant to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -945,7 +945,7 @@
        }
       }
      ],
-     "text": "(c) Hence find the range of the function g defined by g (x) = –4 f (x) x  – 7 4 (2)",
+     "text": "(c) Hence find the range of the function g defined by g (x) = –4 f (x) x ≥ – 7 4 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -984,7 +984,7 @@
        }
       }
      ],
-     "text": "The point Q with coordinates 1 3 \u001b\u001a lies on C. , 2 8 (d) Find the coordinates of the point to which Q is mapped when C is transformed to the curve with equation 3 \u001b y = 40 f x 3 2 – 8 \u001a\u0019 (2)",
+     "text": "The point Q with coordinates 1 ( 3 ) lies on C. , 2 8 (d) Find the coordinates of the point to which Q is mapped when C is transformed to the curve with equation 3 ( ) y = 40 f x − 2 – 8 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1191,7 +1191,7 @@
        }
       }
      ],
-     "text": "The heart rate of the horse is 37 bpm after M minutes. (d) Show that M is a solution of the equation 8 \u001a t O 5 ln \u001b \u0019\u0018 1 3 0 9 . t 1 4 e (2)",
+     "text": "The heart rate of the horse is 37 bpm after M minutes. (d) Show that M is a solution of the equation ( 8 ) t = 5 ln + − 0 9 . t 1 4 e (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1230,7 +1230,7 @@
        }
       }
      ],
-     "text": "Using the iteration formula 8 \u0019 tn with t1 = 10 O 5 ln \u001b\u001a \u0018\u0017 tn 1 1 3 0 9 . 1 1 4 e (e) (i) find, to 4 decimal places, the value of t2 (ii) find, to 4 decimal places, the value of M (3)",
+     "text": "Using the iteration formula 8 ( ) tn with t1 = 10 = 5 ln tn + 1 − 0 9 . 1 + 4 e (e) (i) find, to 4 decimal places, the value of t2 (ii) find, to 4 decimal places, the value of M (3)",
      "kindGuessed": "calc"
     }
    ],

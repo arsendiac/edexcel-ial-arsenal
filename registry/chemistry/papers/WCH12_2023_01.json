@@ -1663,7 +1663,7 @@
        }
       }
      ],
-     "text": "(i) Complete a possible dot-and-cross diagram for N3 – . Show outer electrons only. (2)   –    N N N       ",
+     "text": "(i) Complete a possible dot-and-cross diagram for N3 – . Show outer electrons only. (2) [ ] – N N N",
      "kindGuessed": "short"
     },
     {
@@ -2272,7 +2272,7 @@
        }
       }
      ],
-     "text": "(c) In Stage 2, the hydrogen from Stage 1 reacts with nitrogen (from the air) to produce ammonia. The conditions for this reaction are: • a temperature of 700 K • a pressure in the range 100–200 atm • an iron catalyst N2(g) + 3H2(g)  2NH3(g) ΔH = –92 kJ mol–1 Give one advantage and one disadvantage of using a pressure of 200 atm, compared to a pressure of 100 atm, in Stage 2. (2)",
+     "text": "(c) In Stage 2, the hydrogen from Stage 1 reacts with nitrogen (from the air) to produce ammonia. The conditions for this reaction are: • a temperature of 700 K • a pressure in the range 100–200 atm • an iron catalyst N2(g) + 3H2(g) ⇌ 2NH3(g) ΔH = –92 kJ mol–1 Give one advantage and one disadvantage of using a pressure of 200 atm, compared to a pressure of 100 atm, in Stage 2. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2526,7 +2526,7 @@
        }
       }
      ],
-     "text": "(f) The NO from the first reaction in Stage 3 is cooled and then converted to nitrogen dioxide, NO2 , by reaction with more O2 . 2NO(g) + O2(g)  2NO2(g) Nitric acid, HNO3(aq), is produced by the addition of water. 3NO2(g) + H2O(l) → 2HNO3(aq) + NO(g) Explain how adding water in the second reaction affects the yield of NO2 in the first reaction. (2)",
+     "text": "(f) The NO from the first reaction in Stage 3 is cooled and then converted to nitrogen dioxide, NO2 , by reaction with more O2 . 2NO(g) + O2(g) ⇌ 2NO2(g) Nitric acid, HNO3(aq), is produced by the addition of water. 3NO2(g) + H2O(l) → 2HNO3(aq) + NO(g) Explain how adding water in the second reaction affects the yield of NO2 in the first reaction. (2)",
      "kindGuessed": "short"
     },
     {

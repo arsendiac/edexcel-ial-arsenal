@@ -1045,7 +1045,7 @@
        }
       }
      ],
-     "text": "A random sample of n tennis balls T T T Tn , , , ..., is taken. 1 2 3 n O The random variable Y O n 3 T 3 Tr ( )1 1 r 2 . / O . Given that P Y > 40 0 0838 correct to 4 decimal places, (c) find n. (8)",
+     "text": "A random sample of n tennis balls T T T Tn , , , ..., is taken. 1 2 3 n =∑ The random variable Y = n − T − Tr ( )1 1 r 2 ( ) = . Given that P Y > 40 0 0838 correct to 4 decimal places, (c) find n. (8)",
      "kindGuessed": "calc"
     }
    ],

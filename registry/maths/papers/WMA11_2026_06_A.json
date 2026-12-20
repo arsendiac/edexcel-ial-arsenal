@@ -68,7 +68,7 @@
        }
       }
      ],
-     "text": "1. Find \u0015 2 \u001b \u0018 . / x 2 x 3 3 2 1 4 d \u001a\u0019 \u0017\u0016 2 x giving the answer in simplest form. (5)",
+     "text": "1. Find ∫ 2 ( ) ( ) x 2 x 3 − 2 + 4 d 2 x giving the answer in simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -422,7 +422,7 @@
        }
       }
      ],
-     "text": "(i) Using the laws of indices, solve 1 p3 O 2 3 5 16 128 (3)",
+     "text": "(i) Using the laws of indices, solve 1 2 3 p−= 5 16 128 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -461,7 +461,7 @@
        }
       }
      ],
-     "text": "(ii) Find the real roots of the equation . / O 2 x 2 x 2 3 2 1 18 (4)",
+     "text": "(ii) Find the real roots of the equation ( ) = 2 x 2 x 2 − 2 + 18 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -893,7 +893,7 @@
        }
       }
      ],
-     "text": "(a) (i) show that k = 18 (ii) find the equation of the tangent to C at P. Give the answer in the form y O mx 1 c , where m and c are constants. (6)",
+     "text": "(a) (i) show that k = 18 (ii) find the equation of the tangent to C at P. Give the answer in the form y = mx + c , where m and c are constants. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1021,7 +1021,7 @@
        }
       }
      ],
-     "text": "x 0 (a) Deduce the range of values of x for which f ( ) (2)",
+     "text": "x ≤0 (a) Deduce the range of values of x for which f ( ) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1102,7 +1102,7 @@
        }
       }
      ],
-     "text": ". / The curve C2 has equation y x x O 3 3 5 (c) Find the exact x coordinates of all points of intersection of C1 and C2 (4)",
+     "text": "( ) The curve C2 has equation y x x = 3 − 5 (c) Find the exact x coordinates of all points of intersection of C1 and C2 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1269,7 +1269,7 @@
        }
       }
      ],
-     "text": "(c) Solve the equation . / O 0 cos x 1 k x for values of x in the range 3600 N 3960 (2)",
+     "text": "(c) Solve the equation ( ) = 0 cos x + k ° ≤x for values of x in the range 3600 ° < 3960 ° (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1321,7 +1321,7 @@
        }
       }
      ],
-     "text": "(d) Find the coordinates of the point to which P is mapped when C is transformed to the curve with equation . / (i) y O 3 4cos x 1 k . / (ii) y O cos x 3 3 k (2)",
+     "text": "(d) Find the coordinates of the point to which P is mapped when C is transformed to the curve with equation ( ) (i) y = − 4cos x + k ° ( ) (ii) y = cos x − 3 k ° (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1397,7 +1397,7 @@
        }
       }
      ],
-     "text": "(a) show that when l touches C k 2 k 2 1 25 3 13 O 0 (4)",
+     "text": "(a) show that when l touches C k 2 k 2 + 25 − 13 = 0 (4)",
      "kindGuessed": "calc"
     },
     {

@@ -247,7 +247,7 @@
        }
       }
      ],
-     "text": "Jen rolls each die once. (e) Find P(R + B  5) (2)",
+     "text": "Jen rolls each die once. (e) Find P(R + B ≤ 5) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -530,7 +530,7 @@
        }
       }
      ],
-     "text": "Bobby calculates the following statistics from these observations x O 23 72 . x 2 O 13 4228 . (d) Show that the standard deviation of these observations is 0.176 to 3 significant figures. (2)",
+     "text": "Bobby calculates the following statistics from these observations ∑ ∑ x = 23 72 . x 2 = 13 4228 . (d) Show that the standard deviation of these observations is 0.176 to 3 significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -583,7 +583,7 @@
        }
       }
      ],
-     "text": "(i) Show that y O 8 91 . (2)",
+     "text": "∑ (i) Show that y = 8 91 . (2)",
      "kindGuessed": "calc"
     },
     {

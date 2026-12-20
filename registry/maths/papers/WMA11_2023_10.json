@@ -272,7 +272,7 @@
        }
       }
      ],
-     "text": "4 3 ab 3 (c) \u001b\u001a 2 (2)",
+     "text": "4 − ab ( ) 3 (c) 2 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -347,7 +347,7 @@
        }
       }
      ],
-     "text": "3 (a) Write 8 15 in the form a 3 + b 5 where a and b are integers to be found. 1 2 3 5 (3)",
+     "text": "− (a) Write 8 15 in the form a 3 + b 5 where a and b are integers to be found. + 2 3 5 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -386,7 +386,7 @@
        }
       }
      ],
-     "text": "(b) Hence, or otherwise, solve . / x 1 5 3 5 O 40 3 2 x 3 giving your answer in simplest form. (3)",
+     "text": "(b) Hence, or otherwise, solve ( ) x + 5 3 5 = 40 − 2 x 3 giving your answer in simplest form. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -563,7 +563,7 @@
        }
       }
      ],
-     "text": "A copy of Figure 1, labelled Diagram 1, is shown on the next page. (c) On Diagram 1, add a sketch of the curve with equation 3 2 y O x 1 x 1 x 4 4 On your sketch, state clearly the coordinates of each point where this curve cuts or meets the coordinate axes. (3) y y C C O x O x Diagram 1 copy of Diagram 1 Only use the copy of Diagram 1 if you need to redraw your answer to part (c).",
+     "text": "A copy of Figure 1, labelled Diagram 1, is shown on the next page. (c) On Diagram 1, add a sketch of the curve with equation 3 2 y = x + x + x 4 4 On your sketch, state clearly the coordinates of each point where this curve cuts or meets the coordinate axes. (3) y y C C O x O x Diagram 1 copy of Diagram 1 Only use the copy of Diagram 1 if you need to redraw your answer to part (c).",
      "kindGuessed": "draw"
     },
     {
@@ -602,7 +602,7 @@
        }
       }
      ],
-     "text": "(d) Hence state the number of real solutions of the equation 3 2 ( x 1 2 )( x 1 4 x 1 4 x ) O 1 giving a reason for your answer. (1)",
+     "text": "(d) Hence state the number of real solutions of the equation 3 2 ( x + 2 )( x + 4 x + 4 x ) = 1 giving a reason for your answer. (1)",
      "kindGuessed": "calc"
     }
    ],
@@ -1074,7 +1074,7 @@
        }
       }
      ],
-     "text": "(a) Show that C1 and C2 meet when 4 2 x 3 x 3 O 2 7 15 0 (2)",
+     "text": "(a) Show that C1 and C2 meet when 4 2 x − x − = 2 7 15 0 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1242,7 +1242,7 @@
        }
       }
      ],
-     "text": "Given also that 2 • the target area, PQRS, is 90 m • length PQ = x metres (b) show that 2 x 1 x 3 O 5 12 1500 0 (3)",
+     "text": "Given also that 2 • the target area, PQRS, is 90 m • length PQ = x metres (b) show that 2 x + x − = 5 12 1500 0 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1448,7 +1448,7 @@
        }
       }
      ],
-     "text": "The curve C2 has equation y O 2sin x 1 k , where k is a constant. The point R a, 12 3 \u001b \u001b\u001a and the point S 3 a, 3 5 , both lie on C2 \u001a\u0019 5 Given that a is a constant less than 90 (c) find the value of k. (2)",
+     "text": "The curve C2 has equation y = 2sin x ° + k , where k is a constant. The point R a, 12 3 ( ) ( ) and the point S − a, − 5 , both lie on C2 5 Given that a is a constant less than 90 (c) find the value of k. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1524,7 +1524,7 @@
        }
       }
      ],
-     "text": "(a) Write 2 x 2 x in the form 3 12 1 14 2 a x + b + c ( ) where a, b and c are constants to be found. (3)",
+     "text": "(a) Write 2 x 2 x in the form − 12 + 14 2 a x + b + c ( ) where a, b and c are constants to be found. (3)",
      "kindGuessed": "calc"
     },
     {

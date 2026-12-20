@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "233 3 A nucleus of element X emits an alpha particle to produce the nucleus 91Y. Which of the following is the correct nucleon structure of element X? A 95 protons and 235 neutrons B 93 protons and 144 neutrons C 93 protons and 237 neutrons D 89 protons and 138 neutrons",
+     "text": "3 A nucleus of element X emits an alpha particle to produce the nucleus 233 91Y. Which of the following is the correct nucleon structure of element X? A 95 protons and 235 neutrons B 93 protons and 144 neutrons C 93 protons and 237 neutrons D 89 protons and 138 neutrons",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -324,7 +324,7 @@
        }
       }
      ],
-     "text": "6 Point charges of equal magnitude are placed close together, as shown. – + Which of the following diagrams shows the electric field around the charges? – – + + A B – + C D A B C D",
+     "text": "6 Point charges of equal magnitude are placed close together, as shown. – + Which of the following diagrams shows the electric field around the charges? – + – + A B – + C D A B C D",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -525,7 +525,7 @@
        }
       }
      ],
-     "text": "10 A proton is accelerated by a uniform electric field. After time t the speed of the proton has increased by Δv. 4 A helium nucleus 2He is accelerated by the same electric field. After what time will the helium nucleus achieve the same change in speed? A 4t B 2t t C 2 t D 4",
+     "text": "10 A proton is accelerated by a uniform electric field. After time t the speed of the proton has increased by Δv. A helium nucleus 4 2He is accelerated by the same electric field. After what time will the helium nucleus achieve the same change in speed? A 4t B 2t t C 2 t D 4",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -627,7 +627,7 @@
        }
       }
      ],
-     "text": "(b) Explain whether the following decay would be possible. You should consider conservation of charge and lepton number. – → e – + νe + ν – μ μ (3)",
+     "text": "(b) Explain whether the following decay would be possible. You should consider conservation of charge and lepton number. μ – → e – + νe + ν – μ (3)",
      "kindGuessed": "short"
     }
    ],
@@ -844,7 +844,7 @@
        }
       }
      ],
-     "text": "(i) Show that the radius of the circular path is about 800 m. mass of aeroplane = 1200 kg −1 speed of aeroplane = 54 m s (5)",
+     "text": "(i) Show that the radius of the circular path is about 800 m. mass of aeroplane = 1200 kg speed of aeroplane = 54 m s −1 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -897,7 +897,7 @@
        }
       }
      ],
-     "text": "(ii) Determine the time taken by the plane to move through 90° of the circular path. −1 speed of aeroplane = 54 m s (2)",
+     "text": "(ii) Determine the time taken by the plane to move through 90° of the circular path. speed of aeroplane = 54 m s −1 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1220,7 +1220,7 @@
        }
       }
      ],
-     "text": "(b) A voltmeter was connected across the ends of a second wire. The student moved this wire vertically downwards between the magnets at a constant speed. A potential difference (p.d.) was observed on the voltmeter while the wire was moving. Calculate the maximum p.d. that could have been measured. length of each magnet = 34 mm height of each magnet = 20 mm magnetic flux density between magnets = 0.35 T −1 vertical speed of wire = 2.2 m s (5)",
+     "text": "(b) A voltmeter was connected across the ends of a second wire. The student moved this wire vertically downwards between the magnets at a constant speed. A potential difference (p.d.) was observed on the voltmeter while the wire was moving. Calculate the maximum p.d. that could have been measured. length of each magnet = 34 mm height of each magnet = 20 mm magnetic flux density between magnets = 0.35 T vertical speed of wire = 2.2 m s −1 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1559,7 +1559,7 @@
        }
       }
      ],
-     "text": "(ii) An experiment was carried out using similar apparatus. 7 m s −1 . Show that v was about 3 × 10 d = 1.5 cm −4 T B = 5.5 × 10 V = 231 V (2)",
+     "text": "(ii) An experiment was carried out using similar apparatus. Show that v was about 3 × 10 7 m s −1 . d = 1.5 cm B = 5.5 × 10 −4 T V = 231 V (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1953,7 +1953,7 @@
        }
       }
      ],
-     "text": "−23 s. The top quark does not (c) Most types of quark form hadrons on a timescale of 10 −25 s. form hadrons because its lifetime is only 10 A student suggests that, if the top quarks travelled at relativistic speeds, it could be possible for them to form hadrons. Assess this suggestion. (2)",
+     "text": "(c) Most types of quark form hadrons on a timescale of 10 −23 s. The top quark does not form hadrons because its lifetime is only 10 −25 s. A student suggests that, if the top quarks travelled at relativistic speeds, it could be possible for them to form hadrons. Assess this suggestion. (2)",
      "kindGuessed": "short"
     }
    ],

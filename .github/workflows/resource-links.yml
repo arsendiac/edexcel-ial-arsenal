@@ -20,8 +20,11 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Check links and update the issue
         run: |
           set +e
@@ -29,6 +32,11 @@ jobs:
           dead=$?
           set -e
           cat report.md
+          # A traceback can also exit 1. Do not treat that as a completed report.
+          if { [ "$dead" != 0 ] && [ "$dead" != 1 ]; } || ! grep -Eq '^The weekly link check found [0-9]+ dead link' report.md; then
+            echo "Resource link check failed; keeping existing reports." >&2
+            exit 1
+          fi
           gh label create dead-links --repo "$REPO" --color B60205 --description "A community resource link is broken" 2>/dev/null || true
           open=$(gh issue list --repo "$REPO" --label dead-links --state open --json number --jq '.[0].number // empty')
           if [ "$dead" = 1 ]; then
@@ -37,6 +45,8 @@ jobs:
             else
               gh issue create --repo "$REPO" --title "Dead resource links" --label dead-links --body-file report.md
             fi
-          elif [ -n "$open" ]; then
-            gh issue close "$open" --repo "$REPO" --comment "All resource links work again."
+          elif [ "$dead" = 0 ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$REPO" --comment "All resource links work again."
+            fi
           fi

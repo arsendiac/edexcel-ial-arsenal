@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(i) Show that 4 3 8 d x O pπ 2 16 1 x 4 where p is a rational number to be determined. (3)",
+     "text": "(i) Show that 4 3 ∫ 8 d x = pπ 2 16 + x 4 where p is a rational number to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "(ii) Determine the exact value of k for which k π 2 d x O 12 2 3 9 3 4 x 4 (4)",
+     "text": "(ii) Determine the exact value of k for which k π ∫ 2 d x = 12 2 3 9 − 4 x 4 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -233,7 +233,7 @@
        }
       }
      ],
-     "text": "The transformation represented by the matrix T transforms the line l1 to the line l2 Given that l2 has equation x 3 1 y z O 3 O 1 2 3 4 (b) determine a Cartesian equation for l1 (4)",
+     "text": "The transformation represented by the matrix T transforms the line l1 to the line l2 Given that l2 has equation x − 1 y z = − = + 2 3 4 (b) determine a Cartesian equation for l1 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -449,7 +449,7 @@
        }
       }
      ],
-     "text": ". / Given that E crosses the y-axis at the points with coordinates 0 , 4 3 (d) determine the value of e (2)",
+     "text": "( ) Given that E crosses the y-axis at the points with coordinates 0 , ± 4 3 (d) determine the value of e (2)",
      "kindGuessed": "calc"
     },
     {
@@ -629,7 +629,7 @@
        }
       }
      ],
-     "text": "1 \u001a is also an eigenvector of M Hence, given that 1 \u001a\u001a 1 \u001b (c) determine a diagonal matrix D and an orthogonal matrix P such that D = P TMP (4)",
+     "text": "1 ( ) is also an eigenvector of M Hence, given that 1 1 (c) determine a diagonal matrix D and an orthogonal matrix P such that D = P TMP (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -742,7 +742,7 @@
        }
       }
      ],
-     "text": "O 1 ln 2 3 n  I tanh 3 x x d n  n 0 n 0 (b) Show that p n 3 1  I O I 3 n 2 n n 3 2 n 3 3 ( 1 ) where p is a rational number to be determined. (4)",
+     "text": "= ∫ 1 ln 2 3 n ≥ I tanh 3 x x d n ∈ℤ n 0 n 0 (b) Show that p n − 1 ≥ I = I − n 2 n n − 2 n − 3 ( 1 ) where p is a rational number to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1074,7 +1074,7 @@
        }
       }
      ],
-     "text": "y C P O x Figure 1 Figure 1 shows a sketch of part of the curve C with equation y = f(x) where f(x) = arccos(sech x) + coth x x > 0 The point P is a minimum turning point of C . / 1 . / (b) Show that the x coordinate of P is ln q 1 q q O 1 k and k is an where 2 1 integer to be determined. (6)",
+     "text": "y C P O x Figure 1 Figure 1 shows a sketch of part of the curve C with equation y = f(x) where f(x) = arccos(sech x) + coth x x > 0 The point P is a minimum turning point of C ( ) 1 ( ) (b) Show that the x coordinate of P is ln q + q q = + k and k is an where 2 1 integer to be determined. (6)",
      "kindGuessed": "draw"
     }
    ],
@@ -1149,7 +1149,7 @@
        }
       }
      ],
-     "text": "(a) Show that the perimeter of R is given by β 2 y α 1 1 y 2 1 d 16 0 where α and β are positive constants to be determined. (3)",
+     "text": "(a) Show that the perimeter of R is given by ∫ β 2 y α + + y 2 1 d 16 0 where α and β are positive constants to be determined. (3)",
      "kindGuessed": "calc"
     },
     {

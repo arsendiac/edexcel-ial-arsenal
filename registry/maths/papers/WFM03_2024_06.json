@@ -220,7 +220,7 @@
        }
       }
      ],
-     "text": "\u001b \u001b 4 2 \u0019 \u0019 The line l1 has equation r = 3 + μ , where μ is a scalar parameter. 1 0 \u0019\u0019 \u0019\u0019 3 0 1 \u001a \u001a The transformation T is represented by M. The line l1 is transformed by T to the line l2 (b) Determine a vector equation for l2 , giving your answer in the form r × b = c where b and c are constant vectors. (3)",
+     "text": "( ) ( ) 4 2 The line l1 has equation r = − + μ , where μ is a scalar parameter. 1 0 − 0 1 The transformation T is represented by M. The line l1 is transformed by T to the line l2 (b) Determine a vector equation for l2 , giving your answer in the form r × b = c where b and c are constant vectors. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -293,7 +293,7 @@
        }
       }
      ],
-     "text": "y (a) Prove that d 1 O x x d 2 3 1 (3)",
+     "text": "y (a) Prove that d 1 = x x d 2 − 1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -332,7 +332,7 @@
        }
       }
      ],
-     "text": ". / – arctan x x > 1 f (x) = 1 3 arsinh x 2 3 1 (b) Determine the exact values of x for which f′ (x) = 0 (4)",
+     "text": "( ) – arctan x x > 1 f (x) = 1 3 arsinh x 2 − 1 (b) Determine the exact values of x for which f′ (x) = 0 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -559,7 +559,7 @@
        }
       }
      ],
-     "text": "Given that x 1 Ax 1 B 8 5 1 1 x 1 x 1 x 1 x 1 x 1 x 1 2 2 2 4 4 17 4 4 17 4 4 17 where A and B are integers, (b) write down the value of A and the value of B (1)",
+     "text": "Given that x + Ax + B 8 5 1 ≡ + x + x + x + x + x + x + 2 2 2 4 4 17 4 4 17 4 4 17 where A and B are integers, (b) write down the value of A and the value of B (1)",
      "kindGuessed": "calc"
     },
     {
@@ -599,7 +599,7 @@
        }
       }
      ],
-     "text": "(c) Hence use algebraic integration to show that 1 x 1 8 5 1 x O k 1 k d ln x 1 x 1 2 2 1 4 4 17 3 where k is a rational number to be determined. (5)",
+     "text": "(c) Hence use algebraic integration to show that ∫ 1 x + 8 5 1 x = k + k d ln x + x + 2 2 1 4 4 17 3 where k is a rational number to be determined. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -787,7 +787,7 @@
        }
       }
      ],
-     "text": "(a) Show that the length, s, of the curve is given by O coth 2 s x x d 1 (4)",
+     "text": "(a) Show that the length, s, of the curve is given by =∫coth 2 s x x d 1 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -839,7 +839,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that \u001b 1 s = ln e 1 \u001a\u0019 e (4)",
+     "text": "(b) Hence show that ( ) 1 s = ln e + e (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -924,7 +924,7 @@
        }
       }
      ],
-     "text": "(a) Show that kn 2 I O n I 1 n  1 n 1 n 3 3 2 (5)",
+     "text": "(a) Show that kn 2 I = n I 1 n ≥ 1 n + n − 3 2 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -975,7 +975,7 @@
        }
       }
      ],
-     "text": "Given that k 1 9 3 x k 3 x x O 2 ( ) 2 d 280 0 (b) use the result in part (a) to determine the exact value of k. (4)",
+     "text": "Given that k ∫ 1 9 3 x k − x x = 2 ( ) 2 d 280 0 (b) use the result in part (a) to determine the exact value of k. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1116,7 +1116,7 @@
        }
       }
      ],
-     "text": "\u001b 5 \u0019 The plane Π2 has vector equation r. = 1 3 2 \u0019\u0019 3 \u001a (b) Determine a vector equation for the line of intersection of Π1 and Π2 Give your answer in the form r = a + λb , where a and b are constant vectors and λ is a scalar parameter. (4)",
+     "text": "( ) 5 The plane Π2 has vector equation r. = 1 − 2 3 (b) Determine a vector equation for the line of intersection of Π1 and Π2 Give your answer in the form r = a + λb , where a and b are constant vectors and λ is a scalar parameter. (4)",
      "kindGuessed": "calc"
     },
     {

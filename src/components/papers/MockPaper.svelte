@@ -13,8 +13,10 @@
   import { solve, initSolve, answered, stale, readSolveOn, setSolveOn, type Letter } from '../../lib/papers/solve.svelte';
   import PartAnswer from './PartAnswer.svelte';
   import { carousel } from '../../lib/ui/jumpCarousel';
-  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
+  import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import SolveBar from './SolveBar.svelte';
+  import ExplorerHead from './ExplorerHead.svelte';
+  import { store } from '../../lib/util';
 
   interface Point { id: string; short: string; text: string; n: number }
   interface Group { title: string; unit: string; points: Point[] }
@@ -62,20 +64,12 @@
   let exOpen = $state(false);
   let moreOpen = $state(false);
   let exTree = $state<HTMLElement>();
-  let dock: ExplorerDock | null = null;
   const pools = new Map<string, MockPool>();
 
   $effect(() => {
-    if (!flat || phase === 'setup' || !questions.length) {
-      dock?.destroy();
-      dock = null;
-      return;
-    }
-    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
-    dock = d;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
-    addEventListener('keydown', onKey);
-    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+    if (!flat || phase === 'setup' || !questions.length) return;
+    const d = mountExplorerDock((open) => { exOpen = open; });
+    return d.destroy;
   });
 
   let wasExOpen = false;
@@ -106,19 +100,6 @@
         if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
       }
     });
-  }
-
-  function openMockDropdown(el: HTMLElement) {
-    const bar = el.closest<HTMLElement>('.pq-top');
-    if (bar && !exOpen) {
-      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
-      if (dy > 1) {
-        const c = document.querySelector<HTMLElement>('.flat .canvas');
-        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
-      }
-      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
-    }
-    exOpen = !exOpen;
   }
 
   function treeKeys(e: KeyboardEvent) {
@@ -177,7 +158,8 @@
     return pools.get(code)!;
   }
 
-  async function make(withSeed = newSeed(), opts?: { unit: string; marks: number; topics: string[]; mcq: boolean; kinds: PartKind[] }) {
+  type MakeOptions = { unit: string; marks: number; topics: string[]; mcq: boolean; kinds: PartKind[] };
+  async function make(withSeed = newSeed(), opts?: MakeOptions) {
     loading = true; error = '';
     try {
       const o = opts ?? { unit: unitCode, marks, topics: [...chosen], mcq: hasMcq && mcq,
@@ -186,12 +168,13 @@
       const qs = pick(p, { ...o, seed: withSeed });
       if (!qs.length) { error = 'No checked questions match those topics and types yet. Pick more, or none.'; return; }
       const query = toQuery({ ...o, seed: withSeed });
+      resetTimer();         // first, so the mock being left saves its own clock and length
       mockKey = keyFor(query);
       initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
       poolInfo = p; questions = qs; seed = withSeed; scores = {}; cur = 0; exOpen = false; moreOpen = false;
       if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
       history.replaceState(null, '', `?${query}`);
-      resetTimer();
+      restoreTimer(query);
       phase = 'paper';
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -202,7 +185,7 @@
   }
 
   function backToSetup() {
-    phase = 'setup'; stopTimer(); mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
+    stopTimer(); phase = 'setup'; mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
     if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
     history.replaceState(null, '', location.pathname);
   }
@@ -211,9 +194,30 @@
     return m >= u.paperMarks ? 'full' : m <= Math.min(20, u.paperMarks) ? 'quick' : 'half';
   }
 
+  /* While a mock is on the page, <body class="in-mock"> makes room for the question (flat.css). */
+  function inMock(_bar: HTMLElement) {
+    const body = document.body;
+    body.classList.add('in-mock');
+    return { destroy: () => body.classList.remove('in-mock') };
+  }
+
   onMount(() => {
     readSolveOn();
-    const o = fromQuery(location.search);
+    readSaved();
+    addEventListener('pagehide', saveTimer);
+    // back from the browser's page cache with the clock still set: carry on from where it stood when the page was left
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted && running) started = Date.now() - elapsed; };
+    addEventListener('pageshow', onShow);
+    openFrom(location.search);
+    return () => {
+      removeEventListener('pagehide', saveTimer); removeEventListener('pageshow', onShow);
+      saveTimer(); clearInterval(tick);
+    };
+  });
+
+  /* Set the options from a mock's link and, if it has a seed, make those same questions. */
+  function openFrom(search: string) {
+    const o = fromQuery(search);
     const u = units.find((x) => x.code === o.unit);
     if (!u) return;
     unitCode = u.code;
@@ -224,20 +228,49 @@
     if ((o.topics?.length ?? 0) + (o.kinds?.length ?? 0) > 0) showFilters = true;
     if (o.seed) make(o.seed, { unit: u.code, marks: o.marks ?? targets[length], topics: o.topics ?? [], mcq: o.mcq !== false,
                                kinds: o.kinds ?? [] });
-  });
+  }
 
   // ---- timer
   let running = $state(false);
   let elapsed = $state(0);          // ms
   let started = 0;
   let tick: ReturnType<typeof setInterval> | undefined;
+  /* The clock is kept in this browser for the last mock worked on, so a reload, Back or a look at another page never
+     loses it. Time away isn't counted: it carries on from where it stood, running if it was running. */
+  interface SavedTimer { subject: string; query: string; unit: string; minutes: number; elapsed: number; running: boolean }
+  let saved = $state<SavedTimer | null>(null);
+  let query = '';                   // the open mock's link, which the saved clock belongs to
+  function readSaved() {
+    const s = store.get<SavedTimer | null>('mock-timer', null);
+    saved = s && s.subject === subject && s.query && s.elapsed > 0 ? s : null;
+  }
+  function saveTimer() {
+    if (phase !== 'paper' || !query || !elapsed) return;
+    store.set('mock-timer', { subject, query, unit: poolInfo?.unit ?? unitCode, minutes, elapsed, running } satisfies SavedTimer);
+  }
+  function restoreTimer(q: string) {
+    query = q;
+    readSaved();
+    if (saved?.query !== q) return;
+    elapsed = saved.elapsed;
+    if (saved.running) startTimer();
+  }
   function startTimer() {
     if (running) return;
     running = true; started = Date.now() - elapsed;
-    tick = setInterval(() => (elapsed = Date.now() - started), 250);
+    let sec = 0;
+    tick = setInterval(() => {
+      elapsed = Date.now() - started;
+      const s = Math.floor(elapsed / 1000);
+      if (s !== sec) { sec = s; saveTimer(); }
+    }, 250);
   }
-  function stopTimer() { running = false; clearInterval(tick); }
-  function resetTimer() { stopTimer(); elapsed = 0; }
+  function stopTimer() {
+    const was = running;
+    running = false; clearInterval(tick);
+    if (was) { elapsed = Date.now() - started; saveTimer(); readSaved(); }
+  }
+  function resetTimer() { stopTimer(); elapsed = 0; query = ''; }
   const left = $derived(minutes * 60000 - elapsed);
   function clock(ms: number) {
     const s = Math.floor(Math.abs(ms) / 1000);
@@ -287,6 +320,7 @@
   }
   function startMarking() {
     stopTimer(); phase = 'marking'; moreOpen = false;
+    store.set('mock-timer', null); saved = null;   // finished: no longer a mock to carry on with
     if (flat) {
       openQ(0);
     } else {
@@ -335,6 +369,14 @@
 
 {#if phase === 'setup'}
   {#if flat}
+    {#if saved}
+      {@const s = saved}
+      {@const togo = s.minutes * 60000 - s.elapsed}
+      <div class="panel mk-resume">
+        <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
+        <button type="button" class="btn" disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</button>
+      </div>
+    {/if}
     <div class="car-track unit-track" {@attach unitCarousel}>
       <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier units" tabindex="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
@@ -356,7 +398,7 @@
     <div class="u-detail">
       <div>
         <span class="u-code">{unit.code}</span>
-        <h3>{unit.title}</h3>
+        <h2>{unit.title}</h2>
       </div>
       <div class="pp-meta">
         <span>{unit.questions} questions · {unit.paperMarks} marks full paper</span>
@@ -366,11 +408,11 @@
     <div class="panel mock-setup mk-flat">
       <div class="mk-row">
         <fieldset>
-          <legend>Length</legend>
+          <legend>Length <small>in marks</small></legend>
           <Seg label="Length" bind:value={length} options={[
-            ['quick', `Quick · ${targets.quick}m`, `${targets.quick}m`],
-            ['half', `Half · ${targets.half}m`, `${targets.half}m`],
-            ['full', `Full · ${targets.full}m`, `${targets.full}m`],
+            ['quick', `Quick · ${targets.quick} marks`, `Quick ${targets.quick}`],
+            ['half', `Half · ${targets.half} marks`, `Half ${targets.half}`],
+            ['full', `Full · ${targets.full} marks`, `Full ${targets.full}`],
           ]} />
           <p class="hint">About {Math.round(marks * unit.minutesPerMark)} min at Pearson's pace.</p>
         </fieldset>
@@ -516,18 +558,7 @@
   {/if}
 {:else if flat}
   <aside class="pq-ex" id="pq-ex" aria-label="Mock questions">
-    <div class="pq-ex-head">
-      <div><span class="pq-ex-cap">{phase === 'marking' ? 'Marking' : 'Questions'} · {questions.length}</span><b>{poolInfo?.unit} mock</b></div>
-      <div class="pq-ex-btns">
-        <button type="button" class="modal-x pq-ex-dock" aria-label="Keep the questions open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-        </button>
-        <button type="button" class="modal-x pq-ex-hide" aria-label="Hide the questions" title="Hide" onclick={() => dock?.hide()}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-        </button>
-        <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
-      </div>
-    </div>
+    <ExplorerHead cap={`${phase === 'marking' ? 'Marking' : 'Questions'} · ${questions.length}`} title={`${poolInfo?.unit} mock`} noun="questions" />
     <div class="pq-ex-body">
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <ul class="qt" bind:this={exTree} onkeydown={treeKeys} aria-label="Mock questions">
@@ -571,11 +602,11 @@
       </div>
     {/if}
   </aside>
-  <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+  <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
 
-  <div class="mock-bar panel mk-bar-flat">
+  <div class="mock-bar panel mk-bar-flat" use:inMock>
     <div class="mk-bar-main">
-      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks</span></div>
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
@@ -617,9 +648,9 @@
     <button type="button" class="pq-nb" disabled={cur <= 0} aria-label="Previous question" onclick={() => openQ(cur - 1)}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
     </button>
-    <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openMockDropdown(e.currentTarget)}>
+    <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
       <b>Question {cur + 1}</b>
-      <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}</small>
+      <small>{questions[cur]?.marks ?? 0} mark{questions[cur]?.marks === 1 ? '' : 's'} · {cur + 1} of {questions.length}{#if phase === 'paper' && elapsed}{' · '}<span class="pq-clock" class:over={left < 0}>{left < 0 ? '+' : ''}{clock(left)}</span>{/if}</small>
       <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
     <button type="button" class="pq-nb" disabled={cur >= questions.length - 1} aria-label="Next question" onclick={() => openQ(cur + 1)}>
@@ -627,10 +658,11 @@
     </button>
   </div>
 
+  <h2 class="sr-only">Questions</h2>
   <div class="pq-one ready">
     <ol class="questions mock-qs">
       {#each questions as q, i (q.paper + q.number)}
-        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`}>
+        <li class="qcard panel" class:on={i === cur} id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
           <div class="qhead">
             <h3>Question {i + 1}</h3>
             <span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span>
@@ -723,7 +755,7 @@
 {:else}
   <div class="mock-bar panel" class:tools-open={toolsOpen}>
     <div class="mock-bar-top">
-      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta"> · {total} marks · {minutes} min</span></div>
+      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks · {minutes} min</span></div>
       <div class="timer" class:over={left < 0} aria-live="off">
         <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
         {#if phase === 'paper'}
@@ -776,7 +808,7 @@
   {/if}
   <ol class="questions mock-qs">
     {#each questions as q, i (q.paper + q.number)}
-      <li class="qcard panel" id={`mq${i + 1}`}>
+      <li class="qcard panel" id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
         <div class="qhead"><h3>Question {i + 1}</h3><span class="marks">{q.marks} mark{q.marks === 1 ? '' : 's'}</span></div>
         {#if q.note}<p class="paper-note"><span class="bang" aria-hidden="true">!</span><span><b>Note</b> {q.note}</span></p>{/if}
         {#if q.article}
@@ -887,7 +919,7 @@
   .tchips .fchip { font-size: 12.5px; font-weight: 600; }
   .tchips small { opacity: .6; margin-left: 2px; font-weight: 500; }
   .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .err { margin: 0; color: var(--redox, #c92a2a); font-size: 14px; }
+  .err { margin: 0; color: var(--redox); font-size: 14px; }
 
   .mock-bar { position: sticky; top: 8px; z-index: 36; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);
@@ -901,7 +933,7 @@
   .mock-bar .what { font-size: 14px; }
   .timer { display: flex; gap: 8px; align-items: center; }
   .timer .t { font: 700 20px/1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
-  .timer.over .t { color: var(--redox, #c92a2a); }
+  .timer.over .t { color: var(--redox); }
   .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
   .mock-end { margin-top: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-radius: var(--r-lg); }
   .mock-end p { margin: 0; }

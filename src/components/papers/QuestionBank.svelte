@@ -5,10 +5,14 @@
      The link holds the query, so a search can be shared or bookmarked. */
   import { onMount, tick } from 'svelte';
   import Seg from '../ui/Seg.svelte';
+  import OwnAI from '../kernel/OwnAI.svelte';
+  import type { OwnPaper, PackItem } from '../../lib/kernel/ownAi';
+  import { thousands } from '../../lib/fmt';
   import ArticlePanel from './ArticlePanel.svelte';
+  import ExplorerHead from './ExplorerHead.svelte';
   import { CROPS_BASE } from '../../lib/papers/crops';
   import { carousel } from '../../lib/ui/jumpCarousel';
-  import { mountExplorerDock, type ExplorerDock } from '../../lib/papers/explorerDock';
+  import { mountExplorerDock, toggleExplorer } from '../../lib/papers/explorerDock';
   import type { MockCrop, MockPool, MockQuestion } from '../../lib/papers/mock';
   import type { Bank, BankText } from '../../lib/papers/bank';
   import { parse, run, sortHits, toParts, quote, FIELDS, QueryError, type Hit, type Node, type SortKey } from '../../lib/papers/query';
@@ -31,7 +35,6 @@
   let cur = $state(0);
   let exOpen = $state(false);
   let exTree = $state<HTMLElement>();
-  let dock: ExplorerDock | null = null;
   function openArticle(mq: MockQuestion) {
     if (!mq.article?.length) return;
     dispatchEvent(new CustomEvent('arsenal-booklet', {
@@ -243,7 +246,7 @@
     if (perPage !== '20') p.set('per', perPage);
     if (page > 1) p.set('page', String(page));
     if (/\brandom\b/.test(ran)) p.set('seed', seed);
-    history.replaceState(null, '', `?${p}`);
+    history.replaceState(history.state, '', `?${p}`);
   }
 
   onMount(() => {
@@ -286,16 +289,9 @@
   }
 
   $effect(() => {
-    if (!flat || !searched || !shown.length) {
-      dock?.destroy();
-      dock = null;
-      return;
-    }
-    const d = mountExplorerDock((on) => { if (on) exOpen = false; });
-    dock = d;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && exOpen) exOpen = false; };
-    addEventListener('keydown', onKey);
-    return () => { removeEventListener('keydown', onKey); d.destroy(); if (dock === d) dock = null; };
+    if (!flat || !searched || !shown.length) return;
+    const d = mountExplorerDock((open) => { exOpen = open; });
+    return d.destroy;
   });
 
   let wasExOpen = false;
@@ -335,19 +331,6 @@
       if (cur > 0) openHit(cur - 1);
       else if (page > 1 && !pageBusy) await go(page - 1, per - 1);
     }
-  }
-
-  function openBankDropdown(el: HTMLElement) {
-    const bar = el.closest<HTMLElement>('.pq-top');
-    if (bar && !exOpen) {
-      const dy = bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top || '0');
-      if (dy > 1) {
-        const c = document.querySelector<HTMLElement>('.flat .canvas');
-        if (c && getComputedStyle(c).overflowY === 'auto') c.scrollTop += dy; else scrollTo({ top: scrollY + dy, behavior: 'instant' as ScrollBehavior });
-      }
-      document.documentElement.style.setProperty('--ex-drop', `${Math.round(bar.getBoundingClientRect().bottom + 8)}px`);
-    }
-    exOpen = !exOpen;
   }
 
   function bankTreeKeys(e: KeyboardEvent) {
@@ -463,6 +446,33 @@
     }
   }
 
+  /* ---- the same questions, for the student's own AI (OwnAI.svelte) ---- */
+  async function packItems(): Promise<PackItem[]> {
+    const b = bank!, out: PackItem[] = [];
+    const list = pdfScope === 'page' ? hits.slice((page - 1) * per, page * per) : hits;
+    const words = await loadText().catch(() => undefined);   // only helps apps that can't see the pictures
+    // far more than a pack can hold; it stops at what fits and says how many that was
+    for (const hit of list.slice(0, PDF_MAX)) {
+      const q = b.questions[hit.qi], paper = b.papers[q.p];
+      const mq = (await pool(paper.unit)).get(`${paper.id}#${q.n}`);
+      if (!mq) continue;
+      const m = asMock(hit, mq), url = (c: MockCrop) => `${CROPS_BASE}/${c.src}`;
+      const keys = m.parts.filter((x) => x.kind === 'mcq' && x.answer).map((x) => `${x.label}: ${x.answer}`).join(', ');
+      out.push({
+        name: `${m.source} · ${m.label ?? `Q${m.number}`}`, marks: m.marks, note: m.note, noMs: m.noMs, ...(keys ? { answer: keys } : {}),
+        qp: [...new Set([...(m.article ?? []), ...m.stem, ...m.parts.flatMap((x) => [...(x.intro ?? []), ...x.qp])].map(url))],
+        ms: [...new Set([...m.parts.flatMap((x) => x.ms), ...(m.msNotes ?? [])].map(url))],
+        text: (ranMode === 'parts' ? hit.parts.slice(0, 1) : q.parts.map((_, i) => i)).map((i) => `${q.parts[i].l} ${words?.[hit.qi]?.[i] ?? ''}`).join(' ').replace(/\s+/g, ' ').trim(),
+      });
+    }
+    return out;
+  }
+  const ownSet = (): OwnPaper => ({
+    id: `${subject}_question_bank${pdfScope === 'page' ? `_page${page}` : ''}`, title: `${subjectName} question bank`, unitTitle: ran ? `questions matching ${ran}` : 'every question',
+    href: location.pathname + location.search, text: '', ms: true, set: { one: ranMode === 'parts' ? 'part' : 'question', items: packItems, of: pdfScope === 'page' ? undefined : hits.length },
+    credit: 'Collected and shared for free by PaperLords (https://www.paperlords.org/ial) and Physics & Maths Tutor (https://www.physicsandmathstutor.com/).',
+  });
+
   /* ---- copy link ---- */
   let copied = $state(false);
   async function copyLink() {
@@ -492,7 +502,7 @@
       <label class="search md bk-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <span class="sr-only">Words in the question</span>
-        <input type="search" placeholder="Search words in questions, e.g. terminal velocity…" autocomplete="off" bind:value={fText} />
+        <input type="search" placeholder="Search, e.g. terminal velocity" autocomplete="off" bind:value={fText} />
       </label>
       <button type="submit" class="btn primary big" disabled={busy}>{busy ? 'Searching…' : 'Search'}</button>
     </div>
@@ -546,7 +556,7 @@
       {#if formCount || advanced.trim() || sortKeys.length}
         <button type="button" class="btn" onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</button>
       {/if}
-      <span class="hint bk-total">{total.toLocaleString('en-GB')} questions</span>
+      {#if !ran}<span class="hint bk-total">{thousands(total)} questions</span>{/if}
     </div>
 
     {#if fTopics.length && !showTopics}
@@ -895,6 +905,7 @@
           <Seg label="PDF of" bind:value={pdfScope} options={[['all', hits.length > PDF_MAX ? `First ${PDF_MAX}` : `All ${hits.length}`], ['page', 'This page']]} />
           <button type="button" class="btn primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Questions (PDF)</button>
           <button type="button" class="btn" disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</button>
+          {#key hits}{#key `${pdfScope}${page}`}<OwnAI paper={ownSet()} />{/key}{/key}
           <button type="button" class="btn" onclick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
           {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
         </div>
@@ -910,18 +921,7 @@
       {@const absIdx = (page - 1) * per + cur + 1}
 
       <aside class="pq-ex" id="pq-ex" aria-label="Search results">
-        <div class="pq-ex-head">
-          <div><span class="pq-ex-cap">Results · {hits.length}</span><b>Page {page} of {pages}</b></div>
-          <div class="pq-ex-btns">
-            <button type="button" class="modal-x pq-ex-dock" aria-label="Keep results open beside the page" title="Keep open beside the page" onclick={() => { exOpen = false; dock?.dock(); }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-            </button>
-            <button type="button" class="modal-x pq-ex-hide" aria-label="Hide results" title="Hide" onclick={() => dock?.hide()}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-            </button>
-            <button type="button" class="modal-x pq-ex-x" aria-label="Close" onclick={() => (exOpen = false)}>✕</button>
-          </div>
-        </div>
+        <ExplorerHead cap={`Results · ${hits.length}`} title={`Page ${page} of ${pages}`} noun="results" />
         <div class="pq-ex-body">
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <ul class="qt" bind:this={exTree} onkeydown={bankTreeKeys} aria-label="Search results">
@@ -955,13 +955,13 @@
           </div>
         {/if}
       </aside>
-      <div class="pq-ex-bg" aria-hidden="true" onclick={() => (exOpen = false)}></div>
+      <div class="pq-ex-bg" data-ex-close aria-hidden="true"></div>
 
       <div class="pq-top">
         <button type="button" class="pq-nb" disabled={absIdx <= 1 || pageBusy} aria-label="Previous result" onclick={() => stepHit(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
         </button>
-        <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={(e) => openBankDropdown(e.currentTarget)}>
+        <button type="button" class="pq-which" aria-expanded={exOpen} aria-controls="pq-ex" onclick={() => (exOpen = toggleExplorer(exOpen))}>
           <b>{curLabel}</b>
           <small>{curMarks} mark{curMarks === 1 ? '' : 's'} · {absIdx} of {hits.length}</small>
           <svg class="pq-caret" class:up={exOpen} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -978,7 +978,7 @@
     <ol class="questions bank-list" class:loading={pageBusy}>
       {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <li class="qcard panel" class:on={flat && idx === cur}>
+        <li class="qcard panel" class:on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
           <div class="qhead">
             <h3><a href={`${papersBase}/${x.slug}/#q${x.q.n}`}>{x.paper.source} · Q{ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}</a></h3>
             <span class="marks">{ranMode === 'parts' ? `${x.marks} mark${x.marks === 1 ? '' : 's'}` : `${x.q.m} mark${x.q.m === 1 ? '' : 's'}`}</span>
@@ -1098,7 +1098,7 @@
   .numin { width: 4.5em; }
   .textin { width: 100%; box-sizing: border-box; }
   .query { width: 100%; box-sizing: border-box; font: 500 13.5px/1.5 var(--f-mono); resize: vertical; min-height: 3.2em; }
-  .query.bad { border-color: var(--redox, #c92a2a); }
+  .query.bad { border-color: var(--redox); }
   .check { display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
   .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
   .picked { font-size: 12.5px; color: var(--muted); }
@@ -1107,9 +1107,9 @@
   .topic-pick summary b { font-family: var(--f-mono); font-size: 12px; margin-right: 6px; }
   .tgroup { margin: 6px 0 8px 12px; }
   .tgroup h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
-  .qerr { border-left: 3px solid var(--redox, #c92a2a); padding: 4px 10px; }
+  .qerr { border-left: 3px solid var(--redox); padding: 4px 10px; }
   .qerr pre { margin: 0; font: 500 12.5px/1.4 var(--f-mono); white-space: pre; overflow-x: auto; color: var(--muted); }
-  .qerr p { margin: 4px 0 0; color: var(--redox, #c92a2a); font-size: 13.5px; }
+  .qerr p { margin: 4px 0 0; color: var(--redox); font-size: 13.5px; }
   .linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
   .ref { font-size: 13px; border: 1px dashed var(--line); border-radius: var(--r-md, 12px); padding: 10px 12px; display: grid; gap: 8px; }
   .ref p { margin: 0; max-width: 90ch; }
@@ -1123,7 +1123,7 @@
   .ref .sortable { color: var(--accent); }
   .sortrow select { min-width: 12em; }
   .go { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-  .err { margin: 0; color: var(--redox, #c92a2a); font-size: 14px; flex-basis: 100%; }
+  .err { margin: 0; color: var(--redox); font-size: 14px; flex-basis: 100%; }
   .asq { margin: 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
 
   .bank-results { scroll-margin-top: 12px; }

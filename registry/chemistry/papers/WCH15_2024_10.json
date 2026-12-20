@@ -731,7 +731,7 @@
        }
       }
      ],
-     "text": "9 The cumene process is the main industrial method for making phenol. The overall equation for this process is shown. OH O + + O O + What is the atom economy by mass of the cumene process for making phenol? A 61% B 62% C 94% D 95%",
+     "text": "9 The cumene process is the main industrial method for making phenol. The overall equation for this process is shown. OH O + + O O → + What is the atom economy by mass of the cumene process for making phenol? A 61% B 62% C 94% D 95%",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1348,7 +1348,7 @@
        }
       }
      ],
-     "text": "*(a) Describe how you would carry out an experiment to determine the standard electrode potential of the electrode system shown. Co2+(aq) + 2e−  Co(s) Assume that you have access to the equipment and chemicals that you need, describing their use in your answer. You may include a labelled diagram. (6)",
+     "text": "*(a) Describe how you would carry out an experiment to determine the standard electrode potential of the electrode system shown. Co2+(aq) + 2e− ⇌ Co(s) Assume that you have access to the equipment and chemicals that you need, describing their use in your answer. You may include a labelled diagram. (6)",
      "kindGuessed": "extended"
     },
     {
@@ -1389,7 +1389,7 @@
        }
       }
      ],
-     "text": "(b) Acidified potassium dichromate(VI) is an oxidising agent. The acid commonly used is sulfuric acid. Explain, using reference to the electrode potentials shown, why concentrated hydrochloric acid should not be used to acidify potassium dichromate(VI). Electrode system E / V Cr2O7 2− + 14H+ + 6e−  2Cr3+ + 7H2O +1.33 Cl2 + 2e−  2Cl− +1.36 (3)",
+     "text": "(b) Acidified potassium dichromate(VI) is an oxidising agent. The acid commonly used is sulfuric acid. Explain, using reference to the electrode potentials shown, why concentrated hydrochloric acid should not be used to acidify potassium dichromate(VI). Electrode system E / V Cr2O7 2− + 14H+ + 6e− ⇌ 2Cr3+ + 7H2O +1.33 Cl2 + 2e− ⇌ 2Cl− +1.36 (3)",
      "kindGuessed": "short"
     },
     {
@@ -1771,7 +1771,7 @@
        }
       }
      ],
-     "text": "(i) The dot-and-cross diagram for the thiocyanate ion can be drawn in more than one way. For example, the negative charge can be on the nitrogen atom as shown. – * S C N * Complete the alternative dot-and-cross diagram of the thiocyanate ion where the negative charge is on the sulfur atom. Use () for the nitrogen electrons, (×) for the carbon electrons, (*) for the sulfur electrons and () for the extra electron. (2) – S C N",
+     "text": "(i) The dot-and-cross diagram for the thiocyanate ion can be drawn in more than one way. For example, the negative charge can be on the nitrogen atom as shown. – * S C N * Complete the alternative dot-and-cross diagram of the thiocyanate ion where the negative charge is on the sulfur atom. Use (●) for the nitrogen electrons, (×) for the carbon electrons, (*) for the sulfur electrons and (△) for the extra electron. (2) – S C N",
      "kindGuessed": "short"
     },
     {

@@ -726,7 +726,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the width and height of the bar representing birth weight 3.50  w < 4.00 (3)",
+     "text": "(a) Calculate the width and height of the bar representing birth weight 3.50 ≤ w < 4.00 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -934,7 +934,7 @@
        }
       }
      ],
-     "text": "The researcher read that birth weights should be approximately normally distributed and decides to split the class 3.00  w < 3.50 The frequency for 3.00  w < 3.25 is 9 and the frequency for 3.25  w < 3.50 is 23 (f) (i) State, giving a reason, what the effect would be on the estimate of the median. (ii) Without carrying out any further calculations state, giving a reason, what the effect of this change would be on the estimate of the mean. (2)",
+     "text": "The researcher read that birth weights should be approximately normally distributed and decides to split the class 3.00 ≤ w < 3.50 The frequency for 3.00 ≤ w < 3.25 is 9 and the frequency for 3.25 ≤ w < 3.50 is 23 (f) (i) State, giving a reason, what the effect would be on the estimate of the median. (ii) Without carrying out any further calculations state, giving a reason, what the effect of this change would be on the estimate of the mean. (2)",
      "kindGuessed": "calc"
     }
    ],

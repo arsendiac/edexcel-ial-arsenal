@@ -1065,7 +1065,7 @@
        }
       }
      ],
-     "text": "A random sample of n sets of 3 counters is taken. The random variable Y represents the number of these n sets that have M = 6 (d) Calculate the minimum value of n such that P (Y  1) > 0.95 (3)",
+     "text": "A random sample of n sets of 3 counters is taken. The random variable Y represents the number of these n sets that have M = 6 (d) Calculate the minimum value of n such that P (Y ≥ 1) > 0.95 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1192,7 +1192,7 @@
        }
       }
      ],
-     "text": "The continuous variable Y is uniformly distributed over the interval [3, c] where c > 3 . / O Given that E Y 2 549 , find (b) (i) the value of c (3)",
+     "text": "The continuous variable Y is uniformly distributed over the interval [3, c] where c > 3 ( ) = Given that E Y 2 549 , find (b) (i) the value of c (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1231,7 +1231,7 @@
        }
       }
      ],
-     "text": "3 Y 17 \u001b (ii) the exact value of P 4 Y 3 14 < \u001a\u0019 2 (3)",
+     "text": "− Y ( 17 ) (ii) the exact value of P 4 Y − 14 < 2 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1370,7 +1370,7 @@
        }
       }
      ],
-     "text": "1 The random variable W n ~ B , \u001b\u001a 3 . / (b) (i) Write down an expression for P W O 2 in terms of n . / O . / (ii) Find the value of n such that P W O 2 P W O 3 (4)",
+     "text": "( ) 1 The random variable W n ~ B , 3 ( ) (b) (i) Write down an expression for P W = 2 in terms of n ( ) = ( ) (ii) Find the value of n such that P W = 2 P W = 3 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1409,7 +1409,7 @@
        }
       }
      ],
-     "text": "The random variable Y ~ Po ( λ ) (c) Find, in terms of r, an expression for λ such that . / O Y O r r 1 \u001b Y O r 1 P ( 2 ) P ( 2 ) (3)",
+     "text": "The random variable Y ~ Po ( λ ) (c) Find, in terms of r, an expression for λ such that ( ) = Y = r r + × Y = r + P ( 2 ) P ( 2 ) (3)",
      "kindGuessed": "calc"
     }
    ],

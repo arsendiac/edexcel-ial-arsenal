@@ -808,7 +808,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) The equation for a half-cell is shown. MnO4 −(aq) + 8H+(aq) + 5e−  Mn2+(aq) + 4H2O(l) The standard electrode potential of this half-cell is measured using the apparatus shown. V hydrogen gas B platinum electrode A solution containing H+(aq) C The measurement is made under standard conditions. Identify, by name or formula, the substances needed in the salt bridge (A) and in the right-hand half-cell (B and C) to measure the standard electrode potential. (3) A Salt bridge containing a solution of B Electrode made of C Solution containing",
+     "text": "(a) The equation for a half-cell is shown. MnO4 −(aq) + 8H+(aq) + 5e− ⇌ Mn2+(aq) + 4H2O(l) The standard electrode potential of this half-cell is measured using the apparatus shown. V hydrogen gas B platinum electrode A solution containing H+(aq) C The measurement is made under standard conditions. Identify, by name or formula, the substances needed in the salt bridge (A) and in the right-hand half-cell (B and C) to measure the standard electrode potential. (3) A Salt bridge containing a solution of B Electrode made of C Solution containing",
      "kindGuessed": "short"
     },
     {
@@ -835,7 +835,7 @@
       }
      ],
      "ms": [],
-     "text": "(b) The cell diagram for an electrochemical cell involving ruthenium (Ru) is shown. Pt | [2Cr3+ + 7H2O], [Cr2O7 2− + 14H+] | | [RuO4 2− + 8H+], [Ru2+ + 4H2O] | Pt E d cell = +0.23 V Write the half-equation for each of the two half-cells, and hence the overall ionic equation for the reaction that occurs. State symbols are not required. (3)",
+     "text": "(b) The cell diagram for an electrochemical cell involving ruthenium (Ru) is shown. Pt | [2Cr3+ + 7H2O], [Cr2O7 2− + 14H+] | | [RuO4 2− + 8H+], [Ru2+ + 4H2O] | Pt E ⦵ cell = +0.23 V Write the half-equation for each of the two half-cells, and hence the overall ionic equation for the reaction that occurs. State symbols are not required. (3)",
      "kindGuessed": "short"
     },
     {
@@ -861,7 +861,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) The standard electrode potential, E d , for the nickel(II) / nickel half-cell is –0.25 V. Ni2+(aq) + 2e−  Ni(s) The effect on the electrode potential, E, of changing the concentration of the ions in the half-cell is calculated using the expression shown. RT E = Ed + 96500 × n ln [Ni2+ (aq)] n is the number of electrons in the half-equation T is the temperature in kelvin R is the gas constant Calculate the electrode potential, E, of the half-cell at 298 K when the concentration of nickel(II) ions is 0.0250 mol dm–3 . (2)",
+     "text": "(c) The standard electrode potential, E ⦵ , for the nickel(II) / nickel half-cell is –0.25 V. Ni2+(aq) + 2e− ⇌ Ni(s) The effect on the electrode potential, E, of changing the concentration of the ions in the half-cell is calculated using the expression shown. RT E = E⦵ + 96500 × n ln [Ni2+ (aq)] n is the number of electrons in the half-equation T is the temperature in kelvin R is the gas constant Calculate the electrode potential, E, of the half-cell at 298 K when the concentration of nickel(II) ions is 0.0250 mol dm–3 . (2)",
      "kindGuessed": "calc"
     },
     {
@@ -943,7 +943,7 @@
       }
      ],
      "ms": [],
-     "text": "(ii) Two vanadium ions in aqueous solution exist in the equilibrium shown. VO2 +(aq) + H2O(l)  VO3 −(aq) + 2H+(aq) Deduce whether or not this is a redox reaction. Justify your answer in terms of oxidation numbers. (1)",
+     "text": "(ii) Two vanadium ions in aqueous solution exist in the equilibrium shown. VO2 +(aq) + H2O(l) ⇌ VO3 −(aq) + 2H+(aq) Deduce whether or not this is a redox reaction. Justify your answer in terms of oxidation numbers. (1)",
      "kindGuessed": "short"
     },
     {
@@ -985,7 +985,7 @@
       }
      ],
      "ms": [],
-     "text": "(iii) Explain which oxidising agent could directly convert V2+ to V3+ but not to VO2+ ions in solution, under standard conditions. Only use data from the tables shown. Include an equation and E d cell value for the reaction that occurs. (3) Vanadium systems Right-hand electrode system Ed / V V3+ + e−  V2+ –0.26 VO2+ + 2H+ + e−  V3+ + H2O +0.34 Oxidising agents Right-hand electrode system Ed / V Cu2+ + e−  Cu+ +0.15 Ag+ + e−  Ag +0.80",
+     "text": "(iii) Explain which oxidising agent could directly convert V2+ to V3+ but not to VO2+ ions in solution, under standard conditions. Only use data from the tables shown. Include an equation and E ⦵ cell value for the reaction that occurs. (3) Vanadium systems Right-hand electrode system E⦵ / V V3+ + e− ⇌ V2+ –0.26 VO2+ + 2H+ + e− ⇌ V3+ + H2O +0.34 Oxidising agents Right-hand electrode system E⦵ / V Cu2+ + e− ⇌ Cu+ +0.15 Ag+ + e− ⇌ Ag +0.80",
      "kindGuessed": "short"
     }
    ],

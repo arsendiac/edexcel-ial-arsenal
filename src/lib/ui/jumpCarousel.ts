@@ -60,12 +60,11 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string 
   }
   on(list, 'scroll', update, { passive: true });
 
-  const ro = new ResizeObserver(update);
+  const ro = new ResizeObserver(update);   // also runs once now, after the page's own layout, so nothing is forced early
   ro.observe(list);
   // the type filter hides pills and the mock page re-renders them: the strip's width changes without a resize
   const mo = new MutationObserver(update);
   mo.observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
-  update();
 
   return { destroy() { stop(); ro.disconnect(); mo.disconnect(); off.forEach((f) => f()); } };
 }

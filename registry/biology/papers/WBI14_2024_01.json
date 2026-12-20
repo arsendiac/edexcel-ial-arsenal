@@ -397,7 +397,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the Q10 for the enzymes in C4 plants. Use the formula: R Q O t 1 10 10 R t where Rt is the initial rate of reaction at 10 °C. Give your answer as a whole number. (2)",
+     "text": "(ii) Calculate the Q10 for the enzymes in C4 plants. Use the formula: R Q = t + 10 10 R t where Rt is the initial rate of reaction at 10 °C. Give your answer as a whole number. (2)",
      "kindGuessed": "calc"
     }
    ],

@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
+import { GATEWAY } from './src/lib/gatewayConfig.mjs';
+
 
 // Static site: every page is pre-rendered at build time into dist/.
 // Standalone simulations in public/ are copied as-is.
@@ -37,11 +39,11 @@ export default defineConfig({
           'https://js.puter.com', // Kernel's default AI provider (ai.ts)
           'https://www.geogebra.org', 'https://cdn.geogebra.org', // the Graph lab (geogebra.ts)
           'https://cdn.jsdelivr.net', // transformers.js for on-device voice typing (voice.ts)
-          // the two inline handlers: the font stylesheet's load swap (layouts) and the paper page's "Browse papers"
+          ...(GATEWAY.url ? ['https://challenges.cloudflare.com'] : []), // the suggestion form's person check (gateway.ts)
+          // the one inline handler: the paper page's "Browse papers"
           { resource: "'unsafe-hashes'", kind: 'attribute' },
         ],
         hashes: [
-          { hash: 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=', kind: 'attribute' },
           { hash: 'sha256-tPXpnxBwAV944l+Z4/Z/WuFSRr8tWfy+ntO7Fv+fDRw=', kind: 'attribute' },
         ],
       },

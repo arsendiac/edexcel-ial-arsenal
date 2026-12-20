@@ -902,7 +902,7 @@
        }
       }
      ],
-     "text": "1 2 (a) Show that E \u001b\u001a O X 5 (1)",
+     "text": "( 1 ) 2 (a) Show that E = X 5 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -941,7 +941,7 @@
        }
       }
      ],
-     "text": "1 (b) Find Var \u001b\u001a X (3)",
+     "text": "1 ( ) (b) Find Var X (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1032,7 +1032,7 @@
        }
       }
      ],
-     "text": "(d) Find P(X < 3 ½ Y < 20) (5)",
+     "text": "(d) Find P(X < 3 | Y < 20) (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1352,7 +1352,7 @@
        }
       }
      ],
-     "text": "(a) (i) Find the point of intersection of these lines. x (ii) Hence show that O 25 (4)",
+     "text": "(a) (i) Find the point of intersection of these lines. ∑ x (ii) Hence show that = 25 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1392,7 +1392,7 @@
        }
       }
      ],
-     "text": "Given that 6961 xy O 60 (b) Find Sxy (4)",
+     "text": "Given that 6961 ∑ xy = 60 (b) Find Sxy (4)",
      "kindGuessed": "calc"
     },
     {

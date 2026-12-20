@@ -1023,7 +1023,7 @@
        }
       }
      ],
-     "text": "(ii) The trapezium T has vertices at the points (–2, 0), (–2, k), (5, 8) and (5, 0), where k is a positive constant. Trapezium T is transformed onto the trapezium Tʹ by the matrix  5 1    − 2 3 Given that the area of trapezium Tʹ is 510 square units, calculate the exact value of k. (5)",
+     "text": "(ii) The trapezium T has vertices at the points (–2, 0), (–2, k), (5, 8) and (5, 0), where k is a positive constant. Trapezium T is transformed onto the trapezium Tʹ by the matrix ( 5 1 ) − 2 3 Given that the area of trapezium Tʹ is 510 square units, calculate the exact value of k. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1287,7 +1287,7 @@
        }
       }
      ],
-     "text": "8. (i) Prove by induction that, for n ∈ + n =∑ r − n 2 2 1 2 = r r + n + 2 ( 1 ) 2 ( 1 ) 2 r 1 (6)",
+     "text": "8. (i) Prove by induction that, for n ∈ ℤ+ n =∑ r − n 2 2 1 2 = r r + n + 2 ( 1 ) 2 ( 1 ) 2 r 1 (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1326,7 +1326,7 @@
        }
       }
      ],
-     "text": "(ii) Prove by induction that, for n ∈ + n + 2 × 5 n – 1 f(n) = 12 is divisible by 7 (6)",
+     "text": "(ii) Prove by induction that, for n ∈ ℤ+ n + 2 × 5 n – 1 f(n) = 12 is divisible by 7 (6)",
      "kindGuessed": "calc"
     }
    ],

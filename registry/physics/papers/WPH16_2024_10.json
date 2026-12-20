@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "(b) The student connected the diode in the circuit shown. 6 V A 100 Ω 1 kΩ V He used the ammeter to measure the current as he varied the temperature of the diode. Explain why the student was correct to include a variable resistor in the circuit. (2)",
+     "text": "(b) The student connected the diode in the circuit shown. 6 V 100 Ω A 1 kΩ V He used the ammeter to measure the current as he varied the temperature of the diode. Explain why the student was correct to include a variable resistor in the circuit. (2)",
      "kindGuessed": "short"
     },
     {
@@ -526,7 +526,7 @@
        }
       }
      ],
-     "text": "(a) Explain how a graph of log L against log M can be used to determine the M value of r. (2)",
+     "text": "(a) Explain how a graph of log L against log M can be used to determine the M☉ value of r. (2)",
      "kindGuessed": "short"
     },
     {
@@ -604,7 +604,7 @@
        }
       }
      ],
-     "text": "(i) Plot a graph of log L against log M on the grid opposite. M Use the additional columns for your processed data. Do not convert the values of L from 10 35 W to W. (6)",
+     "text": "(i) Plot a graph of log L against log M on the grid opposite. M☉ Use the additional columns for your processed data. Do not convert the values of L from 10 35 W to W. (6)",
      "kindGuessed": "short"
     },
     {
@@ -712,7 +712,7 @@
        }
       }
      ],
-     "text": "(iii) Determine the value of L from the graph. (3)",
+     "text": "(iii) Determine the value of L☉ from the graph. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -765,7 +765,7 @@
        }
       }
      ],
-     "text": "(iv) A particular main sequence star has a mass of 33 M. Determine the luminosity L of this star. (2)",
+     "text": "(iv) A particular main sequence star has a mass of 33 M☉. Determine the luminosity L of this star. (2)",
      "kindGuessed": "calc"
     }
    ],

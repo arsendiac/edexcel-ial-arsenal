@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 The rate of the reaction between two compounds, Y and Z, was investigated. The results are shown. Initial concentration of Y Initial concentration of Z Initial rate Experiment / mol dm−3 / mol dm−3 / mol dm−3 s−1 1 0.64 0.24 8.00 × 10−3 3.20 × 10−2 2 0.64 0.48 3 0.32 0.48 3.20 × 10−2 What are the orders of reaction with respect to Y and Z? Order with respect to Y Order with respect to Z A 0 1 B 0 2 C 1 1 D 1 2",
+     "text": "2 The rate of the reaction between two compounds, Y and Z, was investigated. The results are shown. Initial concentration of Y Initial concentration of Z Initial rate Experiment / mol dm−3 / mol dm−3 / mol dm−3 s−1 1 0.64 0.24 8.00 × 10−3 2 0.64 0.48 3.20 × 10−2 3 0.32 0.48 3.20 × 10−2 What are the orders of reaction with respect to Y and Z? Order with respect to Y Order with respect to Z A 0 1 B 0 2 C 1 1 D 1 2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 The inorganic anti-cancer drug cis-platin, Pt(NH3)2Cl2, is hydrolysed by water to make it active. The reaction is + H3N NH3 H3N NH3 + Cl− Pt + H2O Pt Cl Cl H2O Cl The hydrolysis is first order overall. The half-life can be found from a graph of the concentration of cis-platin against time. 20 18 16 14 12 Concentration of 10 cis-platin × 10−3 / mol dm−3 8 6 4 2 0 0 200 400 600 800 1000 1200 Time of reaction / min The half-life of the reaction is A 430 min B 460 min C 590 min D 600 min",
+     "text": "3 The inorganic anti-cancer drug cis-platin, Pt(NH3)2Cl2, is hydrolysed by water to make it active. The reaction is + H3N NH3 H3N NH3 Pt + H2O Pt + Cl− Cl Cl H2O Cl The hydrolysis is first order overall. The half-life can be found from a graph of the concentration of cis-platin against time. 20 18 16 14 12 Concentration of 10 cis-platin × 10−3 / mol dm−3 8 6 4 2 0 0 200 400 600 800 1000 1200 Time of reaction / min The half-life of the reaction is A 430 min B 460 min C 590 min D 600 min",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -425,7 +425,7 @@
        }
       }
      ],
-     "text": "7 The equation for the equilibrium decomposition of hydrogen iodide into hydrogen and iodine can be written in two ways. 2HI(g)  H2(g) + I2(g) Equilibrium constant = Kc or Equilibrium constant = Kcʹ HI(g)  ½H2(g) + ½I2(g) What is the expression linking the two equilibrium constants? = (Kcʹ )2 A Kc B Kc = Kcʹ C Kc = 2(Kcʹ ) D Kc = K ¢c",
+     "text": "7 The equation for the equilibrium decomposition of hydrogen iodide into hydrogen and iodine can be written in two ways. 2HI(g) ⇌ H2(g) + I2(g) Equilibrium constant = Kc or Equilibrium constant = Kcʹ HI(g) ⇌ ½H2(g) + ½I2(g) What is the expression linking the two equilibrium constants? = (Kcʹ )2 A Kc B Kc = Kcʹ C Kc = 2(Kcʹ ) D Kc = K ′c",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -671,7 +671,7 @@
        }
       }
      ],
-     "text": "10 Which diagram shows the first step of the mechanism for the nucleophilic addition of hydrogen cyanide to propanone in the presence of potassium cyanide? δ− O O– δ+ C C H3C CH3 H3C CH3 A CN− CN δ− O O– δ+ C B H3C CH3 H3C C CH3 CN− CN δ+ O O– δ− C C H3C CH3 H3C CH3 C CN− CN δ− O O– δ+ C H3C CH3 H3C C CH3 D CN− CN",
+     "text": "10 Which diagram shows the first step of the mechanism for the nucleophilic addition of hydrogen cyanide to propanone in the presence of potassium cyanide? δ− O O– δ+ C A H3C CH3 H3C C CH3 CN− CN δ− O O– δ+ C B H3C CH3 H3C C CH3 CN− CN δ+ O O– δ− C H3C CH3 H3C C CH3 C CN− CN δ− O O– δ+ C D H3C CH3 H3C C CH3 CN− CN",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -771,7 +771,7 @@
        }
       }
      ],
-     "text": "12 Which of the following could not be formed when methylamine is added to ethanoyl chloride? A HCl +Cl− B CH3NH3 C CH3CONH2 D CH3CONHCH3",
+     "text": "12 Which of the following could not be formed when methylamine is added to ethanoyl chloride? A HCl B CH3NH3 +Cl− C CH3CONH2 D CH3CONHCH3",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1909,7 +1909,7 @@
        }
       }
      ],
-     "text": "(ii) A 0.500 mol dm−3 solution of phosphoric(V) acid has a pH of 1.20. Calculate the value of Ka1 , stating its units. − ion. Assume that there is no further dissociation of the H2PO4 (4)",
+     "text": "(ii) A 0.500 mol dm−3 solution of phosphoric(V) acid has a pH of 1.20. Calculate the value of Ka1 , stating its units. Assume that there is no further dissociation of the H2PO4 − ion. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1949,7 +1949,7 @@
        }
       }
      ],
-     "text": "(d) Phosphate buffer solutions containing hydrogenphosphate ions, HPO2− 4 , and − , are commonly used in biological research. dihydrogenphosphate ions, H2PO4 Explain, using a relevant ionic equation, how a solution containing these ions can act as a buffer when a small amount of alkali is added. (3)",
+     "text": "(d) Phosphate buffer solutions containing hydrogenphosphate ions, HPO2− 4 , and dihydrogenphosphate ions, H2PO4 − , are commonly used in biological research. Explain, using a relevant ionic equation, how a solution containing these ions can act as a buffer when a small amount of alkali is added. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -2220,7 +2220,7 @@
        }
       }
      ],
-     "text": "(b) (i) Write the expression for the equilibrium constant, Kp , for the reaction in the Haber Process. N2(g) + 3H2(g)  2NH3(g) (1)",
+     "text": "(b) (i) Write the expression for the equilibrium constant, Kp , for the reaction in the Haber Process. N2(g) + 3H2(g) ⇌ 2NH3(g) (1)",
      "kindGuessed": "short"
     },
     {

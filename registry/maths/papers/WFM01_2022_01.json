@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "3 x 7   1. M =   4 x + 1 2 − x Find the range of values of x for which the determinant of the matrix M is positive. (5)",
+     "text": "3 x 7 ( ) 1. M = 4 x + 1 2 − x Find the range of values of x for which the determinant of the matrix M is positive. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -195,7 +195,7 @@
        }
       }
      ],
-     "text": "(i) determine the value of ½z1 ½ (1)",
+     "text": "(i) determine the value of |z1 | (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1349,7 +1349,7 @@
        }
       }
      ],
-     "text": "9. (a) Prove by induction that, for n ∈  n 1 =∑ r 3 2(n + 1) 2 = n 4 r 1 (5)",
+     "text": "9. (a) Prove by induction that, for n ∈ ℕ n 1 =∑ r 3 2(n + 1) 2 = n 4 r 1 (5)",
      "kindGuessed": "calc"
     },
     {

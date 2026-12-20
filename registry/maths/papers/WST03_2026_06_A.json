@@ -400,7 +400,7 @@
        }
       }
      ],
-     "text": "X X X 1 3 (a) Explain why 1 2 3 is not a statistic. σ (1)",
+     "text": "X X X + − (a) Explain why 1 2 3 is not a statistic. σ (1)",
      "kindGuessed": "calc"
     },
     {
@@ -439,7 +439,7 @@
        }
       }
      ],
-     "text": "Given that 2 1 S X X X O 1 3 1 2 3 5 3 (b) show that S is a biased estimator of μ (2)",
+     "text": "Given that 2 1 S X X X = + − 1 2 3 5 3 (b) show that S is a biased estimator of μ (2)",
      "kindGuessed": "calc"
     },
     {
@@ -801,7 +801,7 @@
        }
       }
      ],
-     "text": "The pet shop also sells bags of nuts. The weight, T kilograms, of nuts in a bag can be modelled by a Normal distribution with mean 5 kg and standard deviation 0.3 kg A customer purchases n bags of nuts. . / O For these n bags P T < 5 07 . 0 8829 . to 4 decimal places. (d) Find the value of n (4)",
+     "text": "The pet shop also sells bags of nuts. The weight, T kilograms, of nuts in a bag can be modelled by a Normal distribution with mean 5 kg and standard deviation 0.3 kg A customer purchases n bags of nuts. ( ) = For these n bags P T < 5 07 . 0 8829 . to 4 decimal places. (d) Find the value of n (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -967,7 +967,7 @@
        }
       }
      ],
-     "text": ". / 2 O 3 E The value of for the other seven classes is 6.456 to 3 decimal places. E (c) Carry out a suitable test, at the 1% level of significance, to determine whether or not there is an association between the type of product bought and the age of the customer. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
+     "text": "( ) 2 O − E ∑ The value of for the other seven classes is 6.456 to 3 decimal places. E (c) Carry out a suitable test, at the 1% level of significance, to determine whether or not there is an association between the type of product bought and the age of the customer. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
      "kindGuessed": "calc"
     }
    ],

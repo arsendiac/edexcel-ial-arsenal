@@ -143,7 +143,7 @@
        }
       }
      ],
-     "text": "1 1 3 (a) d , giving your answer as a multiple of π x 2 x 1 4 x 1 13 (5) 2",
+     "text": "1 1 −∫ (a) d , giving your answer as a multiple of π x 2 x + 4 x + 13 (5) 2",
      "kindGuessed": "calc"
     },
     {
@@ -183,7 +183,7 @@
        }
       }
      ],
-     "text": "4 1 . / 3 (b) d , giving your answer in the form p x q r 2 , ln 1 2 4 x 3 12 x 1 34 1 where p, q and r are rational numbers. (7)",
+     "text": "4 1 ( ) −∫ (b) d , giving your answer in the form p x q r 2 , ln + 2 4 x − 12 x + 34 1 where p, q and r are rational numbers. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -396,7 +396,7 @@
        }
       }
      ],
-     "text": "(a) Prove that for n  2 n – 2 x + (n – 2)In – 2 (n – 1)In = tan x sec (6)",
+     "text": "(a) Prove that for n ≥ 2 n – 2 x + (n – 2)In – 2 (n – 1)In = tan x sec (6)",
      "kindGuessed": "calc"
     },
     {
@@ -447,7 +447,7 @@
        }
       }
      ],
-     "text": "(b) Hence, showing each step of your working, find the exact value of π 4 6 x x sec d 0 (Solutions relying entirely on calculator technology are not acceptable.) (4)",
+     "text": "(b) Hence, showing each step of your working, find the exact value of π ∫ 4 6 x x sec d 0 (Solutions relying entirely on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -587,7 +587,7 @@
        }
       }
      ],
-     "text": "3 →  3 is represented by the matrix A transformation T :  4 3 5 0 \u001b \u0019 3 1 2 0 \u0019\u0019 3 3 3 5 3 1 \u001a The transformation T maps the plane Π1 onto the plane Π2 Given that the plane Π2 has equation 2x – z = 4 (b) find a Cartesian equation of the plane Π1 (6)",
+     "text": "3 → ℝ 3 is represented by the matrix A transformation T : ℝ 4 − 5 0 ( ) − 1 2 0 − 3 − 5 − 1 The transformation T maps the plane Π1 onto the plane Π2 Given that the plane Π2 has equation 2x – z = 4 (b) find a Cartesian equation of the plane Π1 (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -675,7 +675,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 2 x y d \u001b\u001a 1 d \u001b\u001a O 2cosh 2 t t t d d (3)",
+     "text": "(a) Show that 2 2 x y ( d ) + ( d ) = 2cosh 2 t t t d d (3)",
      "kindGuessed": "calc"
     },
     {
@@ -726,7 +726,7 @@
        }
       }
      ],
-     "text": "The curve C is rotated through 2π radians about the x-axis. The area of the curved surface generated is given by S. (b) Show that ln3 \u001b . / S O 2 π 2 cosh 2 t 3 t cosh t d t 0 (2)",
+     "text": "The curve C is rotated through 2π radians about the x-axis. The area of the curved surface generated is given by S. (b) Show that ln3 ∫ ( ) S = 2 π 2 cosh 2 t − t cosh t d t 0 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -778,7 +778,7 @@
        }
       }
      ],
-     "text": "(c) Hence find the value of S, giving your answer in the form π 2 . / a 1 b ln3 9 where a and b are constants to be determined. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
+     "text": "(c) Hence find the value of S, giving your answer in the form π 2 ( ) a + b ln3 9 where a and b are constants to be determined. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
      "kindGuessed": "calc"
     }
    ],

@@ -52,6 +52,7 @@ def changed_questions(paper):
                          for c in q["stem"] + [c for p in q["parts"] for c in p.get("intro", []) + p["qp"]]]
            for q in paper["questions"]}
     book, book_items = S.answer_book(doc)
+    words = S.read_words(paper["id"])
     claimed = set()
     out = []
     for q in qs:
@@ -60,7 +61,7 @@ def changed_questions(paper):
             intro = regions(doc, part.bands) if part.children else []
             for leaf in (part.children or [part]):
                 new += intro + regions(doc, leaf.lead_in) + regions(doc, leaf.bands)
-                ab = S.book_part(leaf.label, S.text_of(leaf, lines), book, book_items, claimed)   # segment.export
+                ab = S.book_part(leaf.label, S.text_of(leaf, words), book, book_items, claimed)   # segment.export
                 if ab:
                     new += regions(doc, ab.bands)
         if new != old.get(int(q.label)):

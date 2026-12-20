@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "2 The circuit shows a resistor of resistance R connected to a cell of e.m.f. ο and internal resistance r. When the current in the circuit is I the terminal potential difference is V. ο r I R Which of the following is an expression for the power P dissipated in the internal resistance of the cell? A P = I (ο í V ) B P = I௘2 R C P = I ο D P = V 2 / r",
+     "text": "2 The circuit shows a resistor of resistance R connected to a cell of e.m.f. ε and internal resistance r. When the current in the circuit is I the terminal potential difference is V. ε r I R Which of the following is an expression for the power P dissipated in the internal resistance of the cell? A P = I (ε − V ) B P = I 2 R C P = I ε D P = V 2 / r",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "3 Light travels at a speed of 2.3 u 108 m sí\u0014 in water and 2.0 u 108 m sí\u0014 in glass. The refractive index of glass is 1.5 Which of the following expressions can be used to determine the refractive index of water? A ( . 2 3 × 10 8 ) × 1 5 . ( . 2 0 × 10 8 ) B ( . 2 0 × 10 8 ) × 1 5 . ( . 2 3 × 10 8 ) ( . 2 0 × 10 8 ) C ( . 2 3 × 10 8 ) × 1 5 . ( . 2 3 × 10 8 ) D ( . 2 0 × 10 8 ) × 1 5 .",
+     "text": "3 Light travels at a speed of 2.3 × 108 m s−1 in water and 2.0 × 108 m s−1 in glass. The refractive index of glass is 1.5 Which of the following expressions can be used to determine the refractive index of water? A ( . 2 3 × 10 8 ) × 1 5 . ( . 2 0 × 10 8 ) B ( . 2 0 × 10 8 ) × 1 5 . ( . 2 3 × 10 8 ) ( . 2 0 × 10 8 ) C ( . 2 3 × 10 8 ) × 1 5 . ( . 2 3 × 10 8 ) D ( . 2 0 × 10 8 ) × 1 5 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -373,7 +373,7 @@
        }
       }
      ],
-     "text": "7 Solar panels are devices that use sunlight as a source of energy to generate electricity. A solar panel has a surface area of 1.54 m2. The intensity of radiation incident on the Earth’s surface is 1050 W mí\u0015. The manufacturer states that the maximum output power of the solar panel is 250 W. Which of the following could be used to calculate the maximum efficiency of the solar panel? A 250 × . 1 54 1050 1050 B 250 × . 1 54 C 1050 × . 1 54 250 250 D 1050 × . 1 54",
+     "text": "7 Solar panels are devices that use sunlight as a source of energy to generate electricity. A solar panel has a surface area of 1.54 m2. The intensity of radiation incident on the Earth’s surface is 1050 W m−2. The manufacturer states that the maximum output power of the solar panel is 250 W. Which of the following could be used to calculate the maximum efficiency of the solar panel? A 250 × . 1 54 1050 1050 B 250 × . 1 54 C 1050 × . 1 54 250 250 D 1050 × . 1 54",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -474,7 +474,7 @@
        }
       }
      ],
-     "text": "9 Two waves from the same source travel along different paths and then meet at a point P. The phase difference between the waves at P is 1.5ʌ radians. Which of the following is a possible path difference that could result in this phase difference being produced at P? λ A 3 2 λ B 7 4 C 3Ȝ λ D 7 2",
+     "text": "9 Two waves from the same source travel along different paths and then meet at a point P. The phase difference between the waves at P is 1.5π radians. Which of the following is a possible path difference that could result in this phase difference being produced at P? λ A 3 2 λ B 7 4 C 3λ λ D 7 2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -575,7 +575,7 @@
        }
       }
      ],
-     "text": "11 The diagram shows some of the energy levels for an atom of hydrogen. 0 eV í0.54 eV í0.85 eV í1.51 eV í3.40 eV í13.6 eV Determine the transition between energy levels that would result in the release of a photon with a frequency of 7.48 × 1013 Hz. (3)",
+     "text": "11 The diagram shows some of the energy levels for an atom of hydrogen. 0 eV −0.54 eV −0.85 eV −1.51 eV −3.40 eV −13.6 eV Determine the transition between energy levels that would result in the release of a photon with a frequency of 7.48 × 1013 Hz. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -636,7 +636,7 @@
        }
       }
      ],
-     "text": "(a) Determine whether the student’s statement about the speed of the car is mathematically correct. speed of electron = 1.5 × 107 m sí\u0014 mass of car = 900 kg (3)",
+     "text": "(a) Determine whether the student’s statement about the speed of the car is mathematically correct. speed of electron = 1.5 × 107 m s−1 mass of car = 900 kg (3)",
      "kindGuessed": "calc"
     },
     {
@@ -944,7 +944,7 @@
        }
       }
      ],
-     "text": "(b) The thermistor in the circuit is replaced with a light dependent resistor (LDR) and a voltmeter placed across YZ as shown. Y Z X V The fixed resistor has a resistance of 1.20 k. The battery has an e.m.f. of 12.0 V and negligible internal resistance. Initially the circuit is set up in a darkened room, and the voltmeter displays a reading of 4.71 V. When a light is shone directly onto the LDR, the voltmeter reads 2.16 V. Calculate the change in resistance of the LDR when the light is shone onto it. (3)",
+     "text": "(b) The thermistor in the circuit is replaced with a light dependent resistor (LDR) and a voltmeter placed across YZ as shown. Y Z X V The fixed resistor has a resistance of 1.20 kΩ. The battery has an e.m.f. of 12.0 V and negligible internal resistance. Initially the circuit is set up in a darkened room, and the voltmeter displays a reading of 4.71 V. When a light is shone directly onto the LDR, the voltmeter reads 2.16 V. Calculate the change in resistance of the LDR when the light is shone onto it. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1215,7 +1215,7 @@
        }
       }
      ],
-     "text": "(ii) A stationary wave is produced on a string of length L as shown. L (Source: hep.physics.indiana.edu) Calculate the speed of the air required to produce this stationary wave. length of string = 0.33 m diameter of string = 0.15 mm tension in string 63 N mass per unit length of string = 0.58 × 10í\u0016 kg mí\u0014 K = 0.20 (5)",
+     "text": "(ii) A stationary wave is produced on a string of length L as shown. L (Source: hep.physics.indiana.edu) Calculate the speed of the air required to produce this stationary wave. length of string = 0.33 m diameter of string = 0.15 mm tension in string = 63 N mass per unit length of string = 0.58 × 10−3 kg m−1 K = 0.20 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1316,7 +1316,7 @@
        }
       }
      ],
-     "text": "(b) A data logger connected to the transducer produces a graph of ultrasound signal strength against time. Transmitted pulse Reflected pulse 0 5 10 15 20 25 30 35 40 Time / ȝ࣠s Determine whether the reflected pulse is from a crack in the rail or from the bottom of the rail. depth of rail = 15 cm speed of ultrasound in steel = 5800 m sí\u0014 (4)",
+     "text": "(b) A data logger connected to the transducer produces a graph of ultrasound signal strength against time. Transmitted pulse Reflected pulse 0 5 10 15 20 25 30 35 40 Time / μ s Determine whether the reflected pulse is from a crack in the rail or from the bottom of the rail. depth of rail = 15 cm speed of ultrasound in steel = 5800 m s−1 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1549,7 +1549,7 @@
        }
       }
      ],
-     "text": "n (i) Show that tan șB = g n a na = refractive index of air ng = refractive index of glass (3)",
+     "text": "n (i) Show that tan θB = g n a na = refractive index of air ng = refractive index of glass (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1602,7 +1602,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate șB for light passing from air into glass. refractive index of air = 1.00 refractive index of glass = 1.50 (2)",
+     "text": "(ii) Calculate θB for light passing from air into glass. refractive index of air = 1.00 refractive index of glass = 1.50 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1949,7 +1949,7 @@
        }
       }
      ],
-     "text": "(iii) A frequency of 15.0 kHz was used. A student suggested that the experiment would give a more accurate result for the speed of sound if a frequency of 4.0 kHz was used. Evaluate the student’s suggestion. You should use a calculation in your answer. speed of sound in air = 340 m sí\u0014 (3)",
+     "text": "(iii) A frequency of 15.0 kHz was used. A student suggested that the experiment would give a more accurate result for the speed of sound if a frequency of 4.0 kHz was used. Evaluate the student’s suggestion. You should use a calculation in your answer. speed of sound in air = 340 m s−1 (3)",
      "kindGuessed": "short"
     }
    ],

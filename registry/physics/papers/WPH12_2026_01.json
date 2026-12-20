@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 A phone is connected to a charger. The current in the charger is 5 mA. Which of the following gives the charge in coulombs entering the phone in 8 minutes? 3 3 A 5 10 480 3 3 B 5 10 8 C 5 × 10–3 × 480 D 5 × 10–3 × 8",
+     "text": "2 A phone is connected to a charger. The current in the charger is 5 mA. Which of the following gives the charge in coulombs entering the phone in 8 minutes? A 5 × 10 − 3 480 B 5 × 10 − 3 8 C 5 × 10–3 × 480 D 5 × 10–3 × 8",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -320,7 +320,7 @@
        }
       }
      ],
-     "text": "6 A student investigated stationary waves on a string, using the apparatus shown. 2.5 m pulley vibrator 20 N The vibrating length of the string has a mass of 0.005 kg and a length of 2.5 m. Which of the following gives the speed of a transverse wave on this string in m s–1 ? 20 A 2 5. B 20 2.5 0.005 C 20 0.005 2.5 20 D 0 005 .",
+     "text": "6 A student investigated stationary waves on a string, using the apparatus shown. 2.5 m pulley vibrator 20 N The vibrating length of the string has a mass of 0.005 kg and a length of 2.5 m. Which of the following gives the speed of a transverse wave on this string in m s–1 ? 20 A 2 5. B 20 × 2.5 0.005 C 20 × 0.005 2.5 20 D 0 005 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -420,7 +420,7 @@
        }
       }
      ],
-     "text": "8 The circuit diagram shows a potential difference V applied across the ends of a uniform wire of length l. V l x Which of the following gives the potential difference across length x of the wire? A V × l x B V × x l V C x l × D V × x × l",
+     "text": "8 The circuit diagram shows a potential difference V applied across the ends of a uniform wire of length l. V l x Which of the following gives the potential difference across length x of the wire? A V × l x B V × x l V C x × l D V × x × l",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -471,7 +471,7 @@
        }
       }
      ],
-     "text": "9 A ray of light is travelling through a material of refractive index 1.75. The ray is incident at the boundary with a material of refractive index 1.40, as shown. n = 1.75 Not to scale θ n = 1.40 Which of the following expressions gives the condition for total internal reflection? A θ > sin–1 1.40 1.75 \u001b \u001a B θ > sin–1 1.75 1.40 \u001b \u001a C θ < sin–1 1.40 1.75 \u001b \u001a D θ < sin–1 1.75 1.40 \u001b \u001a",
+     "text": "9 A ray of light is travelling through a material of refractive index 1.75. The ray is incident at the boundary with a material of refractive index 1.40, as shown. n = 1.75 Not to scale θ n = 1.40 Which of the following expressions gives the condition for total internal reflection? A θ > sin–1 1.40 ( ) 1.75 B θ > sin–1 1.75 ( ) 1.40 C θ < sin–1 1.40 ( ) 1.75 D θ < sin–1 1.75 ( ) 1.40",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }

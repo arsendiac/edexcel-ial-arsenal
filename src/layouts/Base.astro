@@ -1,14 +1,18 @@
 ---
 /* Every hub page: head, background glow, top bar (title | theme pill | tabs), status line, footer.
    Standalone simulations in public/ have their own copy of this chrome. */
+import { GATEWAY } from '../lib/gatewayConfig.mjs';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import ThemePicker from '../components/ui/ThemePicker.svelte';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import ContributionDialog from '../components/contribute/ContributionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
+import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
+import Logo from '../components/ui/Logo.astro';
 import { SUBJECTS, type SubjectId } from '../data/subjects';
 
 export interface Stat { label: string; value: string | number }
@@ -40,20 +44,16 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
+  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
 <body data-resume-title={resume}>
@@ -63,7 +63,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     <aside class="contrib-banner" aria-label="Help improve the site">
       <div class="cb-in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <p><b>Spotted a mistake, or know a great video for a topic?</b> <span class="cb-more">If you have a GitHub account, you can suggest a fix or add it for everyone. No coding needed.</span></p>
+        <p><b>Spotted a mistake, or know a great video for a topic?</b> <span class="cb-more">{GATEWAY.url ? 'You can suggest a fix or add it for everyone.' : 'If you have a GitHub account, you can suggest a fix or add it for everyone.'} No coding needed.</span></p>
         <a class="cb-link" href="/contribute/">How to help</a>
         <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
       </div>
@@ -73,7 +73,7 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     <header class="top">
       <div class="brand">
         <p class="eyebrow">Edexcel International A Level · Sciences &amp; Maths</p>
-        <h1><a href="/"><img class="logo" src="/brand/ial-arsenal-logo-colorful.svg" width="44" height="44" alt="" /><span><span class="d">E</span>dexcel IAL Arsenal</span></a></h1>
+        <h1><a href="/"><Logo class="logo" size={44} /><span><span class="d">E</span>dexcel IAL Arsenal</span></a></h1>
       </div>
       <div class="top-tools">
         <CommandPalette client:load />
@@ -119,10 +119,14 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
     ))}
   </nav>
   <Kernel client:load />
+  <ContributionDialog />
+  <LayoutPrompt client:load />
   <script>
+    import { initUpdates } from '../lib/update';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
     initSurface();
     /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
     if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
@@ -138,6 +142,8 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
         { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
     });
     glint('.card,.subject,.panel');
+    initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>

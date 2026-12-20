@@ -273,7 +273,7 @@
        }
       }
      ],
-     "text": "4 The emf, E d cell , of the cell made up of the copper and magnesium half‑cells is measured under standard conditions. The voltmeter used has a measurement uncertainty of 0.50%. What is the highest emf that could be measured in this experiment? Use your Data Booklet. A 2.70 V B 2.72 V C 2.74 V D 2.85 V",
+     "text": "4 The emf, E ⦵ cell , of the cell made up of the copper and magnesium half‑cells is measured under standard conditions. The voltmeter used has a measurement uncertainty of 0.50%. What is the highest emf that could be measured in this experiment? Use your Data Booklet. A 2.70 V B 2.72 V C 2.74 V D 2.85 V",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -324,7 +324,7 @@
        }
       }
      ],
-     "text": "5 Which is the diagram for the cell made up of the nickel and zinc half‑cells that gives a positive value for E d cell? Use your Data Booklet. A Zn(s) | Zn2+(aq) || Ni2+(aq) | Ni(s) B Zn2+(aq) | Zn(s) || Ni(s) | Ni2+(aq) C Ni(s) | Ni2+(aq) || Zn2+(aq) | Zn(s) D Ni2+(aq) | Ni(s) || Zn(s) | Zn2+(aq)",
+     "text": "5 Which is the diagram for the cell made up of the nickel and zinc half‑cells that gives a positive value for E ⦵ cell? Use your Data Booklet. A Zn(s) | Zn2+(aq) || Ni2+(aq) | Ni(s) B Zn2+(aq) | Zn(s) || Ni(s) | Ni2+(aq) C Ni(s) | Ni2+(aq) || Zn2+(aq) | Zn(s) D Ni2+(aq) | Ni(s) || Zn(s) | Zn2+(aq)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -374,7 +374,7 @@
        }
       }
      ],
-     "text": "6 Which graph shows the relationship between E d cell plotted on the x‑axis and ΔStotal on the y‑axis for any electrochemical system? A B C D",
+     "text": "6 Which graph shows the relationship between E ⦵ cell plotted on the x‑axis and ΔStotal on the y‑axis for any electrochemical system? A B C D",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1375,7 +1375,7 @@
        }
       }
      ],
-     "text": "(c) (i) Explain, by calculating E d cell values, why Fe(II) is used to reduce Cr(VI) to Cr(III) but zinc is used to reduce Cr(VI) to Cr(II). (4) Numbers chosen of the right‑hand electrode systems from the Data Booklet Explanation",
+     "text": "(c) (i) Explain, by calculating E ⦵ cell values, why Fe(II) is used to reduce Cr(VI) to Cr(III) but zinc is used to reduce Cr(VI) to Cr(II). (4) Numbers chosen of the right‑hand electrode systems from the Data Booklet Explanation",
      "kindGuessed": "short"
     },
     {
@@ -2182,7 +2182,7 @@
        }
       }
      ],
-     "text": "*18 Fuel cells are an alternative to internal combustion engines and batteries for powering vehicles. A schematic diagram of a fuel cell is shown. motor fuel air anode electrolyte cathode Explain how a fuel cell works, discussing their advantages and disadvantages. Use the acidic hydrogen–oxygen fuel cell as an example. Include, in your answer, half‑equations for the electrode reactions and an example of another fuel suitable for use in fuel cells. E d values and E d cell values are not required. (6)",
+     "text": "*18 Fuel cells are an alternative to internal combustion engines and batteries for powering vehicles. A schematic diagram of a fuel cell is shown. motor fuel air anode electrolyte cathode Explain how a fuel cell works, discussing their advantages and disadvantages. Use the acidic hydrogen–oxygen fuel cell as an example. Include, in your answer, half‑equations for the electrode reactions and an example of another fuel suitable for use in fuel cells. E ⦵ values and E ⦵ cell values are not required. (6)",
      "kindGuessed": "extended"
     }
    ],
@@ -2244,7 +2244,7 @@
        }
       }
      ],
-     "text": "(a) Identify the hazard symbol(s) that should be displayed on a box of liquitabs, using ticks (). (1)",
+     "text": "(a) Identify the hazard symbol(s) that should be displayed on a box of liquitabs, using ticks (✓). (1)",
      "kindGuessed": "short"
     },
     {

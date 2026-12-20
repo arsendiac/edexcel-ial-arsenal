@@ -637,7 +637,7 @@
        }
       }
      ],
-     "text": "3 (b) The graph shows changes in core body temperature of a swimmer recorded before, during and after swimming in cold water. 38 37 Mean body temperature 36 / C 35 34 12:30 13:30 14:30 15:30 Time of day Calculate the rate of cooling of the core body temperature from 13:30 to 14:00. Give your answer with appropriate units. (2)",
+     "text": "3 (b) The graph shows changes in core body temperature of a swimmer recorded before, during and after swimming in cold water. 38 37 Mean body temperature 36 / °C 35 34 12:30 13:30 14:30 15:30 Time of day Calculate the rate of cooling of the core body temperature from 13:30 to 14:00. Give your answer with appropriate units. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -677,7 +677,7 @@
        }
       }
      ],
-     "text": "3 (c) The core body temperature and skin temperature of this swimmer were measured over a 30 minute period. 40 38 36 core body temperature 34 Temperature / C 32 30 28 26 skin temperature 24 0 10 20 30 Time / minutes Explain the changes in the swimmer’s core body temperature and skin temperature. (4)",
+     "text": "3 (c) The core body temperature and skin temperature of this swimmer were measured over a 30 minute period. 40 38 36 core body temperature 34 Temperature / °C 32 30 28 26 skin temperature 24 0 10 20 30 Time / minutes Explain the changes in the swimmer’s core body temperature and skin temperature. (4)",
      "kindGuessed": "short"
     },
     {
@@ -922,7 +922,7 @@
        }
       }
      ],
-     "text": "4 (c) One type of slow twitch muscle fibre has been analysed in skaters who race different distances. The graph shows the percentage of this type of fibre in these skaters compared with non-skaters. 20 18 16 14 12 Percentage of slow twitch 10 ﬁbres (%) 8 6 4 2 0 Sprinters Middle Endurance Non-skaters short distance long distance skaters distance skaters skaters Describe two conclusions that could be made from the data shown in this graph. (2)",
+     "text": "4 (c) One type of slow twitch muscle fibre has been analysed in skaters who race different distances. The graph shows the percentage of this type of fibre in these skaters compared with non-skaters. 20 18 16 14 12 Percentage of slow twitch 10 fibres (%) 8 6 4 2 0 Sprinters Middle Endurance Non-skaters short distance long distance skaters distance skaters skaters Describe two conclusions that could be made from the data shown in this graph. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1827,7 +1827,7 @@
        }
       }
      ],
-     "text": "8 (b) Some drugs work on more than one type of channel in nerve cells. Other drugs work on one specific type of channel in nerve cells. The graph shows the new drug VX-548 compared with several other existing pain medications. Key multiple types of channels channel speciﬁc 100 80 60 Percentage sodium channels blocked (%) 40 20 0 Lidocaine Lamotrigine Mexiletine VX-548 Pain medication Explain why VX-548 would be a more effective painkiller than the other drugs (paragraph 1). (4)",
+     "text": "8 (b) Some drugs work on more than one type of channel in nerve cells. Other drugs work on one specific type of channel in nerve cells. The graph shows the new drug VX-548 compared with several other existing pain medications. Key multiple types of channels channel specific 100 80 60 Percentage sodium channels blocked (%) 40 20 0 Lidocaine Lamotrigine Mexiletine VX-548 Pain medication Explain why VX-548 would be a more effective painkiller than the other drugs (paragraph 1). (4)",
      "kindGuessed": "short"
     },
     {

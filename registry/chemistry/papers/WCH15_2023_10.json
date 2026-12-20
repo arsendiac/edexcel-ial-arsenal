@@ -322,7 +322,7 @@
        }
       }
      ],
-     "text": "6 Acidified manganate(VII) ions react with ethanedioate ions. 2− → 2Mn2+ + 8H2O + 10CO2 2MnO4 − + 16H+ + 5C2O4 The rate of this reaction increases then decreases. What are the reasons for these changes in rate of reaction? Reason rate increases Reason rate decreases A Mn2+ acts as a catalyst kinetic energy of particles decreases B Mn2+ acts as a catalyst concentration of reactants decreases C MnO4 − acts as a catalyst kinetic energy of particles decreases D MnO4 − acts as a catalyst concentration of reactants decreases",
+     "text": "6 Acidified manganate(VII) ions react with ethanedioate ions. 2MnO4 − + 16H+ + 5C2O4 2− → 2Mn2+ + 8H2O + 10CO2 The rate of this reaction increases then decreases. What are the reasons for these changes in rate of reaction? Reason rate increases Reason rate decreases A Mn2+ acts as a catalyst kinetic energy of particles decreases B Mn2+ acts as a catalyst concentration of reactants decreases C MnO4 − acts as a catalyst kinetic energy of particles decreases D MnO4 − acts as a catalyst concentration of reactants decreases",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -830,7 +830,7 @@
        }
       }
      ],
-     "text": "(b) How is Step 2 carried out? (1) A Sn, concentrated HCl(aq) and NaOH(aq) are added together B Sn, dilute HCl(aq) and NaOH(aq) are added together C \u0007Sn and concentrated HCl(aq) are added first, then NaOH(aq) is added at the end D \u0007Sn and dilute HCl(aq) are added first, then NaOH(aq) is added at the end",
+     "text": "(b) How is Step 2 carried out? (1) A Sn, concentrated HCl(aq) and NaOH(aq) are added together B Sn, dilute HCl(aq) and NaOH(aq) are added together C Sn and concentrated HCl(aq) are added first, then NaOH(aq) is added at the end D Sn and dilute HCl(aq) are added first, then NaOH(aq) is added at the end",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -871,7 +871,7 @@
        }
       }
      ],
-     "text": "(c) Step 3 takes place using sodium nitrite and dilute hydrochloric acid at 5°C. Which is the structure of Intermediate L? (1) + N Cl– N N Cl A B N + N Cl– N N Cl C D N",
+     "text": "(c) Step 3 takes place using sodium nitrite and dilute hydrochloric acid at 5°C. Which is the structure of Intermediate L? (1) + N Cl– A N N Cl B N + N Cl– C N N Cl D N",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -1014,7 +1014,7 @@
        }
       }
      ],
-     "text": "17 When 10 cm3 of but-1-ene, C4H8 , is ignited with excess oxygen, there is an overall decrease in volume of x cm3 . All gas volumes are measured at room temperature and pressure. C4H8(g) + 6O2(g) → 4CO2(g) + 4H2O(l) A further decrease of y cm3 takes place on the addition of aqueous sodium hydroxide as carbon dioxide is removed. What are the values of x and y? Value of x Value of y 30 40 A 30 80 B 40 40 C 40 80 D",
+     "text": "17 When 10 cm3 of but-1-ene, C4H8 , is ignited with excess oxygen, there is an overall decrease in volume of x cm3 . All gas volumes are measured at room temperature and pressure. C4H8(g) + 6O2(g) → 4CO2(g) + 4H2O(l) A further decrease of y cm3 takes place on the addition of aqueous sodium hydroxide as carbon dioxide is removed. What are the values of x and y? Value of x Value of y A 30 40 B 30 80 C 40 40 D 40 80",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1250,7 +1250,7 @@
        }
       }
      ],
-     "text": "(c) When 25.0 cm3 of a 0.100 mol dm−3 solution of X2O5 reacts with a reducing agent, X is reduced to a lower oxidation state. To oxidise X back to its original oxidation state required 50.0 cm3 of 0.0200 mol dm−3 acidified potassium manganate(VII) solution. The half-equation for acidified manganate(VII) is − + 8H+ + 5e− → Mn2+ + 4H2O MnO4 Calculate the oxidation state of X after it has been reduced. (3)",
+     "text": "(c) When 25.0 cm3 of a 0.100 mol dm−3 solution of X2O5 reacts with a reducing agent, X is reduced to a lower oxidation state. To oxidise X back to its original oxidation state required 50.0 cm3 of 0.0200 mol dm−3 acidified potassium manganate(VII) solution. The half-equation for acidified manganate(VII) is MnO4 − + 8H+ + 5e− → Mn2+ + 4H2O Calculate the oxidation state of X after it has been reduced. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1606,7 +1606,7 @@
        }
       }
      ],
-     "text": "(e) Ethanedioate ligands react with iron(II) ions in aqueous solution. 2− → [Fe(C2O4)2 (H2O)2]2− + 4H2O [Fe(H2O)6]2+ + 2C2O4 Explain, in terms of entropy, why this reaction is feasible. (2)",
+     "text": "(e) Ethanedioate ligands react with iron(II) ions in aqueous solution. [Fe(H2O)6]2+ + 2C2O4 2− → [Fe(C2O4)2 (H2O)2]2− + 4H2O Explain, in terms of entropy, why this reaction is feasible. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1658,7 +1658,7 @@
        }
       }
      ],
-     "text": "(f) Potassium dichromate(VI) oxidises iron(II) ions to iron(III) ions in acid solution. 2− + 6Fe2+ + 14H+ → 2Cr3+ + 6Fe3+ + 7H2O Cr2O7 Iron(III) ions do not react with acidified potassium dichromate(VI). A solution Y contains 6.28 g dm−3 of iron as a mixture of iron(II) ions and iron(III) ions. 50 cm3 of dilute sulfuric acid is added to a 25.0 cm3 portion of Y and it is titrated with a solution containing 2.56 g dm−3 of dichromate(VI) ions, Cr2O7 2− . The titration is repeated until concordant results are obtained. The mean titre is 22.55 cm3. Calculate the percentage of iron present as iron(III) ions in Y. (5)",
+     "text": "(f) Potassium dichromate(VI) oxidises iron(II) ions to iron(III) ions in acid solution. Cr2O7 2− + 6Fe2+ + 14H+ → 2Cr3+ + 6Fe3+ + 7H2O Iron(III) ions do not react with acidified potassium dichromate(VI). A solution Y contains 6.28 g dm−3 of iron as a mixture of iron(II) ions and iron(III) ions. 50 cm3 of dilute sulfuric acid is added to a 25.0 cm3 portion of Y and it is titrated with a solution containing 2.56 g dm−3 of dichromate(VI) ions, Cr2O7 2− . The titration is repeated until concordant results are obtained. The mean titre is 22.55 cm3. Calculate the percentage of iron present as iron(III) ions in Y. (5)",
      "kindGuessed": "calc"
     }
    ],

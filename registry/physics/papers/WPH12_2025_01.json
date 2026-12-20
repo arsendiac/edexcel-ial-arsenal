@@ -267,7 +267,7 @@
        }
       }
      ],
-     "text": "5 The circuit shown includes a thermistor. A Which of the following explains the change in the ammeter reading as the temperature of the thermistor decreases? A \u0007The number of conduction electrons decreases so the ammeter reading decreases. B \u0007The number of conduction electrons decreases so the ammeter reading increases. C \u0007The number of conduction electrons increases so the ammeter reading decreases. D \u0007The number of conduction electrons increases so the ammeter reading increases.",
+     "text": "5 The circuit shown includes a thermistor. A Which of the following explains the change in the ammeter reading as the temperature of the thermistor decreases? A The number of conduction electrons decreases so the ammeter reading decreases. B The number of conduction electrons decreases so the ammeter reading increases. C The number of conduction electrons increases so the ammeter reading decreases. D The number of conduction electrons increases so the ammeter reading increases.",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -419,7 +419,7 @@
        }
       }
      ],
-     "text": "8 A student used an ohmmeter to investigate the resistance of a uniform copper wire of length L, as shown. L d copper wire Ω Length d of the wire has resistance R. Which of the following gives the total resistance of the copper wire? d L × 1 A R d B L × R d × 1 C L R D L d × R",
+     "text": "8 A student used an ohmmeter to investigate the resistance of a uniform copper wire of length L, as shown. L d copper wire Ω Length d of the wire has resistance R. Which of the following gives the total resistance of the copper wire? d L × 1 A R d B L × R C L d × 1 R D L d × R",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -521,7 +521,7 @@
        }
       }
      ],
-     "text": "10 A student connected the circuit shown. 9 V 10 Ω V The reading on the voltmeter was 6 V. Which of the following expressions gives the internal resistance, in Ω , of the battery? 3 A 10 (9 6) 6 3 B 6 (9 6) 10 10 C 6 (9 3 6) 6 D 10 (9 3 6)",
+     "text": "10 A student connected the circuit shown. 9 V 10 Ω V The reading on the voltmeter was 6 V. Which of the following expressions gives the internal resistance, in Ω , of the battery? A 10 × (9 − 6) 6 B 6 × (9 − 6) 10 10 C 6 × (9 − 6) 6 D 10 × (9 − 6)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -621,7 +621,7 @@
        }
       }
      ],
-     "text": "2 is used to charge the battery in a watch. 12 A solar cell of area 6.4 cm The battery will only charge when the power input to the solar cell is greater than 0.80 W. Deduce whether the battery will charge when the intensity of light incident on the –2. solar cell is 750 W m",
+     "text": "12 A solar cell of area 6.4 cm 2 is used to charge the battery in a watch. The battery will only charge when the power input to the solar cell is greater than 0.80 W. Deduce whether the battery will charge when the intensity of light incident on the solar cell is 750 W m –2.",
      "kindGuessed": "short"
     }
    ],
@@ -1268,7 +1268,7 @@
        }
       }
      ],
-     "text": "1 (i) Explain why the graph is a straight line with a gradient of 2 4l μ (3)",
+     "text": "1 (i) Explain why the graph is a straight line with a gradient of 4l μ 2 (3)",
      "kindGuessed": "short"
     },
     {
@@ -1386,7 +1386,7 @@
        }
       }
      ],
-     "text": "(a) The diagram shows a ray of light in air, incident on the end of this optical fibre. air glass Not to scale 50 Calculate the angle of refraction of the light as it enters the optical fibre. (3)",
+     "text": "(a) The diagram shows a ray of light in air, incident on the end of this optical fibre. air glass Not to scale 50° Calculate the angle of refraction of the light as it enters the optical fibre. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1426,7 +1426,7 @@
        }
       }
      ],
-     "text": "(b) The diagram shows one ray of light inside the optical fibre, incident on a boundary with the air. air glass 45 Not to scale Deduce whether the ray will be totally internally reflected at this boundary. (3)",
+     "text": "(b) The diagram shows one ray of light inside the optical fibre, incident on a boundary with the air. air glass 45° Not to scale Deduce whether the ray will be totally internally reflected at this boundary. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1650,7 +1650,7 @@
        }
       }
      ],
-     "text": "(c) The scientist reversed the connections to the battery, as shown. A photocell 1.5 V The battery has negligible internal resistance. When photoelectrons have enough kinetic energy to overcome the potential difference across the photocell, there is a current in the circuit. Ultraviolet light of wavelength 250 nm is incident on the photocell. Deduce whether there is a current in the circuit. –19 J work function of metal plate in photocell = 6.9 × 10 (5)",
+     "text": "(c) The scientist reversed the connections to the battery, as shown. A photocell 1.5 V The battery has negligible internal resistance. When photoelectrons have enough kinetic energy to overcome the potential difference across the photocell, there is a current in the circuit. Ultraviolet light of wavelength 250 nm is incident on the photocell. Deduce whether there is a current in the circuit. work function of metal plate in photocell = 6.9 × 10 –19 J (5)",
      "kindGuessed": "short"
     }
    ],

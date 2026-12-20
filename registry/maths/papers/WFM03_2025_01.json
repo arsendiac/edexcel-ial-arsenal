@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "(i) Determine 1 d x 2 4 x 1 12 x 1 25 (4)",
+     "text": "(i) Determine 1 ∫ d x 2 4 x + 12 x + 25 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -309,7 +309,7 @@
        }
       }
      ],
-     "text": "(ii) Show that 9 1 d x O ln a \u001b\u001a 2 x 1 x 3 4 17 3 where a is an integer to be determined. (6)",
+     "text": "(ii) Show that 9 ∫ 1 d x = ln a 2 x + x − 4 17 3 where a is an integer to be determined. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -629,7 +629,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 2 d x d y . / 2 1 O a t 1 2 \u0019 \u0018 \u0019 \u0018 d t d t \u0017 \u0016 \u0017 \u0016 where a is an integer to be determined. (4)",
+     "text": "(a) Show that 2 2 d x d y ( ) ( ) ( ) 2 + = a t + 2 d t d t where a is an integer to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1049,7 +1049,7 @@
        }
       }
      ],
-     "text": "The normal to E at P meets E again on the y-axis at the point B. 2 b Given that O is the origin and that the area of triangle OBP is 3 4 1 (b) show that sin θ O 2 (5)",
+     "text": "The normal to E at P meets E again on the y-axis at the point B. 2 b Given that O is the origin and that the area of triangle OBP is 3 4 1 (b) show that sin θ = 2 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1163,7 +1163,7 @@
        }
       }
      ],
-     "text": "8. Given that 3x cosh 2x y = e prove by induction that for n ∈  n n n d y 5 1 1 5 3 1 x 3 O e cosh 2 x 1 s inh 2 x \u001a\u0019 \u0018\u0017 n x 2 2 d (6)",
+     "text": "8. Given that 3x cosh 2x y = e prove by induction that for n ∈ ℕ n n n d y ( 5 + 1 5 − 1 ) x 3 = e cosh 2 x + s inh 2 x n x 2 2 d (6)",
      "kindGuessed": "calc"
     }
    ],

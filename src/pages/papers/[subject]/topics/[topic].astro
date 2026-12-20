@@ -2,6 +2,7 @@
 /* One spec statement: every published past-paper part tagged with it, newest series first. Each part is shown
    with what it needs to make sense on its own (its question's opening and its lead-in), then its mark scheme
    behind a toggle, and a link to the whole paper. */
+import OwnAI from '../../../../components/kernel/OwnAI.svelte';
 import AskElsewhere from '../../../../components/kernel/AskElsewhere.astro';
 import Base from '../../../../layouts/Base.astro';
 import '../../../../styles/papers.css';
@@ -48,6 +49,11 @@ const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.r
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
 /* The same parts in the question bank, which makes them into a printable PDF with their mark scheme (a
    "topical"). Students asked for this not knowing the bank could do it (#34). */
+const href = `/papers/${s.id}/topics/${encodeURIComponent(point.id)}/`;
+/* these questions, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map(items.flatMap((x) => [x.paper.source.qp, x.paper.source.ms]).filter((x) => !!x).map((x) => [x.via.name, x.via])).values()];
+const ownSet = { id: `${unit}_${point.id.replace(/[^\w.-]+/g, '_')}`, title: `${unit} ${point.id} ${point.short}`, unitTitle: point.text, href, text: '', ms: items.some((x) => x.paper.source.ms),
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' '), set: { one: 'part' as const } };
 const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
 ---
 <Base
@@ -61,6 +67,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
     <a class="btn" href={`/papers/${s.id}/topics/`}>All {s.name} topics</a>
     <a class="btn" href={`/papers/${s.id}/resources/#${unit}`}>{unit} resources</a>
     {items.length > 0 && <a class="btn" href={printUrl} title="Open these parts in the question bank, then download them and their mark scheme as PDFs">Print as PDF</a>}
+    {items.length > 0 && <OwnAI client:idle paper={ownSet} />}
   </nav>
 
   <header class="panel paper-head rise">
@@ -74,7 +81,7 @@ const printUrl = `/papers/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${qu
   <section class="panel resources" aria-labelledby="res-h">
     <div class="res-head">
       <h3 id="res-h">Learn it</h3>
-      <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource</a>
+      <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Share a video or notes</a>
     </div>
     {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}
     {unitResources.length > 0 && (

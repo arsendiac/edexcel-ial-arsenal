@@ -1177,7 +1177,7 @@
        }
       }
      ],
-     "text": "The farmer’s decision to use all 100 acres reduces the constraints of the problem to the following: x  25 3x + 8y  300 x + y  100 5x + 3y  252 y  0 (c) Represent these constraints on Diagram 1 in the answer book. Hence determine, and label, the feasible region, R. (4)",
+     "text": "The farmer’s decision to use all 100 acres reduces the constraints of the problem to the following: x ≥ 25 3x + 8y ≥ 300 x + y ≤ 100 5x + 3y ≤ 252 y ≥ 0 (c) Represent these constraints on Diagram 1 in the answer book. Hence determine, and label, the feasible region, R. (4)",
      "kindGuessed": "calc"
     },
     {

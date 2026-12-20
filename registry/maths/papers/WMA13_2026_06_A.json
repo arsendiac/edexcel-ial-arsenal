@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "(b) y O 3 f ( x 3 5 ) (2)",
+     "text": "(b) y = 3 f ( x − 5 ) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -158,7 +158,7 @@
        }
       }
      ],
-     "text": "(c) y O f ( 3 x ) 1 3 (2)",
+     "text": "(c) y = f ( − x ) + 3 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -274,7 +274,7 @@
        }
       }
      ],
-     "text": "The point P with x coordinate α is the stationary point on C. (b) Show that α is a solution of \u0019 x 1 3 1 3 \u001a \u0017 x 2 x 1 3 O e \u001b \u0018 2 (4)",
+     "text": "The point P with x coordinate α is the stationary point on C. (b) Show that α is a solution of ( ) x + 3 1 − x 2 x + 3 = e 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -325,7 +325,7 @@
        }
       }
      ],
-     "text": "The iteration formula \u001a x 1 3 n 1 3 \u001b\u001b \u0018\u0018 2e x 2 1 3 xn O \u0019 n 1 1 is used to find an approximate value of α Starting with x1 = 0 5 . (c) (i) find, to 4 decimal places, the value of x2 (ii) find, by repeated iteration, the value of α , giving the answer to 4 decimal places. (3)",
+     "text": "The iteration formula ( ) x + 3 n 1 − 2e x 2 + 3 xn = n + 1 is used to find an approximate value of α Starting with x1 = 0 5 . (c) (i) find, to 4 decimal places, the value of x2 (ii) find, by repeated iteration, the value of α , giving the answer to 4 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -452,7 +452,7 @@
        }
       }
      ],
-     "text": "The point P lies on C. Given that P has y coordinate 2 (b) find the equation of the tangent to C at P, giving the answer in the form ax 1 by 1 c O 0 , where a, b and c are integers. (3)",
+     "text": "The point P lies on C. Given that P has y coordinate 2 (b) find the equation of the tangent to C at P, giving the answer in the form ax + by + c = 0 , where a, b and c are integers. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -833,7 +833,7 @@
        }
       }
      ],
-     "text": "(a) Express f ( ) x in the form R sin( x 1 Ü , where R and α are constants, ) ° giving the value of α to 3 significant figures. R > 0 and 0 N Ü N 2 (3)",
+     "text": "(a) Express f ( ) x in the form R sin( x + α , where R and α are constants, ) π giving the value of α to 3 significant figures. R > 0 and 0 < α < 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -884,7 +884,7 @@
        }
       }
      ],
-     "text": ". / 2 x h ( ) x O 4f ( 2 x ) 3 3 0 N N 2 ° (b) Using the answer to part (a), (i) write down the maximum value of h( ) x , (ii) find the largest value of x for which this maximum value occurs. You must make your method clear. (3)",
+     "text": "( ) 2 x h ( ) x = 4f ( 2 x ) − 3 0 < < 2 π (b) Using the answer to part (a), (i) write down the maximum value of h( ) x , (ii) find the largest value of x for which this maximum value occurs. You must make your method clear. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1002,7 +1002,7 @@
        }
       }
      ],
-     "text": "The region R, shown shaded in Figure 3, is bounded by C, the x-axis and the lines with equations x O ° and x O ° 6 2 (b) Use algebraic integration to find the exact area of R. (4)",
+     "text": "The region R, shown shaded in Figure 3, is bounded by C, the x-axis and the lines with equations x = π and x = π 6 2 (b) Use algebraic integration to find the exact area of R. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1208,7 +1208,7 @@
        }
       }
      ],
-     "text": "The number of petrol cars, P thousands, registered in the country t years after monitoring began, is modelled by the equation . t t 0 P O 150 1 450 e 3 0 2 When t X , the number of electric cars registered in the country was equal to the = number of petrol cars registered in the country. Using the equations of both models, (d) find the value of X, giving the answer to one decimal place. (You must show sufficient algebraic working to make your method clear.) (4)",
+     "text": "The number of petrol cars, P thousands, registered in the country t years after monitoring began, is modelled by the equation . t t ≥0 P = 150 + 450 e − 0 2 When t X , the number of electric cars registered in the country was equal to the = number of petrol cars registered in the country. Using the equations of both models, (d) find the value of X, giving the answer to one decimal place. (You must show sufficient algebraic working to make your method clear.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1461,7 +1461,7 @@
        }
       }
      ],
-     "text": "(a) Show that cot x 3 cosec2 x cot 2 x x n n ∈ 90 (4)",
+     "text": "(a) Show that cot x − cosec2 x ≡ cot 2 x x n n ∈ℤ ≠ 90 ° (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1502,7 +1502,7 @@
        }
       }
      ],
-     "text": "(b) Using • the answer to part (a) • suitable trigonometric identities solve, for 0 N ¢ N 90 , ¢ 75 the equation 13 1 cot( ¢ 1 15 3 ) cosec ( 2 ¢ 1 30 O ) cosec ( 2 2 ¢ 1 30 ) Give each of the answers to one decimal place. (5)",
+     "text": "(b) Using • the answer to part (a) • suitable trigonometric identities solve, for 0 < θ < 90 ° , θ ≠ 75 the equation ° 13 + cot( θ + 15 ° − ) cosec ( 2 θ + 30 ° = ) cosec ( 2 2 θ + 30 ° ) Give each of the answers to one decimal place. (5)",
      "kindGuessed": "calc"
     }
    ],

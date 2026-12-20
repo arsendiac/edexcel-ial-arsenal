@@ -358,7 +358,7 @@
        }
       }
      ],
-     "text": "3. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 8 kx   2 −   4 where k is a non‑zero constant. Give each term in simplest form. (4)",
+     "text": "3. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 8 kx ( ) 2 − 4 where k is a non‑zero constant. Give each term in simplest form. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -397,7 +397,7 @@
        }
       }
      ],
-     "text": "8 kx   f(x) = (5 – 3x) 2 −   4 In the expansion of f(x), the constant term is 3 times the coefficient of x. (b) Find the value of k. (3)",
+     "text": "8 kx ( ) f(x) = (5 – 3x) 2 − 4 In the expansion of f(x), the constant term is 3 times the coefficient of x. (b) Find the value of k. (3)",
      "kindGuessed": "calc"
     }
    ],

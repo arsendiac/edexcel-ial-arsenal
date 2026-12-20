@@ -802,7 +802,7 @@
        }
       }
      ],
-     "text": "(a) Find (i) the acceleration of the car for the period 0  t  10 (ii) the deceleration of the car for the period 30  t  35 (2)",
+     "text": "(a) Find (i) the acceleration of the car for the period 0 ≤ t ≤ 10 (ii) the deceleration of the car for the period 30 ≤ t ≤ 35 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -841,7 +841,7 @@
        }
       }
      ],
-     "text": "(b) Sketch an acceleration-time graph for the car for the period 0  t  35 (2)",
+     "text": "(b) Sketch an acceleration-time graph for the car for the period 0 ≤ t ≤ 35 (2)",
      "kindGuessed": "draw"
     },
     {
@@ -880,7 +880,7 @@
        }
       }
      ],
-     "text": "(c) Find the distance travelled by the car for the period 0  t  35 (2)",
+     "text": "(c) Find the distance travelled by the car for the period 0 ≤ t ≤ 35 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -931,7 +931,7 @@
        }
       }
      ],
-     "text": "When t = 5, a motorcycle starts from rest at O. The motorcycle travels along the same road as the car and in the same direction. For the period 5  t  20, the acceleration of the motorcycle is A m s –2, where A is a positive constant. The motorcycle catches up with the car when t = 20 (d) Find the value of A. (4)",
+     "text": "When t = 5, a motorcycle starts from rest at O. The motorcycle travels along the same road as the car and in the same direction. For the period 5 ≤ t ≤ 20, the acceleration of the motorcycle is A m s –2, where A is a positive constant. The motorcycle catches up with the car when t = 20 (d) Find the value of A. (4)",
      "kindGuessed": "calc"
     }
    ],

@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the range of values for x such that y d x 2 d (4)",
+     "text": "(b) Hence find the range of values for x such that y d x ≥2 d (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -329,7 +329,7 @@
        }
       }
      ],
-     "text": "3. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Solve the equation 15 2 y 2 1 1 O y 2 (5)",
+     "text": "3. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Solve the equation 15 2 y 2 + 1 = y 2 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -515,7 +515,7 @@
        }
       }
      ],
-     "text": "5. Find 4 x 3 3 x x d > 0 2 x 2 writing the answer in its simplest form. (5)",
+     "text": "5. Find ∫ 4 x − 3 x x d > 0 2 x 2 writing the answer in its simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -867,7 +867,7 @@
        }
       }
      ],
-     "text": "(b) Sketch the graph with equation 3 y O x 3  x  g ( ) 3 4 2 On your sketch show the coordinates of the points to which P, Q, R and S are transformed. (2)",
+     "text": "(b) Sketch the graph with equation 3 y = x − ≤ x ≤ g ( ) 3 4 2 On your sketch show the coordinates of the points to which P, Q, R and S are transformed. (2)",
      "kindGuessed": "draw"
     }
    ],
@@ -1205,7 +1205,7 @@
        }
       }
      ],
-     "text": "The point A lies on both of the curves and the x and y coordinates of A are both positive. . / (c) Find the exact coordinates of A, leaving the answer in the form p , 1 q 3 , r 1 s 3 where p, q, r and s are integers. (Solutions relying on calculator technology are not acceptable.) (5)",
+     "text": "The point A lies on both of the curves and the x and y coordinates of A are both positive. ( ) (c) Find the exact coordinates of A, leaving the answer in the form p , + q 3 , r + s 3 where p, q, r and s are integers. (Solutions relying on calculator technology are not acceptable.) (5)",
      "kindGuessed": "calc"
     }
    ],

@@ -616,7 +616,7 @@
       return;
     }
     newChat();
-    send(PHOTO_PROMPT, f);
+    send(PHOTO_PROMPT, [f]);
   }
 
   async function askKernelExplain() {

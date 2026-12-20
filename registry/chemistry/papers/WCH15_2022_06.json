@@ -81,7 +81,7 @@
        }
       }
      ],
-     "text": "(a) Some standard electrode potentials are shown. Right-hand electrode system E / V Cu2+ + e−  Cu+ +0.15 I2 + 2e−  2I− +0.54 Fe3+ + e−  Fe2+ +0.77 Cl2 + 2e−  2Cl− +1.36 2− + 2e−  2SO4 2− +2.01 S2O8 2− and I−? Which of these ions is most likely to catalyse the reaction between S2O8 2− + 2I− → 2SO4 2− + I2 S2O8 (1) A Cl− B Fe2+ C Cu2+ D Cu+",
+     "text": "(a) Some standard electrode potentials are shown. Right-hand electrode system E / V Cu2+ + e− ⇌ Cu+ +0.15 I2 + 2e− ⇌ 2I− +0.54 Fe3+ + e− ⇌ Fe2+ +0.77 Cl2 + 2e− ⇌ 2Cl− +1.36 S2O8 2− + 2e− ⇌ 2SO4 2− +2.01 Which of these ions is most likely to catalyse the reaction between S2O8 2− and I−? S2O8 2− + 2I− → 2SO4 2− + I2 (1) A Cl− B Fe2+ C Cu2+ D Cu+",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -370,7 +370,7 @@
        }
       }
      ],
-     "text": "4 Which transition metal complex is commonly used as a treatment for cancer? 2– Cl A Cu Cu Cl Cl Cl + NCCH NCCH3 B Cu Cu NCCH NCCH3 H3CCN CCN NCCH NCCH3 Cl NH NH3 C Pt Pt Cl NH NH3 Cl H3N D Pt Pt Cl NH NH3",
+     "text": "4 Which transition metal complex is commonly used as a treatment for cancer? 2– Cl A Cu Cu Cl Cl Cl + NCCH NCCH3 B Cu Cu NCCH NCCH3 H3CCN CCN NCCH NCCH3 Cl NH NH3 C Pt Pt Cl NH NH3 H3N Cl D Pt Pt Cl NH NH3",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -2078,7 +2078,7 @@
        }
       }
      ],
-     "text": "− (ii) Explain, by considering both thermodynamic and kinetic factors, why HSO3 reduces Cu2+ to Cu+ but does not then reduce Cu+ to Cu. Use the data in the table. (3) Right-hand electrode system E / V Cu2+ + e−  Cu+ +0.15 − + 2H+ + 2e–  HSO3 − + H2O +0.17 HSO4 Cu+ + e−  Cu +0.52",
+     "text": "(ii) Explain, by considering both thermodynamic and kinetic factors, why HSO3 − reduces Cu2+ to Cu+ but does not then reduce Cu+ to Cu. Use the data in the table. (3) Right-hand electrode system E / V Cu2+ + e− ⇌ Cu+ +0.15 HSO4 − + 2H+ + 2e– ⇌ HSO3 − + H2O +0.17 Cu+ + e− ⇌ Cu +0.52",
      "kindGuessed": "short"
     },
     {

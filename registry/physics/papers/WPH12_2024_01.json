@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 An electron has a de Broglie wavelength of 3.5 × 10 –10 m. Which of the following expressions gives the velocity of the electron in m s –1? 3 34 6 63 . 10 A 3 31 3 10 9 11 . 10 3 5 . 10 3 34 6 63 . 10 B 3 10 3 5 . 10 3 3 31 10 C 9 11 . 10 3 5 . 10 3 34 6 63 . 10 3 10 3 5 . 10 D 3 34 6 63 . 10",
+     "text": "3 An electron has a de Broglie wavelength of 3.5 × 10 –10 m. Which of the following expressions gives the velocity of the electron in m s –1? 6 63 . × 10 − 34 A 9 11 . × 10 − 31 × 3 5 . × 10 − 10 6 63 . × 10 − 34 B 3 5 . × 10 − 10 C 9 11 . × 10 − 31 × 3 5 . × 10 − 10 6 63 . × 10 − 34 3 5 . × 10 − 10 D 6 63 . × 10 − 34",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -371,7 +371,7 @@
        }
       }
      ],
-     "text": "7 A microphone is attached to an oscilloscope. The microphone detects a sound. The trace displayed on the oscilloscope screen is shown. screen Not to scale trace one division One horizontal division represents a time of 0.015 s. Which of the following expressions gives the frequency of the sound in Hz? A 4 × 0.015 B 2 × 0.015 1 C × . 2 0 015 1 D 4 × . 0 015",
+     "text": "7 A microphone is attached to an oscilloscope. The microphone detects a sound. The trace displayed on the oscilloscope screen is shown. screen Not to scale trace one division One horizontal division represents a time of 0.015 s. Which of the following expressions gives the frequency of the sound in Hz? A 4 × 0.015 B 2 × 0.015 1 C 2 × . 0 015 1 D 4 × . 0 015",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -421,7 +421,7 @@
        }
       }
      ],
-     "text": "8 At a distance d from a point source of light, the light intensity is I. Which of the following expressions gives the light intensity at a distance 2d from the source? I A 2 I B 4 I C 2 d 2π I D 2 4π d",
+     "text": "8 At a distance d from a point source of light, the light intensity is I. Which of the following expressions gives the light intensity at a distance 2d from the source? I A 2 I B 4 I C 2π d 2 I D 4π d 2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1252,7 +1252,7 @@
        }
       }
      ],
-     "text": "(a) The steel cable has a diameter of 12 mm. The total resistance of the cable is 0.078 Ω. Calculate the total length of the cable. –7 Ω m resistivity of steel = 1.4 × 10 (3)",
+     "text": "(a) The steel cable has a diameter of 12 mm. The total resistance of the cable is 0.078 Ω. Calculate the total length of the cable. resistivity of steel = 1.4 × 10 –7 Ω m (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1522,7 +1522,7 @@
        }
       }
      ],
-     "text": "2 (i) Derive the equation P = V R (2)",
+     "text": "(i) Derive the equation P = V 2 R (2)",
      "kindGuessed": "short"
     },
     {

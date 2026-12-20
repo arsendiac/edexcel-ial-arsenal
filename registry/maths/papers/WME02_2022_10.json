@@ -353,7 +353,7 @@
        }
       }
      ],
-     "text": "The position vector of P is measured relative to the fixed point O When t = 1, the position vector of P is (–2i + j) m. Given that 1  T < 5 (b) find, in terms of T, the position vector of P when t = T (5)",
+     "text": "The position vector of P is measured relative to the fixed point O When t = 1, the position vector of P is (–2i + j) m. Given that 1 ≤ T < 5 (b) find, in terms of T, the position vector of P when t = T (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -530,7 +530,7 @@
        }
       }
      ],
-     "text": "The resultant force acting on the rod at A has magnitude kW and acts at an angle α to the ground. (c) Find \u0007(i) the exact value of k (ii) the exact value of tan α (8)",
+     "text": "The resultant force acting on the rod at A has magnitude kW and acts at an angle α to the ground. (c) Find (i) the exact value of k (ii) the exact value of tan α (8)",
      "kindGuessed": "calc"
     }
    ],
@@ -591,7 +591,7 @@
        }
       }
      ],
-     "text": "1 k a from PV (a) Show that the centre of mass of the lamina is 6 \u001b \u001a\u0019 4 (3)",
+     "text": "+ k a from PV (a) Show that the centre of mass of the lamina is 6 ( ) 4 (3)",
      "kindGuessed": "calc"
     },
     {

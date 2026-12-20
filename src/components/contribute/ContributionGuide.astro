@@ -1,0 +1,186 @@
+---
+/* One guide for Base and Shell. Its cards open the form both layouts carry (ContributionDialog.astro). */
+import ContributionIcon from './ContributionIcon.astro';
+import { REPO, CONTRIBUTIONS, suggestUrl, type ContributionKind } from '../../lib/contribute';
+import { GATEWAY } from '../../lib/gatewayConfig.mjs';
+import type { contributionGuideData } from '../../lib/contributionGuide';
+
+interface Props {
+  people: ReturnType<typeof contributionGuideData>['people'];
+  flat?: boolean;
+}
+const { people, flat = false } = Astro.props;
+const Heading = flat ? 'h1' : 'h2';
+const SectionHeading = flat ? 'h2' : 'h3';
+// The cards say what the form says (CONTRIBUTIONS), then what only someone choosing needs to know.
+const MORE: Partial<Record<ContributionKind, string>> = {
+  'mcq-explanation': 'Students who pick a wrong answer see it.',
+  resource: 'We link to the original, so its creator gets the credit.',
+};
+const WHERE: Record<ContributionKind, [string, string?]> = {
+  correction: ['On each question of a paper: ', 'Suggest a fix'],
+  'mcq-explanation': ['After checking an MCQ: ', 'Explain it for others'],
+  resource: ['On a topic page: ', 'Share a video or notes'],
+  recall: ['Under a video or notes: ', 'Write recall questions'],
+  feedback: ['Any time'],
+};
+---
+  <article class:list={['prose', 'contrib', flat ? 'contrib-flat' : 'panel']}>
+    {flat && <a class="pp-back" href="/next/"><span aria-hidden="true">←</span> Home</a>}
+    <p class="eyebrow">Contribute</p>
+    <Heading class="contrib-title">Help make the Arsenal better</Heading>
+    <p class="contrib-intro">This site is built by students, for students. If you spot a mistake, know why an MCQ's answer is right, or
+      found a video that finally made a topic click, you can add it for everyone. You don't need to know any code.</p>
+
+    <SectionHeading class="contrib-section-title">What would you like to do?</SectionHeading>
+    <div class="contrib-grid">
+      {CONTRIBUTIONS.map(({ kind, label, hint }) => (
+        <a class="contrib-card" href={suggestUrl(kind)} target="_blank" rel="noopener">
+          <ContributionIcon kind={kind} />
+          <b>{label}</b>
+          <span>{hint}{MORE[kind] && ` ${MORE[kind]}`}</span>
+          <small>{WHERE[kind][0]}{WHERE[kind][1] && <em>{WHERE[kind][1]}</em>}</small>
+        </a>
+      ))}
+      <a class="contrib-card contrib-track" href={REPO + '/issues?q=is%3Aissue+label%3Acontribution%2Cfeedback'} target="_blank" rel="noopener noreferrer">
+        <ContributionIcon kind="track" />
+        <b>Track contributions</b>
+        <span>See public suggestions, follow their review status and find out what's been accepted.</span>
+        <small>View issues on GitHub ↗</small>
+      </a>
+    </div>
+    <p>The buttons on the site fill in the paper, question or topic for you, so you only add what you know.</p>
+
+    {GATEWAY.url
+      ? <p class="contrib-note">You don't need an account. If sending is switched off, you can post it with a free GitHub account instead. Useful suggestions are public, so leave out personal information.</p>
+      : <p class="contrib-note">You'll need a free GitHub account to post it. Posts are public, so leave out personal information.</p>}
+    <noscript><p class="contrib-note"><b>The form needs JavaScript.</b> Turn it on in your browser, then press one of the choices above.</p></noscript>
+
+    <div class="contrib-guide" aria-label="More about contributing">
+      <details class="contrib-detail">
+        <summary>How it works</summary>
+        <div class="contrib-detail-body">
+          <ol class="contrib-steps">
+            <li><b>Fill it in here.</b> Pick a choice above, or press a Suggest button anywhere on the site. It's the same form, and you can switch to another choice at the top.</li>
+            <li><b>Check it.</b> You see everything you wrote before anything is sent.</li>
+            {GATEWAY.url && <li><b>Press Send.</b> It goes privately to the two maintainers, and they post it on GitHub if it's useful. You won't get a notification, but you can look for it under Track contributions. If sending isn't working, or you want credit by your GitHub username, you post it on GitHub yourself: the form opens it already written, and you press the green Create button.</li>}
+            {!GATEWAY.url && <li><b>Press Create on GitHub.</b> GitHub opens with your post already written: sign in, then press the green Create button. An account is free and takes a minute. It keeps spam out, and you'll get a notification when your suggestion moves on. Your post becomes an "issue": a public page where people can talk about it.</li>}
+            <li><b>A bot checks it.</b> It shows what would change or tells you what to fix. {GATEWAY.url ? 'If you posted it on GitHub yourself, edit your post to ask the bot to check again.' : 'Edit your post to ask the bot to check again.'} Ideas and problems go straight to the maintainers.</li>
+            <li><b>A maintainer reviews it.</b> If it's right, they approve it and the change is made for you. It goes live with the next site update, and the issue is closed.</li>
+          </ol>
+          <p>The labels on your issue show where it is:</p>
+          <ul class="contrib-labels">
+            <li><span class="lbl warn">needs-changes</span> the bot found something to fix</li>
+            <li><span class="lbl">needs-review</span> waiting for a maintainer</li>
+            <li><span class="lbl">manual-fix</span> a maintainer has to make this change by hand (pictures and mark schemes)</li>
+            <li><span class="lbl good">pr-open</span> approved: the change is ready and goes live when it's merged</li>
+          </ul>
+        </div>
+      </details>
+      <details class="contrib-detail">
+        <summary>A few ground rules</summary>
+        <div class="contrib-detail-body">
+          <ul>
+            <li><b>Check it.</b> Compare with the mark scheme before suggesting an answer or explanation. A wrong explanation is worse than none.</li>
+            <li><b>Link, don't copy.</b> Share links to videos and notes made and shared by their creators. Don't upload other people's work.</li>
+            <li><b>Plain words.</b> Write for a student who's stuck: short sentences, one idea at a time.</li>
+            <li><b>One thing per suggestion.</b> Two mistakes on one paper? Send two suggestions.</li>
+            <li><b>Be kind.</b> Everyone here is studying too.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="contrib-detail">
+        <summary>Credit and contributors</summary>
+        <div class="contrib-detail-body">
+          <p>When you suggest something you choose how you're thanked: by your GitHub username, by a name you type (a first
+            name or nickname is fine), or not at all. Your name goes in the list below, and next to a resource or an MCQ explanation you added.</p>
+
+          <h3>Thank you</h3>
+          {people.length ? (
+            <ul class="contrib-people">
+              {people.map((p) => <li>{p.github ? <a href={`https://github.com/${p.github}`} rel="noopener">{p.name}</a> : p.name}<small>{p.n} suggestion{p.n === 1 ? '' : 's'}</small></li>)}
+            </ul>
+          ) : (
+            <p>No one yet: your suggestion could be the first.</p>
+          )}
+        </div>
+      </details>
+      <details class="contrib-detail">
+        <summary>For coders</summary>
+        <div class="contrib-detail-body">
+          <p>Want to change the code, or help with the paper pipeline? Start with <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> on GitHub.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+<script>
+  import { reveal } from '../../lib/motion';
+  import { onPage } from '../../lib/softnav';
+  onPage(import.meta.url, (signal) => {
+    reveal('.contrib .contrib-section-title, .contrib .contrib-card, .contrib > p:not(.eyebrow):not(.contrib-intro), .contrib .contrib-detail', signal);
+  });
+</script>
+<style>
+  /* The guide's intro animates before hydration; an incoming MPA transition already animates its page. */
+  @keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  :global(:root:not(.vt-in)) .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) {
+    animation: guide-enter .52s var(--ease-out) var(--guide-entry-delay, 0ms) backwards;
+  }
+  .contrib > .contrib-title { --guide-entry-delay: 55ms; }
+  .contrib > .contrib-intro { --guide-entry-delay: 110ms; }
+  /* Classic does not load flat.css's reveal rules; keep the effect scoped to this guide. */
+  .contrib :global(.rv) { opacity: 0; transform: translateY(16px); }
+  .contrib :global(.rv.in) { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--rd,0ms), transform .7s var(--ease-out) var(--rd,0ms); }
+  .contrib :global(.rv:focus-within) { opacity: 1; transform: none; transition: none; }
+  :global(:root:is([data-motion="reduced"],[data-lite])) .contrib :global(.rv) { opacity: 1; transform: none; transition: none; }
+  :global(:root:is([data-motion="reduced"],[data-lite])) .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) { animation: none !important; }
+  @media (prefers-reduced-motion: reduce), print {
+    .contrib :global(.rv) { opacity: 1; transform: none; transition: none; }
+    .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) { animation: none !important; }
+  }
+  @media print { .contrib > :is(.eyebrow,.contrib-title,.contrib-intro) { animation: none !important; } }
+  /* Use the available panel width without overriding relaxed reading mode. */
+  .contrib { margin-inline: auto; min-width: 0; }
+  .contrib-flat { position: relative; padding: clamp(24px, 4vw, 54px) 0 32px; }
+  .contrib-flat .contrib-title { font-size: clamp(30px, 4vw, 48px); line-height: 1.12; margin: 0 0 12px; }
+  .contrib-flat > .pp-back { margin-bottom: 18px; }
+  .contrib-flat > p:not(.eyebrow) { max-width: 76ch; }
+  .contrib-flat .contrib-section-title { font-size: clamp(20px, 2.3vw, 28px); margin: 28px 0 12px; }
+  .contrib-flat .contrib-card { background: var(--card); border-color: var(--hair); }
+  .contrib-flat .contrib-card:hover { background: var(--card-hover); border-color: var(--accent); }
+  .contrib-flat .contrib-track { background: color-mix(in srgb, var(--accent) 4%, var(--card)); }
+  .contrib-flat .contrib-detail { background: var(--card); }
+  @media (max-width: 640px) { .contrib-flat { padding-top: 20px; } }
+  :global(:root:not([data-spacing="relaxed"])) .contrib:not(.contrib-flat) { max-width: none; }
+  .contrib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(230px, calc((100% - 20px) / 3))), 1fr)); gap: 10px; margin: 10px 0; }
+  .contrib-card { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--rim); border-radius: 12px;
+    color: inherit; text-decoration: none; transition: border-color .15s, background-color .15s; }
+  .contrib-card:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .contrib-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .contrib-card :global(.contrib-card-icon) { color: var(--accent); flex: none; margin-bottom: 3px; }
+  .contrib-track { background-color: color-mix(in srgb, var(--accent) 4%, transparent); }
+  :global(:root[data-motion="reduced"]) .contrib-card { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .contrib-card { transition: none; } }
+  .contrib-card b { font-size: 15px; overflow-wrap: anywhere; }
+  .contrib-card span { font-size: 14px; }
+  .contrib-card small { margin-top: auto; font-size: 12px; color: var(--muted); }
+  .contrib-note { font-size: .9em; }
+  .contrib-guide { display: grid; gap: 8px; margin-top: 18px; }
+  .contrib-detail { min-width: 0; border: 1px solid var(--rim); border-radius: var(--r-md); }
+  .contrib-detail > summary { box-sizing: border-box; min-height: 44px; padding: 11px 14px; cursor: pointer; font-weight: 650; }
+  .contrib-detail > summary::marker { color: var(--accent); }
+  .contrib-detail > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
+  .contrib-detail[open] > summary { border-bottom: 1px solid var(--rim); }
+  .contrib-detail-body { padding: 12px 14px 2px; overflow-wrap: anywhere; }
+  .contrib-detail-body h3 { margin: 16px 0 8px; }
+  .contrib-steps li { margin-bottom: 6px; }
+  .contrib-labels { list-style: none; padding: 0; }
+  .contrib-labels li { margin-bottom: 4px; }
+  .lbl { display: inline-block; min-width: 110px; margin-right: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rim);
+    font: 600 11.5px/1.6 var(--f-mono); text-align: center; }
+  .lbl.warn { color: var(--bad); }
+  .lbl.good { color: var(--good); }
+  .contrib-people { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .contrib-people li { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border: 1px solid var(--rim); border-radius: 999px; }
+  .contrib-people small { color: var(--muted); font-size: 11.5px; }
+</style>

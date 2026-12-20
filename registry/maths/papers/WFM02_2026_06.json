@@ -104,7 +104,7 @@
        }
       }
      ],
-     "text": "(a) Giving the answers in the form reiθ where 3 \u0000 , determine the exact ° N ¢ ° values of 1 (i) z. / 3 1 (ii) 48 1 z z (6) 2",
+     "text": "(a) Giving the answers in the form reiθ where − ≤ , determine the exact π < θ π values of 1 (i) z( ) 3 1 (ii) 48 1 z z (6) 2",
      "kindGuessed": "calc"
     },
     {
@@ -156,7 +156,7 @@
        }
       }
      ],
-     "text": "(b) Determine the exact values of z for which z 2 = z 1 . / Give the answers in the form r cos where 3 \u0000 ¢ 1 i sin ¢ ° N ¢ ° (3)",
+     "text": "(b) Determine the exact values of z for which z 2 = z 1 ( ) Give the answers in the form r cos where − ≤ θ + i sin θ π < θ π (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -257,7 +257,7 @@
        }
       }
      ],
-     "text": "(a) Show that ∑∑. / O . / 1 f x A ln 1 1 4 x B where A and B are constants to be determined. (3)",
+     "text": "(a) Show that ′′( ) = ( ) + f x A ln 1 + 4 x B where A and B are constants to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -322,7 +322,7 @@
        }
       }
      ],
-     "text": "(b) Hence write down the coefficient of the term in x2 in the Maclaurin series expansion of f x. / . (1)",
+     "text": "(b) Hence write down the coefficient of the term in x2 in the Maclaurin series expansion of f x( ) . (1)",
      "kindGuessed": "calc"
     },
     {
@@ -374,7 +374,7 @@
        }
       }
      ],
-     "text": "2 d y d y . / (ii) 1 x 3 1 y 2 O 3 1 2 5 x 2 x d d y Given that y = 2 and d x O 33 at x = 1, determine the Taylor series expansion for y d 3 , giving . / . / in ascending powers of x 3 1 , up to and including the term in x 3 1 each coefficient in simplest form. (6)",
+     "text": "2 d y d y ( ) (ii) + x − + y 2 = 3 1 2 5 x 2 x d d y Given that y = 2 and d x = −3 at x = 1, determine the Taylor series expansion for y d 3 , giving ( ) ( ) in ascending powers of x − 1 , up to and including the term in x − 1 each coefficient in simplest form. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -462,7 +462,7 @@
        }
       }
      ],
-     "text": "(a) show that . / . / . / . /  x 3 3 x 1 4 2 x 2 3 k 1 A x 3 4 k 0 where A is a constant to be determined. (3)",
+     "text": "(a) show that ( ) ( ) ( ) ( ) ≤ x − 3 x + 4 2 x 2 − k + A x − 4 k 0 where A is a constant to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -514,7 +514,7 @@
        }
       }
      ],
-     "text": "(b) Hence, or otherwise, determine the range of values of x for which x x 1 2 3  x x 3 3 1 4 (4)",
+     "text": "(b) Hence, or otherwise, determine the range of values of x for which x x + 2 3 ≥ x x − 3 + 4 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -588,7 +588,7 @@
        }
       }
      ],
-     "text": "4. (a) Determine the general solution of the differential equation x y d 1 2 y O 12 x 2 x 4 1 9 x P 0 x d O . / giving the answer in the form y f x . (5)",
+     "text": "4. (a) Determine the general solution of the differential equation x y d + 2 y = 12 x 2 x 4 + 9 x > 0 x d = ( ) giving the answer in the form y f x . (5)",
      "kindGuessed": "calc"
     },
     {
@@ -639,7 +639,7 @@
        }
       }
      ],
-     "text": "Given that y = 715 at x = 2 12 (b) determine the particular solution of the differential equation, giving the answer in . / the form y O g x . (2)",
+     "text": "Given that y = 715 at x = 2 12 (b) determine the particular solution of the differential equation, giving the answer in ( ) the form y = g x . (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -714,7 +714,7 @@
        }
       }
      ],
-     "text": "(a) Express f r. / in partial fractions. (1)",
+     "text": "(a) Express f r( ) in partial fractions. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -753,7 +753,7 @@
        }
       }
      ],
-     "text": "r r kr kr 1 1 1 1 4 3 2 12 12 1 . / O r > 0 g r . / r r 1 1 where k is a constant. Given that . / 1 . / . / O r r r g h f (b) show that . / O h r 12 r 2 1 k You must make your method clear. (1)",
+     "text": "r r kr kr + + + + 4 3 2 12 12 1 ( ) = r > 0 g r ( ) r r + 1 where k is a constant. Given that ( ) + ( ) ( ) = r r r g h f (b) show that ( ) = h r 12 r 2 + k You must make your method clear. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -793,7 +793,7 @@
        }
       }
      ],
-     "text": "(c) Hence, using the standard results for summations and the method of differences, show that n O\u001b . / . / O . / . / n r n n k A n k n 1 1 1 1 1 1 4 3 2 1 g 4 10 3 r 1 where A is a constant to be found. (5)",
+     "text": "(c) Hence, using the standard results for summations and the method of differences, show that n =∑ ( ) ( ) = ( ) ( ) n r n n k A n k n + + + + + + 4 3 2 1 g 4 10 3 r 1 where A is a constant to be found. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -832,7 +832,7 @@
        }
       }
      ],
-     "text": "Given that n . / . / O\u001a . / O . / n 1 r n n 1 n 1 n 3 2 1 g 2 4 2 1 r 1 (d) determine the value of k. You must make your method clear. (2)",
+     "text": "Given that n ( ) ( ) =∑ ( ) = ( ) n + r n n + n + n − 2 1 g 2 4 2 1 r 1 (d) determine the value of k. You must make your method clear. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -907,7 +907,7 @@
        }
       }
      ],
-     "text": "(a) use algebraic integration to show that k 2 O 1 6 2 5 (4)",
+     "text": "(a) use algebraic integration to show that k 2 = + 6 2 5 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -946,7 +946,7 @@
        }
       }
      ],
-     "text": "The tangent to C at the point P, where 0 N °, is perpendicular to the initial line. ¢ N (b) Use calculus to determine the polar coordinates of P. (5)",
+     "text": "The tangent to C at the point P, where 0 < π, is perpendicular to the initial line. θ < (b) Use calculus to determine the polar coordinates of P. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1020,7 +1020,7 @@
        }
       }
      ],
-     "text": "7. (a) Show that the substitution y = z cos , where z is a function of x, transforms the x differential equation 2 y y d d . / 1 . O . / / (I) cos 2 x sin 2 x 1 2 y 12 cos 2 x cos 3 x x 2 x d d into the differential equation 2 z d (II) 1 z O 12 cos 2 x x 2 d (5)",
+     "text": "7. (a) Show that the substitution y = z cos , where z is a function of x, transforms the x differential equation 2 y y d d ( ) + ( = ( ) ) (I) cos 2 x sin 2 x + 2 y 12 cos 2 x cos 3 x x 2 x d d into the differential equation 2 z d (II) + z = 12 cos 2 x x 2 d (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1072,7 +1072,7 @@
        }
       }
      ],
-     "text": "It is given that z O ó cos 2 where λ is a constant, is a particular integral of differential x , equation (II). (b) By solving differential equation (II), determine the general solution of differential O . / f equation (I), giving the answer in the form y x . (4)",
+     "text": "It is given that z = λ cos 2 where λ is a constant, is a particular integral of differential x , equation (II). (b) By solving differential equation (II), determine the general solution of differential = ( ) f equation (I), giving the answer in the form y x . (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1124,7 +1124,7 @@
        }
       }
      ],
-     "text": "The graph of a particular solution to differential equation (I) passes through the points ° ° \u001a \u001a 3 . / p where p is a constant. 0 1 , , , 4 and , \u001b \u0019\u0018 \u001b \u0019\u0018 4 3 . / (c) Show that p O q 3 3 3 where q is a rational number to be determined. (4)",
+     "text": "The graph of a particular solution to differential equation (I) passes through the points π π ( ) ( ) 3 ( ) p where p is a constant. 0 1 , , , 4 and , 4 3 ( ) (c) Show that p = q 3 − 3 where q is a rational number to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1290,7 +1290,7 @@
        }
       }
      ],
-     "text": "The transformation T from the z-plane, where z O x 1 i , to the w-plane, where y w O u 1 i , is given by v . / 1 2 w O i x 3 2 i 2 y 3 5 i Curve C is mapped by T onto the straight line l O . / (c) Determine an equation for l, giving the answer in the form v f u . (3)",
+     "text": "The transformation T from the z-plane, where z = x + i , to the w-plane, where y w = u + i , is given by v ( ) + 2 w = i x − 2 i 2 y − 5 i Curve C is mapped by T onto the straight line l = ( ) (c) Determine an equation for l, giving the answer in the form v f u . (3)",
      "kindGuessed": "calc"
     },
     {

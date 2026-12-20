@@ -1,0 +1,17 @@
+---
+/* One picture per way to contribute, the same on its card and in the form. */
+import type { ContributionKind } from '../../lib/contribute';
+
+interface Props { kind: ContributionKind | 'track' }
+const PATHS: Record<Props['kind'], string> = {
+  // the pencil from the "Suggest a fix" button
+  correction: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  'mcq-explanation': '<path d="m3 5 2 2 3-3m-5 8 2 2 3-3m-5 8 2 2 3-3M12 6h9M12 13h9M12 20h9"/>',
+  resource: '<path d="M12 7c-2.5-2.5-5-3-9-3v15c4 0 6.5.5 9 2 2.5-1.5 5-2 9-2V4c-4 0-6.5.5-9 3Zm0 0v14"/>',
+  recall: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+  feedback: '<path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 20 11.5Z"/>',
+  track: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17v-5a5 5 0 0 0-5-5h-1m3-3-3 3 3 3"/>',
+};
+const { kind } = Astro.props;
+---
+<svg data-card-icon data-for={kind} class="contrib-card-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={PATHS[kind]} />

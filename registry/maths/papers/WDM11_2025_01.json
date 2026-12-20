@@ -725,7 +725,7 @@
        }
       }
      ],
-     "text": "There are sufficient ingredients to make 400 tubs of vanilla ice cream or 240 tubs of strawberry ice cream or 300 tubs of chocolate ice cream. (b) Show that this constraint can be written as 3x + 5y + 4z  1200 (2)",
+     "text": "There are sufficient ingredients to make 400 tubs of vanilla ice cream or 240 tubs of strawberry ice cream or 300 tubs of chocolate ice cream. (b) Show that this constraint can be written as 3x + 5y + 4z ≤ 1200 (2)",
      "kindGuessed": "calc"
     },
     {

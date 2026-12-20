@@ -576,7 +576,7 @@
        }
       }
      ],
-     "text": "(b) What is the ionic equation for this reaction? (1) A Ba+(aq) + SO4 –(aq) o BaSO4(s) B Na+(aq) + Cl–(aq) o NaCl(aq) C Ba2+(aq) + SO4 2–(aq) o BaSO4(s) D Ba2+(aq) + SO4 2–(aq) + Na+(aq) + Cl–(aq) o BaSO4(s) + NaCl(aq)",
+     "text": "(b) What is the ionic equation for this reaction? (1) A Ba+(aq) + SO4 –(aq) → BaSO4(s) B Na+(aq) + Cl–(aq) → NaCl(aq) C Ba2+(aq) + SO4 2–(aq) → BaSO4(s) D Ba2+(aq) + SO4 2–(aq) + Na+(aq) + Cl–(aq) → BaSO4(s) + NaCl(aq)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -810,7 +810,7 @@
        }
       }
      ],
-     "text": "13 Which species has its correct shape and bond angle shown? Species Shape Bond angle + 120q A CH3 trigonal planar 109.5q B NH3 pyramidal + 90q C NH4 square planar 180q D H2O linear",
+     "text": "13 Which species has its correct shape and bond angle shown? Species Shape Bond angle + 120° A CH3 trigonal planar 109.5° B NH3 pyramidal + 90° C NH4 square planar 180° D H2O linear",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -861,7 +861,7 @@
        }
       }
      ],
-     "text": "14 Some equations for reactions used in reforming crude oil fractions are shown. Which equation is not balanced? A o B o + H2 C o + 3H2 D o + 3H2",
+     "text": "14 Some equations for reactions used in reforming crude oil fractions are shown. Which equation is not balanced? A → B → + H2 C → + 3H2 D → + 3H2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -963,7 +963,7 @@
        }
       }
      ],
-     "text": "16 What is the number of ı bonds and ʌ bonds in one molecule of this compound? ı bonds ʌ bonds A 15 3 B 39 3 C 15 6 D 39 6",
+     "text": "16 What is the number of σ bonds and π bonds in one molecule of this compound? σ bonds π bonds A 15 3 B 39 3 C 15 6 D 39 6",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -2079,7 +2079,7 @@
        }
       }
      ],
-     "text": "(b) Ethene is used commercially to speed up the ripening of bananas. Ethene levels of 100 parts per million (ppm) are used in ripening rooms. Calculate the amount, in moles, of ethene in a ripening room of volume 220 m3 at a temperature of 21qC and pressure of 1.01 × 105 Pa. Give your answer to an appropriate number of significant figures. [ pV = nRT R = 8.31 J mol–1 K–1] (5)",
+     "text": "(b) Ethene is used commercially to speed up the ripening of bananas. Ethene levels of 100 parts per million (ppm) are used in ripening rooms. Calculate the amount, in moles, of ethene in a ripening room of volume 220 m3 at a temperature of 21°C and pressure of 1.01 × 105 Pa. Give your answer to an appropriate number of significant figures. [ pV = nRT R = 8.31 J mol–1 K–1] (5)",
      "kindGuessed": "calc"
     },
     {
@@ -2505,7 +2505,7 @@
        }
       }
      ],
-     "text": "(iii) Cyclohexanol is the product of Reaction 2. O a b H Bond angle a = 109.5q Explain why bond angle b is smaller than bond angle a. Include the expected value for bond angle b in your answer. (3)",
+     "text": "(iii) Cyclohexanol is the product of Reaction 2. O a b H Bond angle a = 109.5° Explain why bond angle b is smaller than bond angle a. Include the expected value for bond angle b in your answer. (3)",
      "kindGuessed": "short"
     }
    ],

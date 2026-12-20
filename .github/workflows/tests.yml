@@ -1,0 +1,43 @@
+# Builds the site and runs the contribution tests on every PR, so a change to the form, the bot or the registry can't
+# break how students' suggestions get in without someone noticing. It only reads: no secrets and no write access.
+
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install
+        run: |
+          npm install --global pnpm@10.18.0
+          pnpm install --frozen-lockfile
+      - name: Build (type checks, accessibility checks)
+        run: pnpm run build
+      - name: Contribution tests
+        run: pnpm run test:contribution
+      # The Worker runs the form's own checks, so a change to the form can break it too.
+      - name: Gateway tests
+        working-directory: gateway
+        run: |
+          pnpm install --ignore-workspace --frozen-lockfile
+          pnpm run check
+          pnpm test

@@ -68,7 +68,7 @@
        }
       }
      ],
-     "text": "1 Lithium carbonate decomposes on heating. Li2CO3(s) o Li2O(s) + CO2(g) What is the maximum volume, in dm3, measured at room temperature and pressure (r.t.p.), of gas produced from 3.69 g of lithium carbonate? [Mr Li2CO3 = 73.8 Molar volume of a gas at r.t.p. = 24.0 dm3 mol−1] A 24.0 B 12.0 C 1.20 D 0.83",
+     "text": "1 Lithium carbonate decomposes on heating. Li2CO3(s) → Li2O(s) + CO2(g) What is the maximum volume, in dm3, measured at room temperature and pressure (r.t.p.), of gas produced from 3.69 g of lithium carbonate? [Mr Li2CO3 = 73.8 Molar volume of a gas at r.t.p. = 24.0 dm3 mol−1] A 24.0 B 12.0 C 1.20 D 0.83",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "3 Under certain conditions, graphite burns to form carbon monoxide. 2C(s) + O2(g) o 2CO(g) ǻH = −221 kJ mol−1 Which of these is correct? A ǻcH (carbon) = −221 kJ mol−1 B ǻfH (carbon monoxide) = −221 kJ mol−1 C ǻcH (carbon) = −110.5 kJ mol−1 D ǻfH (carbon monoxide) = −110.5 kJ mol−1",
+     "text": "3 Under certain conditions, graphite burns to form carbon monoxide. 2C(s) + O2(g) → 2CO(g) ΔH = −221 kJ mol−1 Which of these is correct? A ΔcH (carbon) = −221 kJ mol−1 B ΔfH (carbon monoxide) = −221 kJ mol−1 C ΔcH (carbon) = −110.5 kJ mol−1 D ΔfH (carbon monoxide) = −110.5 kJ mol−1",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1288,7 +1288,7 @@
        }
       }
      ],
-     "text": "(d) Magnesium hydroxide can be used to neutralise hydrochloric acid in the stomach to relieve acid indigestion. Mg(OH)2 + 2HCl o MgCl2 + 2H2O Calculate the minimum mass of magnesium hydroxide needed to neutralise 0.150 mol of hydrochloric acid. Give your answer to an appropriate number of significant figures. (3)",
+     "text": "(d) Magnesium hydroxide can be used to neutralise hydrochloric acid in the stomach to relieve acid indigestion. Mg(OH)2 + 2HCl → MgCl2 + 2H2O Calculate the minimum mass of magnesium hydroxide needed to neutralise 0.150 mol of hydrochloric acid. Give your answer to an appropriate number of significant figures. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1603,7 +1603,7 @@
        }
       }
      ],
-     "text": "(i) The combustion of bioethanol releases 23 MJ dm−3 compared to petrol which releases 32 MJ dm−3. Calculate the energy released in MJ dm−3 for the combustion of biobutanol. Biofuel Formula ǻcH / kJ mol−1 Density / g cm−3 biobutanol C4H9OH −2670 0.810 (2)",
+     "text": "(i) The combustion of bioethanol releases 23 MJ dm−3 compared to petrol which releases 32 MJ dm−3. Calculate the energy released in MJ dm−3 for the combustion of biobutanol. Biofuel Formula ΔcH / kJ mol−1 Density / g cm−3 biobutanol C4H9OH −2670 0.810 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -2093,7 +2093,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the number of moles of sulfuric acid in the 40 cm3 of solution Z. 2NaOH(aq) + H2SO4(aq) o Na2SO4(aq) + 2H2O(aq) (3)",
+     "text": "(ii) Calculate the number of moles of sulfuric acid in the 40 cm3 of solution Z. 2NaOH(aq) + H2SO4(aq) → Na2SO4(aq) + 2H2O(aq) (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2146,7 +2146,7 @@
        }
       }
      ],
-     "text": "(iii) Deduce the number of moles of sulfur dioxide bubbled through the hydrogen peroxide solution, using the answer from (b)(ii) and the equation SO2(g) + H2O2(aq) o H2SO4(aq) (1)",
+     "text": "(iii) Deduce the number of moles of sulfur dioxide bubbled through the hydrogen peroxide solution, using the answer from (b)(ii) and the equation SO2(g) + H2O2(aq) → H2SO4(aq) (1)",
      "kindGuessed": "short"
     },
     {
@@ -2239,7 +2239,7 @@
        }
       }
      ],
-     "text": "(c) (i) During a volcanic eruption, hydrogen chloride gas is also released into the upper atmosphere, which in turn produces some chlorine free radicals. Chlorine free radicals react with ozone: Cl• o ClO• + O3 + O2 ClO• o Cl• + O3 + 2O2 Derive the overall equation for this reaction of ozone. State symbols are not required. (1)",
+     "text": "(c) (i) During a volcanic eruption, hydrogen chloride gas is also released into the upper atmosphere, which in turn produces some chlorine free radicals. Chlorine free radicals react with ozone: Cl• → ClO• + O3 + O2 ClO• → Cl• + O3 + 2O2 Derive the overall equation for this reaction of ozone. State symbols are not required. (1)",
      "kindGuessed": "short"
     },
     {
@@ -2318,7 +2318,7 @@
        }
       }
      ],
-     "text": "(d) (i) Sulfur dioxide is converted into sulfur trioxide in the upper atmosphere in the presence of ultraviolet light. 2SO2(g) + O2(g) o 2SO3(g) Show, by use of all the relevant oxidation numbers, that this is a redox reaction. (2)",
+     "text": "(d) (i) Sulfur dioxide is converted into sulfur trioxide in the upper atmosphere in the presence of ultraviolet light. 2SO2(g) + O2(g) → 2SO3(g) Show, by use of all the relevant oxidation numbers, that this is a redox reaction. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2358,7 +2358,7 @@
        }
       }
      ],
-     "text": "(ii) Sulfur trioxide reacts with water to produce sulfuric acid. SO3(g) + H2O(l) o H2SO4(aq) ǻrH = −200 kJ mol−1 Draw an enthalpy level diagram to show the enthalpy change for this reaction. (2) Enthalpy Reaction pathway",
+     "text": "(ii) Sulfur trioxide reacts with water to produce sulfuric acid. SO3(g) + H2O(l) → H2SO4(aq) ΔrH = −200 kJ mol−1 Draw an enthalpy level diagram to show the enthalpy change for this reaction. (2) Enthalpy Reaction pathway",
      "kindGuessed": "short"
     },
     {

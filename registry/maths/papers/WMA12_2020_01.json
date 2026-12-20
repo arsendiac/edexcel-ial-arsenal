@@ -131,7 +131,7 @@
        }
       }
      ],
-     "text": "Using your answer to part (a) and making your method clear, estimate x ∫ 14 2 log 2( 4 ) (b) (i) x d 5 2 ∫ 14   2 (ii) x log   d x 2 (4) 2",
+     "text": "Using your answer to part (a) and making your method clear, estimate x ∫ 14 2 log 2( 4 ) (b) (i) x d 5 2 ∫ 14 ( ) 2 (ii) x log d x 2 (4) 2",
      "kindGuessed": "calc"
     }
    ],
@@ -245,7 +245,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the term independent of x in the expansion of   1 1 + + ax 6   ( 3 ) x 6 81 (3)",
+     "text": "(b) Hence find the term independent of x in the expansion of ( ) 1 1 + + ax 6 ( 3 ) x 6 81 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -473,7 +473,7 @@
        }
       }
      ],
-     "text": "4. y 17 R O x Figure 1 Figure 1 shows a sketch of the curve with equation . y = 2x2 + 7 x  0 The finite region R, shown shaded in Figure 1, is bounded by the curve, the y - axis and the line with equation y = 17 Find the exact area of R. (6)",
+     "text": "4. y 17 R O x Figure 1 Figure 1 shows a sketch of the curve with equation . y = 2x2 + 7 x ≥ 0 The finite region R, shown shaded in Figure 1, is bounded by the curve, the y - axis and the line with equation y = 17 Find the exact area of R. (6)",
      "kindGuessed": "draw"
     }
    ],
@@ -856,7 +856,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, for 0  x  90°, the equation 8 tan 2x = 3 cos 2x giving your answers to 2 decimal places. (4)",
+     "text": "(b) Hence solve, for 0 ≤ x ≤ 90°, the equation 8 tan 2x = 3 cos 2x giving your answers to 2 decimal places. (4)",
      "kindGuessed": "calc"
     }
    ],

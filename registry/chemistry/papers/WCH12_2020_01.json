@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 Which equation represents the standard enthalpy change of formation, ǻfH 9, of hydrogen iodide? A H(g) + I(g) → HI(g) B H2(g) + I2(s) → 2HI(g) C ½H2(g) + ½I2(g) → HI(g) D ½H2(g) + ½I2(s) → HI(g)",
+     "text": "1 Which equation represents the standard enthalpy change of formation, ΔfH ⦵, of hydrogen iodide? A H(g) + I(g) → HI(g) B H2(g) + I2(s) → 2HI(g) C ½H2(g) + ½I2(g) → HI(g) D ½H2(g) + ½I2(s) → HI(g)",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 When 50 cm3 of hydrochloric acid of concentration 2.0 mol dm−3 is added to 50 cm3 of sodium hydroxide solution of concentration 2.0 mol dm−3, the temperature increase is 13.0 qC. HCl(aq) + NaOH(aq) NaCl(aq) + H2O(l) The experiment is repeated using 25 cm3 of the same hydrochloric acid and 50 cm3 of the same sodium hydroxide solution. What is the temperature increase? A 4.9 qC B 6.5 qC C 8.7 qC D 13.0 qC",
+     "text": "2 When 50 cm3 of hydrochloric acid of concentration 2.0 mol dm−3 is added to 50 cm3 of sodium hydroxide solution of concentration 2.0 mol dm−3, the temperature increase is 13.0 °C. HCl(aq) + NaOH(aq) NaCl(aq) + H2O(l) The experiment is repeated using 25 cm3 of the same hydrochloric acid and 50 cm3 of the same sodium hydroxide solution. What is the temperature increase? A 4.9 °C B 6.5 °C C 8.7 °C D 13.0 °C",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 Nitrogen reacts with hydrogen to form ammonia. N2(g) + 3H2(g) U 2NH3(g) ǻrH = −92 kJ mol−1 Bond Bond energy / kJ mol−1 N N 945 H H 436 What is the mean bond energy, in kJ mol−1, for the N H bond? A 246 B 360 C 376 D 391",
+     "text": "3 Nitrogen reacts with hydrogen to form ammonia. N2(g) + 3H2(g) ⇌ 2NH3(g) ΔrH = −92 kJ mol−1 Bond Bond energy / kJ mol−1 N N 945 H H 436 What is the mean bond energy, in kJ mol−1, for the N H bond? A 246 B 360 C 376 D 391",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1170,7 +1170,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the enthalpy change of solution, ǻsolnH, in kJ mol−1, for the anhydrous salt, CuSO4 . ⎡ Assume: heat capacity of the solution = 4.2 J g−1 °C−1 ⎣⎢ density of solution = 1.0 g cm−3 (3)",
+     "text": "(ii) Calculate the enthalpy change of solution, ΔsolnH, in kJ mol−1, for the anhydrous salt, CuSO4 . [ Assume: heat capacity of the solution = 4.2 J g−1 °C−1 density of solution = 1.0 g cm−3 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1224,7 +1224,7 @@
        }
       }
      ],
-     "text": "(iii) Complete the Hess cycle by adding two arrowheads. (1) ǻrH CuSO4(s) + 5H2O(l) CuSO4.5H2O(s) ǻsolnH(CuSO4) ǻsolnH(CuSO4.5H2O) CuSO4(aq)",
+     "text": "(iii) Complete the Hess cycle by adding two arrowheads. (1) ΔrH CuSO4(s) + 5H2O(l) CuSO4.5H2O(s) ΔsolnH(CuSO4) ΔsolnH(CuSO4.5H2O) CuSO4(aq)",
      "kindGuessed": "short"
     },
     {
@@ -1278,7 +1278,7 @@
        }
       }
      ],
-     "text": "(iv) Calculate the value for the enthalpy change ǻrH, in kJ mol−1, for the conversion of the anhydrous salt to the hydrated salt. Use the value from the table for ǻsolnH (CuSO4.5H2O), the value for ǻsolnH (CuSO4) calculated in (a)(ii) and the completed Hess cycle in (a)(iii). (2)",
+     "text": "(iv) Calculate the value for the enthalpy change ΔrH, in kJ mol−1, for the conversion of the anhydrous salt to the hydrated salt. Use the value from the table for ΔsolnH (CuSO4.5H2O), the value for ΔsolnH (CuSO4) calculated in (a)(ii) and the completed Hess cycle in (a)(iii). (2)",
      "kindGuessed": "calc"
     },
     {
@@ -2149,7 +2149,7 @@
        }
       }
      ],
-     "text": "(b) Urea is supplied as solid pellets and is used widely in Africa and Asia, particularly in the cultivation of crops such as rice which are grown in fields immersed in water. It hydrolyses to form ammonia and carbon dioxide. NH2CONH2(s) + H2O(l) U 2NH3(g) + CO2(g) After the urea is applied to the soil, the ammonia formed may escape into the atmosphere unless it dissolves in water. Crops cannot absorb ammonia or urea directly but can take up and use dissolved ammonium ions. Suggest why urea is used as a fertiliser for crops such as rice but not in regions with unpredictable rainfall patterns. (2)",
+     "text": "(b) Urea is supplied as solid pellets and is used widely in Africa and Asia, particularly in the cultivation of crops such as rice which are grown in fields immersed in water. It hydrolyses to form ammonia and carbon dioxide. NH2CONH2(s) + H2O(l) ⇌ 2NH3(g) + CO2(g) After the urea is applied to the soil, the ammonia formed may escape into the atmosphere unless it dissolves in water. Crops cannot absorb ammonia or urea directly but can take up and use dissolved ammonium ions. Suggest why urea is used as a fertiliser for crops such as rice but not in regions with unpredictable rainfall patterns. (2)",
      "kindGuessed": "short"
     },
     {

@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "5 A laser, diffraction grating and screen are set up as shown. The position of the central maximum is O and the position of the first order maximum is X. The diffraction grating has 300 lines per mm. X 2.035 m 0.378 m O laser 2.000 m diffraction grating screen Which of the following expressions gives the wavelength of the laser light? A (300 000) × 0 378 . \u001b\u001a 2 000 . 0 378 . B (300 000) × \u001b\u001a 2 035 . 1 0 378 . C \u001b\u001a × \u001b\u001a 2 000 . 300000 1 0 378 . D \u001b\u001a × \u001b\u001a 2 035 . 300000",
+     "text": "5 A laser, diffraction grating and screen are set up as shown. The position of the central maximum is O and the position of the first order maximum is X. The diffraction grating has 300 lines per mm. X 2.035 m 0.378 m O laser 2.000 m diffraction grating screen Which of the following expressions gives the wavelength of the laser light? A (300 000) × 0 378 ( . ) 2 000 . ( 0 378 . ) B (300 000) × 2 035 . ( 1 ) ( 0 378 . ) C × 300000 2 000 . ( 1 ) ( 0 378 . ) D × 300000 2 035 .",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1416,7 +1416,7 @@
        }
       }
      ],
-     "text": "(b) The frequency of the stationary wave was 30.0 Hz. The distance between the vibrator and the pulley was 3.600 m. Point R is 0.600 m from the pulley, as shown. Diagram NOT to scale 3.600 m 0.600 m R vibrator pulley bench M Determine whether there was a node at point R. M = 0.300 kg mass per unit length of string = 2.27 × 10−3 kg m−1 (5)",
+     "text": "(b) The frequency of the stationary wave was 30.0 Hz. The distance between the vibrator and the pulley was 3.600 m. Point R is 0.600 m from the pulley, as shown. Diagram NOT to scale 3.600 m 0.600 m vibrator R pulley bench M Determine whether there was a node at point R. M = 0.300 kg mass per unit length of string = 2.27 × 10−3 kg m−1 (5)",
      "kindGuessed": "calc"
     },
     {

@@ -36,6 +36,12 @@ export function detectSurface(override: SurfacePref = pref): { surface: Surface;
     /iPad/i.test(ua) ||
     (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
 
+  // A phone turned sideways is still a phone. Desktop Mode also makes a phone's window wide, but wider than its screen
+  // is long (about 980px), or taller than it is wide; turned sideways, the window is just the screen's long side.
+  if (coarse && sw < 600 && w > window.innerHeight && w <= Math.max(screen.width || 0, screen.height || 0)) {
+    return { surface: 'phone', desktopModeBypass: false };
+  }
+
   // Explicit Desktop Mode bypass on phones: physical screen is phone-sized, but browser widened layout viewport
   const phoneDesktopBypass = sw < 600 && w >= 800;
   // Explicit Desktop Mode bypass on Android tablets: touch hardware + desktop UA + wide spoofed viewport

@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
   const papers = PAPER_SUBJECTS.flatMap((s) => papersFor(s.id).map((p) => ({
     id: p.id, subject: s.id, unit: p.unit, series: seriesName(p), year: +p.series.slice(0, 4),
     href: `/papers/${s.id}/${paperSlug(p)}/`, questions: p.questions.length, checked: p.questions.filter(isPublished).length,
+    marks: p.totalMarks, ...(p.durationMin ? { minutes: p.durationMin } : {}), ...(p.source.ms ? {} : { noMs: true }),
   })));
   const topics = PAPER_SUBJECTS.flatMap((s) => {
     const parts = partsByTopic(s.id);

@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) determine ½z2 ½ (2)",
+     "text": "(a) determine |z2 | (2)",
      "kindGuessed": "calc"
     },
     {
@@ -497,7 +497,7 @@
        }
       }
      ],
-     "text": "k k   Hence, given that N–1 =   − 4 1 (b) determine (MN)–1, giving your answer in simplest form in terms of k. (2)",
+     "text": "k k ( ) Hence, given that N–1 = − 4 1 (b) determine (MN)–1, giving your answer in simplest form in terms of k. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1483,7 +1483,7 @@
        }
       }
      ],
-     "text": "9. (i) A sequence of numbers is defined by u1 = 3 un + 1 = 2un – 2n + 1 n  1 Prove by induction that, for n ∈  un = 5 × 2n – 1 – n × 2n (5)",
+     "text": "9. (i) A sequence of numbers is defined by u1 = 3 un + 1 = 2un – 2n + 1 n ≥ 1 Prove by induction that, for n ∈ ℕ un = 5 × 2n – 1 – n × 2n (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1522,7 +1522,7 @@
        }
       }
      ],
-     "text": "(ii) Prove by induction that, for n ∈  f(n) = 5n + 2 – 4n – 9 is divisible by 16 (5)",
+     "text": "(ii) Prove by induction that, for n ∈ ℕ f(n) = 5n + 2 – 4n – 9 is divisible by 16 (5)",
      "kindGuessed": "calc"
     }
    ],

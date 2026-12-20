@@ -432,7 +432,7 @@
        }
       }
      ],
-     "text": "(a) What are the electronic structures of the three copper species? (1) Cu+ Cu2+ Cu A [Ar] 3d9 4s2 [Ar] 3d9 4s1 [Ar] 3d9 B [Ar] 3d9 4s2 [Ar] 3d8 4s2 [Ar] 3d7 4s2 C [Ar] 3d10 4s1 [Ar] 3d9 4s1 [Ar] 3d8 4s1 D [Ar] 3d10 4s1 [Ar] 3d10 [Ar] 3d9",
+     "text": "(a) What are the electronic structures of the three copper species? (1) Cu Cu+ Cu2+ A [Ar] 3d9 4s2 [Ar] 3d9 4s1 [Ar] 3d9 B [Ar] 3d9 4s2 [Ar] 3d8 4s2 [Ar] 3d7 4s2 C [Ar] 3d10 4s1 [Ar] 3d9 4s1 [Ar] 3d8 4s1 D [Ar] 3d10 4s1 [Ar] 3d10 [Ar] 3d9",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -618,7 +618,7 @@
        }
       }
      ],
-     "text": "7 Peptides are short chains of amino acids linked by peptide bonds. COOH NH COOH O O O O H H H N N N H2N N N N N COOH H H H H O O O COOH COOH COOH How many different types of amino acid have joined to form the octapeptide? A 4 B 5 C 6 D 8",
+     "text": "7 Peptides are short chains of amino acids linked by peptide bonds. COOH NH COOH O O O O H H H H2N N N N N N N N COOH H H H H O O O COOH COOH COOH How many different types of amino acid have joined to form the octapeptide? A 4 B 5 C 6 D 8",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -668,7 +668,7 @@
        }
       }
      ],
-     "text": "8 Which shows the structure of the amino acid lysine as a solid, and in solution at high pH? Solid High pH solution O O H2N H2N O– OH A NH2 NH2 O O H3N+ H2N O– O– B NH2 NH2 O O H2N H3N+ O– OH C + NH2 NH3 O O H3N+ H3N+ O– OH D + NH2 NH3",
+     "text": "8 Which shows the structure of the amino acid lysine as a solid, and in solution at high pH? Solid High pH solution O O H2N H2N OH O– A NH2 NH2 O O H3N+ H2N O– O– B NH2 NH2 O O H2N H3N+ OH O– C NH2 NH3 + O O H3N+ H3N+ O– OH D NH2 NH3 +",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1163,7 +1163,7 @@
        }
       }
      ],
-     "text": "(c) State how the enthalpy changes of hydrogenation for cyclohexene and benzene provide evidence for the delocalised structure. + H2 → ΔH = –118 kJ mol–1 ΔH = –205 kJ mol–1 + 3H2 → (1)",
+     "text": "(c) State how the enthalpy changes of hydrogenation for cyclohexene and benzene provide evidence for the delocalised structure. + H2 → ΔH = –118 kJ mol–1 + 3H2 → ΔH = –205 kJ mol–1 (1)",
      "kindGuessed": "short"
     },
     {
@@ -1474,7 +1474,7 @@
        }
       }
      ],
-     "text": "*(c) In the final step of the synthesis, phenylamine reacts with either ethanoyl chloride or ethanoic anhydride. → N‑phenylethanamide + hydrogen chloride phenylamine + ethanoyl chloride phenylamine + ethanoic anhydride → N‑phenylethanamide + ethanoic acid Ethanoyl chloride is considerably more reactive than ethanoic anhydride. Hazard symbols for reactants and products are shown. Compound Hazards Compound Hazards phenylamine N‑phenylethanamide ethanoic ethanoic acid anhydride ethanoyl hydrogen chloride chloride Assess the advantages and disadvantages of the use of ethanoic anhydride rather than ethanoyl chloride for this reaction. Consider the hazards associated with the reactants and products, and the atom economy of each reaction. (6)",
+     "text": "*(c) In the final step of the synthesis, phenylamine reacts with either ethanoyl chloride or ethanoic anhydride. phenylamine + ethanoyl chloride → N‑phenylethanamide + hydrogen chloride phenylamine + ethanoic anhydride → N‑phenylethanamide + ethanoic acid Ethanoyl chloride is considerably more reactive than ethanoic anhydride. Hazard symbols for reactants and products are shown. Compound Hazards Compound Hazards phenylamine N‑phenylethanamide ethanoic ethanoic acid anhydride ethanoyl hydrogen chloride chloride Assess the advantages and disadvantages of the use of ethanoic anhydride rather than ethanoyl chloride for this reaction. Consider the hazards associated with the reactants and products, and the atom economy of each reaction. (6)",
      "kindGuessed": "extended"
     },
     {

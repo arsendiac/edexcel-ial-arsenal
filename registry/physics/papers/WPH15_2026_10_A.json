@@ -186,7 +186,7 @@
       }
      ],
      "ms": [],
-     "text": "5 Buildings may include materials to absorb energy from the movement of the building during earthquakes. The table shows the properties of two different building materials. Property of material Material X Material Y deforms elastically ü  deforms plastically  ü stiff ü ü strong  ü Which of the following explains which material is most suitable to absorb energy from the movement of the building? A Material X because it is stiff. B Material X because it deforms elastically. C Material Y because it deforms plastically. D Material Y because it is stiff and strong.",
+     "text": "5 Buildings may include materials to absorb energy from the movement of the building during earthquakes. The table shows the properties of two different building materials. Property of material Material X Material Y deforms elastically ✓ ✗ deforms plastically ✗ ✓ stiff ✓ ✓ strong ✗ ✓ Which of the following explains which material is most suitable to absorb energy from the movement of the building? A Material X because it is stiff. B Material X because it deforms elastically. C Material Y because it deforms plastically. D Material Y because it is stiff and strong.",
      "kindGuessed": "mcq"
     }
    ],

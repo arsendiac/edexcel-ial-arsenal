@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 Which row of the table gives the meaning of the stated unit prefixes? micro centi A 10í\u0019 10í\u0015 B 10í 10\u0015 C 10í 10í\u0015 D 10í\u0019 10\u0015",
+     "text": "1 Which row of the table gives the meaning of the stated unit prefixes? micro centi A 10−6 10−2 B 10−9 102 C 10−9 10−2 D 10−6 102",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 All quantities may be expressed in terms of SI base units. Which of the following are the base units for the moment of a force? A kg m sí\u0015 B kg m\u0015 sí\u0015 C kg m sí\u0014 D kg m\u0015 sí\u0016",
+     "text": "2 All quantities may be expressed in terms of SI base units. Which of the following are the base units for the moment of a force? A kg m s−2 B kg m2 s−2 C kg m s−1 D kg m2 s−3",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 A student measured the diameter of a length of wire in order to determine its cross-sectional area. The following measurements were taken at various positions along the wire and at various orientations around the wire. All measurements are in mm. 1.57 1.36 1.54 1.55 1.58 Which of the following expressions should the student use to determine the cross-sectional area of the wire in mm\u0015? A ʌ \u0014\u0011\u0018\u0019 \u0015 B ʌ \u0014\u0011\u0018\u0015 \u0015 C ʌ \u0013\u0011\u001a\u001b \u0015 D ʌ \u0013\u0011\u001a\u0019 \u0015",
+     "text": "3 A student measured the diameter of a length of wire in order to determine its cross-sectional area. The following measurements were taken at various positions along the wire and at various orientations around the wire. All measurements are in mm. 1.57 1.36 1.54 1.55 1.58 Which of the following expressions should the student use to determine the cross-sectional area of the wire in mm2? A π (1.56)2 B π (1.52)2 C π (0.78)2 D π (0.76)2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -268,7 +268,7 @@
        }
       }
      ],
-     "text": "5 The steps on an escalator move with a speed of 0.5 m sí\u0014. The vertical component of their velocity is 0.3 m sí\u0014 upwards. 0.5 m sí\u0014 0.3 m sí\u0014 Which of the following is the horizontal component of velocity for the escalator steps? A 0.2 m sí\u0014 B 0.4 m sí\u0014 C 0.5 m sí\u0014 D 0.8 m sí\u0014",
+     "text": "5 The steps on an escalator move with a speed of 0.5 m s−1. The vertical component of their velocity is 0.3 m s−1 upwards. 0.5 m s−1 0.3 m s−1 Which of the following is the horizontal component of velocity for the escalator steps? A 0.2 m s−1 B 0.4 m s−1 C 0.5 m s−1 D 0.8 m s−1",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -394,7 +394,7 @@
        }
       }
      ],
-     "text": "7 The table has four legs. Which of the following statements is correct according to Newton’s third law? A \u0017Rf = Rc + Rt B \u0017Rf = Rc + Wt C Rc = Rt D Rt = Wc",
+     "text": "7 The table has four legs. Which of the following statements is correct according to Newton’s third law? A 4Rf = Rc + Rt B 4Rf = Rc + Wt C Rc = Rt D Rt = Wc",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -445,7 +445,7 @@
        }
       }
      ],
-     "text": "8 An electric pump lifts water from a well through a height of 10 m at a rate of 4 kg sí\u0014. The water leaves the pump with a velocity of 5 m sí\u0014 as shown. water lifted at 4 kg sí\u0014 water leaves pump at 5 m sí\u0014 Which of the following expressions could be used to determine the minimum power output of the pump in watts? A 1 2 (4 u 5\u0015 B (4 u 9.81 u 10) C (4 u 9.81 u 10) + 1 2 (4 u 5\u0015 D (4 u 9.81 u 10) í 1 2 (4 u 5\u0015",
+     "text": "8 An electric pump lifts water from a well through a height of 10 m at a rate of 4 kg s−1. The water leaves the pump with a velocity of 5 m s−1 as shown. water lifted at 4 kg s−1 water leaves pump at 5 m s−1 Which of the following expressions could be used to determine the minimum power output of the pump in watts? A 1 2 (4 × 52) B (4 × 9.81 × 10) C (4 × 9.81 × 10) + 1 2 (4 × 52) D (4 × 9.81 × 10) − 1 2 (4 × 52)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -546,7 +546,7 @@
        }
       }
      ],
-     "text": "10 A force F was applied to compress a spring by a distance x. A second spring of double the stiffness was compressed by the same distance x. Which of the following gives the magnitude of the force applied to the second spring? A \u0017F B \u0015F C F D F \u0015",
+     "text": "10 A force F was applied to compress a spring by a distance x. A second spring of double the stiffness was compressed by the same distance x. Which of the following gives the magnitude of the force applied to the second spring? A 4F B 2F C F D F 2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -596,7 +596,7 @@
        }
       }
      ],
-     "text": "11 A rope is used to pull a box a fixed distance s along a horizontal surface. The rope is at an angle ș to the horizontal and a constant force F is applied to the rope as shown. F ș direction of motion Explain how the work done on the box by F varies as ș varies. (3)",
+     "text": "11 A rope is used to pull a box a fixed distance s along a horizontal surface. The rope is at an angle θ to the horizontal and a constant force F is applied to the rope as shown. F θ direction of motion Explain how the work done on the box by F varies as θ varies. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -700,7 +700,7 @@
        }
       }
      ],
-     "text": "(b) In a second experiment, an identical trolley B was placed at rest at the bottom of the slope. When trolley A was released as before, it rolled down and collided with trolley B. After the collision the two trolleys joined together and moved off to the right with a velocity v. A h % gh . The student predicted that, provided friction was ignored, v = \u0015 Assess whether the student was correct. (4)",
+     "text": "(b) In a second experiment, an identical trolley B was placed at rest at the bottom of the slope. When trolley A was released as before, it rolled down and collided with trolley B. After the collision the two trolleys joined together and moved off to the right with a velocity v. A h B gh . The student predicted that, provided friction was ignored, v = 2 Assess whether the student was correct. (4)",
      "kindGuessed": "short"
     }
    ],
@@ -763,7 +763,7 @@
        }
       }
      ],
-     "text": "(a) A ball is given an initial velocity of 33 m sí\u0014 at an angle of 28 to the horizontal. When hit from the lower level, this ball travels a horizontal distance of 92 m before landing. Use of the higher level increases the horizontal distance travelled before landing by 10 m. Deduce whether an upper level at a height of 4.5 m would be sufficient to produce this increase. You should ignore air resistance. (5)",
+     "text": "(a) A ball is given an initial velocity of 33 m s−1 at an angle of 28° to the horizontal. When hit from the lower level, this ball travels a horizontal distance of 92 m before landing. Use of the higher level increases the horizontal distance travelled before landing by 10 m. Deduce whether an upper level at a height of 4.5 m would be sufficient to produce this increase. You should ignore air resistance. (5)",
      "kindGuessed": "short"
     },
     {
@@ -1250,7 +1250,7 @@
        }
       }
      ],
-     "text": "(ii) The student obtained a value of 0.16 m sí\u0014 for the terminal velocity of the sphere. Calculate the viscosity Ș of the washing up liquid in Pa s. radius of sphere 4.8 u 10í\u0016 m weight of sphere 3.5 u 10í\u0015 N density of washing up liquid = 1.1 u 10\u0016 kg mí\u0016 (4)",
+     "text": "(ii) The student obtained a value of 0.16 m s−1 for the terminal velocity of the sphere. Calculate the viscosity η of the washing up liquid in Pa s. radius of sphere = 4.8 × 10−3 m weight of sphere = 3.5 × 10−2 N density of washing up liquid = 1.1 × 103 kg m−3 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1351,7 +1351,7 @@
        }
       }
      ],
-     "text": "(b) Steel is a metal often used in building. The stress-strain graph for steel is shown. Stress / u 10\u001b Pa \u0019 5 \u0017 \u0016 \u0015 1 Strain / % í\u0015\u0011\u0013 í\u0014\u0011\u0018 í\u0014\u0011\u0013 í\u0013\u0011\u0018 0 0.5 1.0 1.5 \u0015\u0011\u0013 í\u0014 í\u0015 í\u0016 í\u0017 í\u0018 í\u0019 A steel rod has a diameter of 45 mm. Calculate the maximum force that could be applied to the steel rod before it fractures. (3)",
+     "text": "(b) Steel is a metal often used in building. The stress-strain graph for steel is shown. Stress / × 108 Pa 6 5 4 3 2 1 Strain / % −2.0 −1.5 −1.0 −0.5 0 0.5 1.0 1.5 2.0 −1 −2 −3 −4 −5 −6 A steel rod has a diameter of 45 mm. Calculate the maximum force that could be applied to the steel rod before it fractures. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1693,7 +1693,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the minimum time taken for the car to accelerate from rest to 60 miles per hour. You may assume that the time taken to change gears is negligible. 1 mile 1600 m (4)",
+     "text": "(i) Calculate the minimum time taken for the car to accelerate from rest to 60 miles per hour. You may assume that the time taken to change gears is negligible. 1 mile = 1600 m (4)",
      "kindGuessed": "calc"
     },
     {

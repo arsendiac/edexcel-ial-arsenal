@@ -10,6 +10,8 @@
     KEY_SERVICES, keyService, listOtherModels, type AISettings, type GeminiModel,
   } from '../../lib/ai';
   import { kernel, refreshAccount, clearChats } from '../../lib/kernel/store.svelte';
+  import AboutMe from './AboutMe.svelte';
+  import TutorSetup from './TutorSetup.svelte';
   import { getVoiceMode, setVoiceMode, onDevice, deviceModelCached, WHISPER_MB, type VoiceMode } from '../../lib/kernel/voice';
 
   let s = $state<AISettings>(getAI());
@@ -229,6 +231,8 @@
     </section>
   {/if}
 
+  <AboutMe />
+
   <section>
     <h3 class="kx-h">Voice typing</h3>
     <div class="seg kx-seg" role="group" aria-label="Voice typing" use:indicator>
@@ -254,8 +258,11 @@
     <ul class="kx-fine kx-howto">
       <li><b>Most questions</b> are copied as one picture: what to ask, the question, then its official mark scheme. Paste it and send.</li>
       <li><b>Long questions</b>, like Biology Unit 5 article questions, come as a PDF. As one picture they would be shrunk too small for the AI to read. The text is copied: paste it, then attach the PDF. On a phone, <b>Share to app</b> sends both at once.</li>
+      <li><b>A chat with Kernel</b> can go too: press <b>Continue in another AI</b> under the last answer. The new app gets the chat so far, and anything you are typing.</li>
       <li><b>Labs</b> copy what the lab shows right now, as text.</li>
+      <li><b>A whole paper, a topic or a question bank search</b> goes as a study pack: press <b>Use in your own AI</b> on its page.</li>
     </ul>
+    <details class="own-set"><summary>Set up your AI as a tutor</summary><TutorSetup /></details>
   </section>
 
   <section>

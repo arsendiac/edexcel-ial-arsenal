@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) Use the histogram to complete the following table. Height (h cm) 5  h < 9 9  h < 13 13  h < 15 15  h < 17 17  h < 25 Frequency 32 152 120 (2)",
+     "text": "(a) Use the histogram to complete the following table. Height (h cm) 5 ≤ h < 9 9 ≤ h < 13 13 ≤ h < 15 15 ≤ h < 17 17 ≤ h < 25 Frequency 32 152 120 (2)",
      "kindGuessed": "draw"
     },
     {
@@ -1430,7 +1430,7 @@
        }
       }
      ],
-     "text": "The random variable Y is normally distributed with mean μ and standard deviation σ Given that 3 2 and 2μ = 3σ Y μ = 0.0668 P > \u001b 2 \u001a (b) find the value of μ and the value of σ (5)",
+     "text": "The random variable Y is normally distributed with mean μ and standard deviation σ Given that 3 ( ) 2 and 2μ = 3σ Y μ = 0.0668 P > 2 (b) find the value of μ and the value of σ (5)",
      "kindGuessed": "calc"
     }
    ],

@@ -419,7 +419,7 @@
        }
       }
      ],
-     "text": "8 A student connects four resistors between points X and Y, as shown. 7 Ω 4 Ω 15 Ω X Y 18 Ω Which of the following expressions gives the total resistance, in ohms, between X and Y? A 15 + 1 7 + 1 18 B 15 + 1 7 + 1 18 + 4 1 C 15 + 1 1 \u001b 1 \u001a\u0019 7 18 1 + 1 D 15 + 1 1 \u001b 4 1 \u001a\u0019 7 18",
+     "text": "8 A student connects four resistors between points X and Y, as shown. 7 Ω 4 Ω 15 Ω X Y 18 Ω Which of the following expressions gives the total resistance, in ohms, between X and Y? A 15 + 1 7 + 1 18 B 15 + 1 7 + 1 18 + 4 1 C 15 + ( 1 1 ) + 7 18 1 + 1 D 15 + ( 1 1 ) 4 + 7 18",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -470,7 +470,7 @@
        }
       }
      ],
-     "text": "9 A wave is moving along a length of string in the direction shown. G F Direction of wave travel F and G are two points on the string. Which row of the table describes the movement of F and G as one complete wave passes? F G A Down then up Down then up B Down then up Up then down C Down, then up, then down Up, then down, then up D Up, then down, then up Down, then up, then down",
+     "text": "9 A wave is moving along a length of string in the direction shown. F G Direction of wave travel F and G are two points on the string. Which row of the table describes the movement of F and G as one complete wave passes? F G A Down then up Down then up B Down then up Up then down C Down, then up, then down Up, then down, then up D Up, then down, then up Down, then up, then down",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -521,7 +521,7 @@
        }
       }
      ],
-     "text": "10 The circuit shows a cell connected to two resistors. The cell has negligible internal resistance. 1.5 V 20 Ω 30 Ω Which of the following expressions gives the power, in watts, transferred by the 20 Ω resistor? 1 5 . A ( 20 + 30 ) 1 5 . 20 B ( 20 1 30 ) 1 5 . 1 5 . 20 C ( 20 1 30 ) ( 20 1 30 ) D ( 20 1 30 ) ( 20 1 30 ) 1 5 . 1 5 . 20",
+     "text": "10 The circuit shows a cell connected to two resistors. The cell has negligible internal resistance. 1.5 V 20 Ω 30 Ω Which of the following expressions gives the power, in watts, transferred by the 20 Ω resistor? 1 5 . A ( 20 + 30 ) 1 5 . × 20 B ( 20 + 30 ) 1 5 . 1 5 . × 20 × C ( 20 + 30 ) ( 20 + 30 ) D ( 20 + 30 ) ( 20 + 30 ) × 1 5 . 1 5 . × 20",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -967,7 +967,7 @@
        }
       }
      ],
-     "text": "(b) The strain gauge is stretched and the length l of the metal strips increases. The metal strips change shape uniformly along their length. 2 would be a Explain why a graph of the resistance of the strain gauge against l straight line. The temperature of the metal strips is constant. Assume that the volume of each metal strip is constant. (3)",
+     "text": "(b) The strain gauge is stretched and the length l of the metal strips increases. The metal strips change shape uniformly along their length. Explain why a graph of the resistance of the strain gauge against l 2 would be a straight line. The temperature of the metal strips is constant. Assume that the volume of each metal strip is constant. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1444,7 +1444,7 @@
        }
       }
      ],
-     "text": "3 kg and a (i) One of the suspending cables on the bridge has a mass of 2.10 × 10 length of 87.0 m. –1. Show that the mass per unit length μ of the cable is about 24 kg m (2)",
+     "text": "(i) One of the suspending cables on the bridge has a mass of 2.10 × 10 3 kg and a length of 87.0 m. Show that the mass per unit length μ of the cable is about 24 kg m –1. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1499,7 +1499,7 @@
        }
       }
      ],
-     "text": "(ii) The lowest frequency of the humming sound produced by the bridge is 280 Hz. 6 kg. The total mass of the road on the bridge is 140 × 10 The weight of the road is supported equally by 500 suspending cables. The range of lengths of the suspending cables is from 3.5 m to 160 m. –1. The value of μ for all of the suspending cables is 24 kg m Deduce whether the lowest frequency standing waves on the suspending cables could be producing the humming sound. (6)",
+     "text": "(ii) The lowest frequency of the humming sound produced by the bridge is 280 Hz. The total mass of the road on the bridge is 140 × 10 6 kg. The weight of the road is supported equally by 500 suspending cables. The range of lengths of the suspending cables is from 3.5 m to 160 m. The value of μ for all of the suspending cables is 24 kg m –1. Deduce whether the lowest frequency standing waves on the suspending cables could be producing the humming sound. (6)",
      "kindGuessed": "short"
     }
    ],
@@ -1684,7 +1684,7 @@
        }
       }
      ],
-     "text": "(d) In the photomultiplier, the photocathode and several other metal plates are in a vacuum, as shown. metal plate photocathode vacuum An electron is emitted from the photocathode with a speed of 1.35 × 10 6 m s –1. There is a potential difference (p.d.) of 108 V between the photocathode and the first metal plate. This p.d. causes the kinetic energy of the electron to increase. Calculate the kinetic energy, in joules, of the electron at the instant it collides with the first metal plate. (3)",
+     "text": "(d) In the photomultiplier, the photocathode and several other metal plates are in a vacuum, as shown. photocathode metal plate vacuum An electron is emitted from the photocathode with a speed of 1.35 × 10 6 m s –1. There is a potential difference (p.d.) of 108 V between the photocathode and the first metal plate. This p.d. causes the kinetic energy of the electron to increase. Calculate the kinetic energy, in joules, of the electron at the instant it collides with the first metal plate. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1724,7 +1724,7 @@
        }
       }
      ],
-     "text": "(e) The electrical circuit shown includes four resistors, A, B, C and D, which apply a p.d. between adjacent metal plates. metal plate photocathode vacuum A B C D Each resistor has a resistance of 85.0 kΩ. When the switch is open, the p.d. across the power supply is 1960 V. When the switch is closed, the p.d. across resistor A is 108 V. Calculate the internal resistance of the power supply. (4)",
+     "text": "(e) The electrical circuit shown includes four resistors, A, B, C and D, which apply a p.d. between adjacent metal plates. photocathode metal plate vacuum A B C D Each resistor has a resistance of 85.0 kΩ. When the switch is open, the p.d. across the power supply is 1960 V. When the switch is closed, the p.d. across resistor A is 108 V. Calculate the internal resistance of the power supply. (4)",
      "kindGuessed": "calc"
     }
    ],

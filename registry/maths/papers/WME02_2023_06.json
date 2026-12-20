@@ -359,7 +359,7 @@
        }
       }
      ],
-     "text": "The folded lamina is suspended from P and hangs freely in equilibrium with PQ at an angle α to the downward vertical. Given that tan α O 64 81 (b) find x in terms of y (3)",
+     "text": "The folded lamina is suspended from P and hangs freely in equilibrium with PQ at an angle α to the downward vertical. Given that tan α = 64 81 (b) find x in terms of y (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -755,7 +755,7 @@
        }
       }
      ],
-     "text": "Later on, the van is towing a trailer of mass 700 kg up a straight road inclined at an angle θ to the horizontal, where sinθ O 1 14 The trailer is attached to the van by a towbar, as shown in Figure 3. The towbar is parallel to the direction of motion of the van and the trailer. 900 kg 700 kg θ Figure 3 The resistance to the motion of the van from non-gravitational forces is modelled as a constant force of magnitude 600 N. The resistance to the motion of the trailer from non-gravitational forces is modelled as a constant force of magnitude 550 N. The towbar is modelled as a light rod. The engine of the van is working at a constant rate of 24 kW. (b) Find the acceleration of the van at the instant when the van and the trailer are moving with speed 8 ms− 1 (4)",
+     "text": "Later on, the van is towing a trailer of mass 700 kg up a straight road inclined at an angle θ to the horizontal, where sinθ = 1 14 The trailer is attached to the van by a towbar, as shown in Figure 3. The towbar is parallel to the direction of motion of the van and the trailer. 900 kg 700 kg θ Figure 3 The resistance to the motion of the van from non-gravitational forces is modelled as a constant force of magnitude 600 N. The resistance to the motion of the trailer from non-gravitational forces is modelled as a constant force of magnitude 550 N. The towbar is modelled as a light rod. The engine of the van is working at a constant rate of 24 kW. (b) Find the acceleration of the van at the instant when the van and the trailer are moving with speed 8 ms− 1 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -997,7 +997,7 @@
        }
       }
      ],
-     "text": ". / the i j At the instant when the direction of motion of the ball is perpendicular to 3 1 2 ball is h metres above the ground. (d) Find the value of h. (6)",
+     "text": "( ) the i j At the instant when the direction of motion of the ball is perpendicular to 3 + 2 ball is h metres above the ground. (d) Find the value of h. (6)",
      "kindGuessed": "calc"
     }
    ],

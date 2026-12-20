@@ -423,7 +423,7 @@
        }
       }
      ],
-     "text": "8 The velocity-time graph for a train journey is shown. 2v Velocity v 0 t 2t Time Which of the following expressions gives the distance travelled by the train in time 2t ? A 4vt B 5vt vt C 3 2 vt D 5 2",
+     "text": "8 The velocity-time graph for a train journey is shown. 2v Velocity v 0 t 2t Time Which of the following expressions gives the distance travelled by the train in time 2t ? A 4vt B 5vt C 3 vt 2 D 5 vt 2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -475,7 +475,7 @@
        }
       }
      ],
-     "text": "9 A free-body force diagram for an object moving through a fluid is shown. upthrust = 90 N Not to scale drag weight = 49 N The mass of the object is 5 kg. −2. The object is accelerating upwards at 4 m s Which of the following gives the magnitude of the drag force in newtons? A 5 × 4 B 90 − 49 C 90 − 49 − (5 × 4) D 90 − 49 + (5 × 4)",
+     "text": "9 A free-body force diagram for an object moving through a fluid is shown. upthrust = 90 N Not to scale drag weight = 49 N The mass of the object is 5 kg. The object is accelerating upwards at 4 m s −2. Which of the following gives the magnitude of the drag force in newtons? A 5 × 4 B 90 − 49 C 90 − 49 − (5 × 4) D 90 − 49 + (5 × 4)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -575,7 +575,7 @@
        }
       }
      ],
-     "text": "11 The mass of a car is 1850 kg. −2 when the resultant Some people sit in the car. The car then accelerates at 0.230 m s force on the car is 460 N. Calculate the total mass of the people in the car.",
+     "text": "11 The mass of a car is 1850 kg. Some people sit in the car. The car then accelerates at 0.230 m s −2 when the resultant force on the car is 460 N. Calculate the total mass of the people in the car.",
      "kindGuessed": "calc"
     }
    ],
@@ -628,7 +628,7 @@
        }
       }
      ],
-     "text": "12 A person on skis slides down a slope. The slope is at an angle of 14° to the horizontal. −1, as shown. The initial speed of the person is 7.1 m s –1 7.1 m s 14 The resistive forces acting on the person are negligible. Calculate the speed of the person after moving 15 m down the slope.",
+     "text": "12 A person on skis slides down a slope. The slope is at an angle of 14° to the horizontal. The initial speed of the person is 7.1 m s −1, as shown. 7.1 m s –1 14° The resistive forces acting on the person are negligible. Calculate the speed of the person after moving 15 m down the slope.",
      "kindGuessed": "calc"
     }
    ],
@@ -833,7 +833,7 @@
        }
       }
      ],
-     "text": "(b) Gliders A and B have different masses and move at different velocities before the collision, as shown. –1 –1 0.32 m s 0.11 m s 0.15 kg 0.20 kg air track glider A glider B The gliders stick together in the collision. A student predicts that the gliders will move to the left after the collision. Deduce whether the prediction is correct. (3)",
+     "text": "(b) Gliders A and B have different masses and move at different velocities before the collision, as shown. 0.32 m s –1 0.11 m s –1 0.15 kg 0.20 kg air track glider A glider B The gliders stick together in the collision. A student predicts that the gliders will move to the left after the collision. Deduce whether the prediction is correct. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -896,7 +896,7 @@
        }
       }
      ],
-     "text": "3 of water to the generator. (a) In one minute, each pipe transfers 1700 m −3. The density of the water in the lake is 1100 kg m Show that the power transferred by the water in each pipe is about 88 MW. (5)",
+     "text": "(a) In one minute, each pipe transfers 1700 m 3 of water to the generator. The density of the water in the lake is 1100 kg m −3. Show that the power transferred by the water in each pipe is about 88 MW. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1271,7 +1271,7 @@
        }
       }
      ],
-     "text": "(a) The engine of the submarine produced a horizontal force of 70 N. The drag force on the submarine was 43 N at an angle of 25° to the horizontal, as shown. 70 N Not to scale 25 43 N Determine the resultant of these two forces on the submarine by drawing a scaled vector diagram in the space below. (5)",
+     "text": "(a) The engine of the submarine produced a horizontal force of 70 N. The drag force on the submarine was 43 N at an angle of 25° to the horizontal, as shown. 70 N Not to scale 25° 43 N Determine the resultant of these two forces on the submarine by drawing a scaled vector diagram in the space below. (5)",
      "kindGuessed": "calc"
     },
     {

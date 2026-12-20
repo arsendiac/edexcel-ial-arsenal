@@ -219,7 +219,7 @@
        }
       }
      ],
-     "text": "4 What is the enthalpy change for the reaction shown? H2(g) + CO2(g) → HCOOH(l) [Data: \u0007Enthalpy change of formation of methanoic acid = –425 kJ mol–1 Enthalpy change of formation of carbon dioxide = –394 kJ mol–1] A –819 kJ mol–1 B –31 kJ mol–1 C +31 kJ mol–1 D +819 kJ mol–1",
+     "text": "4 What is the enthalpy change for the reaction shown? H2(g) + CO2(g) → HCOOH(l) [Data: Enthalpy change of formation of methanoic acid = –425 kJ mol–1 Enthalpy change of formation of carbon dioxide = –394 kJ mol–1] A –819 kJ mol–1 B –31 kJ mol–1 C +31 kJ mol–1 D +819 kJ mol–1",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -632,7 +632,7 @@
        }
       }
      ],
-     "text": "(a) The Haber process for the manufacture of ammonia uses the reaction shown. N2 + 3H2  2NH3 ΔH is negative Which change will not increase the rate of the forward reaction? (1) A decreasing the size of the catalyst pieces B increasing the pressure C increasing the temperature D removing the ammonia as it is formed",
+     "text": "(a) The Haber process for the manufacture of ammonia uses the reaction shown. N2 + 3H2 ⇌ 2NH3 ΔH is negative Which change will not increase the rate of the forward reaction? (1) A decreasing the size of the catalyst pieces B increasing the pressure C increasing the temperature D removing the ammonia as it is formed",
      "answerRead": "D",
      "kindGuessed": "mcq"
     },
@@ -716,7 +716,7 @@
        }
       }
      ],
-     "text": "(c) One step in the Contact process to produce sulfuric acid uses the reaction shown. 2SO2 + O2  2SO3 ΔH is negative The reaction is carried out at 450 °C and at a pressure of about 2 atm with a vanadium(V) oxide catalyst. Which statement is correct for this step? (1) A at a lower temperature the yield of SO3 decreases B at a lower temperature the catalyst does not work efficiently C at a higher pressure the yield of SO3 decreases D at a lower pressure the cost of reaction vessels increases",
+     "text": "(c) One step in the Contact process to produce sulfuric acid uses the reaction shown. 2SO2 + O2 ⇌ 2SO3 ΔH is negative The reaction is carried out at 450 °C and at a pressure of about 2 atm with a vanadium(V) oxide catalyst. Which statement is correct for this step? (1) A at a lower temperature the yield of SO3 decreases B at a lower temperature the catalyst does not work efficiently C at a higher pressure the yield of SO3 decreases D at a lower pressure the cost of reaction vessels increases",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -816,7 +816,7 @@
        }
       }
      ],
-     "text": "12 When dissolved in water, compounds of vanadium(II) form a solution that is purple in colour. In a sealed system, the solution formed becomes greener as an equilibrium is established with vanadium(III) ions, which are green. V2+ + H2O  V3+ + ½H2 + OH– Which change would make the solution more purple after equilibrium has been re‑established? A addition of a reagent that removes V3+ by precipitation B addition of an acid C allowing hydrogen to escape as it forms D increasing the pH of the solution",
+     "text": "12 When dissolved in water, compounds of vanadium(II) form a solution that is purple in colour. In a sealed system, the solution formed becomes greener as an equilibrium is established with vanadium(III) ions, which are green. V2+ + H2O ⇌ V3+ + ½H2 + OH– Which change would make the solution more purple after equilibrium has been re‑established? A addition of a reagent that removes V3+ by precipitation B addition of an acid C allowing hydrogen to escape as it forms D increasing the pH of the solution",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }

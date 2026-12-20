@@ -396,7 +396,7 @@
        }
       }
      ],
-     "text": "(a) Use parametric differentiation to find the equation of the tangent to C at P. Give the answer in the form y O mx 1 , where m and c are constants. c (5)",
+     "text": "(a) Use parametric differentiation to find the equation of the tangent to C at P. Give the answer in the form y = mx + , where m and c are constants. c (5)",
      "kindGuessed": "calc"
     },
     {
@@ -448,7 +448,7 @@
        }
       }
      ],
-     "text": "(b) Show that the equation of C can be written in the form y x = f ( ) where ax 1 b 0 < x < k f ( ) x O x d 1 and where a, b, d and k are integers to be found. (4)",
+     "text": "(b) Show that the equation of C can be written in the form y x = f ( ) where ax + b 0 < x < k f ( ) x = x d + and where a, b, d and k are integers to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1107,7 +1107,7 @@
        }
       }
      ],
-     "text": "(ii) Using the substitution 2x u = sin and algebraic integration, find the exact value of 3 2 x 3 4 d x 2 1 4 3 x 1 4 giving the answer in simplest form. (Solutions relying on calculator technology are not acceptable.) (7)",
+     "text": "(ii) Using the substitution 2x u = sin and algebraic integration, find the exact value of 3 ∫ 2 x 3 4 d x 2 1 4 − x 1 4 giving the answer in simplest form. (Solutions relying on calculator technology are not acceptable.) (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -1258,7 +1258,7 @@
        }
       }
      ],
-     "text": "In an improved model, S increases with respect to t according to the differential equation d S 128 3 S O d t 50 (b) Solve the differential equation, with S =18 when t = 0, to find an equation for S in terms of t. (6)",
+     "text": "In an improved model, S increases with respect to t according to the differential equation d S 128 − S = d t 50 (b) Solve the differential equation, with S =18 when t = 0, to find an equation for S in terms of t. (6)",
      "kindGuessed": "calc"
     },
     {

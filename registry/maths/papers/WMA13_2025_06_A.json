@@ -272,7 +272,7 @@
        }
       }
      ],
-     "text": "(b) Show that the equation f (x) = 0 can be written as k x O x 2 1 1 where k is a constant to be found. (2)",
+     "text": "(b) Show that the equation f (x) = 0 can be written as k x = x 2 + 1 where k is a constant to be found. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -323,7 +323,7 @@
        }
       }
      ],
-     "text": "(c) Using the iteration formula k x 1 O n 1 2 x 1 1 n with x1 = 1 and the value of k found in part (b), find, to 4 decimal places, (i) the value of x3 (ii) the value of α. (3)",
+     "text": "(c) Using the iteration formula k x + = n 1 2 x + 1 n with x1 = 1 and the value of k found in part (b), find, to 4 decimal places, (i) the value of x3 (ii) the value of α. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -910,7 +910,7 @@
        }
       }
      ],
-     "text": "(b) Hence find (i) the x coordinates of the stationary points on the curve with equation y = f (x), (ii) the range of the function g defined by 4x – 2 x  3 g (x) = 8(2x – 3) 3e 2 (Solutions relying entirely on calculator technology are not acceptable.) (4)",
+     "text": "(b) Hence find (i) the x coordinates of the stationary points on the curve with equation y = f (x), (ii) the range of the function g defined by 4x – 2 x ≤ 3 g (x) = 8(2x – 3) 3e 2 (Solutions relying entirely on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1037,7 +1037,7 @@
        }
       }
      ],
-     "text": "kπ where k ∈ , the equation (b) Use the result from part (a) to show that, for x ≠ 2 sec x sin 4x = 5 sin 3 x cot x can be written in the form 4 sec 2 x – 5 tan x – 8 tan 2 x = 0 (3)",
+     "text": "kπ where k ∈ ℤ, the equation (b) Use the result from part (a) to show that, for x ≠ 2 sec x sin 4x = 5 sin 3 x cot x can be written in the form 4 sec 2 x – 5 tan x – 8 tan 2 x = 0 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1243,7 +1243,7 @@
        }
       }
      ],
-     "text": "y x O Figure 3 Figure 3 shows a sketch of the curve with equation y = g (x) (c) Sketch a graph of the curve with equation y = ½g (x)½ Indicate clearly on your sketch the equation of the horizontal asymptote. (3)",
+     "text": "y x O Figure 3 Figure 3 shows a sketch of the curve with equation y = g (x) (c) Sketch a graph of the curve with equation y = |g (x)| Indicate clearly on your sketch the equation of the horizontal asymptote. (3)",
      "kindGuessed": "draw"
     },
     {
@@ -1294,7 +1294,7 @@
        }
       }
      ],
-     "text": "The equation ½g (x)½ = 10 has two solutions. Given that the larger solution is 8 (d) (i) find the value of a, (ii) find the value of the smaller solution. (4)",
+     "text": "The equation |g (x)| = 10 has two solutions. Given that the larger solution is 8 (d) (i) find the value of a, (ii) find the value of the smaller solution. (4)",
      "kindGuessed": "calc"
     }
    ],

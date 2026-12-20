@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 Which of the following graphs shows how the electric field strength E varies with distance r from a positive point charge? E E E E 0 0 0 0 r r r r A B C D A B C D",
+     "text": "4 Which of the following graphs shows how the electric field strength E varies with distance r from a positive point charge? E E E E 0 r 0 r 0 r 0 r A B C D A B C D",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "6 The electric potential V varies with the distance r from a charged object as shown. V 0 D r A B C At which distance, A, B, C or D, does the electric field strength have its maximum value? A B C D",
+     "text": "6 The electric potential V varies with the distance r from a charged object as shown. V 0 A B C D r At which distance, A, B, C or D, does the electric field strength have its maximum value? A B C D",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1017,7 +1017,7 @@
        }
       }
      ],
-     "text": "(c) The switch is closed at time t = 0 and then opened at t = 20 s. Sketch a graph on the axes below to show how current I through the resistor varies with t. (4) I / mA 0 t / s 20 40",
+     "text": "(c) The switch is closed at time t = 0 and then opened at t = 20 s. Sketch a graph on the axes below to show how current I through the resistor varies with t. (4) I / mA 0 20 40 t / s",
      "kindGuessed": "short"
     }
    ],
@@ -1460,7 +1460,7 @@
        }
       }
      ],
-     "text": "(a) The diagram represents a LINAC. SOURCE a.c. supply Explain why this arrangement works with a constant frequency a.c. supply. (4)",
+     "text": "(a) The diagram represents a LINAC. a.c. supply SOURCE Explain why this arrangement works with a constant frequency a.c. supply. (4)",
      "kindGuessed": "short"
     },
     {

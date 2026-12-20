@@ -346,7 +346,7 @@
        }
       }
      ],
-     "text": "5 x O g ( ) 3 x 90 3 f ( 2 ) (b) Using the answer to part (a), find (i) the minimum value of g (x), giving your answer as a fully simplified fraction, (ii) the smallest positive value of x for which this minimum value occurs, giving your answer to 3 decimal places. . (4)",
+     "text": "5 x = g ( ) − x 90 3 f ( 2 ) (b) Using the answer to part (a), find (i) the minimum value of g (x), giving your answer as a fully simplified fraction, (ii) the smallest positive value of x for which this minimum value occurs, giving your answer to 3 decimal places. . (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -548,7 +548,7 @@
        }
       }
      ],
-     "text": "(a) Show that x 7 x O x > 3 f ( ) x 3 3 (3)",
+     "text": "(a) Show that x 7 x = x > 3 f ( ) x − 3 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -702,7 +702,7 @@
        }
       }
      ],
-     "text": "3 (ii) x x 1 x 2 2 ( 4 ) d (2)",
+     "text": "∫ 3 (ii) x x + x 2 2 ( 4 ) d (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -970,7 +970,7 @@
        }
       }
      ],
-     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation \u001b 1 3 x O arctan \u001a\u0019 x 3 2 (4)",
+     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation ( ) 1 3 x = arctan x 3 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1033,7 +1033,7 @@
        }
       }
      ],
-     "text": "Using the iteration formula \u001a 1 3 x1 = 0.4 x 1 O \u001b \u0018 arctan n 1 x 3 2 \u0019 n (b) find the value of (i) x2 (ii) x4 giving your answers to 4 decimal places. (3)",
+     "text": "Using the iteration formula ( ) 1 3 x1 = 0.4 x + = arctan n 1 x 3 2 n (b) find the value of (i) x2 (ii) x4 giving your answers to 4 decimal places. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1159,7 +1159,7 @@
        }
       }
      ],
-     "text": "(a) Prove that x x 3 3 π 3 tan tan x x ≠ (2n + 1) 6 n ∈  tan 3 3 x 2 1 3 tan (3)",
+     "text": "(a) Prove that x x − 3 π 3 tan tan x ≡ x ≠ (2n + 1) 6 n ∈ ℤ tan 3 − x 2 1 3 tan (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1199,7 +1199,7 @@
        }
       }
      ],
-     "text": "π (b) Hence solve, for 0 < θ < 2 3 3tan θ 3 tan θ 2 O 2sec 3 θ 3 8 2 1 3 3tan θ giving your answers to 2 decimal places. (5)",
+     "text": "π (b) Hence solve, for 0 < θ < 2 3 3tan θ − tan θ 2 = 2sec 3 θ − 8 2 1 − 3tan θ giving your answers to 2 decimal places. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1326,7 +1326,7 @@
        }
       }
      ],
-     "text": "(b) Show that y 2 d 1 O \u001b\u001a x p 3 qx 2 d where p and q are integers to be found. (4)",
+     "text": "(b) Show that y 2 ( ) d 1 = x p − qx 2 d where p and q are integers to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1541,7 +1541,7 @@
        }
       }
      ],
-     "text": "(b) Find, in terms of k, the range of values of x which satisfy ½kx – 10½+ k  2k (3)",
+     "text": "(b) Find, in terms of k, the range of values of x which satisfy |kx – 10|+ k ≥ 2k (3)",
      "kindGuessed": "calc"
     },
     {

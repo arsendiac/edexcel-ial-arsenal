@@ -80,7 +80,7 @@
        }
       }
      ],
-     "text": ". / (a) Find, in simplest form in terms of a, the remainder when f( ) x is divided by x 3 2 (2)",
+     "text": "( ) (a) Find, in simplest form in terms of a, the remainder when f( ) x is divided by x − 2 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": ". / Given that x 3 2 is a factor of f( ) x , (b) show that a = 5 (1)",
+     "text": "( ) Given that x − 2 is a factor of f( ) x , (b) show that a = 5 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -246,7 +246,7 @@
        }
       }
      ],
-     "text": "(a) use algebraic integration to find 4 3 3 1 kx 3 4 x d x 2 1 giving the answer in simplest form in terms of k. (4)",
+     "text": "(a) use algebraic integration to find 4 ∫ 3 −+ kx 3 4 x d x 2 1 giving the answer in simplest form in terms of k. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -285,7 +285,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the exact value of k for which 4 3 3 1 kx 3 x x O 4 d 50 2 1 (2)",
+     "text": "(b) Hence find the exact value of k for which ∫ 4 3 kx −+ 3 x x = 4 d 50 2 1 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -439,7 +439,7 @@
        }
       }
      ],
-     "text": "(c) Find, showing all steps of your working, the value of rO 200 ur 1 (3)",
+     "text": "(c) Find, showing all steps of your working, the value of r=∑ 200 ur 1 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -669,7 +669,7 @@
        }
       }
      ],
-     "text": "y R Q P y = f(x) O x Figure 1 Figure 1 shows a sketch of the curve with equation y = f( ) and the curve x 1 \u001a with equation y O x 1 3 \u001b \u0019\u0018 x 2 The finite region R, shown shaded in Figure 1, is bounded by both curves. (b) Find \u0018 1 \u001b x 1 x 3 d \u001a\u0019 x 2 (3)",
+     "text": "y R Q P y = f(x) O x Figure 1 Figure 1 shows a sketch of the curve with equation y = f( ) and the curve x 1 ( ) with equation y = x + 3 x 2 The finite region R, shown shaded in Figure 1, is bounded by both curves. (b) Find ∫ 1 ( ) x + x 3 d x 2 (3)",
      "kindGuessed": "draw"
     },
     {
@@ -784,7 +784,7 @@
        }
       }
      ],
-     "text": "(i) Solve, using logarithms, x1 O 3 7 5 giving the answer to 3 significant figures. (2)",
+     "text": "(i) Solve, using logarithms, x+ = 3 7 5 giving the answer to 3 significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -823,7 +823,7 @@
        }
       }
      ],
-     "text": "(ii) (a) Show that the equation . / O . / 1 2 y y 3 18 log 5 log 64 73 8 8 can be written as . / 1 y 2 y 3 O 6 log 5 log 21 0 8 8 (3)",
+     "text": "(ii) (a) Show that the equation ( ) = ( ) + 2 y y 3 18 log 5 log 64 73 8 8 can be written as ( ) + y 2 y − = 6 log 5 log 21 0 8 8 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -863,7 +863,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the exact values of y for which . / O . / 1 y 2 y 3 18 log 5 log 64 73 8 8 (3)",
+     "text": "(b) Hence find the exact values of y for which ( ) = ( ) + y 2 y 3 18 log 5 log 64 73 8 8 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1114,7 +1114,7 @@
        }
       }
      ],
-     "text": "8. (a) Find the first four terms, in ascending powers of x, of the binomial expansion of 12 , where k is a constant. Give each term in simplest form. . / k 1 4 x (4)",
+     "text": "8. (a) Find the first four terms, in ascending powers of x, of the binomial expansion of 12 , where k is a constant. Give each term in simplest form. ( ) k + 4 x (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1193,7 +1193,7 @@
        }
       }
      ],
-     "text": "Using the value of k found in part (b) and the answer to part (a), (c) find the coefficient of y3 in the expansion of 2 \u001b . / 2 12 y k y 1 1 4 \u001a\u0019 y (3)",
+     "text": "Using the value of k found in part (b) and the answer to part (a), (c) find the coefficient of y3 in the expansion of ( 2 ) ( ) 2 12 y k y + + 4 y (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1319,7 +1319,7 @@
        }
       }
      ],
-     "text": "The temperature, ¢ C, in City 2 is modelled by the equation ° t ° t \u001b \u0018 \u001b \u0018 ¢ O 1 \u0017\u0016 1 2 16 6 sin 3 cos \u001a\u0019 \u001a\u0019 \u0017\u0016 12 12 where t is the number of hours after 8 am. Use the equations of the models to answer parts (b) and (c). When t = T the temperature in each city is the same. (b) Show that T satisfies the equation ° T ° T \u001b \u001b 2 3 sin \u001a\u0019 3 sin \u001a\u0019 3 2 O 0 12 12 (3)",
+     "text": "The temperature, θ°C, in City 2 is modelled by the equation π t π t ( ) ( ) θ = + + 2 16 6 sin 3 cos 12 12 where t is the number of hours after 8 am. Use the equations of the models to answer parts (b) and (c). When t = T the temperature in each city is the same. (b) Show that T satisfies the equation π T π T ( ) ( ) 2 3 sin − sin − 2 = 0 12 12 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1433,7 +1433,7 @@
        }
       }
      ],
-     "text": "10. (i) Given that • n O n 3 3 n 2 f( ) 168 119 24 • n is a positive integer less than 7 use proof by exhaustion to show that f( ) n is always a perfect square. (3) You may use the table on page 30 of the answer book to illustrate your answer. The first 2 rows have been completed for you.",
+     "text": "10. (i) Given that • n = n − − n 2 f( ) 168 119 24 • n is a positive integer less than 7 use proof by exhaustion to show that f( ) n is always a perfect square. (3) You may use the table on page 30 of the answer book to illustrate your answer. The first 2 rows have been completed for you.",
      "kindGuessed": "calc"
     },
     {
@@ -1485,7 +1485,7 @@
        }
       }
      ],
-     "text": ", use the formula (ii) Given n is an integer with n r n ! n C O r r n 3 r !( )! to prove that n n n 1 1 C 1 C O C r r 1 1 r 1 1 You must show all stages of your working. (4)",
+     "text": "≥, use the formula (ii) Given n is an integer with n r n ! n C = r r n − r !( )! to prove that n n n + 1 C + C = C r r + 1 r + 1 You must show all stages of your working. (4)",
      "kindGuessed": "calc"
     }
    ],

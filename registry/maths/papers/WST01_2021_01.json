@@ -311,7 +311,7 @@
        }
       }
      ],
-     "text": "An outlier is defined as a value that is either more than 1.5 ´ (IQR) below the lower quartile or more than 1.5 ´ (IQR) above the upper quartile. (c) Determine any outliers in these data. Show clearly any calculations that you use. (3)",
+     "text": "An outlier is defined as a value that is either more than 1.5 × (IQR) below the lower quartile or more than 1.5 × (IQR) above the upper quartile. (c) Determine any outliers in these data. Show clearly any calculations that you use. (3)",
      "kindGuessed": "calc"
     },
     {

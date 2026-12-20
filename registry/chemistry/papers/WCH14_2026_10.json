@@ -59,7 +59,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Which energy change does w represent? (1) A the enthalpy change of atomisation for oxygen B the enthalpy change of atomisation for potassium C \u0007the sum of the enthalpy changes of atomisation for oxygen and potassium D \u0007the sum of the enthalpy changes of atomisation for oxygen and potassium and the first ionisation energy of potassium",
+     "text": "(a) Which energy change does w represent? (1) A the enthalpy change of atomisation for oxygen B the enthalpy change of atomisation for potassium C the sum of the enthalpy changes of atomisation for oxygen and potassium D the sum of the enthalpy changes of atomisation for oxygen and potassium and the first ionisation energy of potassium",
      "kindGuessed": "mcq"
     },
     {
@@ -260,7 +260,7 @@
       }
      ],
      "ms": [],
-     "text": "6 The Arrhenius equation can be shown as E 1 lnk O 3 a 1 constant R T A graph is plotted of ln k against 1 ÷ T for a reaction. The activation energy, Ea , of this reaction is equal to A + gradient ÷ R B − gradient ÷ R C + gradient × R D − gradient × R",
+     "text": "6 The Arrhenius equation can be shown as E × 1 lnk = − a + constant R T A graph is plotted of ln k against 1 ÷ T for a reaction. The activation energy, Ea , of this reaction is equal to A + gradient ÷ R B − gradient ÷ R C + gradient × R D − gradient × R",
      "kindGuessed": "mcq"
     }
    ],
@@ -437,7 +437,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) Four students warmed samples of isopulegol with acidified sodium dichromate(VI). Each student carried out a series of qualitative tests on the organic product. The results are shown. A tick () shows a positive result, a cross () shows a negative result. Qualitative test Add Warm with Fehling’s Add phosphorus(V) Student 2,4-dinitrophenylhydrazine solution chloride solution One    Two    Three    Four    Which student obtained the expected results? (1) A One B Two C Three D Four",
+     "text": "(c) Four students warmed samples of isopulegol with acidified sodium dichromate(VI). Each student carried out a series of qualitative tests on the organic product. The results are shown. A tick (✓) shows a positive result, a cross (✗) shows a negative result. Qualitative test Add Warm with Fehling’s Add phosphorus(V) Student 2,4-dinitrophenylhydrazine solution chloride solution One ✗ ✗ ✓ Two ✓ ✗ ✓ Three ✓ ✓ ✗ Four ✓ ✗ ✗ Which student obtained the expected results? (1) A One B Two C Three D Four",
      "kindGuessed": "mcq"
     }
    ],
@@ -762,7 +762,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Calculate the standard entropy change of the surroundings, ΔS surroundings , when d potassium nitrate dissolves in water at 298 K. Include a sign and units in your answer. (2)",
+     "text": "(a) Calculate the standard entropy change of the surroundings, ΔS surroundings , when ⦵ potassium nitrate dissolves in water at 298 K. Include a sign and units in your answer. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -790,7 +790,7 @@
       }
      ],
      "ms": [],
-     "text": "(b) Potassium nitrate dissolves readily in water. Explain what can be deduced from your answer in (a) about the sign and the value of the standard entropy change of the system, ΔS system . d (3)",
+     "text": "(b) Potassium nitrate dissolves readily in water. Explain what can be deduced from your answer in (a) about the sign and the value of the standard entropy change of the system, ΔS system . ⦵ (3)",
      "kindGuessed": "short"
     }
    ],

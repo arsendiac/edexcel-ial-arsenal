@@ -85,7 +85,7 @@
       }
      ],
      "ms": [],
-     "text": "(b) A titre volume of 19.20 cm3 of 0.500 mol dm−3 sulfuric acid was needed to neutralise 25.0 cm3 of the potassium hydroxide solution. 2KOH(aq) + H2SO4(aq)  K2SO4(aq) + 2H2O(l) What is the concentration, in mol dm−3, of the KOH solution? (1) A 0.384 B 0.768 C 21.54 D 43.08",
+     "text": "(b) A titre volume of 19.20 cm3 of 0.500 mol dm−3 sulfuric acid was needed to neutralise 25.0 cm3 of the potassium hydroxide solution. 2KOH(aq) + H2SO4(aq) → K2SO4(aq) + 2H2O(l) What is the concentration, in mol dm−3, of the KOH solution? (1) A 0.384 B 0.768 C 21.54 D 43.08",
      "kindGuessed": "mcq"
     },
     {
@@ -218,7 +218,7 @@
       }
      ],
      "ms": [],
-     "text": "4 Lithium nitrate decomposes on heating. 4LiNO3(s)  2Li2O(s) + 4NO2(g) + O2(g) What is the total volume of gas, measured at room temperature and pressure (r.t.p.), when 0.00200 mol lithium nitrate decomposes completely? [Data: Molar volume of a gas at r.t.p. = 24 000 cm3 mol−1] A 12 cm3 B 60 cm3 C 84 cm3 D 240 cm3",
+     "text": "4 Lithium nitrate decomposes on heating. 4LiNO3(s) → 2Li2O(s) + 4NO2(g) + O2(g) What is the total volume of gas, measured at room temperature and pressure (r.t.p.), when 0.00200 mol lithium nitrate decomposes completely? [Data: Molar volume of a gas at r.t.p. = 24 000 cm3 mol−1] A 12 cm3 B 60 cm3 C 84 cm3 D 240 cm3",
      "kindGuessed": "mcq"
     }
    ],
@@ -301,7 +301,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Which equation shows this oxidation of butan-2-ol? (1) A CH3CH(OH)CH2CH3  CH3COCH2CH3 + H2 B CH3CH(OH)CH2CH3  CH3COCH2CH3 + 2[H] C CH3CH(OH)CH2CH3 + ½O2  CH3COCH2CH3 + H2O D CH3CH(OH)CH2CH3 + [O]  CH3COCH2CH3 + H2O",
+     "text": "(a) Which equation shows this oxidation of butan-2-ol? (1) A CH3CH(OH)CH2CH3 → CH3COCH2CH3 + H2 B CH3CH(OH)CH2CH3 → CH3COCH2CH3 + 2[H] C CH3CH(OH)CH2CH3 + ½O2 → CH3COCH2CH3 + H2O D CH3CH(OH)CH2CH3 + [O] → CH3COCH2CH3 + H2O",
      "kindGuessed": "mcq"
     },
     {
@@ -540,7 +540,7 @@
       }
      ],
      "ms": [],
-     "text": "12 Which equation would represent the standard enthalpy change of formation of the unstable compound iron(III) carbonate? A Fe(s) + C(s) + 1½O2(g)  FeCO3(s) B 4Fe(s) + 6C(s) + 9O2(g)  2Fe2(CO3)3(s) C 2Fe(s) + 3C(s) + 4½O2(g)  Fe2(CO3)3(s) D 3Fe(s) + 2C(s) + 3O2(g)  Fe3(CO3)2(s)",
+     "text": "12 Which equation would represent the standard enthalpy change of formation of the unstable compound iron(III) carbonate? A Fe(s) + C(s) + 1½O2(g) → FeCO3(s) B 4Fe(s) + 6C(s) + 9O2(g) → 2Fe2(CO3)3(s) C 2Fe(s) + 3C(s) + 4½O2(g) → Fe2(CO3)3(s) D 3Fe(s) + 2C(s) + 3O2(g) → Fe3(CO3)2(s)",
      "kindGuessed": "mcq"
     }
    ],
@@ -682,7 +682,7 @@
       }
      ],
      "ms": [],
-     "text": "16 Propene reacts with bromine. CH3CH=CH2 + Br2  CH3CHBrCH2Br The table shows some mean bond enthalpies. Mean bond enthalpy Bond / kJ mol−1 C–C 347 C–H 413 C=C 612 C–Br 290 Br–Br 193 What is the enthalpy change of the reaction? A −122 kJ mol−1 B +122 kJ mol−1 C +225 kJ mol−1 D −315 kJ mol−1",
+     "text": "16 Propene reacts with bromine. CH3CH=CH2 + Br2 → CH3CHBrCH2Br The table shows some mean bond enthalpies. Mean bond enthalpy Bond / kJ mol−1 C–C 347 C–H 413 C=C 612 C–Br 290 Br–Br 193 What is the enthalpy change of the reaction? A −122 kJ mol−1 B +122 kJ mol−1 C +225 kJ mol−1 D −315 kJ mol−1",
      "kindGuessed": "mcq"
     }
    ],
@@ -717,7 +717,7 @@
       }
      ],
      "ms": [],
-     "text": "17 Calcium carbonate reacts with hydrochloric acid. CaCO3(s) + 2HCl(aq)  CaCl2(aq) + H2O(l) + CO2(g) The volume of gas collected in a gas syringe is recorded every minute. The results are plotted on a graph. X is the volume of gas at 4 minutes. 25 20 15 Volume X of gas/cm3 10 5 0 0 2 4 6 8 10 Time/min What is the rate of reaction, in cm3 min−1, at 4 minutes? A 1.5 B 2.5 C 4.4 D 25",
+     "text": "17 Calcium carbonate reacts with hydrochloric acid. CaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g) The volume of gas collected in a gas syringe is recorded every minute. The results are plotted on a graph. X is the volume of gas at 4 minutes. 25 20 15 Volume X of gas/cm3 10 5 0 0 2 4 6 8 10 Time/min What is the rate of reaction, in cm3 min−1, at 4 minutes? A 1.5 B 2.5 C 4.4 D 25",
      "kindGuessed": "mcq"
     }
    ],
@@ -766,7 +766,7 @@
       }
      ],
      "ms": [],
-     "text": "(a) Chlorine gas reacts with water. Cl2(g) + H2O(l)  HClO(aq) + HCl(aq) Explain, with reference to oxidation numbers, why this is a disproportionation reaction. (2)",
+     "text": "(a) Chlorine gas reacts with water. Cl2(g) + H2O(l) → HClO(aq) + HCl(aq) Explain, with reference to oxidation numbers, why this is a disproportionation reaction. (2)",
      "kindGuessed": "short"
     },
     {
@@ -806,7 +806,7 @@
       }
      ],
      "ms": [],
-     "text": "(i) Hydrogen fluoride is formed by the reaction shown. H2(g) + F2(g)  2HF(g) The enthalpy change for this reaction was calculated using bond enthalpy data. Suggest two reasons why the calculated answer may be considered accurate. (2)",
+     "text": "(i) Hydrogen fluoride is formed by the reaction shown. H2(g) + F2(g) → 2HF(g) The enthalpy change for this reaction was calculated using bond enthalpy data. Suggest two reasons why the calculated answer may be considered accurate. (2)",
      "kindGuessed": "short"
     },
     {
@@ -888,7 +888,7 @@
       }
      ],
      "ms": [],
-     "text": "(iii) Hydrogen chloride reacts with water to produce an acidic solution. HCl(g) + H2O(l)  H3O+(aq) + Cl−(aq) Calculate the concentration, in mol dm−3, of chloride ions if 0.150 g HCl gas is added to 60 cm3 of H2O. (2)",
+     "text": "(iii) Hydrogen chloride reacts with water to produce an acidic solution. HCl(g) + H2O(l) → H3O+(aq) + Cl−(aq) Calculate the concentration, in mol dm−3, of chloride ions if 0.150 g HCl gas is added to 60 cm3 of H2O. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -915,7 +915,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) The ionic equation for the reaction between sodium astatide and acidified silver nitrate is shown. Ag+(aq) + At−(aq)  AgAt(s) Suggest what would happen if concentrated ammonia was added to the precipitate formed. Justify your answer. (2)",
+     "text": "(c) The ionic equation for the reaction between sodium astatide and acidified silver nitrate is shown. Ag+(aq) + At−(aq) → AgAt(s) Suggest what would happen if concentrated ammonia was added to the precipitate formed. Justify your answer. (2)",
      "kindGuessed": "short"
     },
     {
@@ -957,7 +957,7 @@
       }
      ],
      "ms": [],
-     "text": "(i) Stage 1 \u0007Chlorine gas is passed through hot calcium hydroxide solution to form calcium chlorate(V), Ca(ClO3)2. Complete the equation for Stage 1. (1)",
+     "text": "(i) Stage 1 Chlorine gas is passed through hot calcium hydroxide solution to form calcium chlorate(V), Ca(ClO3)2. Complete the equation for Stage 1. (1)",
      "kindGuessed": "short"
     },
     {
@@ -997,7 +997,7 @@
       }
      ],
      "ms": [],
-     "text": "(ii) Stage 2 Potassium chloride solution is added. Ca(ClO3)2(aq) + 2KCl(aq)  2KClO3(aq) + CaCl2(aq) Calculate the percentage atom economy by mass for the production of potassium chlorate(V) in Stage 2. (2)",
+     "text": "(ii) Stage 2 Potassium chloride solution is added. Ca(ClO3)2(aq) + 2KCl(aq) → 2KClO3(aq) + CaCl2(aq) Calculate the percentage atom economy by mass for the production of potassium chlorate(V) in Stage 2. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1334,7 +1334,7 @@
       }
      ],
      "ms": [],
-     "text": "(b) Group 2 carbonates form the metal oxide and carbon dioxide on heating. MgCO3(s)  MgO(s) + CO2(g) ΔrH = +117 kJ mol–1 SrCO3(s)  SrO(s) + CO2(g) ΔrH = +235 kJ mol–1 Explain why these two carbonates decompose at different temperatures. (4)",
+     "text": "(b) Group 2 carbonates form the metal oxide and carbon dioxide on heating. MgCO3(s) → MgO(s) + CO2(g) ΔrH = +117 kJ mol–1 SrCO3(s) → SrO(s) + CO2(g) ΔrH = +235 kJ mol–1 Explain why these two carbonates decompose at different temperatures. (4)",
      "kindGuessed": "short"
     },
     {
@@ -1361,7 +1361,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) Calcium carbonate reacts with dilute hydrochloric acid. CaCO3(s) + 2HCl(aq)  CaCl2(aq) + CO2(g) + H2O(l) A student collects the carbon dioxide gas produced in a gas syringe. The gas syringe has a maximum capacity of 50.0 cm3. The student is warned that a volume greater than this could damage the syringe. Before starting the experiment, the temperature of the room was 26.5°C. Hydrochloric acid is added to excess calcium carbonate. Calculate the maximum volume of 0.200 mol dm−3 hydrochloric acid that can be used without damaging the syringe. [Data: Molar gas volume at 26.5°C = 24 900 cm3] (3)",
+     "text": "(c) Calcium carbonate reacts with dilute hydrochloric acid. CaCO3(s) + 2HCl(aq) → CaCl2(aq) + CO2(g) + H2O(l) A student collects the carbon dioxide gas produced in a gas syringe. The gas syringe has a maximum capacity of 50.0 cm3. The student is warned that a volume greater than this could damage the syringe. Before starting the experiment, the temperature of the room was 26.5°C. Hydrochloric acid is added to excess calcium carbonate. Calculate the maximum volume of 0.200 mol dm−3 hydrochloric acid that can be used without damaging the syringe. [Data: Molar gas volume at 26.5°C = 24 900 cm3] (3)",
      "kindGuessed": "calc"
     }
    ],

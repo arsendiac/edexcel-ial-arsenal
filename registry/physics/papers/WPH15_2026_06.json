@@ -319,7 +319,7 @@
        }
       }
      ],
-     "text": "6 A planet has a mass of 1.3 × 1025 kg and a radius of 7.9 × 106 m. A spacecraft of mass 750 kg lands on the surface of the planet. Which of the following gives the weight of the spacecraft at the surface of the planet? 3 11 25 A 6 67 . 10 1 3 . 10 6 7 9 . 10 B 6 67 . 10 3 11 1 3 . 10 25 750 7 9 . 10 6 3 11 25 C 6 67 . 10 1 3 . 10 . / 2 6 7 9 . 10 3 11 25 D 6 67 . 10 1 3 . 10 750 . / 2 7 9 . 10 6",
+     "text": "6 A planet has a mass of 1.3 × 1025 kg and a radius of 7.9 × 106 m. A spacecraft of mass 750 kg lands on the surface of the planet. Which of the following gives the weight of the spacecraft at the surface of the planet? A 6 67 . × 10 − 11 × 1 3 . × 10 25 7 9 . × 10 6 B 6 67 . × 10 − 11 × 1 3 . × 10 25 × 750 7 9 . × 10 6 C 6 67 . × 10 − 11 × 1 3 . × 10 25 ( ) 2 7 9 . × 10 6 D 6 67 . × 10 − 11 × 1 3 . × 10 25 × 750 ( ) 2 7 9 . × 10 6",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -369,7 +369,7 @@
        }
       }
      ],
-     "text": "7 A proton produces an electric field. The proton also produces a gravitational field. Which of the following is not correct? A The field lines are radial for each field. B The equipotentials are spherical for each field. 1 C The potential for each field is proportional to \u001b\u001a distance from proton 1 D The field strength for each field is proportional to \u001b\u001a distance from proton",
+     "text": "7 A proton produces an electric field. The proton also produces a gravitational field. Which of the following is not correct? A The field lines are radial for each field. B The equipotentials are spherical for each field. ( ) 1 C The potential for each field is proportional to distance from proton ( ) 1 D The field strength for each field is proportional to distance from proton",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -419,7 +419,7 @@
        }
       }
      ],
-     "text": "8 An object, of mass 1200 kg, is launched from the surface of the Earth to a height of 2000 m. The Earth has a mass ME and a radius RE . Which of the following gives the change in gravitational potential energy of the object? \u0018 1200 1200 \u001b A 3 GM 3 \u001a\u0019 E R 2000 E 1200 1200 \u001a B 3 GM \u0017 3 \u001b \u0019\u0018 E R 1 2000 2000 E \u0017 1200 1200 \u001a C 3 GM 3 \u001b \u0019\u0018 E R 1 2000 2000 E 1200 1200 \u001a D 3 GM \u0017 3 \u001b \u0019\u0018 E R 1 R 2000 E E",
+     "text": "8 An object, of mass 1200 kg, is launched from the surface of the Earth to a height of 2000 m. The Earth has a mass ME and a radius RE . Which of the following gives the change in gravitational potential energy of the object? × 1200 ( 1200 ) A − GM − E R 2000 E ( 1200 1200 ) B − GM × − E R + 2000 2000 E × 1200 ( 1200 ) C − GM − E 2000 R + 2000 E ( 1200 1200 ) D − GM × − E R + 2000 R E E",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -520,7 +520,7 @@
        }
       }
      ],
-     "text": "10 The luminosity of the Sun is L When the Sun becomes a red giant star, its radius and its surface temperature will change. The radius will increase by a factor of 200. The surface temperature will decrease by a factor of 2. Which of the following will be the new luminosity of the Sun? A 1.0 × 102 L B 2.5 × 103 L C 4.0 × 104 L D 4.0 × 108 L",
+     "text": "10 The luminosity of the Sun is L☉ When the Sun becomes a red giant star, its radius and its surface temperature will change. The radius will increase by a factor of 200. The surface temperature will decrease by a factor of 2. Which of the following will be the new luminosity of the Sun? A 1.0 × 102 L☉ B 2.5 × 103 L☉ C 4.0 × 104 L☉ D 4.0 × 108 L☉",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1040,7 +1040,7 @@
        }
       }
      ],
-     "text": "(a) The diagram shows the parallax angle θ for a star. Sun star D θ Earth The smallest parallax angle θ that can be measured is 4.75 × 10−9 rad. The Blaze Star is 2.8 × 1019 m away from the Sun. Deduce whether the distance to the Blaze Star could be determined by trigonometric parallax. D = 3.00 × 1011 m (3)",
+     "text": "(a) The diagram shows the parallax angle θ for a star. D Sun star θ Earth The smallest parallax angle θ that can be measured is 4.75 × 10−9 rad. The Blaze Star is 2.8 × 1019 m away from the Sun. Deduce whether the distance to the Blaze Star could be determined by trigonometric parallax. D = 3.00 × 1011 m (3)",
      "kindGuessed": "short"
     },
     {
@@ -1294,7 +1294,7 @@
        }
       }
      ],
-     "text": "(i) Complete the nuclear equation for the decay of tritium. 0 v– 3 1H → e (2)",
+     "text": "(i) Complete the nuclear equation for the decay of tritium. 0 v– 1H → 3 e (2)",
      "kindGuessed": "short"
     },
     {

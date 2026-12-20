@@ -209,7 +209,7 @@
        }
       }
      ],
-     "text": "(d) Use the answers to parts (b) and (c) to determine the first 2 non‑zero terms, in ascending powers of x, of the Maclaurin series expansion of + x ln 5  3    5 − 3 x (2)",
+     "text": "(d) Use the answers to parts (b) and (c) to determine the first 2 non‑zero terms, in ascending powers of x, of the Maclaurin series expansion of + x ln 5 ( 3 ) 5 − 3 x (2)",
      "kindGuessed": "calc"
     }
    ],

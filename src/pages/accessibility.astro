@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { suggestUrl } from '../lib/contribute';
 ---
 <Base
   title="Accessibility"
@@ -33,7 +34,7 @@ import Base from '../layouts/Base.astro';
     </ul>
 
     <h3>Report an accessibility problem</h3>
-    <p>If something is hard to read, stuck on keyboard, or announced badly by your screen reader, please tell us. Open an issue on <a href="https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new">GitHub</a> (label it <code>accessibility</code> if you can) with the page address and what happened. You don't need to know any code.</p>
+    <p>If something is hard to read, stuck on keyboard, or announced badly by your screen reader, please <a href={suggestUrl('feedback')} target="_blank" rel="noopener">tell us</a>: say which page it was and what happened. You don't need to know any code.</p>
   </article>
 </Base>
 

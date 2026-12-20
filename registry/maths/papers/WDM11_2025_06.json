@@ -743,7 +743,7 @@
        }
       }
      ],
-     "text": "The gardener has a total of £1400 available to spend. Given that • red rose bushes cost £12.50 each • yellow rose bushes cost £10 each • white rose bushes cost £15 each (b) show that one constraint is given by 5x + 4y + 6z  560 (2)",
+     "text": "The gardener has a total of £1400 available to spend. Given that • red rose bushes cost £12.50 each • yellow rose bushes cost £10 each • white rose bushes cost £15 each (b) show that one constraint is given by 5x + 4y + 6z ≤ 560 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -821,7 +821,7 @@
        }
       }
      ],
-     "text": "The gardener decides to plant exactly 30 white rose bushes. This reduces two of the constraints to 5x + 4y  380 y  20 (d) Show that the third constraint can be reduced to 3x – 2y  60 (2)",
+     "text": "The gardener decides to plant exactly 30 white rose bushes. This reduces two of the constraints to 5x + 4y ≤ 380 y ≤ 20 (d) Show that the third constraint can be reduced to 3x – 2y ≥ 60 (2)",
      "kindGuessed": "calc"
     },
     {

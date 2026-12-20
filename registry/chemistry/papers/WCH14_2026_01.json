@@ -543,7 +543,7 @@
        }
       }
      ],
-     "text": "(a) What is the Kc expression for this reaction? (1) [NO] [Br ] 2 A 2 Kc = [ ]2 NOBr [NO][Br ] B = [ 2 Kc NOBr ] [NOBr] 2 C = [ Kc Br ][ NO ]2 2 [NOBr] D = [ Kc Br ][ NO ] 2",
+     "text": "(a) What is the Kc expression for this reaction? (1) [NO] [Br ] 2 A = [ 2 Kc NOBr ]2 [NO][Br ] B Kc = [ 2 NOBr ] [NOBr] 2 C Kc = [ Br ][ NO ]2 2 [NOBr] D Kc = [ Br ][ NO ] 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -1218,7 +1218,7 @@
        }
       }
      ],
-     "text": "(iii) The reaction of nitrogen monoxide with oxygen is thought to be a two‑step reaction mechanism. The first step of a proposed mechanism is shown. 2NO  N2O2 Suggest an equation for the second (rate‑determining) step of the mechanism. Justify your answer using your rate equation from (a)(i). (3)",
+     "text": "(iii) The reaction of nitrogen monoxide with oxygen is thought to be a two‑step reaction mechanism. The first step of a proposed mechanism is shown. 2NO ⇌ N2O2 Suggest an equation for the second (rate‑determining) step of the mechanism. Justify your answer using your rate equation from (a)(i). (3)",
      "kindGuessed": "short"
     },
     {
@@ -1604,7 +1604,7 @@
        }
       }
      ],
-     "text": "(i) Write an expression that could be used to calculate the enthalpy change of solution for an ionic compound. (1) ΔsolHd",
+     "text": "(i) Write an expression that could be used to calculate the enthalpy change of solution for an ionic compound. (1) ΔsolH⦵",
      "kindGuessed": "short"
     },
     {
@@ -2010,7 +2010,7 @@
        }
       }
      ],
-     "text": "(b) Within body cells the pH is maintained by a different buffer system. An equation for this is shown. H2PO– 4  H+ + HPO2– 4 Ka = 6.21 × 10–8 mol dm–3 Scientists studying cells prepared a buffer solution with the same pH as that inside a specific type of cell. They dissolved 29.48 g of NaH2PO4 in 3.18 dm3 of 0.0800 mol dm–3 Na2HPO4 solution and made it up to 5.00 dm3 with deionised water. Calculate the pH of the buffer solution formed. [Data: Mr NaH2PO4 = 120.0] (5)",
+     "text": "(b) Within body cells the pH is maintained by a different buffer system. An equation for this is shown. H2PO– 4 ⇌ H+ + HPO2– 4 Ka = 6.21 × 10–8 mol dm–3 Scientists studying cells prepared a buffer solution with the same pH as that inside a specific type of cell. They dissolved 29.48 g of NaH2PO4 in 3.18 dm3 of 0.0800 mol dm–3 Na2HPO4 solution and made it up to 5.00 dm3 with deionised water. Calculate the pH of the buffer solution formed. [Data: Mr NaH2PO4 = 120.0] (5)",
      "kindGuessed": "calc"
     }
    ],

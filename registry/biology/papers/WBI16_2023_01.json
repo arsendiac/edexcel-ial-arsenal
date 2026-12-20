@@ -223,7 +223,7 @@
        }
       }
      ],
-     "text": "(b) The growth rate constant (k) for a bacterial population can be found using the equation: log N 3 log N k O 10 t 10 0 0 301 . × t Nt is final number of bacteria N0 is the initial number of bacteria t is the growth period in hours The initial number of bacterial cells was 900. After 2 hours, there were 14 000 bacterial cells in the culture. Calculate the growth rate constant, k. Give your answer to three significant figures. (3)",
+     "text": "(b) The growth rate constant (k) for a bacterial population can be found using the equation: log N − log N k = 10 t 10 0 0 301 . × t Nt is final number of bacteria N0 is the initial number of bacteria t is the growth period in hours The initial number of bacterial cells was 900. After 2 hours, there were 14 000 bacterial cells in the culture. Calculate the growth rate constant, k. Give your answer to three significant figures. (3)",
      "kindGuessed": "calc"
     },
     {

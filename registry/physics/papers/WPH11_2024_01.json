@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "3 A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the spring is 0.04 J. Which of the following expressions gives the extension, in m, of the spring? 2 × . 0 04 A 3 0 . × . 2 0 04 B 3 0 . 3 0 . C × 2 0 04 . 3 0 . D 2 × 0 04 .",
+     "text": "3 A spring is stretched by applying a force of 3.0 N. The elastic strain energy stored by the spring is 0.04 J. Which of the following expressions gives the extension, in m, of the spring? 2 × . 0 04 A 3 0 . 2 × . 0 04 B 3 0 . 3 0 . C 2 × 0 04 . 3 0 . D 2 × 0 04 .",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "5 A student dropped a table tennis ball. The ball fell for time t and had velocity v just before it hit the ground. The student used the equations of motion to calculate t and v. These equations ignore air resistance. Which row of the table shows how the actual values compared with the student’s calculated values for t and v? t v Less than calculated Less than calculated A Less than calculated Greater than calculated B Greater than calculated Less than calculated C Greater than calculated Greater than calculated D",
+     "text": "5 A student dropped a table tennis ball. The ball fell for time t and had velocity v just before it hit the ground. The student used the equations of motion to calculate t and v. These equations ignore air resistance. Which row of the table shows how the actual values compared with the student’s calculated values for t and v? t v A Less than calculated Less than calculated B Less than calculated Greater than calculated C Greater than calculated Less than calculated D Greater than calculated Greater than calculated",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -424,7 +424,7 @@
        }
       }
      ],
-     "text": "8 A solid cube of weight W is made from material with density ρ. Which expression gives the length of each side of the cube? 3 ρg A W \u001b \u001a 3 ρg B W 3 W C ρg \u001b \u001a 3 W D ρg",
+     "text": "8 A solid cube of weight W is made from material with density ρ. Which expression gives the length of each side of the cube? ρg 3 ( ) A W 3 ρg B W 3 ( W ) C ρg 3 W D ρg",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1100,7 +1100,7 @@
        }
       }
      ],
-     "text": "(ii) The student thought that the liquid she used might be glycerol. She made measurements to determine the terminal velocity of a ball-bearing. –1. The terminal velocity of the ball-bearing was 0.0824 m s Deduce whether the liquid she used was glycerol. 3 kg m –3 density of glycerol = 1.26 × 10 radius of ball-bearing = 2.30 mm –3 N weight of ball-bearing = 4.00 × 10 viscosity of glycerol at room temperature = 0.934 Pa s (6)",
+     "text": "(ii) The student thought that the liquid she used might be glycerol. She made measurements to determine the terminal velocity of a ball-bearing. The terminal velocity of the ball-bearing was 0.0824 m s –1. Deduce whether the liquid she used was glycerol. density of glycerol = 1.26 × 10 3 kg m –3 radius of ball-bearing = 2.30 mm weight of ball-bearing = 4.00 × 10 –3 N viscosity of glycerol at room temperature = 0.934 Pa s (6)",
      "kindGuessed": "short"
     }
    ],
@@ -1270,7 +1270,7 @@
        }
       }
      ],
-     "text": "(c) The ball is thrown again, and collides with another stationary skittle. During the collision the horizontal velocity of the ball changes –1 to 1.6 m s –1 . from 7.2 m s –1 in The horizontal velocity of the skittle immediately after the collision is 3.1 m s the same direction as the ball. Determine the mass of the ball. mass of skittle = 1.4 kg (3)",
+     "text": "(c) The ball is thrown again, and collides with another stationary skittle. During the collision the horizontal velocity of the ball changes from 7.2 m s –1 to 1.6 m s –1 . The horizontal velocity of the skittle immediately after the collision is 3.1 m s –1 in the same direction as the ball. Determine the mass of the ball. mass of skittle = 1.4 kg (3)",
      "kindGuessed": "calc"
     }
    ],

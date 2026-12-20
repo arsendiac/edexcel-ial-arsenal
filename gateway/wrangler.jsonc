@@ -1,0 +1,30 @@
+{
+  // Settings for the suggestion gateway. Nothing in here is secret. README.md says how to set it up.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arsenal-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // GATEWAY_ENABLED is left out on purpose: it's set in Cloudflare's dashboard, and the gateway is closed without it.
+  // keep_vars stops a deploy from wiping it, so deploying never opens or closes the gateway.
+  "keep_vars": true,
+  "vars": {
+    // The addresses the form may send from, separated by spaces. The Turnstile widget needs the same hostnames.
+    "ORIGINS": "https://ial-arsenal.thecodeheist.is-a.dev https://edexcel-ial-arsenal.vercel.app",
+    "QUEUE_REPO": "TheCodeHeist/arsenal-suggestions-queue",
+    "PUBLIC_REPO": "TheCodeHeist/edexcel-ial-arsenal",
+    "GITHUB_APP_ID": "6267597",
+    "GITHUB_INSTALLATION_ID": "194090995",
+    // New suggestions a day. A whole school can share one address, so the first one isn't tiny.
+    "PERSON_DAY_LIMIT": "20",
+    "TOTAL_DAY_LIMIT": "300"
+  },
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }],
+  // Every ten minutes: copy what a maintainer labelled `publish` to the public repo, and forget old records.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  // Only our own short log lines are kept. Invocation logs would keep request details we promise not to.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

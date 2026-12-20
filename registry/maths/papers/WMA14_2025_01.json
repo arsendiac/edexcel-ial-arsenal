@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. y R O x 8 Figure 1 In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. The curve shown in Figure 1 has equation 4 x > –2 y O x 1 2 The region R, bounded by the curve, the y‑axis, the x‑axis and the line with equation x = 8 is shown shaded in Figure 1 Region R is rotated through 360 degrees about the x‑axis. Use calculus to find the exact value of the volume of the solid generated, writing your answer in simplest form. (5)",
+     "text": "1. y R O x 8 Figure 1 In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. The curve shown in Figure 1 has equation 4 x > –2 y = x + 2 The region R, bounded by the curve, the y‑axis, the x‑axis and the line with equation x = 8 is shown shaded in Figure 1 Region R is rotated through 360 degrees about the x‑axis. Use calculus to find the exact value of the volume of the solid generated, writing your answer in simplest form. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -434,7 +434,7 @@
        }
       }
      ],
-     "text": "(i) The volume, V, of a spherical balloon is increasing at a constant rate of 70π cm 3 s –1 Find the rate of increase of the radius of the balloon, in cm s –1, at the instant when the radius of the balloon is 5 cm. O 4 [The volume V of a sphere of radius r is given by the formula V ° r 3 ] 3 (4)",
+     "text": "(i) The volume, V, of a spherical balloon is increasing at a constant rate of 70π cm 3 s –1 Find the rate of increase of the radius of the balloon, in cm s –1, at the instant when the radius of the balloon is 5 cm. = 4 [The volume V of a sphere of radius r is given by the formula V π r 3 ] 3 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -612,7 +612,7 @@
        }
       }
      ],
-     "text": "(ii) Use partial fractions and algebraic integration to show that 7 \u001a x 2 1 11 d x O ln k . / . / 2 x 1 1 2 3 x 4 where k is a fully simplified rational constant to be found. (6)",
+     "text": "(ii) Use partial fractions and algebraic integration to show that 7 ∫ x 2 + 11 d x = ln k ( ) ( ) 2 x + 1 2 − x 4 where k is a fully simplified rational constant to be found. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -686,7 +686,7 @@
        }
       }
      ],
-     "text": "6. Given that n ∈ , use algebra to prove by contradiction that “ if n 2 – 4n + 5 is even then n is odd” (4)",
+     "text": "6. Given that n ∈ ℕ, use algebra to prove by contradiction that “ if n 2 – 4n + 5 is even then n is odd” (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -762,7 +762,7 @@
        }
       }
      ],
-     "text": "7. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use the substitution x = 4 sin θ to find the exact value of 2 3 1 x d 3 . / x 2 16 3 2 2 (6)",
+     "text": "7. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use the substitution x = 4 sin θ to find the exact value of 2 3 ∫ 1 x d 3 ( ) x 2 16 − 2 2 (6)",
      "kindGuessed": "calc"
     }
    ],

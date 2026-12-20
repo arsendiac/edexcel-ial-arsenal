@@ -11,6 +11,8 @@ import { kindCounts as countKinds } from '../../../lib/papers/paperView';
 import TypeFilter from '../../../components/papers/TypeFilter.astro';
 import PaperExplorer from '../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../components/papers/SolveBar.svelte';
+import OwnAI from '../../../components/kernel/OwnAI.svelte';
+import { textPageOf } from '../../../lib/papers/textUnits';
 import PaperQuestions from '../../../components/papers/PaperQuestions.astro';
 
 export function getStaticPaths() {
@@ -22,6 +24,12 @@ const unit = s.units.find((u) => u.code === p.unit);
 const shown = p.questions.filter(isPublished).length;
 const notes = notesFor(p);
 const ms = p.source.ms;      // undefined while Pearson hasn't published the mark scheme
+
+/* the whole paper, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map([p.source.qp, ...(ms ? [ms] : [])].map((x) => [x.via.name, x.via])).values()];
+const href = `/papers/${s.id}/${paperSlug(p)}/`;   // either design opens it
+const ownPaper = { id: p.id, title: `${p.unit} ${seriesName(p)}`, unitTitle: unit?.title ?? '', href, text: textPageOf(href), ms: !!ms,
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' ') };
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
 const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
@@ -70,6 +78,7 @@ const kindCounts = countKinds(p.questions);
     <div class="originals">
       <a class="btn" href={safeUrl(p.source.qp.url)}>Original question paper (PDF)</a>
       {ms && <a class="btn" href={safeUrl(ms.url)}>Original mark scheme (PDF)</a>}
+      {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
     </div>
     {p.questions.length === 0 && (
       <p class="pending-note">This paper hasn't been cut into questions yet; the original question paper above has all of it.</p>

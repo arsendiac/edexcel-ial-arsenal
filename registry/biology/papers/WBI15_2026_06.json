@@ -317,7 +317,7 @@
        }
       }
      ],
-     "text": "(a) (i) The eyes of this species of tarsier are spherical. Each eye has a diameter of 16 mm. Calculate the volume of one eye. The equation for the volume of a sphere is: 4 V O π r 3 3 Give your answer to two significant figures. (2)",
+     "text": "(a) (i) The eyes of this species of tarsier are spherical. Each eye has a diameter of 16 mm. Calculate the volume of one eye. The equation for the volume of a sphere is: 4 V = π r 3 3 Give your answer to two significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1943,7 +1943,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the percentage difference in the mean length of the roots from plants grown at normal light intensity compared with plants grown at low light intensity. difference between two means \u001b percentage difference O \u001a\u0019 \u0018100 mean of the two means Give your answer as a whole number. (2) QUESTION 7(b)(ii) BEGINS ON THE NEXT PAGE",
+     "text": "(i) Calculate the percentage difference in the mean length of the roots from plants grown at normal light intensity compared with plants grown at low light intensity. ( difference between two means ) percentage difference = ×100 mean of the two means Give your answer as a whole number. (2) QUESTION 7(b)(ii) BEGINS ON THE NEXT PAGE",
      "kindGuessed": "calc"
     },
     {
@@ -2009,7 +2009,7 @@
        }
       }
      ],
-     "text": "*(ii) Data on the IAA in the roots of plants growing at normal or low light intensities was also collected. Graph 1 shows the mean mass of IAA per gram of root. 25 20 Mean mass 15 of IAA / ng per g 10 of root 5 0 normal light low light intensity intensity Graph 1 Graph 2 shows the mean flow rate of IAA in the phloem at normal and low light intensities. 3.0 2.5 2.0 Mean ﬂow rate of IAA 1.5 in the phloem 1.0 / a.u. 0.5 0 normal light low light intensity intensity Graph 2 Explain why the roots of plants grown under low light intensity are shorter than those grown under normal light intensity. Use the information in all of part (b) and your own knowledge to support your answer. (6)",
+     "text": "*(ii) Data on the IAA in the roots of plants growing at normal or low light intensities was also collected. Graph 1 shows the mean mass of IAA per gram of root. 25 20 Mean mass 15 of IAA / ng per g 10 of root 5 0 normal light low light intensity intensity Graph 1 Graph 2 shows the mean flow rate of IAA in the phloem at normal and low light intensities. 3.0 2.5 2.0 Mean flow rate of IAA 1.5 in the phloem 1.0 / a.u. 0.5 0 normal light low light intensity intensity Graph 2 Explain why the roots of plants grown under low light intensity are shorter than those grown under normal light intensity. Use the information in all of part (b) and your own knowledge to support your answer. (6)",
      "kindGuessed": "extended"
     }
    ],

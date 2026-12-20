@@ -323,7 +323,7 @@
        }
       }
      ],
-     "text": "3 (a) Show that v O x 1 ( )1 4 (4)",
+     "text": "3 (a) Show that v = x + ( )1 4 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -856,7 +856,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 gx 2 v 2 O U 2 3 l (4)",
+     "text": "(a) Show that 2 gx 2 v 2 = U 2 − l (4)",
      "kindGuessed": "calc"
     },
     {

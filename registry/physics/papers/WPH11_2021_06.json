@@ -221,7 +221,7 @@
        }
       }
      ],
-     "text": "4 A hydroelectric power station has an efficiency of 32%. In one hour the useful energy output of the power station is 1.2 × 1013 J. Which of the following expressions gives the total power input to the power station in watts? A 1.2 × 1013 × 0.32 1 2 . × 10 13 B 0 32 . × 3600 C 1 2 . × 10 × 0 32 . 13 3600 D 1 2 . × 10 13 0 32 .",
+     "text": "4 A hydroelectric power station has an efficiency of 32%. In one hour the useful energy output of the power station is 1.2 × 1013 J. Which of the following expressions gives the total power input to the power station in watts? A 1.2 × 1013 × 0.32 1 2 . × 10 13 B 0 32 . × 3600 C 1 2 . × 10 13 × 0 32 . 3600 D 1 2 . × 10 13 0 32 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1805,7 +1805,7 @@
        }
       }
      ],
-     "text": "(iii) The constant k is given by k = ( ) ρ ρ g − g s 18 η where η is the viscosity of the liquid. Determine a value for η. density of glass ρg = 2.52 × 103 kg m−3 density of liquid ρs = 1.43 × 103 kg m−3 (2)",
+     "text": "(iii) The constant k is given by k = ( ) ρ − ρ g g s 18 η where η is the viscosity of the liquid. Determine a value for η. density of glass ρg = 2.52 × 103 kg m−3 density of liquid ρs = 1.43 × 103 kg m−3 (2)",
      "kindGuessed": "calc"
     }
    ],

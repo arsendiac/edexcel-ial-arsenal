@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "5 Solar panels are devices that use sunlight as a source of energy to generate electricity. 2. The intensity of radiation incident on the A solar panel has a surface area of 1.54 m –2. The manufacturer states that the maximum output power Earth’s surface is 1050 W m of the solar panel is 250 W. Which of the following could be used to calculate the maximum efficiency of the solar panel? × . 250 1 54 A 1050 1050 B × . 250 1 54 × . 250 1 54 C 250 250 D × . 1050 1 54",
+     "text": "5 Solar panels are devices that use sunlight as a source of energy to generate electricity. A solar panel has a surface area of 1.54 m 2. The intensity of radiation incident on the Earth’s surface is 1050 W m –2. The manufacturer states that the maximum output power of the solar panel is 250 W. Which of the following could be used to calculate the maximum efficiency of the solar panel? 250 × . 1 54 A 1050 1050 B 250 × . 1 54 250 × . 1 54 C 250 250 D 1050 × . 1 54",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -523,7 +523,7 @@
        }
       }
      ],
-     "text": "10 Light of wavelength λ travelling at speed c is incident on a metal surface. Photoelectrons are emitted from the surface with a maximum kinetic energy 1 mvmax 2 2 The graph shows the relationship between 1 / λ and 1 2 mvmax 2 1 / λ 1 2 2 mv max Which of the following shows how the gradient of the graph can be used to determine the Planck constant h? 1 A h = gradient 1 B h O c gradient c C h = gradient D h = gradient",
+     "text": "10 Light of wavelength λ travelling at speed c is incident on a metal surface. Photoelectrons are emitted from the surface with a maximum kinetic energy 1 mvmax 2 2 The graph shows the relationship between 1 / λ and 1 mvmax 2 2 1 / λ 1 2 mv 2 max Which of the following shows how the gradient of the graph can be used to determine the Planck constant h? 1 A h = gradient 1 B h = c × gradient c C h = gradient D h = gradient",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -677,7 +677,7 @@
        }
       }
      ],
-     "text": "(b) A car manufacturer claims that the sensors are able to detect objects from a distance of 0.10 m from the car. Calculate the maximum duration of each pulse. −1 speed of sound in air = 340 m s (3)",
+     "text": "(b) A car manufacturer claims that the sensors are able to detect objects from a distance of 0.10 m from the car. Calculate the maximum duration of each pulse. speed of sound in air = 340 m s −1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -816,7 +816,7 @@
        }
       }
      ],
-     "text": "(a) A ray of white light is incident on side AB of a rectangular glass block, as shown. 54.00 air A B 6.400 cm glass C D The red light and violet light from the incident ray arrive at slightly different points on side CD. Determine the distance between these points. (5)",
+     "text": "(a) A ray of white light is incident on side AB of a rectangular glass block, as shown. 54.00° air A B 6.400 cm glass C D The red light and violet light from the incident ray arrive at slightly different points on side CD. Determine the distance between these points. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -869,7 +869,7 @@
        }
       }
      ],
-     "text": "(b) White light is incident on a boundary between glass and air, as shown. air glass 41.00 Explain what happens to the red light and the violet light when meeting the boundary. Your answer should include calculations. (4)",
+     "text": "(b) White light is incident on a boundary between glass and air, as shown. air glass 41.00° Explain what happens to the red light and the violet light when meeting the boundary. Your answer should include calculations. (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1083,7 +1083,7 @@
        }
       }
      ],
-     "text": "ε 3 . (a) Show that for this circuit, R O r I (2)",
+     "text": "ε (a) Show that for this circuit, R = −. r I (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1123,7 +1123,7 @@
        }
       }
      ],
-     "text": "(b) The student varied R and measured corresponding values of I. The student then plotted a graph of R against 1 I , as shown. 10 8 6 4 R / Ω 2 1 / A 3 1 I 0 0 1 2 3 4 5 6 7 8 –2 –4 –6 Determine ε and r for the cell. (3)",
+     "text": "(b) The student varied R and measured corresponding values of I. The student then plotted a graph of R against 1 I , as shown. 10 8 6 4 R / Ω 2 1 / A − 1 I 0 0 1 2 3 4 5 6 7 8 –2 –4 –6 Determine ε and r for the cell. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1359,7 +1359,7 @@
        }
       }
      ],
-     "text": "3 kg and a (i) One of the suspending cables on the bridge has a mass of 2.10 × 10 length of 87.0 m. –1. Show that the mass per unit length μ of the cable is about 24 kg m (2)",
+     "text": "(i) One of the suspending cables on the bridge has a mass of 2.10 × 10 3 kg and a length of 87.0 m. Show that the mass per unit length μ of the cable is about 24 kg m –1. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1426,7 +1426,7 @@
        }
       }
      ],
-     "text": "(ii) The lowest frequency of the humming sound produced by the bridge is 280 Hz. 6 kg. The total mass of the road on the bridge is 140 × 10 The weight of the road is supported equally by 500 suspending cables. The range of lengths of the suspending cables is from 3.5 m to 160 m. –1. The value of μ for all of the suspending cables is 24 kg m Deduce whether the lowest frequency standing waves on the suspending cables could be producing the humming sound. (6)",
+     "text": "(ii) The lowest frequency of the humming sound produced by the bridge is 280 Hz. The total mass of the road on the bridge is 140 × 10 6 kg. The weight of the road is supported equally by 500 suspending cables. The range of lengths of the suspending cables is from 3.5 m to 160 m. The value of μ for all of the suspending cables is 24 kg m –1. Deduce whether the lowest frequency standing waves on the suspending cables could be producing the humming sound. (6)",
      "kindGuessed": "short"
     }
    ],

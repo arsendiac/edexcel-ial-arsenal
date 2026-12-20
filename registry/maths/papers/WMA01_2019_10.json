@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. Find 1 1 ⎛ ⎞ ∫ G௘x x 0 x + 3 2 − 6 ⎝⎜ ⎠⎟ x 2 3 writing each term as simply as possible. (4)",
+     "text": "1. Find 1 1 ( ) ∫ d x x > 0 x + 3 2 − 6 x 2 3 writing each term as simply as possible. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -179,7 +179,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, without using a calculator, the equation x u 4 2x + 1 = 16 3x 2 (4)",
+     "text": "(b) Hence solve, without using a calculator, the equation x × 4 2x + 1 = 16 3x 2 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -240,7 +240,7 @@
        }
       }
      ],
-     "text": "(a) show that (x í 2) is not a factor of f (x). (2)",
+     "text": "(a) show that (x − 2) is not a factor of f (x). (2)",
      "kindGuessed": "calc"
     },
     {
@@ -279,7 +279,7 @@
        }
       }
      ],
-     "text": "Given that when f (x) is divided by (2x í 1) the remainder is 25 4 (b) find the value of k. (3)",
+     "text": "Given that when f (x) is divided by (2x − 1) the remainder is 25 4 (b) find the value of k. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -605,7 +605,7 @@
        }
       }
      ],
-     "text": "6. (a) Find, in ascending powers of x, the first four terms in the binomial expansion of 12 1 ⎛ ⎞ x 1 − ⎝⎜ ⎠⎟ 4 Write each coefficient as a fully simplified fraction. (4)",
+     "text": "6. (a) Find, in ascending powers of x, the first four terms in the binomial expansion of 12 1 ( ) x 1 − 4 Write each coefficient as a fully simplified fraction. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -656,7 +656,7 @@
        }
       }
      ],
-     "text": "Using the answer to part (a), find the coefficient of x2 in the expansion of 12 1 ⎛ ⎞ (b) (i) ( x x 2 + ) 1 − ⎝⎜ ⎠⎟ 4 12 x (ii) ( 2 + ) 1 ⎛ ⎞ x 1 − ⎝⎜ ⎠⎟ x 2 4 (4)",
+     "text": "Using the answer to part (a), find the coefficient of x2 in the expansion of 12 1 ( ) (b) (i) ( x x 2 + ) 1 − 4 12 x (ii) ( 2 + ) 1 ( ) x 1 − x 2 4 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -975,7 +975,7 @@
        }
       }
      ],
-     "text": "(b) Find the radius of C when k í32 (2)",
+     "text": "(b) Find the radius of C when k = −32 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1570,7 +1570,7 @@
        }
       }
      ],
-     "text": "12. (i) Given that p is a positive constant and log p 2x í log p 5 = 3 + log p 8 find, in its simplest form, an expression for x in terms of p. (4)",
+     "text": "12. (i) Given that p is a positive constant and log p 2x − log p 5 = 3 + log p 8 find, in its simplest form, an expression for x in terms of p. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1610,7 +1610,7 @@
        }
       }
      ],
-     "text": "(ii) Solve the equation 2 + 7 log2 y í 15 0 2(log2 y) Show each step in your working and write your answers as simplified surds where appropriate. (5)",
+     "text": "(ii) Solve the equation 2 + 7 log2 y − 15 = 0 2(log2 y) Show each step in your working and write your answers as simplified surds where appropriate. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1673,7 +1673,7 @@
        }
       }
      ],
-     "text": "13. (i) Solve, for 0 - ș 180° , the equation 7 sin 2ș = 5 cos 2ș giving your answers, in degrees, to one decimal place. (4)",
+     "text": "13. (i) Solve, for 0 ≤ θ < 180° , the equation 7 sin 2θ = 5 cos 2θ giving your answers, in degrees, to one decimal place. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1713,7 +1713,7 @@
        }
       }
      ],
-     "text": "(ii) Solve, for 0 - x 2ʌ , the equation 24 tan x = 5 cos x giving your answers, in radians, to 3 decimal places. (5) (Solutions based entirely on graphical or numerical methods are not acceptable.)",
+     "text": "(ii) Solve, for 0 ≤ x < 2π , the equation 24 tan x = 5 cos x giving your answers, in radians, to 3 decimal places. (5) (Solutions based entirely on graphical or numerical methods are not acceptable.)",
      "kindGuessed": "calc"
     }
    ],
@@ -1942,7 +1942,7 @@
        }
       }
      ],
-     "text": "(a) Show that, according to the model, the surface area of the tank A m2 is given by A = 10 r + 4 3 ʌU࣠2 (4)",
+     "text": "(a) Show that, according to the model, the surface area of the tank A m2 is given by A = 10 r + 4 3 πr 2 (4)",
      "kindGuessed": "calc"
     },
     {

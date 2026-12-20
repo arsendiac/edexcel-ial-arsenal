@@ -364,7 +364,7 @@
        }
       }
      ],
-     "text": "5 Which diagram shows the mechanism for the second order reaction between 1-bromoethane and potassium hydroxide in aqueous solution? Diagram 1 H H H H H H H į+ H H + C C C C C C į– Br OH • • –OH H H H H H H + Br– Diagram 2 H H H H H H H į+ H H + C C C C C C į– –OH Br OH • • H H H H H H + Br– Diagram 3 – H H H ⎡ ⎤ H H H Br • • ⎢ ⎥ –OH H į+ H H ⎢ C C ⎥ C C C C į– ⎢ ⎥ Br OH OH ⎢ ⎥ H H H ⎣ ⎦ + Br– H H H Diagram 4 H H – H ⎡ ⎤ H H H Br ⎢ ⎥ H į+ • • H H –OH C C C ⎢ ⎥ C C į– C Br ⎢ OH ⎥ OH ⎢ ⎥ H H H + Br– ⎣ ⎦ H H H A Diagram 1 B Diagram 2 C Diagram 3 D Diagram 4",
+     "text": "5 Which diagram shows the mechanism for the second order reaction between 1-bromoethane and potassium hydroxide in aqueous solution? Diagram 1 H H H H H H H δ+ H H C C + C C δ– C C Br OH • • –OH H H H H H + Br– H Diagram 2 H H H H H H H δ+ H H C C + C C δ– C –OH C Br OH • • H H H H H H + Br– Diagram 3 H H – H [ ] H H H • • Br –OH H δ+ H H C C C C δ– C C Br OH OH H H H H H H + Br– Diagram 4 H – H [ H ] H H H Br H δ+ • • H –OH H C C C C δ– C Br C OH OH H H H + Br– H H H A Diagram 1 B Diagram 2 C Diagram 3 D Diagram 4",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -515,7 +515,7 @@
        }
       }
      ],
-     "text": "8 Equal amounts of W and X are mixed and allowed to reach equilibrium. W + X U Y + Z The value of the equilibrium constant is Kc = 4.85. At equilibrium, the mixture will contain A almost all Y and Z B almost all W and X C W, X, Y and Z but there is less Y and Z than W and X D W, X, Y and Z but there is more Y and Z than W and X",
+     "text": "8 Equal amounts of W and X are mixed and allowed to reach equilibrium. W + X ⇌ Y + Z The value of the equilibrium constant is Kc = 4.85. At equilibrium, the mixture will contain A almost all Y and Z B almost all W and X C W, X, Y and Z but there is less Y and Z than W and X D W, X, Y and Z but there is more Y and Z than W and X",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1646,7 +1646,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the total entropy change, ¨Stotal, for this reaction, at 298 K, using the information given. Include a sign and units in your answer which should be given to an appropriate number of significant figures. (5)",
+     "text": "(i) Calculate the total entropy change, ΔStotal, for this reaction, at 298 K, using the information given. Include a sign and units in your answer which should be given to an appropriate number of significant figures. (5)",
      "kindGuessed": "calc"
     },
     {

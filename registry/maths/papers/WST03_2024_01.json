@@ -569,7 +569,7 @@
        }
       }
      ],
-     "text": "O 3 E 2 ( ) i i The value of for the first four frequencies in the table is 1.43 E i (d) Test, at the 5% level of significance, whether or not the number of jobs sent to the printer per hour can be modelled using a Poisson distribution. Show your working clearly, stating your hypotheses, test statistic and critical value. (7)",
+     "text": "O − E 2 ( ) ∑ i i The value of for the first four frequencies in the table is 1.43 E i (d) Test, at the 5% level of significance, whether or not the number of jobs sent to the printer per hour can be modelled using a Poisson distribution. Show your working clearly, stating your hypotheses, test statistic and critical value. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -802,7 +802,7 @@
        }
       }
      ],
-     "text": "Some summary statistics for the weights, x kg, of this sample are given below. x O 91 2. x2 O n = 8 1145 16 . (b) Calculate unbiased estimates of the mean and the variance of the weights of three‑month-old golden retrievers. (3)",
+     "text": "Some summary statistics for the weights, x kg, of this sample are given below. ∑ ∑ x = 91 2. x2 = n = 8 1145 16 . (b) Calculate unbiased estimates of the mean and the variance of the weights of three‑month-old golden retrievers. (3)",
      "kindGuessed": "calc"
     },
     {

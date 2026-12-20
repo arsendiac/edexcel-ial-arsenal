@@ -259,7 +259,7 @@
        }
       }
      ],
-     "text": "(b) Hence find n O ( 3 r 1 1 ) n  2 r r 3 1 )( r 1 1 r 2 giving your answer in the form an + bn + c 2 2 n n ( + 1 ) where a, b and c are integers to be determined. (5)",
+     "text": "(b) Hence find n =∑( 3 r + 1 ) n ≥ 2 r r − 1 )( r + 1 r 2 giving your answer in the form an + bn + c 2 2 n n ( + 1 ) where a, b and c are integers to be determined. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -298,7 +298,7 @@
        }
       }
      ],
-     "text": "(c) Hence determine the exact value of 20 O ( r 3 1 1 r r 3 1 )( r 1 1 ) r 15 (2)",
+     "text": "(c) Hence determine the exact value of 20 =∑( r 3 + 1 r r − 1 )( r + 1 ) r 15 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -422,7 +422,7 @@
        }
       }
      ],
-     "text": "4. (a) Express the complex number 18 3 − 18i in the form r (cos θ + i sin θ) −π < θ  π (3)",
+     "text": "4. (a) Express the complex number 18 3 − 18i in the form r (cos θ + i sin θ) −π < θ ≤ π (3)",
      "kindGuessed": "calc"
     },
     {
@@ -462,7 +462,7 @@
        }
       }
      ],
-     "text": "(b) Solve the equation z 4 = 18 3 − 18i giving your answers in the form reiθ where −π < θ  π (5)",
+     "text": "(b) Solve the equation z 4 = 18 3 − 18i giving your answers in the form reiθ where −π < θ ≤ π (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -725,7 +725,7 @@
        }
       }
      ],
-     "text": "( ) π   The point B on the curve has polar coordinates a + 2 3 , 6     The finite region R, shown shaded in Figure 1, is bounded by the curve C and the line AB. (b) Use calculus to determine the exact area of the shaded region R. Give your answer in the form a ( ) 2 dπ − e + f 3 4 where d, e and f are integers. (7)",
+     "text": "( ) π ( ) The point B on the curve has polar coordinates a + 2 3 , 6 The finite region R, shown shaded in Figure 1, is bounded by the curve C and the line AB. (b) Use calculus to determine the exact area of the shaded region R. Give your answer in the form a ( ) 2 dπ − e + f 3 4 where d, e and f are integers. (7)",
      "kindGuessed": "calc"
     }
    ],

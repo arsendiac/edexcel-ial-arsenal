@@ -123,7 +123,7 @@
        }
       }
      ],
-     "text": "(b) What is the first step in the mechanism of the reaction between propanone and a mixture of HCN and KCN? (1) A \u0007the lone pair of electrons on the carbon of CN− attacking the carbonyl Cδ+ of propanone B \u0007the lone pair of electrons on the nitrogen of CN− attacking the carbonyl Cδ+ of propanone C \u0007the lone pair of electrons on the oxygen of propanone attacking the Cδ+ of HCN D \u0007the lone pair of electrons on the oxygen of propanone attacking the Hδ+ of HCN",
+     "text": "(b) What is the first step in the mechanism of the reaction between propanone and a mixture of HCN and KCN? (1) A the lone pair of electrons on the carbon of CN− attacking the carbonyl Cδ+ of propanone B the lone pair of electrons on the nitrogen of CN− attacking the carbonyl Cδ+ of propanone C the lone pair of electrons on the oxygen of propanone attacking the Cδ+ of HCN D the lone pair of electrons on the oxygen of propanone attacking the Hδ+ of HCN",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -447,7 +447,7 @@
        }
       }
      ],
-     "text": "5: At 25 °C, the pH of pure water is 7.0 and at 75 °C the pH is 6.4 . Why is the pH of pure water lower at 75 °C than at 25 °C? A there are more hydrogen ions than hydroxide ions when the water is at 75 °C B \u0007the dissociation of water is endothermic so the concentration of hydrogen ions is lower at 75 °C C \u0007the dissociation of water is endothermic so the concentration of hydrogen ions is higher at 75 °C D \u0007the dissociation of water is exothermic so the concentration of hydrogen ions is higher at 75 °C",
+     "text": "5: At 25 °C, the pH of pure water is 7.0 and at 75 °C the pH is 6.4 . Why is the pH of pure water lower at 75 °C than at 25 °C? A there are more hydrogen ions than hydroxide ions when the water is at 75 °C B the dissociation of water is endothermic so the concentration of hydrogen ions is lower at 75 °C C the dissociation of water is endothermic so the concentration of hydrogen ions is higher at 75 °C D the dissociation of water is exothermic so the concentration of hydrogen ions is higher at 75 °C",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -915,7 +915,7 @@
        }
       }
      ],
-     "text": "(a) Which is the expression for the equilibrium constant, Kp? (1) . / 2 p SO 3 A Kp = . / . / 2 p SO p O 2 2 2 SO 3 B Kp = 2 SO \u001b O 2 2 . / 2 p SO 3 C Kp = . / 2 . / p SO p O 2 2 . / 2 . / p SO p O 2 2 D Kp = . / 2 p SO 3",
+     "text": "(a) Which is the expression for the equilibrium constant, Kp? (1) ( ) 2 p SO 3 A Kp = ( ) ( ) 2 p SO × p O 2 2 2 [ SO ] 3 B Kp = 2 [ SO ] × [ O ] 2 2 ( ) 2 p SO 3 C Kp = ( ) 2 ( ) p SO × p O 2 2 ( ) 2 ( ) p SO × p O 2 2 D Kp = ( ) 2 p SO 3",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -1915,7 +1915,7 @@
        }
       }
      ],
-     "text": "(ii) When ethanoic acid and chloroethanoic acid are added together an equilibrium is set up containing two acid-base pairs. Complete the equilibrium equation, labelling the conjugate acid-base pairs as A1, B1 and A2, B2. (2) CH3COOH + CH2ClCOOH ",
+     "text": "(ii) When ethanoic acid and chloroethanoic acid are added together an equilibrium is set up containing two acid-base pairs. Complete the equilibrium equation, labelling the conjugate acid-base pairs as A1, B1 and A2, B2. (2) CH3COOH + CH2ClCOOH ⇌",
      "kindGuessed": "short"
     },
     {
@@ -2306,7 +2306,7 @@
        }
       }
      ],
-     "text": "(i) Using the data in the table, calculate the standard enthalpy change, ΔrHd, for this reaction. (2)",
+     "text": "(i) Using the data in the table, calculate the standard enthalpy change, ΔrH⦵, for this reaction. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2359,7 +2359,7 @@
        }
       }
      ],
-     "text": "(ii) Using the data in the table, calculate the standard molar entropy change, ΔSd system , for this reaction. (2)",
+     "text": "(ii) Using the data in the table, calculate the standard molar entropy change, ΔS⦵ system , for this reaction. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2454,7 +2454,7 @@
        }
       }
      ],
-     "text": "(b) Hydrated copper(II) sulfate is soluble in water. A student carried out an experiment to determine its enthalpy change of solution. 100 g of distilled water was placed in a polystyrene cup and the temperature recorded. 21.36 g of hydrated copper sulfate was added to the distilled water, the mixture stirred, and the minimum temperature recorded. Using this data, the student’s calculated enthalpy change of solution was +12.3 kJ mol−1. Calculate the temperature change in this experiment. [\u0007specific heat capacity of the solution is 3.7 J g–1 °C total mass of solution = 121.36 g molar mass of CuSO4•5H2O = 249.6 g mol−1] (4)",
+     "text": "(b) Hydrated copper(II) sulfate is soluble in water. A student carried out an experiment to determine its enthalpy change of solution. 100 g of distilled water was placed in a polystyrene cup and the temperature recorded. 21.36 g of hydrated copper sulfate was added to the distilled water, the mixture stirred, and the minimum temperature recorded. Using this data, the student’s calculated enthalpy change of solution was +12.3 kJ mol−1. Calculate the temperature change in this experiment. [specific heat capacity of the solution is 3.7 J g–1 °C total mass of solution = 121.36 g molar mass of CuSO4•5H2O = 249.6 g mol−1] (4)",
      "kindGuessed": "calc"
     },
     {

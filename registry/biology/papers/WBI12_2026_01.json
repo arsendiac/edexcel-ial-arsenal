@@ -81,7 +81,7 @@
        }
       }
      ],
-     "text": "(a) Complete the table by placing ticks () in the appropriate boxes to show which statements are correct for each organelle. (4)",
+     "text": "(a) Complete the table by placing ticks (✓) in the appropriate boxes to show which statements are correct for each organelle. (4)",
      "kindGuessed": "short"
     },
     {
@@ -633,7 +633,7 @@
        }
       }
      ],
-     "text": "(iii) Which row in the table shows the bonds found in a cellulose microfibril? (1) 1,4‑glycosidic bond 1,6‑glycosidic bond hydrogen bond A    B    C    D   ",
+     "text": "(iii) Which row in the table shows the bonds found in a cellulose microfibril? (1) 1,4‑glycosidic bond 1,6‑glycosidic bond hydrogen bond A ✓ ✓ ✗ B ✓ ✗ ✓ C ✗ ✓ ✓ D ✗ ✗ ✗",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },

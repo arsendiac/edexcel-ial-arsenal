@@ -616,7 +616,7 @@
        }
       }
      ],
-     "text": "(c) Four groups of students warmed samples of menthol with sodium dichromate(VI) in acid. They purified the reaction mixture and carried out a series of qualitative tests on the organic product. The findings of each group in the class are shown in the table. menthol OH Qualitative test Add Warm with Add Group 2,4-dinitrophenylhydrazine Fehling’s solution PCl5 One ü  ü Two ü   Three ü ü  Four   ü A tick (ü) shows a positive result, a cross () shows a negative result. Which group recorded the results you would expect? (1) A One B Two C Three D Four",
+     "text": "(c) Four groups of students warmed samples of menthol with sodium dichromate(VI) in acid. They purified the reaction mixture and carried out a series of qualitative tests on the organic product. The findings of each group in the class are shown in the table. menthol OH Qualitative test Add Warm with Add Group 2,4-dinitrophenylhydrazine Fehling’s solution PCl5 One ✓ ✗ ✓ Two ✓ ✗ ✗ Three ✓ ✓ ✗ Four ✗ ✗ ✓ A tick (✓) shows a positive result, a cross (✗) shows a negative result. Which group recorded the results you would expect? (1) A One B Two C Three D Four",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }

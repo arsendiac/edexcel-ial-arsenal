@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "6 When a nucleus of americium emits an alpha particle the energy released is 5.64 MeV. Which of the following expressions gives the decrease in mass in kg of the nucleus when it emits the alpha particle? 3 13 A 5 64 . 1 60 . 10 8 2 ( . 3 0 10 ) 5 64 . B 8 2 3 13 1 60 . 10 ( . 3 0 10 ) 3 13 5 64 . 1 60 . 10 C 8 2 3 27 1 66 . 10 ( . 3 0 10 ) 3 27 5 64 . 1 66 . 10 D 8 2 3 13 1 60 . 10 ( . 3 0 10 )",
+     "text": "6 When a nucleus of americium emits an alpha particle the energy released is 5.64 MeV. Which of the following expressions gives the decrease in mass in kg of the nucleus when it emits the alpha particle? A 5 64 . × 1 60 . × 10 − 13 8 2 ( . 3 0 × 10 ) 5 64 . B − 13 8 2 1 60 . × 10 × ( . 3 0 × 10 ) 5 64 . × 1 60 . × 10 − 13 C − 27 8 2 1 66 . × 10 × ( . 3 0 × 10 ) 5 64 . × 1 66 . × 10 − 27 D − 13 8 2 1 60 . × 10 × ( . 3 0 × 10 )",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -469,7 +469,7 @@
        }
       }
      ],
-     "text": "9 An object oscillates with simple harmonic motion. The period of oscillation is 0.65 s and the amplitude is 0.12 m. Which of the following expressions gives the maximum velocity of the object? A 2π × 0.65 × 0.12 2π B 0.65 × 0.12 C (2π × 0.65) 2 × 0.12 2 2π   D  × 0.12    0.65",
+     "text": "9 An object oscillates with simple harmonic motion. The period of oscillation is 0.65 s and the amplitude is 0.12 m. Which of the following expressions gives the maximum velocity of the object? A 2π × 0.65 × 0.12 2π B 0.65 × 0.12 C (2π × 0.65) 2 × 0.12 2 ( 2π ) D × 0.12 0.65",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -582,7 +582,7 @@
        }
       }
      ],
-     "text": "3 of water at 16.5 °C. (a) A pool contains 2750 m Calculate the increase in internal energy ΔE of the water when it is heated to 28.0 °C. –3 density of water = 998 kg m –1 K –1 specific heat capacity of water = 4190 J kg (3)",
+     "text": "(a) A pool contains 2750 m 3 of water at 16.5 °C. Calculate the increase in internal energy ΔE of the water when it is heated to 28.0 °C. density of water = 998 kg m –3 specific heat capacity of water = 4190 J kg –1 K –1 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -725,7 +725,7 @@
        }
       }
      ],
-     "text": "(b) (i) Show that the escape velocity for a mass at the Earth’s surface is 4 m s –1. about 1.1 × 10 24 kg mass of Earth = 5.98 × 10 6 m radius of Earth = 6.36 × 10 (2)",
+     "text": "(b) (i) Show that the escape velocity for a mass at the Earth’s surface is about 1.1 × 10 4 m s –1. mass of Earth = 5.98 × 10 24 kg radius of Earth = 6.36 × 10 6 m (2)",
      "kindGuessed": "calc"
     },
     {
@@ -764,7 +764,7 @@
        }
       }
      ],
-     "text": "(ii) When the Earth formed, a large proportion of the gas in the Earth’s atmosphere was hydrogen. Explain why hydrogen gas is no longer a large proportion of the gas in the Earth’s atmosphere. No further calculation is necessary. c2 = 1900 m s –1 for hydrogen at 20 °C, (2)",
+     "text": "(ii) When the Earth formed, a large proportion of the gas in the Earth’s atmosphere was hydrogen. Explain why hydrogen gas is no longer a large proportion of the gas in the Earth’s atmosphere. No further calculation is necessary. c2 = 1900 m s at 20 °C, 〈 〉 –1 for hydrogen (2)",
      "kindGuessed": "short"
     }
    ],
@@ -812,7 +812,7 @@
        }
       }
      ],
-     "text": "13 The following statement appears on a website: Messier 87 (M87) is 55 million light‑years from Earth. The spectrum of light from M87 includes an absorption line at a wavelength of 394.5 nm. The same line produced by a source on Earth has a wavelength of 393.4 nm. A light‑year is the distance travelled in a year by light in a vacuum. Assess the accuracy of the statement made on the website. 7 s 1 year = 3.15 × 10 –18 s –1 H0 = 1.62 × 10",
+     "text": "13 The following statement appears on a website: Messier 87 (M87) is 55 million light‑years from Earth. The spectrum of light from M87 includes an absorption line at a wavelength of 394.5 nm. The same line produced by a source on Earth has a wavelength of 393.4 nm. A light‑year is the distance travelled in a year by light in a vacuum. Assess the accuracy of the statement made on the website. 1 year = 3.15 × 10 7 s H0 = 1.62 × 10 –18 s –1",
      "kindGuessed": "short"
     }
    ],
@@ -976,7 +976,7 @@
        }
       }
      ],
-     "text": "137Cs decays to an isotope of barium by emitting a β – particle. (a) 137Cs. Complete the nuclear equation for the decay of (2) 137Cs → 0 − + 56Ba + 0ve",
+     "text": "(a) 137Cs decays to an isotope of barium by emitting a β – particle. Complete the nuclear equation for the decay of 137Cs. (2) 137Cs → 0 56Ba + − + 0ve",
      "kindGuessed": "short"
     },
     {
@@ -1016,7 +1016,7 @@
        }
       }
      ],
-     "text": "137Cs has an activity of 7400 Bq. (b) A sample of pure Calculate the mass, in kg, of the sample. 137Cs = 30.2 years half‑life of 137Cs atom = 137 u mass of 7 s 1 year = 3.15 × 10 (4)",
+     "text": "(b) A sample of pure 137Cs has an activity of 7400 Bq. Calculate the mass, in kg, of the sample. half‑life of 137Cs = 30.2 years mass of 137Cs atom = 137 u 1 year = 3.15 × 10 7 s (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1121,7 +1121,7 @@
        }
       }
      ],
-     "text": "(b) The theory suggests that the mass of the new type of neutrino particle 8 GeV/c 2. is 4.8 × 10 Calculate the mass of this particle in kg. (3)",
+     "text": "(b) The theory suggests that the mass of the new type of neutrino particle is 4.8 × 10 8 GeV/c 2. Calculate the mass of this particle in kg. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1221,7 +1221,7 @@
        }
       }
      ],
-     "text": "7 Pa and a temperature of 17.5 °C. (a) A scuba tank contains air at a pressure of 1.28 × 10 The scuba tank is left outside on a sunny day and the temperature of the air inside the scuba tank increases to 42.5 °C. The volume of the scuba tank remains constant. Calculate the increase in the pressure exerted by the air inside the scuba tank. (4)",
+     "text": "(a) A scuba tank contains air at a pressure of 1.28 × 10 7 Pa and a temperature of 17.5 °C. The scuba tank is left outside on a sunny day and the temperature of the air inside the scuba tank increases to 42.5 °C. The volume of the scuba tank remains constant. Calculate the increase in the pressure exerted by the air inside the scuba tank. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1725,7 +1725,7 @@
        }
       }
      ],
-     "text": "3 kg –1 s –2 is a correct unit for G. (i) Show that m (2)",
+     "text": "(i) Show that m 3 kg –1 s –2 is a correct unit for G. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1778,7 +1778,7 @@
        }
       }
      ],
-     "text": "(ii) The physicists concluded that their value for G was within reasonable agreement with the standard value of G. Evaluate the validity of their conclusion. –11 N m 2 kg –2 G = 6.67 × 10 (2)",
+     "text": "(ii) The physicists concluded that their value for G was within reasonable agreement with the standard value of G. Evaluate the validity of their conclusion. G = 6.67 × 10 –11 N m 2 kg –2 (2)",
      "kindGuessed": "short"
     }
    ],
@@ -1910,7 +1910,7 @@
        }
       }
      ],
-     "text": "(ii) The distance from Kapteyn’s Star to the planet Kapteyn‑b is 2.55 × 10 10 m. The intensity IE of light received at the Earth from the Sun is 1380 W m –2. Show that the intensity of radiation received at Kapteyn‑b from Kapteyn’s Star is about 0.4 IE. 8 m radius of Kapteyn’s Star = 2.03 × 10 (4)",
+     "text": "(ii) The distance from Kapteyn’s Star to the planet Kapteyn‑b is 2.55 × 10 10 m. The intensity IE of light received at the Earth from the Sun is 1380 W m –2. Show that the intensity of radiation received at Kapteyn‑b from Kapteyn’s Star is about 0.4 IE. radius of Kapteyn’s Star = 2.03 × 10 8 m (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1950,7 +1950,7 @@
        }
       }
      ],
-     "text": "(b) Humans would not be able to survive on a planet with a gravitational field strength 4 times greater than the gravitational field strength at the surface of the Earth. Deduce whether humans could survive the gravitational field strength at the surface of Kapteyn‑b. 7 m radius of Kapteyn‑b = 1.02 × 10 3 kg m –3 density of Kapteyn‑b = 6.44 × 10 (5)",
+     "text": "(b) Humans would not be able to survive on a planet with a gravitational field strength 4 times greater than the gravitational field strength at the surface of the Earth. Deduce whether humans could survive the gravitational field strength at the surface of Kapteyn‑b. radius of Kapteyn‑b = 1.02 × 10 7 m density of Kapteyn‑b = 6.44 × 10 3 kg m –3 (5)",
      "kindGuessed": "short"
     }
    ],

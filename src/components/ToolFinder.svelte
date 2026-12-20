@@ -11,9 +11,11 @@
   // quietCount: show "n of N tools" only while a search or filter is on (the flat home page), not all the time.
   let { tools, quietCount = false }: { tools: Tool[]; quietCount?: boolean } = $props();
   let q = $state('');
-  let subject = $state<'all' | Tool['subject']>('all');
+  let subject = $state<'all' | 'biology' | Tool['subject']>('all');
   let grid: HTMLElement;
-  const options = [['all', 'All'] as const, ...SUBJECTS.map((s) => [s.id, s.short] as const)];
+  // the redesigned home lists Biology with the other subjects, so its filter does too, and says there's nothing yet
+  const options = $derived([['all', 'All'] as const, ...SUBJECTS.map((s) => [s.id, s.short] as const),
+    ...(quietCount ? [['biology', 'Bio'] as const] : [])]);
 
   const shown = $derived.by(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -46,7 +48,7 @@
 </div>
 {#if shown.length === 0}
   <div class="panel empty-state">
-    <h3>Nothing matches yet</h3>
-    <p>{subject === 'all' ? 'Try a different word, or clear the search.' : `No ${SUBJECTS.find((s) => s.id === subject)?.name} tool matches. More are on the way.`}</p>
+    <h3>{subject === 'biology' ? 'No Biology tools yet' : 'Nothing matches yet'}</h3>
+    <p>{#if subject === 'biology'}Its past papers, topics and mocks are ready: <a href="/next/biology/">open Biology</a>.{:else}{subject === 'all' ? 'Try a different word, or clear the search.' : `No ${SUBJECTS.find((s) => s.id === subject)?.name} tool matches. More are on the way.`}{/if}</p>
   </div>
 {/if}

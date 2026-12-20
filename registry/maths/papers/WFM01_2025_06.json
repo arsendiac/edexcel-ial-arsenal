@@ -283,7 +283,7 @@
        }
       }
      ],
-     "text": "5 0 Q O \u001b \u001a\u0019 0 5 The matrix Q represents the transformation Q. (b) Describe Q fully as a single geometrical transformation. (2)",
+     "text": "5 0 Q = ( ) 0 5 The matrix Q represents the transformation Q. (b) Describe Q fully as a single geometrical transformation. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1411,7 +1411,7 @@
        }
       }
      ],
-     "text": "8: (a) Using the standard summation formulae show that 2 n O\u001a 4 . / O . / . / 2 r 2 3 1 n n 1 1 an 1 b 3 r 1 where a and b are integers to be determined. (5)",
+     "text": "8: (a) Using the standard summation formulae show that 2 n =∑ 4 ( ) = ( ) ( ) 2 r 2 − 1 n n + 1 an + b 3 r 1 where a and b are integers to be determined. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1450,7 +1450,7 @@
        }
       }
      ],
-     "text": "(b) Prove by induction that, for n ∈  n . / . / O\u001a n 2 n n 1 1 9 3 7 . / O 2 r 3 r 3 2 4 r 1 (5)",
+     "text": "(b) Prove by induction that, for n ∈ ℕ n ( ) ( ) =∑ n 2 n n + 1 9 − 7 ( ) = 2 r 3 r − 2 4 r 1 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1489,7 +1489,7 @@
        }
       }
      ],
-     "text": "Using the results from parts (a) and (b) and showing all stages of your working, (c) determine the value of n for which n n 2 \u001b \u001b . / . / O 2 2 8 r 3 r 3 2 15 2 r 3 1 r O r O 1 1 (Solutions relying entirely on calculator technology are not acceptable.) (3)",
+     "text": "Using the results from parts (a) and (b) and showing all stages of your working, (c) determine the value of n for which n n 2 ∑ ∑ ( ) ( ) = 2 2 8 r 3 r − 2 15 2 r − 1 r = r = 1 1 (Solutions relying entirely on calculator technology are not acceptable.) (3)",
      "kindGuessed": "calc"
     }
    ],

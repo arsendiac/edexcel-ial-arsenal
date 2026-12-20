@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. Find \u0018 \u001b 3 4 x x 10 3 3 7 d \u001a\u0019 3 x 2 giving each term in simplest form. (3)",
+     "text": "1. Find ∫ ( ) 3 4 x x 10 − − 7 d 3 x 2 giving each term in simplest form. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1617,7 +1617,7 @@
        }
       }
      ],
-     "text": "The curve C3 has equation y = 12 sin(x + B) where B is a positive constant. π A Given that , where A is a constant, is the minimum point on C3 which has the , 4 \u001b \u001a smallest positive x coordinate, (c) find (i) the value of A, (ii) the smallest possible value of B. (2)",
+     "text": "The curve C3 has equation y = 12 sin(x + B) where B is a positive constant. π A ( ) Given that , where A is a constant, is the minimum point on C3 which has the , 4 smallest positive x coordinate, (c) find (i) the value of A, (ii) the smallest possible value of B. (2)",
      "kindGuessed": "calc"
     }
    ],

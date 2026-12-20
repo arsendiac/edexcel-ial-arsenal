@@ -932,7 +932,7 @@
        }
       }
      ],
-     "text": "13 Solid vanadium(V) oxide catalyses the equilibrium shown. 2SO2(g) + O2(g)  2SO3(g) ∆H = −196 kJ mol−1 Which statement is correct? A vanadium(V) oxide is a homogeneous catalyst B decreasing the pressure would increase the equilibrium yield of sulfur trioxide C increasing the surface area of the catalyst would increase the equilibrium yield of sulfur trioxide D decreasing the temperature would increase the equilibrium yield of sulfur trioxide",
+     "text": "13 Solid vanadium(V) oxide catalyses the equilibrium shown. 2SO2(g) + O2(g) ⇌ 2SO3(g) ∆H = −196 kJ mol−1 Which statement is correct? A vanadium(V) oxide is a homogeneous catalyst B decreasing the pressure would increase the equilibrium yield of sulfur trioxide C increasing the surface area of the catalyst would increase the equilibrium yield of sulfur trioxide D decreasing the temperature would increase the equilibrium yield of sulfur trioxide",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }

@@ -21,10 +21,10 @@
   },
   {
    "id": "r35",
-   "title": "chemistry topic 1: Formulae Equations and amount of substance | revision note |",
+   "title": "Chemistry Topic 1: Formulae, Equations and Amount of Substance",
    "url": "https://drive.google.com/file/d/19-_wLBPY7L3TN_zoI9C9OCqpHV-KcqO_/view",
    "type": "notes",
-   "creator": "Willfred's study guide",
+   "creator": "Wilfred's Study Guides",
    "points": [
     "1.1",
     "1.2",
@@ -42,6 +42,40 @@
    "why": "provides detailed definitions and formulas in a structured manner, providing a suburb guide for students.",
    "issue": 35,
    "added": "2026-12-11",
+   "by": {
+    "name": "BaraBariBeshi",
+    "github": "BaraBariBeshi"
+   }
+  },
+  {
+   "id": "r113",
+   "title": "Chemistry Topic 2: Atomic Structure and the Periodic Table",
+   "url": "https://drive.google.com/file/d/1WFTcwMsQYtuu3KdoFzpPWBFl8KbZdffU/view?usp=drive_open",
+   "type": "notes",
+   "creator": "Wilfred's Study Guides",
+   "points": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "2.18"
+   ],
+   "why": "Provides clear definitions and examples to work off of.",
+   "issue": 113,
+   "added": "2026-12-17",
    "by": {
     "name": "BaraBariBeshi",
     "github": "BaraBariBeshi"

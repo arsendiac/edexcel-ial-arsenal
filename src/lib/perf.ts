@@ -74,6 +74,7 @@ function apply() {
   const root = document.documentElement;
   if (state.glass) root.removeAttribute('data-glass'); else root.setAttribute('data-glass', 'off');
   if (state.aurora) root.removeAttribute('data-aurora'); else root.setAttribute('data-aurora', 'off');
+  root.toggleAttribute('data-lite', autoTuned);   // the redesign's load-in animations are skipped (flat.css)
   if (state.reducedMotion) root.setAttribute('data-motion', 'reduced'); else root.removeAttribute('data-motion');
   if (state.textScale === 'default') root.removeAttribute('data-text'); else root.setAttribute('data-text', state.textScale);
   const p = getPerf();

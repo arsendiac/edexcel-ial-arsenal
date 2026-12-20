@@ -282,7 +282,7 @@
        }
       }
      ],
-     "text": "5 A gas molecule of mass m travelling at speed v strikes the side of a gas cylinder at an angle θ. The collision takes time t. v θ v θ What is the average force acting on the side of the gas cylinder? mv A t 2mv B t mv θ sin C t D 2 mv sin θ t",
+     "text": "5 A gas molecule of mass m travelling at speed v strikes the side of a gas cylinder at an angle θ. The collision takes time t. v θ v θ What is the average force acting on the side of the gas cylinder? mv A t 2mv B t mv sin θ C t D 2 mv sin θ t",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -484,7 +484,7 @@
        }
       }
      ],
-     "text": "9 A turntable for playing vinyl records rotates at 33 revolutions per minute. What is the angular velocity in radian s−1? A 33 × 60 × 2π 33 B × π (60 2 ) 33  × C 2 π     60 D 33 × 2π",
+     "text": "9 A turntable for playing vinyl records rotates at 33 revolutions per minute. What is the angular velocity in radian s−1? A 33 × 60 × 2π 33 B (60 × 2 ) π ( 33 )× C 2 π 60 D 33 × 2π",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }

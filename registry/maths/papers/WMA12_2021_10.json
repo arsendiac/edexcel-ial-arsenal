@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": " 16  ( ) 16 g (x) = 2 + 1 + kx   x Using the value of k found in part (a), (b) find the term in x2 in the expansion of g (x). (3)",
+     "text": "( 16 ) ( ) 16 g (x) = 2 + 1 + kx x Using the value of k found in part (a), (b) find the term in x2 in the expansion of g (x). (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1462,7 +1462,7 @@
        }
       }
      ],
-     "text": "9. (a) Prove that for all positive values of x and y, x + y  xy 2 (3)",
+     "text": "9. (a) Prove that for all positive values of x and y, x + y ≥ xy 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1588,7 +1588,7 @@
        }
       }
      ],
-     "text": "π < x < 2 π (i) Solve, for −2 π   tan2 2  = 3 x +    4 (5)",
+     "text": "π < x < 2 π (i) Solve, for −2 π ( ) tan2 2 = 3 x + 4 (5)",
      "kindGuessed": "calc"
     },
     {

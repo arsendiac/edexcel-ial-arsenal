@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "n n O O 1. Use the standard results for r and r to show that, for all positive integers n 2 3 r 1 r 1 n 1 O r ( r 1 2 ) O n n ( 1 1 )( an 1 bn 1 c ) 2 2 12 r 1 where a, b and c are integers to be determined. (4)",
+     "text": "n n =∑ =∑ 1. Use the standard results for r and r to show that, for all positive integers n 2 3 r 1 r 1 n 1 =∑ r ( r + 2 ) = n n ( + 1 )( an + bn + c ) 2 2 12 r 1 where a, b and c are integers to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -408,7 +408,7 @@
        }
       }
      ],
-     "text": "3 3 8 \u001b k where k is a constant 4. (i) A = \u001a\u0019 3 3 The transformation represented by A transforms triangle T to triangle T ′ The area of triangle T ′ is three times the area of triangle T Determine the possible values of k (4)",
+     "text": "− ( 3 8 ) k where k is a constant 4. (i) A = − 3 The transformation represented by A transforms triangle T to triangle T ′ The area of triangle T ′ is three times the area of triangle T Determine the possible values of k (4)",
      "kindGuessed": "calc"
     },
     {
@@ -460,7 +460,7 @@
        }
       }
      ],
-     "text": "a 3 4 2 5 1 \u001a O \u001a B BC (ii) O and where is a constant a \u001b \u0019\u0018 \u001b \u0019\u0018 2 3 1 4 2 Determine, in terms of a, the matrix C (4)",
+     "text": "a − 4 2 5 1 ( ) = ( ) B BC (ii) = and where is a constant a 2 3 1 4 2 Determine, in terms of a, the matrix C (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -661,7 +661,7 @@
        }
       }
      ],
-     "text": "(a) Determine the exact value of ½z1 + z2½ (2)",
+     "text": "(a) Determine the exact value of |z1 + z2| (2)",
      "kindGuessed": "calc"
     },
     {
@@ -700,7 +700,7 @@
        }
       }
      ],
-     "text": "z z Given that w = 2 3 z 1 (b) determine w in terms of a and b, giving your answer in the form x + iy, where x, y∈ (4)",
+     "text": "z z Given that w = 2 3 z 1 (b) determine w in terms of a and b, giving your answer in the form x + iy, where x, y∈ℝ (4)",
      "kindGuessed": "calc"
     },
     {
@@ -739,7 +739,7 @@
        }
       }
      ],
-     "text": "4 58 Given also that w O 1 13 i 13 (c) determine the value of a and the value of b (2)",
+     "text": "4 58 Given also that w = + 13 i 13 (c) determine the value of a and the value of b (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1042,7 +1042,7 @@
        }
       }
      ],
-     "text": "2 , 3 4 \u001b (a) Show that the point Q \u001a\u0019 , where p ≠ 0, lies on the parabola. p p 2 (1)",
+     "text": "( 2 , − 4 ) (a) Show that the point Q , where p ≠ 0, lies on the parabola. p p 2 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1290,7 +1290,7 @@
        }
       }
      ],
-     "text": "9. Prove, by induction, that for n ∈ , n  2 n + 6n – 10 4 is divisible by 18 (5)",
+     "text": "9. Prove, by induction, that for n ∈ ℤ, n ≥ 2 n + 6n – 10 4 is divisible by 18 (5)",
      "kindGuessed": "calc"
     }
    ],

@@ -219,7 +219,7 @@
        }
       }
      ],
-     "text": "4 A wire carries a current of 0.12 A. The wire is placed in a uniform magnetic field of flux density 0.075 T. The angle between the wire and the direction of the magnetic field is 40°, as shown. 40 0.075 T 0.12 A The length of wire in the field is 4.6 cm. Which of the following expressions gives the force, in newtons, on the wire? A 0.075 × 0.12 × 0.046 B 0.075 × 0.12 × 0.046 × cos 40° C 0.075 × 0.12 × 0.046 × sin 40° D 0.075 × 0.12 × 0.046 × tan 40°",
+     "text": "4 A wire carries a current of 0.12 A. The wire is placed in a uniform magnetic field of flux density 0.075 T. The angle between the wire and the direction of the magnetic field is 40°, as shown. 40° 0.075 T 0.12 A The length of wire in the field is 4.6 cm. Which of the following expressions gives the force, in newtons, on the wire? A 0.075 × 0.12 × 0.046 B 0.075 × 0.12 × 0.046 × cos 40° C 0.075 × 0.12 × 0.046 × sin 40° D 0.075 × 0.12 × 0.046 × tan 40°",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "5 Two protons are 20 cm apart in a vacuum. Point X is 10 cm from one of the protons, as shown. 20 cm 10 cm X Which of the following expressions gives the electric field strength, in N C –1, at point X?  1 1  A 8.99 × 10 9 × 1.6 × 10 –19  −  0.3 0.1    1 1  B 8.99 × 10 9 × 1.6 × 10 –19  +  0.3 0.1   1 1 \u0019 3 C 8.99 × 10 9 × 1.6 × 10 –19 \u001a \u0017 . / 2 . / 2 0 3 . 0 1 . \u001b \u0018 1 1 \u0019 D 8.99 × 10 9 × 1.6 × 10 –19 1 \u001a \u0017 . / 2 . / 2 0 3 . 0 1 . \u001b \u0018",
+     "text": "5 Two protons are 20 cm apart in a vacuum. Point X is 10 cm from one of the protons, as shown. 20 cm 10 cm X Which of the following expressions gives the electric field strength, in N C –1, at point X? ( 1 1 ) A 8.99 × 10 9 × 1.6 × 10 –19 − 0.3 0.1 ( 1 1 ) B 8.99 × 10 9 × 1.6 × 10 –19 + 0.3 0.1 ( 1 1 ) − C 8.99 × 10 9 × 1.6 × 10 –19 ( ) 2 ( ) 2 0 3 . 0 1 . ( 1 1 ) D 8.99 × 10 9 × 1.6 × 10 –19 + ( ) 2 ( ) 2 0 3 . 0 1 .",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -673,7 +673,7 @@
        }
       }
      ],
-     "text": "(b) The carousel is rotating. Two riders are at positions Y and X on the carousel, as shown. View from above direction of rotation 110 Y X P As the carousel rotates, the rider at X passes directly in front of the fixed point P. The rider at Y passes the fixed point P a short time t later. Calculate the time t. (3)",
+     "text": "(b) The carousel is rotating. Two riders are at positions Y and X on the carousel, as shown. View from above direction of rotation 110° Y X P As the carousel rotates, the rider at X passes directly in front of the fixed point P. The rider at Y passes the fixed point P a short time t later. Calculate the time t. (3)",
      "kindGuessed": "calc"
     }
    ],

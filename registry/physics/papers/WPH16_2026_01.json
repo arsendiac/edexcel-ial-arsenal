@@ -248,7 +248,7 @@
        }
       }
      ],
-     "text": "2 A student used the apparatus shown to investigate the rotational oscillations of a mass suspended from a wire. The wire remained vertical while the mass was rotating. Not to scale support wire L mass The student rotated the mass through a small angular displacement. She released the mass. The mass made rotational oscillations around the vertical wire. The student determined the time period T of the oscillations with a stopwatch. The student used a metre rule to measure the length L. For this investigation, the relationship between T and L is given by R L 2 T O 2π K 5 where R is the radius of the mass and K is a constant. Devise a method the student could use to determine a value for K. Your method should include the use of a suitable graph.",
+     "text": "2 A student used the apparatus shown to investigate the rotational oscillations of a mass suspended from a wire. The wire remained vertical while the mass was rotating. Not to scale support wire L mass The student rotated the mass through a small angular displacement. She released the mass. The mass made rotational oscillations around the vertical wire. The student determined the time period T of the oscillations with a stopwatch. The student used a metre rule to measure the length L. For this investigation, the relationship between T and L is given by R L 2 T = 2π 5 K where R is the radius of the mass and K is a constant. Devise a method the student could use to determine a value for K. Your method should include the use of a suitable graph.",
      "kindGuessed": "short"
     }
    ],
@@ -914,7 +914,7 @@
        }
       }
      ],
-     "text": "−3 (iii) In a textbook, it states that the density of brass is 8.53 g cm Deduce whether the cone could be made from brass. (2)",
+     "text": "(iii) In a textbook, it states that the density of brass is 8.53 g cm −3 Deduce whether the cone could be made from brass. (2)",
      "kindGuessed": "short"
     }
    ],

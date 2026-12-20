@@ -1,15 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
+/* Not found. On the redesign's shell for everyone: one file serves both designs, and its links take a student who
+   chose Classic back to the Classic pages (boot-site.js, which needs the full page load hardNav gives). */
+import Shell from '../layouts/Shell.astro';
 ---
-<Base
-  title="Not found"
-  description="This page doesn't exist."
-  status={{ label: 'Not found', hint: 'This page has moved or never existed.' }}
->
-  <section class="panel empty-state rise">
-    <p class="eyebrow">404</p>
-    <h3>No such page</h3>
-    <p>Go back to the home page to find every tool.</p>
-    <p style="margin-top:16px"><a class="btn big primary" href="/">Home</a></p>
+<Shell hardNav title="Not found" description="This page doesn't exist.">
+  <section class="pp-head" aria-labelledby="nf-h">
+    <p class="s-eyebrow">Error 404</p>
+    <h1 id="nf-h">No such page</h1>
+    <p class="lede">It may have moved, or the link has a typo. Search for it at the top, or pick your subject there.</p>
+    <p class="nf-acts"><a class="btn big primary" href="/next/">Home</a></p>
   </section>
-</Base>
+</Shell>
+
+<style>
+  .nf-acts { margin: 24px 0 0; }
+</style>

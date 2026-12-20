@@ -150,7 +150,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .perf-btn svg{width:18px;height:18px}
 .perf-btn.active{border-color:color-mix(in srgb,var(--accent) 55%,var(--rim));color:var(--accent)}
 .perf-dot{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--solid)}
-.perf-pop{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));max-height:min(80dvh,620px);overflow-y:auto;padding:12px;z-index:60;
+.perf-pop{position:absolute;right:0;top:calc(100% + 10px);width:min(372px,calc(100vw - 32px));max-height:min(80dvh,620px,100dvh - 120px);overflow-y:auto;padding:12px;z-index:60;
   background:linear-gradient(155deg,var(--sheen),transparent 38%),color-mix(in srgb,var(--surf) 96%,var(--bg));
   -webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
 .tp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 4px 10px}
@@ -167,7 +167,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-pal:hover .pp-orb{transform:scale(1.08)}
 .pp-pal[aria-pressed="true"] .pp-orb{box-shadow:inset 0 0 0 2.5px var(--obg),0 0 0 2px var(--accent)}
 .pp-orb svg{width:15px;height:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-.pp-pname{font:600 11px/1.15 var(--f-body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pp-pname{font:600 11px/1.15 var(--f-body);color:var(--ink);text-align:center;max-width:100%}
 .pp-sep{height:1px;background:var(--line);margin:10px 2px}
 .pp-presets{display:flex;margin-bottom:10px}
 .pp-presets .seg{width:100%;justify-content:space-between}
@@ -185,8 +185,22 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-group{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 .pp-lbl{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pp-seg{padding:2px}
-.pp-seg button{padding:4px 9px;font-size:12px}
+.pp-seg button{padding:4px 9px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.pp-beta{padding:2px 5px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:700 9.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.seg button[aria-pressed="true"] .pp-beta{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .pp-hint{margin:0 4px 8px;font:500 11px/1.35 var(--f-body);color:var(--muted)}
+.pp-updates{padding:0 4px}.pp-updates .pp-hint{margin:0}
+.pp-upd{display:flex;gap:6px;margin:8px 0}
+.pp-upd .btn{flex:1;justify-content:center;white-space:nowrap}
+/* "The site has been updated" (lib/update.ts). At the bottom on a desktop, clear of the menu; at the top on
+   phones and in labs, which have bars and buttons at the bottom. */
+.upd{position:fixed;z-index:120;bottom:20px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 20px));
+  display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--rim));border-radius:18px;background:var(--solid);color:var(--ink);
+  font:500 13.5px/1.45 var(--f-body);box-shadow:0 18px 44px -16px var(--shadow)}
+:root:is([data-surface="phone"],:has(body.sim)) .upd{bottom:auto;top:max(14px,env(safe-area-inset-top))}
+.upd div{flex:none;display:flex;gap:6px}
+@media (max-width:560px){.upd{width:calc(100vw - 20px);flex-direction:column;align-items:stretch;padding:12px 14px}.upd div{justify-content:flex-end}}
+@media print{.upd{display:none}}
 .pp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .pp-reset{border:0;background:none;padding:4px 6px;border-radius:var(--r-sm);cursor:pointer;
   font:600 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .2s,background-color .2s}
@@ -205,25 +219,64 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .modal-x:hover{color:var(--ink);border-color:var(--accent)}
 .modal-body{flex:1;overflow-y:auto;padding:12px 16px 16px}
 
-/* Command Palette */
-.cmd-modal{width:min(580px,100%)}
+/* The control centre (Ctrl+K, CommandPalette.svelte) */
+.cmd-modal{width:min(620px,100%)}
 .cmd-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .cmd-in svg{width:17px;height:17px;color:var(--muted);flex:none}
 .cmd-in input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:15px;color:var(--ink)}
 .cmd-in input::placeholder{color:var(--muted)}
+/* the box around them shows the focus; the page-wide focus rule would draw a square inside it */
+:is(.cmd-in,.search) input:focus-visible{box-shadow:none;outline:none}
 .cmd-in kbd,.cmd-foot kbd{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--raised);color:var(--muted)}
 .cmd-list{overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px}
 .cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:var(--r-md);padding:9px 11px;cursor:pointer;text-align:left}
-.cmd-row.sel,.cmd-row:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+/* not .sel: that's the dropdowns' class, which is sized for a finger on phones */
+.cmd-row.cmd-at,.cmd-line.cmd-at{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cmd-line{display:flex;align-items:center;flex:none;border:1px solid transparent;border-radius:var(--r-md)}
+.cmd-line .cmd-row{flex:1;min-width:0;border:0}
+.cmd-group{margin:8px 11px 3px;font:600 11px/1.3 var(--f-body);color:var(--muted)}
+.cmd-group:first-child{margin-top:3px}
+/* what else a row can do: the dots, or the right arrow */
+.cmd-more,.cmd-back,.cmd-x{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:6px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.cmd-more:hover,.cmd-back:hover,.cmd-x:hover{color:var(--accent);background:var(--raised)}
+.cmd-more svg{width:17px;height:17px;fill:currentColor}
+.cmd-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmd-x{width:26px;height:26px;margin:0;font-size:12px}
+.cmd-of{display:flex;align-items:center;gap:4px;padding:6px 14px 6px 8px;border-bottom:1px solid var(--line)}
+/* an answer: the answer itself is what's wanted, so it's the largest thing on the row */
+.cmd-row.big b{font-size:19px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.cmd-row.big small{white-space:normal}
+.cmd-row.danger b{color:var(--bad)}
+/* on or off, for settings: drawn like the switches in Settings */
+.cmd-sw{flex:none;position:relative;width:32px;height:19px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background-color .2s}
+.cmd-sw i{position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:var(--solid);box-shadow:0 1px 2px var(--shadow);transition:transform .2s}
+.cmd-sw.on{background:var(--accent)}
+.cmd-sw.on i{transform:translateX(13px)}
+.cmd-msg{margin:0;font-size:12.5px;color:var(--good);font-weight:600}
+.cmd-msg.show{padding:8px 16px;border-top:1px solid var(--line)}
+.cmd-msg.bad{color:var(--bad)}
 .cmd-txt{min-width:0}
 .cmd-txt b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
 .cmd-txt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmd-tag{flex:none;font:600 10px/1 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.cmd-tag{flex:none;font:600 11px/1 var(--f-body);padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
 .cmd-tag.tag-chem{color:var(--ligand);background:color-mix(in srgb,var(--ligand) 14%,transparent)}
-.cmd-tag.tag-phys{color:var(--accent);background:var(--accent-soft)}
-.cmd-tag.tag-action{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.cmd-tag:is(.tag-phys,.tag-ai,.tag-answer){color:var(--accent);background:var(--accent-soft)}
+.cmd-tag:is(.tag-action,.tag-this-page){color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
 .cmd-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
-.cmd-foot kbd{margin-right:3px}
+.cmd-foot kbd{margin-right:4px}
+.cmd-keys{display:flex;gap:14px}
+.cmd-foot button{border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:var(--r-sm);font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.cmd-foot button:hover{color:var(--accent)}
+/* a timer started from the control centre (lib/control/timer.ts), on every page until it's closed */
+.ctl-timer{position:fixed;z-index:110;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:5px 6px 5px 16px;border:1px solid var(--rim);border-radius:999px;background:var(--solid);color:var(--ink);
+  box-shadow:0 12px 32px -14px var(--shadow)}
+.ctl-timer b{min-width:3.4em;font:700 16px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.ctl-timer.done{border-color:var(--accent)}
+.ctl-timer.done b{color:var(--accent)}
+.ctl-timer button{min-height:32px;padding:0 11px;border:0;border-radius:999px;background:none;font:600 13px/1 var(--f-body);color:var(--muted);cursor:pointer}
+.ctl-timer button:hover{color:var(--accent);background:var(--accent-soft)}
+:root[data-surface="phone"] .ctl-timer{bottom:calc(86px + env(safe-area-inset-bottom,0px));left:12px}
+@media print{.ctl-timer{display:none}}
 
 /* A pill row that outgrows its space is a carousel (src/lib/ui/jumpCarousel.ts): no scrollbar; the end with more
    beyond it fades and shows a round arrow. Hover an arrow to glide, click it for a page. Any sideways row of pills
@@ -250,16 +303,21 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-modal{width:min(760px,100%)}
 .db-lbl{display:none}
 .db-head-r{display:flex;gap:6px}
+/* the side window's tabs (SideTabs.svelte) */
+.side-tabs{flex:none}
+.side-tabs button{position:relative;padding:6px 13px;font-size:12.5px}
+.side-dot{position:absolute;top:2px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--good)}
 .db-dock-btn svg{width:16px;height:16px}
 .db-dock-btn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
 /* docked (desktop, redesigned pages only): a side window on the right; flat.css moves the page over for it */
 :root{--db-dock-w:clamp(380px,32vw,480px)}
 .db-dock.db-tucked{display:none}
-.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;
-  animation:db-in .32s var(--ease-out)}
+.db-dock{position:fixed;top:0;right:0;bottom:0;z-index:90;width:var(--db-dock-w);max-height:none;border-radius:0;border-width:0 0 0 1px;animation:none}
+/* the slide-in plays only as the side window opens (sideWindow.svelte.ts), never on a tab switch, a resize or a page load */
+:root[data-side-in] :is(.db-dock,.kx-panel.docked){animation:db-in .32s var(--ease-out)}
 @keyframes db-in{from{opacity:0;transform:translateX(24px)}}
-:root[data-motion="reduced"] .db-dock{animation:none}
-@media (prefers-reduced-motion: reduce){ .db-dock{animation:none} }
+:root[data-motion="reduced"] :is(.db-dock,.kx-panel.docked){animation:none!important}
+@media (prefers-reduced-motion: reduce){ :is(.db-dock,.kx-panel.docked){animation:none!important} }
 .db-dock .db-search{max-width:none}
 /* its section tabs: one line, a carousel when they don't fit (they don't, docked) */
 .db-tabs-track{min-width:0;max-width:100%}
@@ -268,7 +326,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-tabs button{flex:none}
 .db-dock .db-tabs-track{flex:1 1 100%}
 .db-dock .db-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-:root[data-booklet-docked] :is(.kx-fab,.kx-panel){right:calc(var(--db-dock-w) + 20px)}
+:root[data-booklet-docked] :is(.kx-fab,.kx-panel:not(.docked)){right:calc(var(--db-dock-w) + 20px)}
 /* the resize handle: the gutter just left of the docked booklet (so the panel must not clip it). A slim grip shows
    in the middle of the gutter on hover, focus or drag. */
 .db-dock{overflow:visible}
@@ -276,7 +334,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .db-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
   background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
 .db-resize:hover::after,.db-resize:focus-visible::after,.db-resize.on::after{opacity:1;background:var(--accent);height:64px}
-.db-dock:has(.db-resize.on){user-select:none;-webkit-user-select:none;animation:none}
+:is(.db-dock,.kx-panel.docked):has(.db-resize.on){user-select:none;-webkit-user-select:none}
 .db-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .db-tabs button{padding:5px 11px;font-size:12.5px}
 .db-search{flex:1 1 200px;max-width:280px}
@@ -361,7 +419,7 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 @media (max-width:560px){ .pr-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .tool-icon{width:38px;height:38px} }
 
 /* ===== Accessibility settings & Keyboard shortcuts modal ===== */
-.pp-seg-xs button{padding:5px 7px;font-size:11.5px}
+.pp-seg-xs button{padding:5px 6px;font-size:11.5px}
 .pp-a11y-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:8px}
 .pp-a11y-links a.pp-reset{text-decoration:none;display:inline-flex;align-items:center}
 .kb-modal{max-width:540px;width:min(540px,calc(100vw - 28px));max-height:min(82dvh,640px);overflow-y:auto;padding:18px 20px}

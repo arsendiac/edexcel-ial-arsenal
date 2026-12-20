@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 Two sources produce waves with a phase difference of 40°. Which of the following gives the angle of 40° in radians? A 40 2π 360 360 B 40 2π C 40 π 360 360 D 40 π",
+     "text": "1 Two sources produce waves with a phase difference of 40°. Which of the following gives the angle of 40° in radians? A 40 × 2π 360 360 B 40 × 2π C 40 × π 360 360 D 40 × π",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 Two identical charged particles were placed in a vacuum 0.020 m apart. The charge on each particle was +8.0 × 10 –6 C. Which of the following gives the magnitude of the force, in newtons, on each particle? 9 3 6 8 99 . 10 ( . 8 0 10 ) A 0 020 . 9 3 6 2 8 99 . 10 ( . 8 0 10 ) B 2 0 020 . 9 3 6 2 C 8 99 . 10 ( . 8 0 10 ) 0 020 . 9 3 6 D 8 99 . 10 ( . 8 0 10 ) 2 0 020 .",
+     "text": "3 Two identical charged particles were placed in a vacuum 0.020 m apart. The charge on each particle was +8.0 × 10 –6 C. Which of the following gives the magnitude of the force, in newtons, on each particle? × 9 × × − 6 8 99 . 10 ( . 8 0 10 ) A 0 020 . × 9 × × − 6 2 8 99 . 10 ( . 8 0 10 ) B 2 0 020 . × 9 × × − 6 2 C 8 99 . 10 ( . 8 0 10 ) 0 020 . × 9 × × − 6 D 8 99 . 10 ( . 8 0 10 ) 2 0 020 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -719,7 +719,7 @@
        }
       }
      ],
-     "text": "13 A power cable is supported by two pylons, as shown. The length of the cable is 90 m. The current in the cable is 700 A. Near the pylons, the Earth’s magnetic field has a magnetic flux density of 48 μT at an angle of 20° to the vertical. cable pylon 20 90 m Determine the force on the cable due to the Earth’s magnetic field.",
+     "text": "13 A power cable is supported by two pylons, as shown. The length of the cable is 90 m. The current in the cable is 700 A. Near the pylons, the Earth’s magnetic field has a magnetic flux density of 48 μT at an angle of 20° to the vertical. cable pylon 20° 90 m Determine the force on the cable due to the Earth’s magnetic field.",
      "kindGuessed": "calc"
     }
    ],
@@ -1315,7 +1315,7 @@
        }
       }
      ],
-     "text": "(b) The frequency f of the alternating potential difference applied to the dees is given by the equation Bq f O 2π m where m is the mass of the proton B is the magnetic flux density q is the charge on the proton. Calculate the time a proton spends in one of the dees. B = 0.55T (3)",
+     "text": "(b) The frequency f of the alternating potential difference applied to the dees is given by the equation Bq f = 2π m where m is the mass of the proton B is the magnetic flux density q is the charge on the proton. Calculate the time a proton spends in one of the dees. B = 0.55T (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1558,7 +1558,7 @@
        }
       }
      ],
-     "text": "(b) In another collision, car A collides with car B. Car A is initially travelling at 2.19 m s –1 in a straight line. Car B is stationary. After the collision, car A moves with a velocity of 1.21 m s –1 at an angle of 48° to its original direction. Car B moves with a velocity v at an angle of 33° to the original direction of car A, as shown. 1.21 m s–1 Not to scale car A 48 View from above original direction after collision 33 car B v Deduce whether the collision is elastic or inelastic. mass of car A = 390 kg mass of car B = 360 kg (6)",
+     "text": "(b) In another collision, car A collides with car B. Car A is initially travelling at 2.19 m s –1 in a straight line. Car B is stationary. After the collision, car A moves with a velocity of 1.21 m s –1 at an angle of 48° to its original direction. Car B moves with a velocity v at an angle of 33° to the original direction of car A, as shown. 1.21 m s–1 Not to scale car A 48° View from above original direction after collision 33° car B v Deduce whether the collision is elastic or inelastic. mass of car A = 390 kg mass of car B = 360 kg (6)",
      "kindGuessed": "short"
     }
    ],

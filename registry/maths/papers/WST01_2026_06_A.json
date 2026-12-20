@@ -390,7 +390,7 @@
        }
       }
      ],
-     "text": "A record was kept of the time, x hours, spent by these 23 members at the club in a year. The results are summarised by \u001b \u001b . / O . / O 115 2 x 3 x 3 200 200 4623 (c) Calculate (i) the mean of x (ii) the standard deviation of x (5)",
+     "text": "A record was kept of the time, x hours, spent by these 23 members at the club in a year. The results are summarised by ∑ ∑ ( ) = ( ) = 115 2 x − x − 200 200 4623 (c) Calculate (i) the mean of x (ii) the standard deviation of x (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -659,7 +659,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the width and the height of the bar representing the class 43  t < 45 (3)",
+     "text": "(a) Calculate the width and the height of the bar representing the class 43 ≤ t < 45 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -750,7 +750,7 @@
        }
       }
      ],
-     "text": "2 For these data O 11225 and ft ft O 507 388 (c) Calculate an estimate of (i) the mean of t (ii) the standard deviation of t (3)",
+     "text": "∑ ∑ 2 For these data = 11225 and ft ft = 507 388 (c) Calculate an estimate of (i) the mean of t (ii) the standard deviation of t (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1295,7 +1295,7 @@
        }
       }
      ],
-     "text": "(b) Find the equation of the least squares regression line of y on x, giving your answer in the form y O a 1 bx (4)",
+     "text": "(b) Find the equation of the least squares regression line of y on x, giving your answer in the form y = a + bx (4)",
      "kindGuessed": "calc"
     }
    ],

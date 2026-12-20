@@ -322,7 +322,7 @@
        }
       }
      ],
-     "text": "6 A rocket accelerates from rest. The acceleration-time graph for the rocket is shown. amax Acceleration t1 t2 Time Which of the following gives the velocity of the rocket at time t2 ? A (t1 + t2) × amax a \u001b B t t a \u001a\u0019 1 max ( ) 1 2 max 2 a \u001b C t t t a \u001a\u0019 1 3 max ( ) 1 2 1 max 2 a D . / 1 t a t t 3 max ( ) 1 max 2 1 2",
+     "text": "6 A rocket accelerates from rest. The acceleration-time graph for the rocket is shown. amax Acceleration t1 t2 Time Which of the following gives the velocity of the rocket at time t2 ? A (t1 + t2) × amax ( a ) B t × + t × a max ( ) 1 2 max 2 ( a ) C t × + t − t × a max ( ) 1 2 1 max 2 a D ( ) + t × a t − t × max ( ) 1 max 2 1 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -373,7 +373,7 @@
        }
       }
      ],
-     "text": "7 A child accelerates down a slide. The slide is at an angle of 35° to the horizontal. The resultant force on the child is 260 N along the slide. The child moves a horizontal distance of 1.8 m, as shown. Not to scale 260 N 35 1.8 m Which of the following gives the work done, in J, by the resultant force? A 260 × 1.8 × sin (35°) × . 260 1 8 B sin( 35 )° C 260 × 1.8 × cos (35°) × . D 260 1 8 cos( 35 )°",
+     "text": "7 A child accelerates down a slide. The slide is at an angle of 35° to the horizontal. The resultant force on the child is 260 N along the slide. The child moves a horizontal distance of 1.8 m, as shown. Not to scale 260 N 35° 1.8 m Which of the following gives the work done, in J, by the resultant force? A 260 × 1.8 × sin (35°) × . 260 1 8 B sin( 35 )° C 260 × 1.8 × cos (35°) × . D 260 1 8 cos( 35 )°",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -424,7 +424,7 @@
        }
       }
      ],
-     "text": "8 The free body force diagram shows the forces A, B, C and D acting on a helicopter. A D B C Which of the following expressions gives the resultant force on the helicopter? A C 3 A 1 D 3 B 2 2 ( ) ( ) B ( C 3 A 1 D 3 B 2 2 ) ( ) C C 2 3 A 2 1 D 2 3 B 2 D C 2 2 2 2 3 A 1 D 3 B",
+     "text": "8 The free body force diagram shows the forces A, B, C and D acting on a helicopter. A D B C Which of the following expressions gives the resultant force on the helicopter? A C − A 2 + D − B 2 ( ) ( ) B ( C − A 2 + D − B 2 ) ( ) C C 2 − A 2 + D 2 − B 2 D C 2 − A 2 + D 2 − B 2",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -474,7 +474,7 @@
        }
       }
      ],
-     "text": "9 A wire of length l has a diameter d, as shown. l d The material of the wire has density ρ. The wire has mass m. Which of the following expressions gives d? 4m A d O πlρ m B d O πlρ 2m C d O πlρ m D d O πlρ 4",
+     "text": "9 A wire of length l has a diameter d, as shown. l d The material of the wire has density ρ. The wire has mass m. Which of the following expressions gives d? 4m A d = πlρ m B d = πlρ 2m C d = πlρ m D d = 4 πlρ",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }

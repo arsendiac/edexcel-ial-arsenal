@@ -2,11 +2,12 @@
 /* The redesigned single-topic page (flat shell), at the hidden /next/<subject>/topics/<topic>/ until it replaces
    /papers/<subject>/topics/<topic>/. Mirrors the redesigned past-paper page:
    - one calm header: back link to the unit's topics, unit/group eyebrow, short title, full spec statement, one
-     facts line (parts · marks · papers), one action row (Print as PDF, unit resources, and Suggest a resource when
+     facts line (parts · marks · papers), one action row (Print as PDF, unit resources, and Share a video or notes when
      no resources exist yet — avoiding an empty "Learn it" box above every question), and one quiet credit line;
    - one part at a time behind the same docked left-hand explorer window (TopicPartTree.svelte, remembering the same
      docked/hidden choice as the paper page) + previous/next pager + phone/tablet dropdown;
    - Biology Unit 5 scientific articles open in the right-hand booklet panel (DataBooklet.svelte), per part. */
+import OwnAI from '../../../../components/kernel/OwnAI.svelte';
 import AskElsewhere from '../../../../components/kernel/AskElsewhere.astro';
 import Shell from '../../../../layouts/Shell.astro';
 import '../../../../styles/papers.css';
@@ -18,6 +19,8 @@ import { topicList, partsByTopic, seriesName, paperSlug, topicIndex, questionNot
 import { resourceUrl } from '../../../../lib/contribute';
 import { quote } from '../../../../lib/papers/query';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
+import ExplorerHead from '../../../../components/papers/ExplorerHead.svelte';
+import { EX_BOOT } from '../../../../lib/papers/explorerBoot';
 import ResourceList from '../../../../components/papers/ResourceList.astro';
 import TopicPartTree, { type TreeTopicPart } from '../../../../components/papers/TopicPartTree.svelte';
 import QuestionPager from '../../../../components/papers/QuestionPager.svelte';
@@ -54,6 +57,11 @@ for (const x of items) kindCounts[x.part.kind] = (kindCounts[x.part.kind] ?? 0) 
 const size = (c: Crop) => ({ width: Math.round((c.w * 96) / 150), height: Math.round((c.h * 96) / 150) });
 /* The lead-in a part needs: its question's opening (if the part isn't the whole question) and its own intro. */
 const context = (x: TaggedPart) => [...x.question.stem, ...(x.part.intro ?? [])];
+const href = `/papers/${s.id}/topics/${encodeURIComponent(point.id)}/`;
+/* these questions, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map(items.flatMap((x) => [x.paper.source.qp, x.paper.source.ms]).filter((x) => !!x).map((x) => [x.via.name, x.via])).values()];
+const ownSet = { id: `${unit}_${point.id.replace(/[^\w.-]+/g, '_')}`, title: `${unit} ${point.id} ${point.short}`, unitTitle: point.text, href, text: '', ms: items.some((x) => x.paper.source.ms),
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' '), set: { one: 'part' as const } };
 const printUrl = `/next/${s.id}/bank/?${new URLSearchParams({ q: `topic = ${quote(point.id)}`, mode: 'parts' })}`;
 
 const treeParts: TreeTopicPart[] = items.map((x, idx) => ({
@@ -66,13 +74,12 @@ const treeParts: TreeTopicPart[] = items.map((x, idx) => ({
 const partMarks = Object.fromEntries(treeParts.map((p) => [p.n, p.marks]));
 const partLabels = Object.fromEntries(treeParts.map((p) => [p.n, p.label]));
 
-/* Docks the part explorer before first paint when the student keeps it beside the page (same rule and preference as
-   the paper page). */
-const EX_BOOT = `(function(){var r=document.documentElement,h=false;try{h=localStorage.getItem('arsenal-paper-tree-hidden')==='true'}catch(e){}if(h||r.getAttribute('data-surface')!=='desktop'||innerWidth<1024)return;r.setAttribute('data-explorer','');var c=document.querySelector('.flat .canvas');if(c)r.style.setProperty('--ex-top',c.getBoundingClientRect().top+'px')})()`;
+// docks the list of parts before the content is drawn (see explorerBoot.ts)
 Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 ---
 <Shell
-  title={`${point.short} · ${s.name} by topic`}
+  hardNav
+  title={`${point.short} (${unit} ${point.id}) · ${s.name} by topic`}
   description={`Every Edexcel IAL ${s.name} past-paper question on: ${point.text}`}
   tab={s.id}
   hue={s.hue}
@@ -80,18 +87,7 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 >
   {treeParts.length > 0 && (
     <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Question parts">
-      <div class="pq-ex-head">
-        <div><span class="pq-ex-cap">Parts · {items.length}</span><b>{unit} · {point.id}</b></div>
-        <div class="pq-ex-btns">
-          <button type="button" class="modal-x pq-ex-dock" data-ex-dock aria-label="Keep the parts list open beside the page" title="Keep open beside the page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-          </button>
-          <button type="button" class="modal-x pq-ex-hide" data-ex-hide aria-label="Hide the parts list" title="Hide">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-          </button>
-          <button type="button" class="modal-x pq-ex-x" data-ex-close aria-label="Close">✕</button>
-        </div>
-      </div>
+      <ExplorerHead cap={`Parts · ${items.length}`} title={`${unit} · ${point.id}`} noun="parts list" />
       <TypeFilter counts={kindCounts} noun={['part', 'parts']} />
       <div class="pq-ex-body"><TopicPartTree client:load parts={treeParts} /></div>
     </aside>
@@ -114,10 +110,11 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
           Print as PDF <span class="pq-ext">BANK</span>
         </a>
       )}
-      <a class="btn" href={`/papers/${s.id}/resources/#${unit}`}>{unit} resources</a>
+      {items.length > 0 && <OwnAI client:idle paper={ownSet} />}
+      <a class="btn" href={`/next/${s.id}/resources/#${unit}`}>{unit} resources</a>
       {!hasResources && (
-        <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)">
-          Suggest a resource <span aria-hidden="true">↗</span>
+        <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it">
+          Share a video or notes
         </a>
       )}
     </div>
@@ -134,8 +131,8 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
     <section class="panel resources tp-learn" aria-labelledby="res-h">
       <div class="res-head">
         <h2 id="res-h">Learn it</h2>
-        <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it (opens GitHub)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Suggest a resource
+        <a class="btn suggest" href={resourceUrl(s.id, point.id)} target="_blank" rel="noopener" title="Know a good video or notes for this? Suggest it">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Share a video or notes
         </a>
       </div>
       {resources.length > 0 && <ResourceList resources={resources} subject={s.id} />}
@@ -151,7 +148,8 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
   <div class="pq-body">
     {treeParts.length > 0 && <QuestionPager client:load place="top" marks={partMarks} labels={partLabels} />}
     <div class="pq-one">
-      <ol class="questions">
+      <h2 class="sr-only">Questions</h2>
+        <ol class="questions">
         {items.map((x, idx) => {
           const articleData = x.question.article?.length
             ? JSON.stringify({ q: x.question.number, pages: x.question.article.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) })
@@ -220,39 +218,10 @@ Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 
 <script>
   /* Same explorer window management as the redesigned paper page, sharing the student's docked/hidden choice. */
-  import { store } from '../../../../lib/util';
   import { qnav } from '../../../../lib/papers/paperNav.svelte';
-  import { onSurface } from '../../../../lib/surface';
+  import { mountExplorerDock } from '../../../../lib/papers/explorerDock';
 
-  const root = document.documentElement;
-  const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-  if (document.getElementById('pq-ex') && canvas) {
-    let hidden = store.get<boolean>('paper-tree-hidden', false);
-    const wide = () => root.dataset.surface === 'desktop' && innerWidth >= 1024;
-    const fit = () => {
-      const on = wide() && !hidden;
-      if (on === root.hasAttribute('data-explorer')) return;
-      const was = getComputedStyle(canvas).overflowY === 'auto';
-      const y = was ? canvas.scrollTop : scrollY;
-      root.toggleAttribute('data-explorer', on);
-      const now = getComputedStyle(canvas).overflowY === 'auto';
-      if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
-    };
-    const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
-    new ResizeObserver(place).observe(canvas);
-    addEventListener('resize', () => { fit(); place(); });
-    onSurface(() => { fit(); place(); });
-    fit(); place();
-    const setHidden = (h: boolean) => { hidden = h; store.set('paper-tree-hidden', h); fit(); };
-    document.querySelector('[data-ex-hide]')?.addEventListener('click', () => setHidden(true));
-    document.querySelector('[data-ex-dock]')?.addEventListener('click', () => { qnav.exOpen = false; setHidden(false); });
-    const sync = () => { hidden = store.get<boolean>('paper-tree-hidden', hidden); if (!hidden) qnav.exOpen = false; fit(); place(); };
-    addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
-    document.addEventListener('prerenderingchange', sync);
-    addEventListener('storage', (e) => { if (e.key === 'arsenal-paper-tree-hidden') sync(); });
-    for (const b of document.querySelectorAll('[data-ex-close]')) b.addEventListener('click', () => (qnav.exOpen = false));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && qnav.exOpen) qnav.exOpen = false; });
-  }
+  if (document.getElementById('pq-ex')) mountExplorerDock((open) => { qnav.exOpen = open; });
   /* Biology Unit 5: open that specific paper's scientific article in the booklet's side panel */
   document.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest?.<HTMLElement>('[data-open-article]');

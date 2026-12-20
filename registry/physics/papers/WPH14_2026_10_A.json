@@ -189,7 +189,7 @@
       }
      ],
      "ms": [],
-     "text": "5 A horizontal current carrying cable is in a magnetic field of flux density 8.9 × 10−5 T. The magnetic field is at 50° to the vertical, as shown. 8.90 × 10 –5 T current carrying cable 800 A 50° The current in the cable is 800 A. The length of cable in the magnetic field is 70 m. Which of the following gives the force acting on the cable? A 8 9 . 10 3 5 800 70 cos 50 B 8 9 . 10 3 5 800 70 sin 50 8 9 . 10 3 5 C 800 70 sin 50 8 9 . 10 3 5 D 800 70 cos 50",
+     "text": "5 A horizontal current carrying cable is in a magnetic field of flux density 8.9 × 10−5 T. The magnetic field is at 50° to the vertical, as shown. 8.90 × 10 –5 T current carrying cable 800 A 50° The current in the cable is 800 A. The length of cable in the magnetic field is 70 m. Which of the following gives the force acting on the cable? A 8 9 . × 10 − 5 × 800 × 70 × cos 50 ° B 8 9 . × 10 − 5 × 800 × 70 × sin 50 ° 8 9 . × 10 − 5 C 800 × 70 × sin 50 ° 8 9 . × 10 − 5 D 800 × 70 × cos 50 °",
      "kindGuessed": "mcq"
     }
    ],
@@ -225,7 +225,7 @@
       }
      ],
      "ms": [],
-     "text": "6 A particle moves at a constant speed in a circular path of radius r. The particle has a centripetal acceleration a and completes one revolution in time T. Which of the following gives the relationship between a, r and T? r A a µ T r 2 B a µ T r C a µ T 2 r 2 D a µ T 2",
+     "text": "6 A particle moves at a constant speed in a circular path of radius r. The particle has a centripetal acceleration a and completes one revolution in time T. Which of the following gives the relationship between a, r and T? r A a ∝ T r 2 B a ∝ T r C a ∝ T 2 r 2 D a ∝ T 2",
      "kindGuessed": "mcq"
     }
    ],
@@ -357,7 +357,7 @@
       }
      ],
      "ms": [],
-     "text": "9 The alpha particle has an initial kinetic energy of 8.5 × 10−13 J and is travelling directly towards the gold nucleus. The closest distance of approach between the alpha particle and the gold nucleus is r. Which of the following expressions gives r, in m, for this alpha particle? 79 1 6 . 10 3 19 2 1 6 . 10 3 19 A r O 4 ° 8 85 . 10 3 12 8 5 . 10 3 13 79 1 6 . 10 3 19 2 1 6 . 10 3 19 B r O 4 ° 8 85 . 10 3 12 8 5 . 10 3 13 79 2 1 6 . 10 3 19 C r O 4 ° 8 85 . 10 3 12 8 5 . 10 3 13 79 2 1 6 . 10 3 19 D r O 4 ° 8 85 . 10 3 12 8 5 . 10 3 13",
+     "text": "9 The alpha particle has an initial kinetic energy of 8.5 × 10−13 J and is travelling directly towards the gold nucleus. The closest distance of approach between the alpha particle and the gold nucleus is r. Which of the following expressions gives r, in m, for this alpha particle? 79 × 1 6 . × 10 − 19 × 2 × 1 6 . × 10 − 19 A r = 4 π × 8 85 . × 10 − 12 × 8 5 . × 10 − 13 79 × 1 6 . × 10 − 19 × 2 × 1 6 . × 10 − 19 B r = 4 π × 8 85 . × 10 − 12 × 8 5 . × 10 − 13 79 × 2 × 1 6 . × 10 − 19 C r = 4 π × 8 85 . × 10 − 12 × 8 5 . × 10 − 13 79 × 2 × 1 6 . × 10 − 19 D r = 4 π × 8 85 . × 10 − 12 × 8 5 . × 10 − 13",
      "kindGuessed": "mcq"
     }
    ],
@@ -392,7 +392,7 @@
       }
      ],
      "ms": [],
-     "text": "10 A capacitor of capacitance C is fully charged to a potential difference of V0. The capacitor then discharges through a resistor of resistance R. After time t, the potential difference across the resistor is V. Which of the following equations gives the time t ? . / A t O 3 RC ln V 3 V 0 V \u001b B t O RC ln \u001a\u0019 V 0 ln V \u001a C t O 3 RC 0 \u001b \u0019\u0018 ln V V \u001b D t O RC ln 0 \u001a\u0019 V",
+     "text": "10 A capacitor of capacitance C is fully charged to a potential difference of V0. The capacitor then discharges through a resistor of resistance R. After time t, the potential difference across the resistor is V. Which of the following equations gives the time t ? ( ) A t = − RC ln V − V 0 ( V ) B t = RC ln V 0 ( ln V ) C t = − RC 0 ln V ( V ) D t = RC ln 0 V",
      "kindGuessed": "mcq"
     }
    ],
@@ -1208,7 +1208,7 @@
       }
      ],
      "ms": [],
-     "text": "18 (b) (ii) The diagram shows the directions of the three particles at the instant of decay. Not to scale θ vμ μ + 60°  + Determine θ and the momentum of the νµ. Momentum of π+ = 7.47 × 10−20 kg m s−1 Momentum of μ+ = 5.87 × 10−20 kg m s−1 (5)",
+     "text": "18 (b) (ii) The diagram shows the directions of the three particles at the instant of decay. Not to scale θ vμ μ + 60° π + Determine θ and the momentum of the νµ. Momentum of π+ = 7.47 × 10−20 kg m s−1 Momentum of μ+ = 5.87 × 10−20 kg m s−1 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1392,7 +1392,7 @@
       }
      ],
      "ms": [],
-     "text": "19 (b) (ii) The beam of electrons is accelerated by a p.d. of 3400 V between the cathode and the anode. The direction of the beam of electrons can be changed using a magnetic field. When the magnetic field is directed into the page, the magnetic flux density B can be changed until the beam becomes undeflected. The beam of electrons is undeflected when B is 1.5 × 10−3 T and E is 52000 V m−1. Deduce whether this data gives the correct value for the mass to charge ratio for an electron. the mass to charge ratio for an electron m e O 5 69 . 10 12 3 kg C−1 e (6)",
+     "text": "19 (b) (ii) The beam of electrons is accelerated by a p.d. of 3400 V between the cathode and the anode. The direction of the beam of electrons can be changed using a magnetic field. When the magnetic field is directed into the page, the magnetic flux density B can be changed until the beam becomes undeflected. The beam of electrons is undeflected when B is 1.5 × 10−3 T and E is 52000 V m−1. Deduce whether this data gives the correct value for the mass to charge ratio for an electron. the mass to charge ratio for an electron m e = 5 69 . × 10 12 − kg C−1 e (6)",
      "kindGuessed": "short"
     },
     {

@@ -603,7 +603,7 @@
        }
       }
      ],
-     "text": "(a) Find P(5  X < 8) (3)",
+     "text": "(a) Find P(5 ≤ X < 8) (3)",
      "kindGuessed": "calc"
     },
     {
@@ -796,7 +796,7 @@
        }
       }
      ],
-     "text": "(c) Find P(X > 4.5½3.5 < X < 5.5) (3)",
+     "text": "(c) Find P(X > 4.5|3.5 < X < 5.5) (3)",
      "kindGuessed": "calc"
     }
    ],

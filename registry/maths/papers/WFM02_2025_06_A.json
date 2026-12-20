@@ -133,7 +133,7 @@
        }
       }
      ],
-     "text": "(b) Determine the range of values of x for which x (i) 2x + 12 > 10 x − 6 (ii) ½2x + 12½ > 10 x x − 6 (4)",
+     "text": "(b) Determine the range of values of x for which x (i) 2x + 12 > 10 x − 6 (ii) |2x + 12| > 10 x x − 6 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -333,7 +333,7 @@
        }
       }
      ],
-     "text": "(a) show that 3 y 2 d Ax 1 8 O 3 d x 5 . / 2 3 x 1 4 2 where A is a constant to be determined. (3)",
+     "text": "(a) show that 3 y 2 d Ax + 8 = 3 d x 5 ( ) 2 − x 1 4 2 where A is a constant to be determined. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -435,7 +435,7 @@
        }
       }
      ],
-     "text": "x is given by The Maclaurin series expansion for e 2 r x x ex O 1 1 x 1 1 ... 1 1 ... 2 r ! 3x and the answer to part (b) to show that, (c) Use the Maclaurin series expansion for e for small values of x e 3x arcsin 2x ≈ Cx + Dx 2 + Ex 3 where C, D and E are constants to be determined. (3)",
+     "text": "x is given by The Maclaurin series expansion for e 2 r x x ex = 1 + x + + ... + + ... 2 r ! 3x and the answer to part (b) to show that, (c) Use the Maclaurin series expansion for e for small values of x e 3x arcsin 2x ≈ Cx + Dx 2 + Ex 3 where C, D and E are constants to be determined. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -561,7 +561,7 @@
        }
       }
      ],
-     "text": "Given that the complex number w lies in the region R, (b) determine the exact range of possible values of ½ w ½ (3)",
+     "text": "Given that the complex number w lies in the region R, (b) determine the exact range of possible values of | w | (3)",
      "kindGuessed": "calc"
     },
     {
@@ -715,7 +715,7 @@
        }
       }
      ],
-     "text": "(b) Hence use the method of differences to determine an expression for n O\u0017 2 \u001b 1 log3 1 \u001a\u0019 2 r 1 5 r 1 giving the answer in the form log3 (f (n)) where f is a function to be found. (3)",
+     "text": "(b) Hence use the method of differences to determine an expression for n =∑ 2 ( ) + log3 1 2 r + 5 r 1 giving the answer in the form log3 (f (n)) where f is a function to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -755,7 +755,7 @@
        }
       }
      ],
-     "text": "(c) Hence determine the value of n for which 10 n O 1\u0017 2 \u001b log3 1 1 \u001a\u0019 O 2 r 1 2 5 r n 2 (4)",
+     "text": "(c) Hence determine the value of n for which 10 n = +∑ 2 ( ) log3 1 + = 2 r + 2 5 r n 2 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -882,7 +882,7 @@
        }
       }
      ],
-     "text": "C1 C2 P R O initial line Figure 3 Figure 3 shows a sketch of part of the curve C1 and part of the curve C2 The curve C2 is a circle with centre at the pole O. The curves C1 and C2 intersect at P. The region R, shown shaded in Figure 3, is bounded by C1, C2 and the initial line. (b) Use algebraic integration to determine the area of R, giving the answer in the form 3 ln . / aπ 1 b 1 c 2 where a, b and c are rational numbers. (8)",
+     "text": "C1 C2 P R O initial line Figure 3 Figure 3 shows a sketch of part of the curve C1 and part of the curve C2 The curve C2 is a circle with centre at the pole O. The curves C1 and C2 intersect at P. The region R, shown shaded in Figure 3, is bounded by C1, C2 and the initial line. (b) Use algebraic integration to determine the area of R, giving the answer in the form 3 ln ( ) aπ + b + c 2 where a, b and c are rational numbers. (8)",
      "kindGuessed": "draw"
     }
    ],
@@ -944,7 +944,7 @@
        }
       }
      ],
-     "text": "7. (a) Show that the substitution x = e u, where u is a function of x, transforms the differential equation 2 y x y d d 2 2 2 x 1 3 3 y O 27 x x > 0 (I) 2 x d x d into the differential equation 2 y y d d 2 u 2 1 3 y O 27 e (II) 2 u d u d (4)",
+     "text": "7. (a) Show that the substitution x = e u, where u is a function of x, transforms the differential equation 2 y x y d d 2 2 2 x + 3 − y = 27 x x > 0 (I) 2 x d x d into the differential equation 2 y y d d 2 u 2 + − y = 27 e (II) 2 u d u d (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1036,7 +1036,7 @@
        }
       }
      ],
-     "text": "16 and d Given that when x = 1 4 , y = 11 y x = 1 d (c) determine the value of y when x = 1 8 , giving the answer in the form 1 . / p 2 1 q 64 where p and q are integers. (5)",
+     "text": "16 and d Given that when x = 1 4 , y = 11 y x = 1 d (c) determine the value of y when x = 1 8 , giving the answer in the form 1 ( ) p 2 + q 64 where p and q are integers. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1111,7 +1111,7 @@
        }
       }
      ],
-     "text": "(a) show that, for n ∈  1 n z nθ 1 O 2cos n z (2)",
+     "text": "(a) show that, for n ∈ ℤ 1 n z nθ + = 2cos n z (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1202,7 +1202,7 @@
        }
       }
      ],
-     "text": "y R O x π 4 Figure 4 Figure 4 shows a sketch of the curve with equation π π 2 3  x  2 y O cos x 1 1 sin x 2 The region R, shown shaded in Figure 4, is bounded by the curve, the x–axis and the π line with equation x = 4 The region R is rotated through 2π radians about the x–axis to form a solid of revolution. (c) Use the answer to part (b) and algebraic integration to determine the exact volume of this solid. π . / Give the answer in the form p 1 qπ 1 r 2 where p, q and r are integers. 160 (6)",
+     "text": "y R O x π 4 Figure 4 Figure 4 shows a sketch of the curve with equation π π 2 − ≤ x ≤ 2 y = cos x 1 + sin x 2 The region R, shown shaded in Figure 4, is bounded by the curve, the x–axis and the π line with equation x = 4 The region R is rotated through 2π radians about the x–axis to form a solid of revolution. (c) Use the answer to part (b) and algebraic integration to determine the exact volume of this solid. π ( ) Give the answer in the form p + qπ + r 2 where p, q and r are integers. 160 (6)",
      "kindGuessed": "draw"
     }
    ],

@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 The ultimate fate of the universe is uncertain. Which of the following would result in an open universe? A \u0007The average density of the universe is equal to the critical density of the universe. B \u0007The average density of the universe is less than the critical density of the universe. C The mass of the universe is equal to the critical mass of the universe. D The mass of the universe is greater than the critical mass of the universe.",
+     "text": "1 The ultimate fate of the universe is uncertain. Which of the following would result in an open universe? A The average density of the universe is equal to the critical density of the universe. B The average density of the universe is less than the critical density of the universe. C The mass of the universe is equal to the critical mass of the universe. D The mass of the universe is greater than the critical mass of the universe.",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 The distances to stars can be determined using trigonometric parallax. Star X has twice the parallax angle of Star Y. Which of the following statements is correct? A The distance of Star X from Earth is twice the distance of Star Y from Earth. B \u0007The distance of Star X from Earth is four times the distance of Star Y from Earth. C The distance of Star Y from Earth is twice the distance of Star X from Earth. D \u0007The distance of Star Y from Earth is four times the distance of Star X from Earth.",
+     "text": "3 The distances to stars can be determined using trigonometric parallax. Star X has twice the parallax angle of Star Y. Which of the following statements is correct? A The distance of Star X from Earth is twice the distance of Star Y from Earth. B The distance of Star X from Earth is four times the distance of Star Y from Earth. C The distance of Star Y from Earth is twice the distance of Star X from Earth. D The distance of Star Y from Earth is four times the distance of Star X from Earth.",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 A satellite of mass m is on the Earth’s surface. The satellite is moved into a circular orbit of height h above the Earth. The mass of the Earth is M and the radius of the Earth is R. Which of the following gives the change in gravitational potential energy of the satellite? GM GM A 3 R h R 1 ( ) GMm GMm B 3 R R h 1 ( ) GM GM C 3 R 1 h R 2 2 ( ) D GMm GMm 3 R R 1 h 2 2 ( )",
+     "text": "4 A satellite of mass m is on the Earth’s surface. The satellite is moved into a circular orbit of height h above the Earth. The mass of the Earth is M and the radius of the Earth is R. Which of the following gives the change in gravitational potential energy of the satellite? GM GM A − R + h R ( ) GMm GMm B − R R + h ( ) GM GM C − R + h 2 R 2 ( ) D GMm GMm − R 2 R + h 2 ( )",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -418,7 +418,7 @@
        }
       }
      ],
-     "text": "8 Mars has approximately 8 times the mass of the Moon. Mars has twice the diameter of the Moon. –1. The value of g on the surface of the Moon is 1.6 N kg What is the value of g on the surface of Mars? A 0.8 N kg –1 B 1.6 N kg –1 C 3.2 N kg –1 D 6.4 N kg –1",
+     "text": "8 Mars has approximately 8 times the mass of the Moon. Mars has twice the diameter of the Moon. The value of g on the surface of the Moon is 1.6 N kg –1. What is the value of g on the surface of Mars? A 0.8 N kg –1 B 1.6 N kg –1 C 3.2 N kg –1 D 6.4 N kg –1",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -582,7 +582,7 @@
        }
       }
      ],
-     "text": "(a) Complete the nuclear equation for the decay of rhenium-187. (2) 0 v– 187 – + 0 75Re →",
+     "text": "(a) Complete the nuclear equation for the decay of rhenium-187. (2) 0 v– 187 75Re → – + 0",
      "kindGuessed": "short"
     },
     {
@@ -621,7 +621,7 @@
        }
       }
      ],
-     "text": "(b) The energy released in the decay is 2.6 keV. You may assume that, in this case, the beta particle receives all the emitted energy. – particle emitted in this decay. Calculate the speed of a β (3) Speed of β",
+     "text": "(b) The energy released in the decay is 2.6 keV. You may assume that, in this case, the beta particle receives all the emitted energy. Calculate the speed of a β – particle emitted in this decay. (3) Speed of β",
      "kindGuessed": "calc"
     }
    ],
@@ -686,7 +686,7 @@
        }
       }
      ],
-     "text": "(a) Show that the number of molecules of nitrogen gas released into the airbag is 24. about 2 × 10 temperature of gas in airbag = 25 °C (3)",
+     "text": "(a) Show that the number of molecules of nitrogen gas released into the airbag is about 2 × 10 24. temperature of gas in airbag = 25 °C (3)",
      "kindGuessed": "calc"
     },
     {
@@ -725,7 +725,7 @@
        }
       }
      ],
-     "text": "(b) Nitrogen gas escapes from small holes in the inflated airbag. The pressure decreases 4 Pa. to 3.45 × 10 Calculate the number of nitrogen molecules that escape from the airbag. The volume and temperature remain constant. (2)",
+     "text": "(b) Nitrogen gas escapes from small holes in the inflated airbag. The pressure decreases to 3.45 × 10 4 Pa. Calculate the number of nitrogen molecules that escape from the airbag. The volume and temperature remain constant. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -876,7 +876,7 @@
        }
       }
      ],
-     "text": "(b) All 6 compartments in the ice cube tray are filled with water to a depth of 3.5 cm. The ice cube tray is placed in a freezer. The initial temperature of the water is 22.5 °C. It takes 12 minutes for all the water to become ice at 0 °C. The manufacturer of the freezer states that the freezer can transfer energy at a rate of 110 W. Evaluate whether energy is transferred from the water in the tray at a rate of 110 W. –1 K –1 specific heat capacity of water = 4180 J kg 5 J kg –1 specific latent heat of fusion of water = 3.34 × 10 (4)",
+     "text": "(b) All 6 compartments in the ice cube tray are filled with water to a depth of 3.5 cm. The ice cube tray is placed in a freezer. The initial temperature of the water is 22.5 °C. It takes 12 minutes for all the water to become ice at 0 °C. The manufacturer of the freezer states that the freezer can transfer energy at a rate of 110 W. Evaluate whether energy is transferred from the water in the tray at a rate of 110 W. specific heat capacity of water = 4180 J kg –1 K –1 specific latent heat of fusion of water = 3.34 × 10 5 J kg –1 (4)",
      "kindGuessed": "short"
     }
    ],
@@ -937,7 +937,7 @@
        }
       }
      ],
-     "text": "–1. The wall of the baby’s heart was (a) A baby’s heart was beating at 142 beats minute –1. moving with a maximum velocity of 22.0 mm s Calculate the maximum displacement, in mm, of the wall of the baby’s heart. Assume that the motion of the wall of the baby’s heart is simple harmonic. (4)",
+     "text": "(a) A baby’s heart was beating at 142 beats minute –1. The wall of the baby’s heart was moving with a maximum velocity of 22.0 mm s –1. Calculate the maximum displacement, in mm, of the wall of the baby’s heart. Assume that the motion of the wall of the baby’s heart is simple harmonic. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1682,7 +1682,7 @@
        }
       }
      ],
-     "text": "(ii) A website states that the luminosity of Ross-154 is less than 0.5% of the luminosity of the Sun, LSun. Evaluate whether this statement is correct. 8 m radius of Ross-154 = 1.18 × 10 26 W LSun = 3.83 × 10 (5)",
+     "text": "(ii) A website states that the luminosity of Ross-154 is less than 0.5% of the luminosity of the Sun, LSun. Evaluate whether this statement is correct. radius of Ross-154 = 1.18 × 10 8 m LSun = 3.83 × 10 26 W (5)",
      "kindGuessed": "short"
     },
     {

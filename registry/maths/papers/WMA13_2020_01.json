@@ -578,7 +578,7 @@
        }
       }
      ],
-     "text": "(ii) π g(x) = x sin 4x 0  x < 4 The curve with equation y = g(x) has a maximum at the point M. Show that the x coordinate of M satisfies the equation tan 4x + kx = 0 where k is a constant to be found. (5)",
+     "text": "(ii) π g(x) = x sin 4x 0 ≤ x < 4 The curve with equation y = g(x) has a maximum at the point M. Show that the x coordinate of M satisfies the equation tan 4x + kx = 0 where k is a constant to be found. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -693,7 +693,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, for 0  x < 360°, the equation 12 tan 2x + 5 cot x sec2 x = 0 Show each stage of your working and give your answers to one decimal place. (4)",
+     "text": "(b) Hence solve, for 0 ≤ x < 360°, the equation 12 tan 2x + 5 cot x sec2 x = 0 Show each stage of your working and give your answers to one decimal place. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1307,7 +1307,7 @@
        }
       }
      ],
-     "text": "Given 90 g(θ) = θ ∈  2 ( ) 4 + f( ) θ (c) find the range of g. (2)",
+     "text": "Given 90 g(θ) = θ ∈ ℝ 2 ( ) 4 + f( ) θ (c) find the range of g. (2)",
      "kindGuessed": "calc"
     }
    ],

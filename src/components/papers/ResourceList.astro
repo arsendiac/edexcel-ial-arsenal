@@ -7,7 +7,7 @@
    That keeps a page with many videos fast: only the thumbnail picture comes from YouTube until someone chooses to
    watch. Embedding uses YouTube's own player, so the creator still gets the view.
 
-   A Google Drive file, or a PDF whose site allows it (checked when it was suggested: many sites, Pearson's among
+   A Google Drive file, or a reviewed PDF whose site allows it (checked after approval: many sites, Pearson's among
    them, refuse to be framed), gets a "Preview here" button that opens it in a frame below. Phones don't show a
    plain PDF in a frame, so that button is hidden on phones; Drive's own viewer works there. The plain link always
    stays. Everything else is a plain link.
@@ -43,10 +43,10 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
           <button type="button" class="btn res-pdf-btn" data-pdf={pdf.src} data-title={r.title} aria-expanded="false">Preview here</button>
         </div>
       )}
-      {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id, r.title)} />}
+      {recall.length > 0 && <RecallQuiz client:visible items={recall} addUrl={recallUrl(r.id)} />}
       <p class="res-by">
         {r.by && <span>Suggested by {r.by.github ? <a href={`https://github.com/${r.by.github}`} rel="noopener">{r.by.name}</a> : r.by.name}</span>}
-        {recall.length === 0 && <a class="res-recall-add" href={recallUrl(r.id, r.title)} target="_blank" rel="noopener" title="Write a few questions that help others check what they learnt from this (opens GitHub)">Add questions to check yourself</a>}
+        {recall.length === 0 && <a class="res-recall-add" href={recallUrl(r.id)} target="_blank" rel="noopener" title="Write a few questions that help others check what they learnt from this">Write recall questions</a>}
       </p>
     </li>
   ))}
@@ -78,6 +78,10 @@ const view = resources.map((r) => ({ r, yt: youtubeId(r.url), pdf: previewOf(r),
       const f = document.createElement('iframe');
       f.src = pdf.dataset.pdf!;
       f.title = pdf.dataset.title ?? 'PDF';
+      f.referrerPolicy = 'no-referrer';
+      // Direct PDF frames omit sandbox for Chromium's native viewer; hosts may change content.
+      // The fixed Drive viewer requires scripts and its own origin to function.
+      if (box.classList.contains('drive')) f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
       f.loading = 'lazy';
       const note = document.createElement('p');
       note.textContent = "Not loading? Use the link above to open it.";

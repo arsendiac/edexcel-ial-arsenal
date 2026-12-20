@@ -1156,7 +1156,7 @@
        }
       }
      ],
-     "text": "(a) Show that 16 2 x 3 k 2 + bk + 2046 ( ) dx = ak 5 x 1 where a and b are integers to be found. (5)",
+     "text": "(a) Show that 16 ∫ 2 x − k 2 + bk + 2046 ( ) dx = ak 5 x 1 where a and b are integers to be found. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1362,7 +1362,7 @@
        }
       }
      ],
-     "text": "Given 3 O • un O 153 n 1 • b = a + 9 (b) show that a 2 – 5a – 66 = 0 (3)",
+     "text": "Given 3 =∑ • un = 153 n 1 • b = a + 9 (b) show that a 2 – 5a – 66 = 0 (3)",
      "kindGuessed": "calc"
     },
     {

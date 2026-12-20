@@ -372,7 +372,7 @@
        }
       }
      ],
-     "text": "7 A student uses a piece of string to attach a mass of 0.4 kg to a mass of 0.5 kg. She then places the string over a pulley, as shown. pulley string 0.4 kg mass 0.5 kg mass Which of the following gives the acceleration of the 0.5 kg mass in m s –2 ? . / 0 5 . 3 0 4 . 9 81 . A 0 5 . . / 0 5 . 3 0 4 . 9 81 . B 0 5 . 1 0 4 . C 0 5 . 9 81 . 0 5 . 3 0 4 . D 0 5 . 9 81 . 0 5 . 1 0 4 .",
+     "text": "7 A student uses a piece of string to attach a mass of 0.4 kg to a mass of 0.5 kg. She then places the string over a pulley, as shown. pulley string 0.4 kg mass 0.5 kg mass Which of the following gives the acceleration of the 0.5 kg mass in m s –2 ? ( ) × 0 5 . − 0 4 . 9 81 . A 0 5 . ( ) × 0 5 . − 0 4 . 9 81 . B 0 5 . + 0 4 . C 0 5 . × 9 81 . 0 5 . − 0 4 . D 0 5 . × 9 81 . 0 5 . + 0 4 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -624,7 +624,7 @@
        }
       }
      ],
-     "text": "12 A sailing boat is moving through water. The force of the wind on the boat is 350 N towards north. The force of the water on the boat is 410 N at an angle of 120° from north, as shown. Not to scale 350 N 120 boat 410 N Determine the magnitude and direction of the resultant force on the boat using a scaled vector diagram.",
+     "text": "12 A sailing boat is moving through water. The force of the wind on the boat is 350 N towards north. The force of the water on the boat is 410 N at an angle of 120° from north, as shown. Not to scale 350 N 120° boat 410 N Determine the magnitude and direction of the resultant force on the boat using a scaled vector diagram.",
      "kindGuessed": "calc"
     }
    ],
@@ -1165,7 +1165,7 @@
        }
       }
      ],
-     "text": "(b) The running blade is made from a single material. The table shows the compressive breaking stress of three materials used to make different running blades. Material Compressive breaking stress / MPa Glass fibre 320 Carbon fibre 400 Hybrid fibre 340 2. The maximum compressive The cross‑sectional area of the running blade is 8.5 cm force that can be applied to the running blade before it breaks is 330 kN. Deduce which material the running blade is made from. (3)",
+     "text": "(b) The running blade is made from a single material. The table shows the compressive breaking stress of three materials used to make different running blades. Material Compressive breaking stress / MPa Glass fibre 320 Carbon fibre 400 Hybrid fibre 340 The cross‑sectional area of the running blade is 8.5 cm 2. The maximum compressive force that can be applied to the running blade before it breaks is 330 kN. Deduce which material the running blade is made from. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1227,7 +1227,7 @@
        }
       }
      ],
-     "text": "(a) A person attaches two spherical lifting bags to a box at the bottom of the sea, as shown. lifting bag Not to scale box 0.25 m 0.50 m 1.10 m The total weight of the box and two lifting bags filled with air is 2500 N. The diameter of each spherical lifting bag is 50 cm. Deduce whether the box will lift from the bottom of the sea. –3 density of seawater = 1020 kg m (6)",
+     "text": "(a) A person attaches two spherical lifting bags to a box at the bottom of the sea, as shown. lifting bag Not to scale box 0.25 m 0.50 m 1.10 m The total weight of the box and two lifting bags filled with air is 2500 N. The diameter of each spherical lifting bag is 50 cm. Deduce whether the box will lift from the bottom of the sea. density of seawater = 1020 kg m –3 (6)",
      "kindGuessed": "short"
     },
     {
@@ -1280,7 +1280,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the terminal velocity of the bubble of air predicted by Stokes’ law. –6 N weight of air in bubble = 1.82 × 10 –4 N upthrust on bubble = 4.77 × 10 –4 Pa s viscosity of seawater = 8.60 × 10 –3 m radius of bubble = 2.25 × 10 (3)",
+     "text": "(i) Calculate the terminal velocity of the bubble of air predicted by Stokes’ law. weight of air in bubble = 1.82 × 10 –6 N upthrust on bubble = 4.77 × 10 –4 N viscosity of seawater = 8.60 × 10 –4 Pa s radius of bubble = 2.25 × 10 –3 m (3)",
      "kindGuessed": "calc"
     },
     {

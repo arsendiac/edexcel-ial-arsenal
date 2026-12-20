@@ -81,7 +81,7 @@
        }
       }
      ],
-     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation x = 2 arctan 4     x (4)",
+     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation x = 2 arctan 4 ( ) x (4)",
      "kindGuessed": "calc"
     },
     {
@@ -120,7 +120,7 @@
        }
       }
      ],
-     "text": "Using the iteration formula   4 xn+1 = 2 arctan  x1 = 2  xn (b) find the value of x2 and the value of x6 , giving your answers to 3 decimal places. (3)",
+     "text": "Using the iteration formula ( ) 4 xn+1 = 2 arctan x1 = 2 xn (b) find the value of x2 and the value of x6 , giving your answers to 3 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -182,7 +182,7 @@
        }
       }
      ],
-     "text": "2. (a) Show that 1 −cos 2 x x º k tan x x ¹ (90n)° n   2 sin 2 where k is a constant to be found. (3)",
+     "text": "2. (a) Show that 1 −cos 2 x x ≡ k tan x x ≠ (90n)° n ∈ ℤ 2 sin 2 where k is a constant to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1214,7 +1214,7 @@
        }
       }
      ],
-     "text": "The function g is defined by π π     g(θ ) = 10 + 12 sin 2 θ −  − 5 cos 2 θ −  θ > 0       6 6 Find (b) (i) the minimum value of g(θ ) (ii) the smallest value of θ at which the minimum value occurs. (3)",
+     "text": "The function g is defined by π π ( ) ( ) g(θ ) = 10 + 12 sin 2 θ − − 5 cos 2 θ − θ > 0 6 6 Find (b) (i) the minimum value of g(θ ) (ii) the smallest value of θ at which the minimum value occurs. (3)",
      "kindGuessed": "calc"
     },
     {

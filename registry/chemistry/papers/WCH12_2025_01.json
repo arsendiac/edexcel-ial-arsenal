@@ -1477,7 +1477,7 @@
        }
       }
      ],
-     "text": "(i) Draw a curve to represent the distribution at a higher temperature. (1) Fraction of particles with a speciﬁc energy Energy Ea",
+     "text": "(i) Draw a curve to represent the distribution at a higher temperature. (1) Fraction of particles with a specific energy Energy Ea",
      "kindGuessed": "short"
     },
     {
@@ -2053,7 +2053,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the enthalpy change per mole of methanol produced, using the bond enthalpies shown. H H H 2 H C H + O O ⇋ 2 C H H O H Bond Enthalpy / kJ mol–1 O O 498 C H 413 C O 336 O H 464 (3)",
+     "text": "(a) Calculate the enthalpy change per mole of methanol produced, using the bond enthalpies shown. H H H 2 H C H + O O ⇌ 2 C H H O H Bond Enthalpy / kJ mol–1 O O 498 C H 413 C O 336 O H 464 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2398,7 +2398,7 @@
        }
       }
      ],
-     "text": "(iii) A one‑step process is being developed. This is carried out at 101 kPa and 800 °C. CH4 + ½O2  CH3OH ΔH = –164.3 kJ mol–1 Deduce how the reaction conditions could be changed to increase the yield, explaining why such changes may not be economical. (5)",
+     "text": "(iii) A one‑step process is being developed. This is carried out at 101 kPa and 800 °C. CH4 + ½O2 ⇌ CH3OH ΔH = –164.3 kJ mol–1 Deduce how the reaction conditions could be changed to increase the yield, explaining why such changes may not be economical. (5)",
      "kindGuessed": "short"
     }
    ],

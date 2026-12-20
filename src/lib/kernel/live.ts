@@ -19,12 +19,18 @@ export interface LiveTool extends ToolDef {
 
 interface Provider { scope: string; about: string; tools: LiveTool[] }
 const providers = new Map<string, Provider>();
+const watchers = new Set<() => void>();
+const changed = () => watchers.forEach((f) => f());
+
+/** Calls `f` whenever a lab's tools come or go (webmcp.ts passes them on to the browser's own AI). */
+export function onLiveTools(f: () => void) { watchers.add(f); }
 
 /** Register a lab's tools for as long as it is on screen. Returns the unregister function (return it from onMount). */
 export function provideKernelTools(scope: string, about: string, tools: LiveTool[]): () => void {
   const p = { scope, about, tools };
   providers.set(scope, p);
-  return () => { if (providers.get(scope) === p) providers.delete(scope); };
+  changed();
+  return () => { if (providers.get(scope) === p) { providers.delete(scope); changed(); } };
 }
 
 /** The live tools right now, and a description of each lab offering them (for the system prompt). */

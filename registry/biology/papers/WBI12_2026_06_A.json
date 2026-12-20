@@ -202,7 +202,7 @@
        }
       }
      ],
-     "text": "1 (d) Another species of rice flower plant found in Australia is also endangered. This plant produces flowers that are either male or female. The graph shows how the height above sea level affects the ratio of male : female flowers produced by these plants. 10.0 9.0 8.0 7.0 6.0 Ratio of 5.0 male : female ﬂowers 4.0 3.0 2.0 1.0 0 0 50 100 150 200 250 Height above sea level / m Describe the effect of height above sea level on the ratio of male : female flowers. (2)",
+     "text": "1 (d) Another species of rice flower plant found in Australia is also endangered. This plant produces flowers that are either male or female. The graph shows how the height above sea level affects the ratio of male : female flowers produced by these plants. 10.0 9.0 8.0 7.0 6.0 Ratio of 5.0 male : female flowers 4.0 3.0 2.0 1.0 0 0 50 100 150 200 250 Height above sea level / m Describe the effect of height above sea level on the ratio of male : female flowers. (2)",
      "kindGuessed": "short"
     }
    ],
@@ -532,7 +532,7 @@
        }
       }
      ],
-     "text": "2 (c) (ii) Some prokaryotic cells have a capsule. Which row is correct for a prokaryotic cell capsule? (1) Can cover membrane Helps cell adhere glycoproteins to surfaces A   B   C   D  ",
+     "text": "2 (c) (ii) Some prokaryotic cells have a capsule. Which row is correct for a prokaryotic cell capsule? (1) Can cover membrane Helps cell adhere glycoproteins to surfaces A ✗ ✓ B ✓ ✓ C ✗ ✗ D ✗ ✓",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1641,7 +1641,7 @@
        }
       }
      ],
-     "text": "7 (a) (i) Calculate the increase in volume of this cell. Give your answer as a whole number. Use the formula: 4 V O π r 3 3 (2)",
+     "text": "7 (a) (i) Calculate the increase in volume of this cell. Give your answer as a whole number. Use the formula: 4 V = π r 3 3 (2)",
      "kindGuessed": "calc"
     },
     {

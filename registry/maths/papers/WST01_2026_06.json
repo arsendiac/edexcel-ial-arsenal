@@ -836,7 +836,7 @@
        }
       }
      ],
-     "text": "x2 (a) (i) Show that O 268 803 ∑ y2 (ii) Find the value of (3)",
+     "text": "∑ x2 (a) (i) Show that = 268 803 ∑ y2 (ii) Find the value of (3)",
      "kindGuessed": "calc"
     },
     {
@@ -887,7 +887,7 @@
        }
       }
      ],
-     "text": "Given that xy O 102230 (b) (i) show that Syy = 2052.5 (ii) find the value of Sxy (3)",
+     "text": "∑ Given that xy = 102230 (b) (i) show that Syy = 2052.5 (ii) find the value of Sxy (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1130,7 +1130,7 @@
        }
       }
      ],
-     "text": "Events C and D are shown in the Venn diagram below, where x, y, 0.2 and 0.24 are probabilities. C D x y 0.2 0.24 (b) Find an expression in terms of x for (i) P (C) (ii) P (D ½ C) (2)",
+     "text": "Events C and D are shown in the Venn diagram below, where x, y, 0.2 and 0.24 are probabilities. C D x y 0.2 0.24 (b) Find an expression in terms of x for (i) P (C) (ii) P (D | C) (2)",
      "kindGuessed": "calc"
     },
     {

@@ -918,7 +918,7 @@
        }
       }
      ],
-     "text": "(ii) P(D ∩ Xƍ (1)",
+     "text": "(ii) P(D ∩ X′) (1)",
      "kindGuessed": "calc"
     },
     {
@@ -958,7 +958,7 @@
        }
       }
      ],
-     "text": "(iii) P(Dƍ ∪ Zƍ (2)",
+     "text": "(iii) P(D′ ∪ Z′) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1128,7 +1128,7 @@
        }
       }
      ],
-     "text": "(i) Dƍ ∩ Z (1)",
+     "text": "(i) D′ ∩ Z (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1256,7 +1256,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the value of ȝ and the value of ı (5)",
+     "text": "(a) Calculate the value of μ and the value of σ (5)",
      "kindGuessed": "calc"
     },
     {

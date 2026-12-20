@@ -21,9 +21,13 @@ import { cropUrl } from '../../../../lib/papers/crops';
 import QuestionTree, { type TreeQuestion } from '../../../../components/papers/QuestionTree.svelte';
 import QuestionPager from '../../../../components/papers/QuestionPager.svelte';
 import TypeFilter from '../../../../components/papers/TypeFilter.astro';
+import ExplorerHead from '../../../../components/papers/ExplorerHead.svelte';
+import { EX_BOOT } from '../../../../lib/papers/explorerBoot';
 import PaperExplorer from '../../../../components/papers/PaperExplorer.svelte';
 import SolveBar from '../../../../components/papers/SolveBar.svelte';
 import PaperQuestions from '../../../../components/papers/PaperQuestions.astro';
+import OwnAI from '../../../../components/kernel/OwnAI.svelte';
+import { textPageOf } from '../../../../lib/papers/textUnits';
 import { scriptHash } from '../../../../lib/cspInline';
 
 export function getStaticPaths() {
@@ -47,13 +51,15 @@ const tree: TreeQuestion[] = p.questions.map((q) => ({ n: q.number, marks: q.mar
 const marks = Object.fromEntries(p.questions.map((q) => [q.number, q.marks]));
 const withArticle = p.questions.find((q) => isPublished(q) && q.article?.length);
 const article = withArticle && JSON.stringify({ q: withArticle.number, pages: withArticle.article!.map((c) => ({ src: cropUrl(c), w: c.w, h: c.h })) });
-/* Docks the question tree before the content is drawn, if the student keeps it beside the page (the default): the
-   bundled script below runs too late for that, so the page would appear without it and then jump sideways, and a
-   page transition would show that jump. Runs at the top of the content, where .canvas is already open, so the
-   window can line up with it at once. The same rule as fit() below; change both together. */
-const EX_BOOT = `(function(){var r=document.documentElement,h=false;try{h=localStorage.getItem('arsenal-paper-tree-hidden')==='true'}catch(e){}if(h||r.getAttribute('data-surface')!=='desktop'||innerWidth<1024)return;r.setAttribute('data-explorer','');var c=document.querySelector('.flat .canvas');if(c)r.style.setProperty('--ex-top',c.getBoundingClientRect().top+'px')})()`;
+// docks the question tree before the content is drawn (see explorerBoot.ts)
 Astro.csp?.insertScriptHash(await scriptHash(EX_BOOT));
 const facts = [`${p.totalMarks} marks`, time, p.questions.length ? `${p.questions.length} questions` : ''].filter(Boolean);
+
+/* the whole paper, for the student's own AI (OwnAI.svelte) */
+const via = [...new Map([p.source.qp, ...(ms ? [ms] : [])].map((x) => [x.via.name, x.via])).values()];
+const href = `/papers/${s.id}/${paperSlug(p)}/`;   // either design opens it
+const ownPaper = { id: p.id, title: `${p.unit} ${seriesName(p)}`, unitTitle: unit?.title ?? '', href, text: textPageOf(href), ms: !!ms,
+  credit: via.map((v) => `Shared by ${v.name} (${v.url}). ${v.credit}`).join(' ') };
 
 /* the paper browser: every unit with papers, its years newest first, each year's series in order */
 const month = (x: Paper) => seriesName(x, true).split(' ')[0] + (x.variant ? ` (${x.variant})` : '');
@@ -68,6 +74,7 @@ const browse = s.units.map((u) => {
 }).filter((u) => u.years.length);
 ---
 <Shell
+  hardNav
   title={`${p.unit} ${seriesName(p)}`}
   description={`Edexcel IAL ${s.name} ${p.unit} (${unit?.title}), ${seriesName(p)}: every question${ms ? ' with its mark scheme' : ' (mark scheme not published yet)'}.`}
   tab={s.id}
@@ -76,18 +83,7 @@ const browse = s.units.map((u) => {
 >
   {tree.length > 0 && (
     <aside class="pq-ex" id="pq-ex" slot="side" aria-label="Questions">
-      <div class="pq-ex-head">
-        <div><span class="pq-ex-cap">Questions</span><b>{p.unit} · {seriesName(p, true)}</b></div>
-        <div class="pq-ex-btns">
-          <button type="button" class="modal-x pq-ex-dock" data-ex-dock aria-label="Keep the questions open beside the page" title="Keep open beside the page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></svg>
-          </button>
-          <button type="button" class="modal-x pq-ex-hide" data-ex-hide aria-label="Hide the questions" title="Hide">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6" /></svg>
-          </button>
-          <button type="button" class="modal-x pq-ex-x" data-ex-close aria-label="Close">✕</button>
-        </div>
-      </div>
+      <ExplorerHead cap="Questions" title={`${p.unit} · ${seriesName(p, true)}`} noun="questions" />
       <TypeFilter counts={kindCounts(p.questions)} noun={['question', 'questions']} />
       <div class="pq-ex-body"><QuestionTree client:load questions={tree} /></div>
     </aside>
@@ -106,6 +102,7 @@ const browse = s.units.map((u) => {
       <SolveBar client:idle paper={p.id} place="top" />
       <a class="btn" href={safeUrl(p.source.qp.url)}>Question paper <span class="pq-ext">PDF</span></a>
       {ms && <a class="btn" href={safeUrl(ms.url)}>Mark scheme <span class="pq-ext">PDF</span></a>}
+      {shown > 0 && <OwnAI client:idle paper={ownPaper} />}
       <PaperExplorer client:idle subject={s.id} subjectName={s.name} units={browse} currentUnit={p.unit}
         currentYear={p.series.slice(0, 4)} currentLabel={seriesName(p, true)} base={base} />
     </div>
@@ -129,6 +126,7 @@ const browse = s.units.map((u) => {
   </header>
 
   <div class="pq-body">
+    <h2 class="sr-only">Questions</h2>
     {tree.length > 0 && <QuestionPager client:load place="top" marks={marks} />}
     <div class="pq-one">
       <PaperQuestions p={p} s={s} unit={unit} papersBase={base} topicsBase={`/next/${s.id}/topics`} jump={false} articleInPanel />
@@ -140,49 +138,15 @@ const browse = s.units.map((u) => {
 </Shell>
 
 <script>
-  /* The question tree's window. On a desktop it's open beside the canvas unless the student hid it (remembered);
-     its top lines up with the canvas's, below the contribute ribbon. Otherwise (phones, tablets, a hidden or too
-     narrow window) it's a dropdown from the question bar (QuestionPager), closed by tapping outside it, Escape, or
-     picking a question. */
-  import { store } from '../../../../lib/util';
+  /* The question tree's window: beside the canvas on a desktop, else a dropdown from the question bar (QuestionPager).
+     Its docking, hiding and resizing, all remembered, are in explorerDock.ts. */
   import { qnav } from '../../../../lib/papers/paperNav.svelte';
-  import { onSurface } from '../../../../lib/surface';
+  import { mountExplorerDock } from '../../../../lib/papers/explorerDock';
 
   const root = document.documentElement;
-  const canvas = document.querySelector<HTMLElement>('.flat .canvas');
-  if (document.getElementById('pq-ex') && canvas) {
-    let hidden = store.get<boolean>('paper-tree-hidden', false);
-    const wide = () => root.dataset.surface === 'desktop' && innerWidth >= 1024;
-    const fit = () => {
-      const on = wide() && !hidden;
-      if (on === root.hasAttribute('data-explorer')) return;
-      // the canvas becomes (or stops being) the scroller: keep the reading position
-      const was = getComputedStyle(canvas).overflowY === 'auto';
-      const y = was ? canvas.scrollTop : scrollY;
-      root.toggleAttribute('data-explorer', on);
-      const now = getComputedStyle(canvas).overflowY === 'auto';
-      if (now !== was) { if (now) canvas.scrollTop = y; else scrollTo(0, y); }
-    };
-    const place = () => root.style.setProperty('--ex-top', `${canvas.getBoundingClientRect().top}px`);
-    new ResizeObserver(place).observe(canvas);
-    addEventListener('resize', () => { fit(); place(); });
-    // the surface is worked out a frame after a resize, so a window maximised from phone size refits then
-    onSurface(() => { fit(); place(); });
-    fit(); place();
-    const setHidden = (h: boolean) => { hidden = h; store.set('paper-tree-hidden', h); fit(); };
-    // hidden, the tree is still a dropdown from the question bar, whose header can dock it again
-    document.querySelector('[data-ex-hide]')?.addEventListener('click', () => setHidden(true));
-    document.querySelector('[data-ex-dock]')?.addEventListener('click', () => { qnav.exOpen = false; setHidden(false); });
-    /* The choice is kept for every paper, so read it again whenever this page could be out of date: back from the
-       browser's back/forward cache, prerendered on hover before the choice changed, or changed in another tab. */
-    // docking from here closes the dropdown, as the dock button does, or Hide would bring it straight back
-    const sync = () => { hidden = store.get<boolean>('paper-tree-hidden', hidden); if (!hidden) qnav.exOpen = false; fit(); place(); };
-    addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
-    document.addEventListener('prerenderingchange', sync);
-    addEventListener('storage', (e) => { if (e.key === 'arsenal-paper-tree-hidden') sync(); });
-    for (const b of document.querySelectorAll('[data-ex-close]')) b.addEventListener('click', () => (qnav.exOpen = false));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && qnav.exOpen) qnav.exOpen = false; });
-  }
+  // on a phone the list of papers that asked a part before starts folded: it could be taller than the question itself
+  if (root.dataset.surface === 'phone') for (const d of document.querySelectorAll<HTMLDetailsElement>('.seen-more')) d.open = false;
+  if (document.getElementById('pq-ex')) mountExplorerDock((open) => { qnav.exOpen = open; });
   /* Biology Unit 5: the article opens in the booklet's side panel (DataBooklet.svelte) */
   document.addEventListener('click', (e) => {
     if ((e.target as Element).closest?.('[data-open-article]')) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'article' }));

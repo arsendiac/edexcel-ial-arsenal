@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1: (a) Use the definition of cosh x in terms of exponentials to show that x x x 1 x 2 cosh 5 cosh cosh 6 cosh 4 (2)",
+     "text": "1: (a) Use the definition of cosh x in terms of exponentials to show that x x ≡ x + x 2 cosh 5 cosh cosh 6 cosh 4 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -106,7 +106,7 @@
        }
       }
      ],
-     "text": "(b) Hence determine the exact values of x for which cosh 6 x 1 cosh 4 x O 8 cosh x giving your answers in terms of natural logarithms in simplest form. (4)",
+     "text": "(b) Hence determine the exact values of x for which cosh 6 x + cosh 4 x = 8 cosh x giving your answers in terms of natural logarithms in simplest form. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "1 x (i) d 2 4 x 1 8 x 1 9 (3)",
+     "text": "1 ∫ x (i) d 2 4 x + 8 x + 9 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -528,7 +528,7 @@
        }
       }
      ],
-     "text": "(a) Show that d y x 3 1 O d x x x 2 1 1 (2)",
+     "text": "(a) Show that d y x − 1 = d x x x 2 1 + (2)",
      "kindGuessed": "calc"
     },
     {
@@ -654,7 +654,7 @@
        }
       }
      ],
-     "text": "(a) Show that, for n  1 . / n 3 1 6 n I O 4 nI 1 8 \u001b 6 3 2 n n 3 1 (5)",
+     "text": "(a) Show that, for n ≥ 1 ( ) n 3 + 6 n I = 4 nI + 8 × 6 − 2 n n − 1 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -693,7 +693,7 @@
        }
       }
      ],
-     "text": "(b) Use the reduction formula in part (a) to determine the exact value of 1 6 3 . / 3 x 3 x 3 2 2 d x 1 (4)",
+     "text": "(b) Use the reduction formula in part (a) to determine the exact value of 1 6 ∫ − ( ) 3 x 3 x − 2 2 d x 1 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -882,7 +882,7 @@
        }
       }
      ],
-     "text": "(a) Show that the area of the curved surface generated is given by π 4 2 S O 2 π cos2 x 1 1 4sin 2 d x x 0 (2)",
+     "text": "(a) Show that the area of the curved surface generated is given by π ∫ 4 2 S = 2 π cos2 x 1 + 4sin 2 d x x 0 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -923,7 +923,7 @@
        }
       }
      ],
-     "text": "(b) Hence, using the substitution 2sin 2 , show that x O sinh θ . / π . / S O ln a 1 b 1 a b 4 where a and b are integers to be determined. (7)",
+     "text": "(b) Hence, using the substitution 2sin 2 , show that x = sinh θ ( ) π ( ) S = ln a + b + a b 4 where a and b are integers to be determined. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -1010,7 +1010,7 @@
        }
       }
      ],
-     "text": ". / \u001b 3 . / (a) Determine 7 i 1 5 j 3 6 k 3 i 1 j 1 2 k (1)",
+     "text": "( ) × − ( ) (a) Determine 7 i + 5 j − 6 k 3 i + j + 2 k (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1050,7 +1050,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that the equation of Π1 can be written in the form . 8 . / O p r i j k 1 2 1 11 where p is a constant to be determined. (2)",
+     "text": "(b) Hence show that the equation of Π1 can be written in the form . 8 ( ) = p r i j k + 2 + 11 where p is a constant to be determined. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1256,7 +1256,7 @@
        }
       }
      ],
-     "text": "π The point (8 sec θ, 7 tan θ), where 0 , lies on H. θ < < 2 (b) Use calculus to show that the tangent to H at P has equation x y θ 3 θ O sec tan 1 8 7 (3)",
+     "text": "π The point (8 sec θ, 7 tan θ), where 0 , lies on H. θ < < 2 (b) Use calculus to show that the tangent to H at P has equation x y θ − θ = sec tan 1 8 7 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1334,7 +1334,7 @@
        }
       }
      ],
-     "text": "The normal to H at P • has equation 8 cos x θ 1 y θ O 7 cot 113 • meets the y‑axis at the point R (d) Write down the coordinates of R. (1)",
+     "text": "The normal to H at P • has equation 8 cos x θ + y θ = 7 cot 113 • meets the y‑axis at the point R (d) Write down the coordinates of R. (1)",
      "kindGuessed": "calc"
     },
     {

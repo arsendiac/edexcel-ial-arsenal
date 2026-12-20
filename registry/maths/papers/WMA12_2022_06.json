@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. Find the first four terms, in ascending powers of x, of the binomial expansion of 10  3  2 + x   8 Give each coefficient as an integer. (4)",
+     "text": "1. Find the first four terms, in ascending powers of x, of the binomial expansion of 10 ( 3 ) 2 + x 8 Give each coefficient as an integer. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -306,7 +306,7 @@
        }
       }
      ],
-     "text": "3. (i) Show that the following statement is false: “ (n + 1)3 − n3 is prime for all n ∈  ” (2)",
+     "text": "3. (i) Show that the following statement is false: “ (n + 1)3 − n3 is prime for all n ∈ ℕ ” (2)",
      "kindGuessed": "calc"
     },
     {
@@ -524,7 +524,7 @@
        }
       }
      ],
-     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Solve, for −180° < θ  180° , the equation 3 tan (θ + 43°) = 2 cos (θ + 43°) (6)",
+     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Solve, for −180° < θ ≤ 180° , the equation 3 tan (θ + 43°) = 2 cos (θ + 43°) (6)",
      "kindGuessed": "calc"
     }
    ],

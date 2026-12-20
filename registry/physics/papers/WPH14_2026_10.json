@@ -292,7 +292,7 @@
       }
      ],
      "ms": [],
-     "text": "8 An alpha particle approaches a gold nucleus and is deflected. The gold nucleus contains 79 protons. When the distance between the gold nucleus and the alpha particle is r, the electrostatic force is 24.0 N. Which of the following expressions gives r in m? 79 × 1.6 × 10 3 19 A 4π × 8.85 × 10 3 12 × 24.0 2 × 79 × 1.6 × 10 3 19 B 4π × 8.85 × 10 3 12 × 24.0 . / 2 79 × 1.6 × 10 3 19 C 4π × 8.85 × 10 3 12 × 24.0 . / 2 2 × 79 × 1.6 × 10 3 19 D 4π × 8.85 × 10 3 12 × 24.0",
+     "text": "8 An alpha particle approaches a gold nucleus and is deflected. The gold nucleus contains 79 protons. When the distance between the gold nucleus and the alpha particle is r, the electrostatic force is 24.0 N. Which of the following expressions gives r in m? 79 × 1.6 × 10 − 19 A 4π × 8.85 × 10 − 12 × 24.0 2 × 79 × 1.6 × 10 − 19 B 4π × 8.85 × 10 − 12 × 24.0 ( ) 2 79 × 1.6 × 10 − 19 C 4π × 8.85 × 10 − 12 × 24.0 ( ) 2 2 × 79 × 1.6 × 10 − 19 D 4π × 8.85 × 10 − 12 × 24.0",
      "kindGuessed": "mcq"
     }
    ],
@@ -363,7 +363,7 @@
       }
      ],
      "ms": [],
-     "text": "10 A magnet provides a uniform magnetic field of magnetic flux density 0.025 T. A wire carrying a current of 0.54 A is in the magnetic field, as shown. North 0.54 A 30 South 0.063 m Which row of the table is correct for the magnitude and the direction of the force? Magnitude of force / N Direction of force A 0.025 × 0.54 × 0.063 sin 30° into the page B 0.025 × 0.54 × 0.063 into the page C 0.025 × 0.54 × 0.063 sin 30° out of the page D 0.025 × 0.54 × 0.063 out of the page",
+     "text": "10 A magnet provides a uniform magnetic field of magnetic flux density 0.025 T. A wire carrying a current of 0.54 A is in the magnetic field, as shown. North 0.54 A 30° South 0.063 m Which row of the table is correct for the magnitude and the direction of the force? Magnitude of force / N Direction of force A 0.025 × 0.54 × 0.063 sin 30° into the page B 0.025 × 0.54 × 0.063 into the page C 0.025 × 0.54 × 0.063 sin 30° out of the page D 0.025 × 0.54 × 0.063 out of the page",
      "kindGuessed": "mcq"
     }
    ],

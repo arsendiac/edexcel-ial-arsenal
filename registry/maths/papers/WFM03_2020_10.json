@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. (a) Use the definition of sinh x in terms of exponentials to show that sinh 3x º 4 sinh3 x + 3 sinh x (2)",
+     "text": "1. (a) Use the definition of sinh x in terms of exponentials to show that sinh 3x ≡ 4 sinh3 x + 3 sinh x (2)",
      "kindGuessed": "calc"
     },
     {
@@ -454,7 +454,7 @@
        }
       }
      ],
-     "text": "(a) Show that, for n  2 In = x n sin x + nx n–1 cos x – n(n – 1)In–2 (4)",
+     "text": "(a) Show that, for n ≥ 2 In = x n sin x + nx n–1 cos x – n(n – 1)In–2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -782,7 +782,7 @@
        }
       }
      ],
-     "text": "1 − 1 1     B = 1 1 1    1 2 4  The straight line l1 is mapped onto the straight line l2 by the transformation represented by the matrix B. The equation of l2 is (r – (12i + 4j + 6k)) × (–6i + 2j + 3k) = 0 (b) Find a vector equation for the line l1 (4)",
+     "text": "1 − 1 1 ( ) B = 1 1 1 1 2 4 The straight line l1 is mapped onto the straight line l2 by the transformation represented by the matrix B. The equation of l2 is (r – (12i + 4j + 6k)) × (–6i + 2j + 3k) = 0 (b) Find a vector equation for the line l1 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -870,7 +870,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 2 x y  d  +  d  = 2cosh 2 t     t t d d (3)",
+     "text": "(a) Show that 2 2 x y ( d ) + ( d ) = 2cosh 2 t t t d d (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1113,7 +1113,7 @@
        }
       }
      ],
-     "text": "The point P(2, 0, 3) lies on P1 The line m, which passes through P, is parallel to l. The point Q (3, 2, 1) lies on P2 The line n, which passes through Q, is also parallel to l. (b) Find, in exact simplified form, the shortest distance between m and n. (5)",
+     "text": "The point P(2, 0, 3) lies on Π1 The line m, which passes through P, is parallel to l. The point Q (3, 2, 1) lies on Π2 The line n, which passes through Q, is also parallel to l. (b) Find, in exact simplified form, the shortest distance between m and n. (5)",
      "kindGuessed": "calc"
     }
    ],

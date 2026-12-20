@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 Which statement(s) about haemoglobin and carbon monoxide poisoning is/are correct? 1 Haemoglobin is an iron(III) complex. 2 Haemoglobin contains a polydentate ligand. 3 \u0007Carbon monoxide replaces an oxygen molecule bound to haemoglobin by ligand exchange. A 1, 2 and 3 are correct B only 1 and 2 are correct C only 2 and 3 are correct D only 3 is correct",
+     "text": "2 Which statement(s) about haemoglobin and carbon monoxide poisoning is/are correct? 1 Haemoglobin is an iron(III) complex. 2 Haemoglobin contains a polydentate ligand. 3 Carbon monoxide replaces an oxygen molecule bound to haemoglobin by ligand exchange. A 1, 2 and 3 are correct B only 1 and 2 are correct C only 2 and 3 are correct D only 3 is correct",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -579,7 +579,7 @@
        }
       }
      ],
-     "text": "(b) The structure of isoleucine with two types of protons labelled X and Y is shown. HX H NH2 O HY 3C C C C C OH HX CH3 H What are the expected splitting patterns of the peaks for these hydrogen atoms in the high resolution proton NMR spectrum of isoleucine? (1) Splitting pattern of the peak Splitting pattern of the peak for the two hydrogen atoms for the three hydrogen atoms labelled HX Y labelled H3 A doublet doublet B doublet triplet C quintet (multiplet of five) doublet D quintet (multiplet of five) triplet",
+     "text": "(b) The structure of isoleucine with two types of protons labelled X and Y is shown. HX H NH2 O HY 3C C C C C OH HX CH3 H What are the expected splitting patterns of the peaks for these hydrogen atoms in the high resolution proton NMR spectrum of isoleucine? (1) Splitting pattern of the peak Splitting pattern of the peak for the two hydrogen atoms for the three hydrogen atoms labelled HX labelled H3 Y A doublet doublet B doublet triplet C quintet (multiplet of five) doublet D quintet (multiplet of five) triplet",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -790,7 +790,7 @@
        }
       }
      ],
-     "text": "(b) The equation for the reaction is shown. Fe3+(aq) + Cr2+(aq) → Fe2+(aq) + Cr3+(aq) What is taking place in this reaction? (1) A \u0007chromium(II) ions act as an oxidising agent and iron(III) ions are oxidised B chromium(II) ions act as a reducing agent and iron(III) ions are oxidised C \u0007chromium(II) ions act as an oxidising agent and iron(III) ions are reduced D chromium(II) ions act as a reducing agent and iron(III) ions are reduced",
+     "text": "(b) The equation for the reaction is shown. Fe3+(aq) + Cr2+(aq) → Fe2+(aq) + Cr3+(aq) What is taking place in this reaction? (1) A chromium(II) ions act as an oxidising agent and iron(III) ions are oxidised B chromium(II) ions act as a reducing agent and iron(III) ions are oxidised C chromium(II) ions act as an oxidising agent and iron(III) ions are reduced D chromium(II) ions act as a reducing agent and iron(III) ions are reduced",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -890,7 +890,7 @@
        }
       }
      ],
-     "text": "10 Which is correct for the formation of the delocalised ring of electrons in benzene? Orbital overlap Bond formed σ A p – p π B p – p σ s – s C π s – s D",
+     "text": "10 Which is correct for the formation of the delocalised ring of electrons in benzene? Orbital overlap Bond formed A p – p σ p – p π B s – s σ C s – s π D",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1205,7 +1205,7 @@
        }
       }
      ],
-     "text": "(ii) Four different oxidation states of vanadium are given in the table. Complete the table. (2) Oxidation number of Formula of the ion Colour of the ion vanadium + +5 VO2 yellow +4 +3 +2",
+     "text": "(ii) Four different oxidation states of vanadium are given in the table. Complete the table. (2) Oxidation number of Formula of the ion Colour of the ion vanadium +5 VO2 + yellow +4 +3 +2",
      "kindGuessed": "short"
     },
     {
@@ -1725,7 +1725,7 @@
        }
       }
      ],
-     "text": "(f) Carnosine can be converted in a laboratory into anserine, which plays a similar role in birds to carnosine in humans. O O OH OH H2N NH NH N H2N N NH N O O carnosine anserine Suggest a reagent that could be used to convert carnosine into anserine. (1)",
+     "text": "(f) Carnosine can be converted in a laboratory into anserine, which plays a similar role in birds to carnosine in humans. O O OH OH H2N NH N H2N NH N O NH O N carnosine anserine Suggest a reagent that could be used to convert carnosine into anserine. (1)",
      "kindGuessed": "short"
     }
    ],
@@ -2322,7 +2322,7 @@
        }
       }
      ],
-     "text": "(i) Complete the equation for the reaction shown. (2) .........NaOH → .........NaClO + .........NaMnO4 + .........NaCl + .........H2O",
+     "text": "(i) Complete the equation for the reaction shown. (2) .........NaClO + .........NaOH → .........NaMnO4 + .........NaCl + .........H2O",
      "kindGuessed": "short"
     },
     {
@@ -2486,7 +2486,7 @@
        }
       }
      ],
-     "text": "(ii) Compare the feasibility of these two disproportionation reactions by using the E d cell values. (2)",
+     "text": "(ii) Compare the feasibility of these two disproportionation reactions by using the E ⦵ cell values. (2)",
      "kindGuessed": "short"
     },
     {

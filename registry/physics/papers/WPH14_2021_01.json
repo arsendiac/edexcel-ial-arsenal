@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 A particle has a mass of 3.17 × 10−27 kg. Which of the following gives the mass in GeV/c2? × × × × 3 17 . 10 − 10 1 6 . 10 − 27 9 19 A × 3 00 . 10 8 × × × × 3 17 . 10 − 10 1 6 . 10 − 27 9 19 B ( ) 8 2 3 00 . × 10 ( ) 8 2 C 3 17 . × 10 × 3 00 . × 10 − 27 × 1 6 . 10 − 19 ( ) 8 2 D 3 17 . × 10 × 3 00 . × 10 − 27 × × 10 1 6 . 10 − 9 19",
+     "text": "4 A particle has a mass of 3.17 × 10−27 kg. Which of the following gives the mass in GeV/c2? 3 17 . × 10 − 27 × 10 9 × 1 6 . × 10 − 19 A 3 00 . × 10 8 3 17 . × 10 − 27 × 10 9 × 1 6 . × 10 − 19 B ( 8 2 ) 3 00 . × 10 ( 8 2 ) C 3 17 . × 10 − 27 × 3 00 . × 10 1 6 . × 10 − 19 ( 8 2 ) D 3 17 . × 10 − 27 × 3 00 . × 10 10 9 × 1 6 . × 10 − 19",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -369,7 +369,7 @@
        }
       }
      ],
-     "text": "7 Point charges of 2 μC and 3 μC are placed 1.2 m apart as shown. 0.4 m 0.8 m 2 μC X 3 μC What is the electric field strength at the point labelled X? × × − − 2 10 6 3 10 6 + A ε ε 4π (0.4) 2 4π (0.8) 2 0 0 2 × 10 3 × 10 − 6 − 6 − B 4π (0.4) ε 4π (0.8) ε 2 2 0 0 × × − − 2 10 6 3 10 6 + C ε ε 4π (0.8) 2 4π (0.4) 2 0 0 2 × 10 3 × 10 − 6 − 6 − D 4π (0.8) ε 4π (0.4) ε 2 2 0 0",
+     "text": "7 Point charges of 2 μC and 3 μC are placed 1.2 m apart as shown. 0.4 m 0.8 m 2 μC X 3 μC What is the electric field strength at the point labelled X? × − × − 2 10 6 3 10 6 A + ε ε 4π (0.4) 2 4π (0.8) 2 0 0 2 × 10 − 6 3 × 10 − 6 B − 4π (0.4) ε 2 4π (0.8) ε 2 0 0 × − × − 2 10 6 3 10 6 C + ε ε 4π (0.8) 2 4π (0.4) 2 0 0 2 × 10 − 6 3 × 10 − 6 D − 4π (0.8) ε 2 4π (0.4) ε 2 0 0",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -521,7 +521,7 @@
        }
       }
      ],
-     "text": "10 A charged capacitor is connected across a resistor of resistance R and the current in the resistor is measured. A graph of ln (current) against time is plotted and the gradient of the graph is determined. Which of the following gives the capacitance of the capacitor? A –gradient × R 3 1 B R ( gradient ) −R C gradient D −gradient R",
+     "text": "10 A charged capacitor is connected across a resistor of resistance R and the current in the resistor is measured. A graph of ln (current) against time is plotted and the gradient of the graph is determined. Which of the following gives the capacitance of the capacitor? A –gradient × R − 1 B ( gradient × R ) −R C gradient D −gradient R",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }

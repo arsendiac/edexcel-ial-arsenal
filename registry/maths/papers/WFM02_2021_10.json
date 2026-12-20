@@ -116,7 +116,7 @@
        }
       }
      ],
-     "text": "2. Use algebra to determine the set of values of x for which x  x + 3 2 − x x (Solutions relying entirely on graphical methods are not acceptable.) (8)",
+     "text": "2. Use algebra to determine the set of values of x for which x ≤ x + 3 2 − x x (Solutions relying entirely on graphical methods are not acceptable.) (8)",
      "kindGuessed": "calc"
     }
    ],
@@ -366,7 +366,7 @@
        }
       }
      ],
-     "text": "π of tan2 x in ascending powers of (b) Hence determine the Taylor series expansion about 3 3 π π     x x −  up to and including the term in − , giving each coefficient in       3 3 simplest form. (3)",
+     "text": "π of tan2 x in ascending powers of (b) Hence determine the Taylor series expansion about 3 3 π π ( ) ( ) x x − up to and including the term in − , giving each coefficient in 3 3 simplest form. (3)",
      "kindGuessed": "calc"
     }
    ],

@@ -715,7 +715,7 @@
        }
       }
      ],
-     "text": "(ii) When surrounded by air, the power of a lens this shape can be calculated using the equation n − n 1   P = lens air  n r air where r is the radius of the curve that forms the lens nair is the refractive index of air nlens is the refractive index of the liquid. Determine the value of nlens when r = 0.070 m. (3)",
+     "text": "(ii) When surrounded by air, the power of a lens this shape can be calculated using the equation n − n ( 1 ) P = lens air n r air where r is the radius of the curve that forms the lens nair is the refractive index of air nlens is the refractive index of the liquid. Determine the value of nlens when r = 0.070 m. (3)",
      "kindGuessed": "calc"
     }
    ],

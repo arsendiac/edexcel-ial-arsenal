@@ -92,7 +92,7 @@
        }
       }
      ],
-     "text": "(a) Show that gR 2 v 2 O 1 C x where C is a constant. (3)",
+     "text": "(a) Show that gR 2 v 2 = + C x where C is a constant. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -216,7 +216,7 @@
        }
       }
      ],
-     "text": "(a) Use the principle of conservation of mechanical energy to show that ó O 100 91 mg (5)",
+     "text": "(a) Use the principle of conservation of mechanical energy to show that λ = 100 91 mg (5)",
      "kindGuessed": "calc"
     },
     {
@@ -578,7 +578,7 @@
        }
       }
      ],
-     "text": "A uniform lamina L is in the shape of a semicircle with centre B and diameter AC = 8a. The semicircle with diameter AB is removed from L and attached to the straight edge BC to form the template T, shown shaded in Figure 4. L T A C A C B B 8a 4a Figure 4 The distance of the centre of mass of T from AC is d. O 4 a (b) Show that d ° (5)",
+     "text": "A uniform lamina L is in the shape of a semicircle with centre B and diameter AC = 8a. The semicircle with diameter AB is removed from L and attached to the straight edge BC to form the template T, shown shaded in Figure 4. L T A C A C B B 8a 4a Figure 4 The distance of the centre of mass of T from AC is d. = 4 a (b) Show that d π (5)",
      "kindGuessed": "calc"
     },
     {
@@ -732,7 +732,7 @@
        }
       }
      ],
-     "text": "The particle P is now held at the point that is a distance 2l vertically below A and released from rest. At time t, the vertical displacement of P from E is x, where x is measured vertically downwards. O 3 8 g (b) Show that x l x (4)",
+     "text": "The particle P is now held at the point that is a distance 2l vertically below A and released from rest. At time t, the vertical displacement of P from E is x, where x is measured vertically downwards. = −8 g (b) Show that ¨¨x l x (4)",
      "kindGuessed": "calc"
     },
     {
@@ -871,7 +871,7 @@
        }
       }
      ],
-     "text": "(a) use the principle of conservation of mechanical energy to show that 36 v O u 3 gr 2 2 13 (3)",
+     "text": "(a) use the principle of conservation of mechanical energy to show that 36 v = u − gr 2 2 13 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -910,7 +910,7 @@
        }
       }
      ],
-     "text": "41 (b) show that u  gr 2 13 (4)",
+     "text": "41 (b) show that u ≥ gr 2 13 (4)",
      "kindGuessed": "calc"
     },
     {

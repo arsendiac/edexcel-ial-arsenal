@@ -595,7 +595,7 @@
        }
       }
      ],
-     "text": "(i) An index of diversity (D) is calculated using the formula: . / N N 3 1 D O \u001b . / n n 3 1 Calculate the index of diversity for sampling site A. Use the table and formula to help you. Give your answer to two significant figures. (2)",
+     "text": "(i) An index of diversity (D) is calculated using the formula: ( ) N N − 1 D = ∑ ( ) n n − 1 Calculate the index of diversity for sampling site A. Use the table and formula to help you. Give your answer to two significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1650,7 +1650,7 @@
        }
       }
      ],
-     "text": "(b) A student used a microscope and a graticule to view a human egg cell. The actual diameter of the egg cell was calculated to be 0.10 mm. Calculate the volume of this egg cell in µm3. Use the formula: 4 V O π r 3 3 Give your answer in standard form. (2)",
+     "text": "(b) A student used a microscope and a graticule to view a human egg cell. The actual diameter of the egg cell was calculated to be 0.10 mm. Calculate the volume of this egg cell in µm3. Use the formula: 4 V = π r 3 3 Give your answer in standard form. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1875,7 +1875,7 @@
        }
       }
      ],
-     "text": "(ii) The egg cells of group A were placed in a Petri dish and a solution containing 1000 sperm cells was added. This was repeated for group B. The Petri dishes were incubated at 37 °C. After 24 hours, the percentage of egg cells that had been fertilised was determined. The number of sperm cells in each egg cell was counted. The graph shows the results of this investigation. Key group A group B 100 90 80 70 60 Percentage of fertilised egg 50 cells (%) 40 30 20 10 0 1 2 3 4 5 6 Number of sperm cells inside each egg cell Explain the results of this investigation. (5)",
+     "text": "(ii) The egg cells of group A were placed in a Petri dish and a solution containing 1000 sperm cells was added. This was repeated for group B. The Petri dishes were incubated at 37 °C. After 24 hours, the percentage of egg cells that had been fertilised was determined. The number of sperm cells in each egg cell was counted. The graph shows the results of this investigation. Key group A group B 100 90 80 70 60 Percentage of fertilised egg 50 cells (%) 40 30 20 10 0 1 2 3 4 5 ≥ 6 Number of sperm cells inside each egg cell Explain the results of this investigation. (5)",
      "kindGuessed": "short"
     }
    ],
@@ -2009,7 +2009,7 @@
        }
       }
      ],
-     "text": "(ii) Which row shows the organelles that have or produce ribosomes? (1) Organelle P Q R S A × ×   B × ×   C × ×   D × ×  ",
+     "text": "(ii) Which row shows the organelles that have or produce ribosomes? (1) Organelle P Q R S A × × ✓ ✓ B × × ✓ ✓ C × × ✓ ✓ D × × ✓ ✓",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },

@@ -428,7 +428,7 @@
        }
       }
      ],
-     "text": "w Shan decided to code the data using x = t – 6 and y O 3 5 2 (f) Write down the value of the product moment correlation coefficient between x and y (1)",
+     "text": "w Shan decided to code the data using x = t – 6 and y = − 5 2 (f) Write down the value of the product moment correlation coefficient between x and y (1)",
      "kindGuessed": "calc"
     },
     {
@@ -620,7 +620,7 @@
        }
       }
      ],
-     "text": "The weight, w grams, of each of the 81 salmon is recorded to the nearest gram. The recorded results for the 81 salmon are summarised in the box plot below. 1000 2000 3000 4000 5000 6000 7000 8000 Weight of salmon (w grams) (c) Find the maximum number of salmon that have weights in the interval 4600 < w  7700 (1)",
+     "text": "The weight, w grams, of each of the 81 salmon is recorded to the nearest gram. The recorded results for the 81 salmon are summarised in the box plot below. 1000 2000 3000 4000 5000 6000 7000 8000 Weight of salmon (w grams) (c) Find the maximum number of salmon that have weights in the interval 4600 < w ≤ 7700 (1)",
      "kindGuessed": "draw"
     },
     {
@@ -982,7 +982,7 @@
        }
       }
      ],
-     "text": "Find the exact value of (b) P (1 < Y  4) (2)",
+     "text": "Find the exact value of (b) P (1 < Y ≤ 4) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1061,7 +1061,7 @@
        }
       }
      ],
-     "text": "The random variable X = 15 – 2Y (d) Calculate P(Y  X) (3)",
+     "text": "The random variable X = 15 – 2Y (d) Calculate P(Y ≥ X) (3)",
      "kindGuessed": "calc"
     },
     {

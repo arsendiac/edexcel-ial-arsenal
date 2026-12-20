@@ -180,7 +180,7 @@
        }
       }
      ],
-     "text": "(b) Find the first three terms, in ascending powers of x, of the binomial expansion of 5  2  − x 2   5 giving each term in simplest form. (3)",
+     "text": "(b) Find the first three terms, in ascending powers of x, of the binomial expansion of 5 ( 2 ) − x 2 5 giving each term in simplest form. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -371,7 +371,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the exact value of 50 ∑  nπ    2 n + cos       3   n = 1 You must make your method clear. (4)",
+     "text": "(b) Hence find the exact value of 50 ∑ { nπ } ( ) 2 n + cos 3 n = 1 You must make your method clear. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -662,7 +662,7 @@
        }
       }
      ],
-     "text": "π  x  2 π (b) Hence solve for – 2 (3 cos 2x – tan 2x)cos 2x = 2 (5)",
+     "text": "π ≤ x ≤ 2 π (b) Hence solve for – 2 (3 cos 2x – tan 2x)cos 2x = 2 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1376,7 +1376,7 @@
        }
       }
      ],
-     "text": "(i) write, in simplest form, in terms of a, (a) log2 9   3 (b) log2   16 (3)",
+     "text": "(i) write, in simplest form, in terms of a, (a) log2 9 ( ) 3 (b) log2 16 (3)",
      "kindGuessed": "calc"
     },
     {

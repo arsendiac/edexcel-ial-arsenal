@@ -863,7 +863,7 @@
        }
       }
      ],
-     "text": "6. P N α Figure 3 A particle of weight W newtons lies at rest on a rough horizontal surface, as shown in Figure 3. A force of magnitude P newtons is applied to the particle. The force acts at an angle α to the horizontal, where tan α = 4 3 The coefficient of friction between the particle and the surface is 1 4 Given that the particle does not move, show that W P  5 8 (7)",
+     "text": "6. P N α Figure 3 A particle of weight W newtons lies at rest on a rough horizontal surface, as shown in Figure 3. A force of magnitude P newtons is applied to the particle. The force acts at an angle α to the horizontal, where tan α = 4 3 The coefficient of friction between the particle and the surface is 1 4 Given that the particle does not move, show that W P ≤ 5 8 (7)",
      "kindGuessed": "calc"
     }
    ],

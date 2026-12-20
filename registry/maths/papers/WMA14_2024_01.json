@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "(b) Hence find the exact value of 12 x 1 3 4 x ) d x 3 x 1 2 ( 2 2 )( 1 7 giving your answer in the form p ln q + r where p, q and r are rational numbers. (6)",
+     "text": "(b) Hence find the exact value of ∫ 12 x + 3 4 x ) d x − x + 2 ( 2 2 )( 1 7 giving your answer in the form p ln q + r where p, q and r are rational numbers. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -549,7 +549,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve the differential equation y t t 2 O \u001b d cos \u001a\u0019 t y d giving your answer in the form yn = f(t) where n is an integer. (5)",
+     "text": "(b) Hence solve the differential equation y t t 2 = ( ) d cos t y d giving your answer in the form yn = f(t) where n is an integer. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -843,7 +843,7 @@
        }
       }
      ],
-     "text": "7. (a) Using the substitution u = 4x + 2 sin 2x , or otherwise, show that ° \u001a 1 2 . / x 1 x x x O ° 3 4 2 sin 2 2 2 e cos d e 1 8 0 (5)",
+     "text": "7. (a) Using the substitution u = 4x + 2 sin 2x , or otherwise, show that π ∫ 1 2 ( ) x + x x x = π − 4 2 sin 2 2 2 e cos d e 1 8 0 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -883,7 +883,7 @@
        }
       }
      ],
-     "text": "y R π O x 2 Figure 3 The curve shown in Figure 3, has equation y O x 1 x x 2 sin 2 6 e cos The region R, shown shaded in Figure 3, is bounded by the positive x-axis, the positive y-axis and the curve. The region R is rotated through 2π radians about the x-axis to form a solid. (b) Use the answer to part (a) to find the volume of the solid formed, giving the answer in simplest form. (3)",
+     "text": "y R π O x 2 Figure 3 The curve shown in Figure 3, has equation y = x + x x 2 sin 2 6 e cos The region R, shown shaded in Figure 3, is bounded by the positive x-axis, the positive y-axis and the curve. The region R is rotated through 2π radians about the x-axis to form a solid. (b) Use the answer to part (a) to find the volume of the solid formed, giving the answer in simplest form. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1164,7 +1164,7 @@
        }
       }
      ],
-     "text": "(c) Show that all points on C satisfy the equation Ax 1 B x 3 2 2 3 3 y O 3 x 2 4 3 where A and B are constants to be found. (5)",
+     "text": "(c) Show that all points on C satisfy the equation Ax + B x − 2 2 3 3 y = − x 2 4 3 where A and B are constants to be found. (5)",
      "kindGuessed": "calc"
     }
    ],

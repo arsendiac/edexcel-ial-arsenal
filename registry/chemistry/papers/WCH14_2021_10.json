@@ -365,7 +365,7 @@
        }
       }
      ],
-     "text": "5 The standard molar entropy, S , of a substance A is not affected by changes of state or changes in temperature B only changes when the temperature changes C only changes when the substance changes state D \u0007changes when the temperature changes and when the substance changes state",
+     "text": "5 The standard molar entropy, S , of a substance A is not affected by changes of state or changes in temperature B only changes when the temperature changes C only changes when the substance changes state D changes when the temperature changes and when the substance changes state",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -428,7 +428,7 @@
        }
       }
      ],
-     "text": "(a) What is the equilibrium constant, Kc , for this reaction? (1) B Kc = [ CO H ][ ] 2 A Kc = [CO][H2] [ ] C C Kc = [ CO H ][ ] D Kc = [ CO H ][ ] 2 2 [ H O ] [ H O C ][ ] 2 2",
+     "text": "(a) What is the equilibrium constant, Kc , for this reaction? (1) B Kc = [ CO H ][ ] A Kc = [CO][H2] 2 [ ] C C Kc = [ CO H ][ ] D Kc = [ CO H ][ ] 2 2 [ H O ] [ H O C ][ ] 2 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -667,7 +667,7 @@
        }
       }
      ],
-     "text": "8 When ethanoic acid and chloroethanoic acid are mixed, an equilibrium is set up. CH3COOH + CH2ClCOOH  CH3COOH2 + + CH2ClCOO− The Brønsted-Lowry acids in this equilibrium are A CH3COOH and CH2ClCOOH B CH3COOH and CH3COOH2 + C CH2ClCOOH and CH3COOH2 + D CH3COOH2 + and CH2ClCOO−",
+     "text": "8 When ethanoic acid and chloroethanoic acid are mixed, an equilibrium is set up. CH3COOH + CH2ClCOOH ⇌ CH3COOH2 + + CH2ClCOO− The Brønsted-Lowry acids in this equilibrium are A CH3COOH and CH2ClCOOH B CH3COOH and CH3COOH2 + C CH2ClCOOH and CH3COOH2 + D CH3COOH2 + and CH2ClCOO−",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }

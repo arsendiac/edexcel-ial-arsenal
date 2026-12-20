@@ -376,7 +376,7 @@
        }
       }
      ],
-     "text": "6 The diagram shows how the relative colour intensity of an aqueous solution containing 0.001 mol of chromium(III) ions varies with increasing amounts of cyanide ions, CN– . 8 7 6 Relative 5 colour 4 3 intensity 2 1 0 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Chromium(III) ions form a complex ion with EDTA4– with a greater relative colour intensity than the complex ion formed with cyanide ions. Which diagram shows the change in relative colour intensity when increasing amounts of EDTA4– are added to an aqueous solution containing 0.001 mol chromium(III) ions? A B 8 8 7 7 6 6 Relative Relative 5 5 colour 4 colour 4 3 3 intensity intensity 2 2 1 1 0 0 0 0.002 0.004 0.006 0.008 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Amount of ligand / mol C D 8 8 7 7 6 6 Relative Relative 5 5 colour 4 colour 4 3 3 intensity intensity 2 2 1 1 0 0 0 0.002 0.004 0.006 0.008 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Amount of ligand / mol",
+     "text": "6 The diagram shows how the relative colour intensity of an aqueous solution containing 0.001 mol of chromium(III) ions varies with increasing amounts of cyanide ions, CN– . 8 7 6 Relative 5 colour 4 intensity 3 2 1 0 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Chromium(III) ions form a complex ion with EDTA4– with a greater relative colour intensity than the complex ion formed with cyanide ions. Which diagram shows the change in relative colour intensity when increasing amounts of EDTA4– are added to an aqueous solution containing 0.001 mol chromium(III) ions? A B 8 8 7 7 6 6 Relative Relative 5 5 colour 4 colour 4 3 3 intensity intensity 2 2 1 1 0 0 0 0.002 0.004 0.006 0.008 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Amount of ligand / mol C D 8 8 7 7 6 6 Relative Relative 5 5 colour 4 colour 4 3 3 intensity intensity 2 2 1 1 0 0 0 0.002 0.004 0.006 0.008 0 0.002 0.004 0.006 0.008 Amount of ligand / mol Amount of ligand / mol",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -427,7 +427,7 @@
        }
       }
      ],
-     "text": "7 Persulfate ions react slowly with iodide ions at room temperature unless a catalyst of Fe2+ or Fe3+ is added to the reaction mixture. 2–(aq) + 2I–(aq) → 2SO4 2–(aq) + I2(aq) S2O8 Which of these is the most likely reason why this reaction is slow without a catalyst? A E cell is positive B ΔrH is positive C ΔStotal is positive D activation energy is high",
+     "text": "7 Persulfate ions react slowly with iodide ions at room temperature unless a catalyst of Fe2+ or Fe3+ is added to the reaction mixture. S2O8 2–(aq) + 2I–(aq) → 2SO4 2–(aq) + I2(aq) Which of these is the most likely reason why this reaction is slow without a catalyst? A E cell is positive B ΔrH is positive C ΔStotal is positive D activation energy is high",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -477,7 +477,7 @@
        }
       }
      ],
-     "text": "8 The cell diagram for an electrochemical cell is shown. Pt(s) | Fe2+(aq), Fe3+(aq) || Br2(aq), 2Br–(aq) | Pt(s) E cell = +0.32 V What are the half-equations for the reactions that occur in the half-cells? Half-equation in Half-equation in left-hand half-cell right-hand half-cell A Fe2+(aq)  Fe3+(aq) + e– 2Br–(aq)  Br2(aq) + 2e– B Fe2+(aq)  Fe3+(aq) + e– Br2(aq) + 2e–  2Br–(aq) C Fe3+(aq) + e–  Fe2+(aq) 2Br–(aq)  Br2(aq) + 2e– D Fe3+(aq) + e–  Fe2+(aq) Br2(aq) + 2e–  2Br–(aq)",
+     "text": "8 The cell diagram for an electrochemical cell is shown. Pt(s) | Fe2+(aq), Fe3+(aq) || Br2(aq), 2Br–(aq) | Pt(s) E cell = +0.32 V What are the half-equations for the reactions that occur in the half-cells? Half-equation in Half-equation in left-hand half-cell right-hand half-cell A Fe2+(aq) ⇌ Fe3+(aq) + e– 2Br–(aq) ⇌ Br2(aq) + 2e– B Fe2+(aq) ⇌ Fe3+(aq) + e– Br2(aq) + 2e– ⇌ 2Br–(aq) C Fe3+(aq) + e– ⇌ Fe2+(aq) 2Br–(aq) ⇌ Br2(aq) + 2e– D Fe3+(aq) + e– ⇌ Fe2+(aq) Br2(aq) + 2e– ⇌ 2Br–(aq)",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -787,7 +787,7 @@
        }
       }
      ],
-     "text": "(b) Benzaldehyde reacts with a Grignard reagent, followed by hydrolysis, to form 2-methyl-1-phenylbutan-1-ol. OH CH3 H H O C C C C H C H H H H H What is the formula of this Grignard reagent? (1) A CH3CH2CH2CH2MgBr B CH3CH2CH(CH3)MgBr C (CH3)2CHCH2MgBr D (CH3)3CMgBr",
+     "text": "(b) Benzaldehyde reacts with a Grignard reagent, followed by hydrolysis, to form 2-methyl-1-phenylbutan-1-ol. OH CH3 H H O C C C C C H H H H H H What is the formula of this Grignard reagent? (1) A CH3CH2CH2CH2MgBr B CH3CH2CH(CH3)MgBr C (CH3)2CHCH2MgBr D (CH3)3CMgBr",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -888,7 +888,7 @@
        }
       }
      ],
-     "text": "14 A polyamide has the repeat unit O O C C N N H H Which of these monomers can form this polyamide? O A H2N only C OH O O B H2N C C NH2 only O O C H2N C C NH2 and HO OH O O D Cl C C Cl and H2N NH2",
+     "text": "14 A polyamide has the repeat unit O O C C N N H H Which of these monomers can form this polyamide? O A H2N C only OH O O B H2N C C NH2 only O O C H2N C C NH2 and HO OH O O D Cl C C Cl and H2N NH2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -1042,7 +1042,7 @@
        }
       }
      ],
-     "text": "16 The organic compound 4-aminophenol can behave as an acid and a base. HO NH2 What is formed when 4-aminophenol reacts with hydrochloric acid? A + HO NH3 B +H2O NH2 C –O NH2 D –O NH–",
+     "text": "16 The organic compound 4-aminophenol can behave as an acid and a base. HO NH2 What is formed when 4-aminophenol reacts with hydrochloric acid? A HO NH3 + B +H2O NH2 C –O NH2 D –O NH–",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1543,7 +1543,7 @@
        }
       }
      ],
-     "text": "+ , in acidic solution may be reduced step by step through its *(e) Vanadium(V) ions, VO2 oxidation states. Compare and contrast the use of iron and tin in this reduction process. Include equations and Ecell values for any reactions that occur. State symbols are not required. (6) Use only data from these tables. Vanadium systems Electrode system E / V V3+(aq) + e–  V2+(aq) –0.26 VO2+(aq) + 2H+(aq) + e–  V3+(aq) + H2O(l) +0.34 +(aq) + 2H+(aq) + e–  VO2+(aq) + H2O(l) +1.00 VO2 Reducing agents Electrode system E / V Fe2+(aq) + 2e–  Fe(s) –0.44 Sn2+(aq) + 2e–  Sn(s) –0.14",
+     "text": "*(e) Vanadium(V) ions, VO2 + , in acidic solution may be reduced step by step through its oxidation states. Compare and contrast the use of iron and tin in this reduction process. Include equations and Ecell values for any reactions that occur. State symbols are not required. (6) Use only data from these tables. Vanadium systems Electrode system E / V V3+(aq) + e– ⇌ V2+(aq) –0.26 VO2+(aq) + 2H+(aq) + e– ⇌ V3+(aq) + H2O(l) +0.34 VO2 +(aq) + 2H+(aq) + e– ⇌ VO2+(aq) + H2O(l) +1.00 Reducing agents Electrode system E / V Fe2+(aq) + 2e– ⇌ Fe(s) –0.44 Sn2+(aq) + 2e– ⇌ Sn(s) –0.14",
      "kindGuessed": "extended"
     }
    ],
@@ -2184,7 +2184,7 @@
        }
       }
      ],
-     "text": "(ii) The standard electrode potentials, E , for the half-cells involving the oxidation states +3 and +2 for manganese and iron are shown. Mn3+(aq) + e–  Mn2+(aq) E = +1.49 V Fe3+(aq) + e–  Fe2+(aq) E = +0.77 V Explain, in terms of electronic configurations, why the E value for the Mn2+ / Mn3+ half-cell is significantly higher than that for the Fe2+ / Fe3+ half-cell. (3)",
+     "text": "(ii) The standard electrode potentials, E , for the half-cells involving the oxidation states +3 and +2 for manganese and iron are shown. Mn3+(aq) + e– ⇌ Mn2+(aq) E = +1.49 V Fe3+(aq) + e– ⇌ Fe2+(aq) E = +0.77 V Explain, in terms of electronic configurations, why the E value for the Mn2+ / Mn3+ half-cell is significantly higher than that for the Fe2+ / Fe3+ half-cell. (3)",
      "kindGuessed": "short"
     },
     {
@@ -2373,7 +2373,7 @@
        }
       }
      ],
-     "text": "(d) Manganate(VII) ions react with ethanedioate ions in acidic solution. –(aq) + 16H+(aq) + 5C2O4 2–(aq) → 2Mn2+(aq) + 8H2O(l) + 10CO2(g) 2MnO4 Two experiments were carried out: Experiment 1 Aqueous potassium manganate(VII) was added to a mixture of excess ethanedioic acid and sulfuric acid. The concentration of the manganate(VII) ions was determined as the reaction progressed. Experiment 2 The same volumes and concentrations of solutions as in Experiment 1 were used but some solid manganese(II) sulfate was dissolved in the ethanedioic acid and sulfuric acid mixture before adding the potassium manganate(VII) solution. Graphs of the concentration of manganate(VII) ions against time are shown. Experiment 1 Experiment 2 [MnO4 –] [MnO4 –] / mol dm–3 / mol dm–3 Time / s Time / s Explain, in terms of catalysis, why the graphs have different shapes. (3)",
+     "text": "(d) Manganate(VII) ions react with ethanedioate ions in acidic solution. 2MnO4 –(aq) + 16H+(aq) + 5C2O4 2–(aq) → 2Mn2+(aq) + 8H2O(l) + 10CO2(g) Two experiments were carried out: Experiment 1 Aqueous potassium manganate(VII) was added to a mixture of excess ethanedioic acid and sulfuric acid. The concentration of the manganate(VII) ions was determined as the reaction progressed. Experiment 2 The same volumes and concentrations of solutions as in Experiment 1 were used but some solid manganese(II) sulfate was dissolved in the ethanedioic acid and sulfuric acid mixture before adding the potassium manganate(VII) solution. Graphs of the concentration of manganate(VII) ions against time are shown. Experiment 1 Experiment 2 [MnO4 –] [MnO4 –] / mol dm–3 / mol dm–3 Time / s Time / s Explain, in terms of catalysis, why the graphs have different shapes. (3)",
      "kindGuessed": "short"
     },
     {

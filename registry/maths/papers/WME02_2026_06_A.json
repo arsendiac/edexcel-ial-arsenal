@@ -80,7 +80,7 @@
        }
       }
      ],
-     "text": "(a) Show that x– = 4 λ 1 17 6 (3)",
+     "text": "(a) Show that x– = 4 λ + 17 6 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -234,7 +234,7 @@
        }
       }
      ],
-     "text": "The particle P is moving under the action of a single horizontal force, F newtons. Given that P has mass 0.5 kg, (b) show that, at time t seconds, t  0 + cos t | F | = 1 2 (5)",
+     "text": "The particle P is moving under the action of a single horizontal force, F newtons. Given that P has mass 0.5 kg, (b) show that, at time t seconds, t ≥ 0 + cos t | F | = 1 2 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -497,7 +497,7 @@
        }
       }
      ],
-     "text": "(a) Show that a 3 y– = π 1 2(5 6) (6)",
+     "text": "(a) Show that a 3 y– = π + 2(5 6) (6)",
      "kindGuessed": "calc"
     },
     {

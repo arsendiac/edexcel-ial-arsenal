@@ -258,7 +258,7 @@
        }
       }
      ],
-     "text": "Using the answer to part (a) and showing your working, (c) estimate the value of 11 3 x 2 3 3 0 1 . d x 4 (2)",
+     "text": "Using the answer to part (a) and showing your working, (c) estimate the value of 11 −∫ x 2 3 − 0 1 . d x 4 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -422,7 +422,7 @@
        }
       }
      ],
-     "text": "4. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Given that k is a positive constant and 2 k \u0017 12 \u001b 1 4 d x O 14 \u001a\u0019 2 x k find the possible values of k. (5)",
+     "text": "4. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Given that k is a positive constant and 2 k ∫ ( 12 ) + 4 d x = 14 2 x k find the possible values of k. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -852,7 +852,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0  θ < 180 2 (2θ – 30)° + 1 = 49 4 tan giving the answers to one decimal place. (5)",
+     "text": "(i) Solve, for 0 ≤ θ < 180 2 (2θ – 30)° + 1 = 49 4 tan giving the answers to one decimal place. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -892,7 +892,7 @@
        }
       }
      ],
-     "text": "(ii) Solve, for 0  x < 2π 2 tan x sin x + 3 = 0 giving the answers, in radians, in the form kπ where k is a rational constant. (5)",
+     "text": "(ii) Solve, for 0 ≤ x < 2π 2 tan x sin x + 3 = 0 giving the answers, in radians, in the form kπ where k is a rational constant. (5)",
      "kindGuessed": "calc"
     }
    ],

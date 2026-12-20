@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. (a) Express 1 . / . / n n 3 3 1 3 1 5 in partial fractions. (2)",
+     "text": "1. (a) Express 1 ( ) ( ) n n 3 − 1 3 + 5 in partial fractions. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -105,7 +105,7 @@
        }
       }
      ],
-     "text": "(b) Hence, using the method of differences, show that for all positive integer values of n, n . / n An 1 B O\u0019 20 \u001b . / . / . / . / r 3 r 1 n 1 C n 1 D 3 1 3 5 3 3 r 1 where A, B, C and D are integers to be determined. (4)",
+     "text": "(b) Hence, using the method of differences, show that for all positive integer values of n, n ( ) n An + B =∑ 20 ≡ ( ) ( ) ( ) ( ) r − r + n + C n + D 3 1 3 5 3 3 r 1 where A, B, C and D are integers to be determined. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -306,7 +306,7 @@
        }
       }
      ],
-     "text": "3. (a) Show that the transformation u = y –4 transforms the differential equation y d 4 O y 3 2 xy 5 (I) x d into the differential equation d u u x 1 O 2 (II) d x (3)",
+     "text": "3. (a) Show that the transformation u = y –4 transforms the differential equation y d 4 = y − 2 xy 5 (I) x d into the differential equation d u u x + = 2 (II) d x (3)",
      "kindGuessed": "calc"
     },
     {
@@ -446,7 +446,7 @@
        }
       }
      ],
-     "text": "(a) Show that 4 y 3 y 2 y Bx y d d d d O 1 Ax 2 1 1 Cy d x 4 d x 3 d x 2 d x where A, B and C are integers to be determined. (4)",
+     "text": "(a) Show that 4 y 3 y 2 y Bx y d d d d = + Ax 2 + + Cy d x 4 d x 3 d x 2 d x where A, B and C are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -535,7 +535,7 @@
        }
       }
      ],
-     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use algebra to determine the values of x for which x 2 x 1 5 3 2 x ∈  N 2 2 x 1 1 (6)",
+     "text": "5. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. Use algebra to determine the values of x for which x 2 x + 5 − 2 x ∈ ℝ < 2 2 x + 1 (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -584,7 +584,7 @@
        }
       }
      ],
-     "text": "6. The transformation T from the z‑plane, where z = x + iy, to the w‑plane, where w = u + iv, is given by z 1 2 4 w O z 3 z 3 1 4 3 The circle C in the z‑plane has equation 2 + (y – 1) 2 = 1 (x + 1) Given that T maps C to the circle D in the w‑plane, determine the equation of D, giving your answer in the form 2 + v 2 + au + bv + c = 0 u where a, b and c are real numbers. (7)",
+     "text": "6. The transformation T from the z‑plane, where z = x + iy, to the w‑plane, where w = u + iv, is given by z + 2 4 w = z ≠− z 3 + 4 3 The circle C in the z‑plane has equation 2 + (y – 1) 2 = 1 (x + 1) Given that T maps C to the circle D in the w‑plane, determine the equation of D, giving your answer in the form 2 + v 2 + au + bv + c = 0 u where a, b and c are real numbers. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -700,7 +700,7 @@
        }
       }
      ],
-     "text": "1 Using cos θ sin 2 π 3 θ and the result from part (a), \u001b \u001a \u0019 \u0018 (b) determine an expression for cos 4θ in terms of cos 4θ and cos 2θ (2)",
+     "text": "( 1 ) Using cos θ ≡ sin 2 π − θ and the result from part (a), (b) determine an expression for cos 4θ in terms of cos 4θ and cos 2θ (2)",
      "kindGuessed": "calc"
     },
     {
@@ -740,7 +740,7 @@
        }
       }
      ],
-     "text": "(c) Hence determine . / 4 θ 4 θ θ sin 1 cos d (2)",
+     "text": "(c) Hence determine ( ) ∫ 4 θ 4 θ θ sin + cos d (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -788,7 +788,7 @@
        }
       }
      ],
-     "text": "8. (a) Given that u = xy, where u is a function of x (x > 0), show that \u001a 2 y 2 d 1 d u d y O 3 2 \u001b \u0018 2 x 2 x d x d x d \u0019 (3)",
+     "text": "8. (a) Given that u = xy, where u is a function of x (x > 0), show that ( ) 2 y 2 d 1 d u d y = − 2 2 x 2 x d x d x d (3)",
      "kindGuessed": "calc"
     },
     {
@@ -827,7 +827,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that the transformation u = xy transforms the differential equation 2 y y d d . / 3 x x 1 2 2 x 1 1 1 13 xy O 17 e 3 4 y 2 x d x d (I) into the differential equation 2 u u d d x 3 1 4 1 13 u O 17 e 2 x d x d (II) (2)",
+     "text": "(b) Hence show that the transformation u = xy transforms the differential equation 2 y y d d ( ) 3 x x + 2 2 x + 1 + 13 xy = 17 e − 4 y 2 x d x d (I) into the differential equation 2 u u d d x 3 + 4 + 13 u = 17 e 2 x d x d (II) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1029,7 +1029,7 @@
        }
       }
      ],
-     "text": "The finite region R, shown shaded in Figure 1, is bounded by C and D. (b) Use algebraic integration to show that the area of R is aπ 1 b 3 where a and b are rational numbers to be determined. (6)",
+     "text": "The finite region R, shown shaded in Figure 1, is bounded by C and D. (b) Use algebraic integration to show that the area of R is aπ + b 3 where a and b are rational numbers to be determined. (6)",
      "kindGuessed": "calc"
     }
    ],

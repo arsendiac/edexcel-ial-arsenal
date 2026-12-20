@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 There is a potential difference of 6 V across a 220 μF capacitor. Which of the following expressions gives the charge stored on the capacitor? A 0.5 × 2.2 × 10 –4 × 6 B 2.2 × 10 –4 × 6 3 4 C 0 5 . 2 2 . 10 6 3 4 D 2 2 . 10 6",
+     "text": "2 There is a potential difference of 6 V across a 220 μF capacitor. Which of the following expressions gives the charge stored on the capacitor? A 0.5 × 2.2 × 10 –4 × 6 B 2.2 × 10 –4 × 6 C 0 5 . × 2 2 . × 10 − 4 6 D 2 2 . × 10 − 4 6",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -369,7 +369,7 @@
        }
       }
      ],
-     "text": "7 A particle has mass 6.5 MeV / c 2. Which of the following gives the mass, in kg, of the particle? 6 5 . 1 6 . 10 3 19 A . / 2 8 3 10 6 5 . 1 6 . 10 3 13 B . / 2 8 3 10 . / 2 8 C 6 5 . 3 10 3 19 1 6 . 10 . / 2 8 D 6 5 . 3 10 3 13 1 6 . 10",
+     "text": "7 A particle has mass 6.5 MeV / c 2. Which of the following gives the mass, in kg, of the particle? 6 5 . × 1 6 . × 10 − 19 A ( ) 2 3 × 10 8 6 5 . × 1 6 . × 10 − 13 B ( ) 2 3 × 10 8 ( ) 2 C 6 5 . × 3 × 10 8 1 6 . × 10 − 19 ( ) 2 D 6 5 . × 3 × 10 8 1 6 . × 10 − 13",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -675,7 +675,7 @@
        }
       }
      ],
-     "text": "(b) The particle is an alpha particle of energy 5.4 MeV. Calculate B. –27 kg mass of alpha particle = 6.64 × 10 r = 0.096 m (4)",
+     "text": "(b) The particle is an alpha particle of energy 5.4 MeV. Calculate B. mass of alpha particle = 6.64 × 10 –27 kg r = 0.096 m (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -838,7 +838,7 @@
        }
       }
      ],
-     "text": "–20 N s at an (a) Show that the momentum of the proton after the collision is about 5 × 10 angle θ, where θ is about 20°. (6)",
+     "text": "(a) Show that the momentum of the proton after the collision is about 5 × 10 –20 N s at an angle θ, where θ is about 20°. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1134,7 +1134,7 @@
        }
       }
      ],
-     "text": "–5 Wb. (b) Show that the initial value of magnetic flux in the coil is about 9 × 10 diameter of coil = 25 mm magnetic flux density = 0.18 T (3)",
+     "text": "(b) Show that the initial value of magnetic flux in the coil is about 9 × 10 –5 Wb. diameter of coil = 25 mm magnetic flux density = 0.18 T (3)",
      "kindGuessed": "calc"
     },
     {

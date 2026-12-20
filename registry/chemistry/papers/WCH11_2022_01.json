@@ -423,7 +423,7 @@
        }
       }
      ],
-     "text": "7 What is the ionic equation for the reaction between aqueous solutions of barium nitrate and sodium sulfate? A Na+(aq) + NO3 −(aq) ® NaNO3(s) B 2Ba+(aq) + SO4 2−(aq) ® Ba2SO4(s) C Na2+(aq) + 2NO3 −(aq) ® Na(NO3)2(s) D Ba2+(aq) + SO4 2−(aq) ® BaSO4(s)",
+     "text": "7 What is the ionic equation for the reaction between aqueous solutions of barium nitrate and sodium sulfate? A Na+(aq) + NO3 −(aq) → NaNO3(s) B 2Ba+(aq) + SO4 2−(aq) → Ba2SO4(s) C Na2+(aq) + 2NO3 −(aq) → Na(NO3)2(s) D Ba2+(aq) + SO4 2−(aq) → BaSO4(s)",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -587,7 +587,7 @@
        }
       }
      ],
-     "text": "(a) What is the equation for the reaction? (1) A C2H6 + Br2 ® C2H4Br2 + H2 B C2H6 + Br2 ® C2H5Br + HBr C C2H6 + Br2 ® 2CH3Br D C2H6 + Br2 ® CH4 + CH2Br2",
+     "text": "(a) What is the equation for the reaction? (1) A C2H6 + Br2 → C2H4Br2 + H2 B C2H6 + Br2 → C2H5Br + HBr C C2H6 + Br2 → 2CH3Br D C2H6 + Br2 → CH4 + CH2Br2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -831,7 +831,7 @@
        }
       }
      ],
-     "text": "14 The equation for the complete combustion of hexane is shown. C6H14 + 9½ O2 ® 6CO2 + 7H2O How many molecules of carbon dioxide are formed when 2 × 10−3 mol of hexane undergoes complete combustion? [Avogadro constant L = 6.02 × 1023 mol−1] A 1.20 × 1021 B 7.22 × 1021 C 8.43 × 1021 D 3.18 × 1023",
+     "text": "14 The equation for the complete combustion of hexane is shown. C6H14 + 9½ O2 → 6CO2 + 7H2O How many molecules of carbon dioxide are formed when 2 × 10−3 mol of hexane undergoes complete combustion? [Avogadro constant L = 6.02 × 1023 mol−1] A 1.20 × 1021 B 7.22 × 1021 C 8.43 × 1021 D 3.18 × 1023",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -931,7 +931,7 @@
        }
       }
      ],
-     "text": "16 Iron(III) oxide is reduced by hydrogen in a two-step process. Step 1: 3Fe2O3 + H2 ® 2Fe3O4 + H2O Step 2: Fe3O4 + 4H2 ® 3Fe + 4H2O What is the maximum mass of iron that could be produced from 39.9 tonnes of Fe2O3 ? [Ar values: H = 1.0 O = 16.0 Fe = 55.8] A 6.98 tonnes B 13.95 tonnes C 27.90 tonnes D 41.85 tonnes",
+     "text": "16 Iron(III) oxide is reduced by hydrogen in a two-step process. Step 1: 3Fe2O3 + H2 → 2Fe3O4 + H2O Step 2: Fe3O4 + 4H2 → 3Fe + 4H2O What is the maximum mass of iron that could be produced from 39.9 tonnes of Fe2O3 ? [Ar values: H = 1.0 O = 16.0 Fe = 55.8] A 6.98 tonnes B 13.95 tonnes C 27.90 tonnes D 41.85 tonnes",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1032,7 +1032,7 @@
        }
       }
      ],
-     "text": "18 Potassium chlorate(V) decomposes on heating to form oxygen. 2KClO3 ® 2KCl + 3O2 What is the atom economy (by mass) for the formation of oxygen? [Ar values: O = 16.0 Cl = 35.5 K = 39.1] A 13.1 % B 26.1 % C 39.2 % D 64.3 %",
+     "text": "18 Potassium chlorate(V) decomposes on heating to form oxygen. 2KClO3 → 2KCl + 3O2 What is the atom economy (by mass) for the formation of oxygen? [Ar values: O = 16.0 Cl = 35.5 K = 39.1] A 13.1 % B 26.1 % C 39.2 % D 64.3 %",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }

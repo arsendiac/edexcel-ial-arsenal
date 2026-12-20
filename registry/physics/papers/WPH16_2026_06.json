@@ -199,7 +199,7 @@
        }
       }
      ],
-     "text": "(b) The student used the apparatus shown. Not to scale loudspeaker stand oscilloscope plastic signal generator bottle 00100 air microphone The student switched on the signal generator so that the loudspeaker made a quiet sound. The microphone detected the sound wave inside the plastic bottle. The student adjusted the signal generator to vary the frequency of the sound. As the frequency varied, the amplitude of the signal produced by the microphone increased. The amplitude reached a maximum value at a particular frequency, as shown on the oscilloscope screen. oscilloscope screen signal one division The horizontal scale was set to 2.0 ms per division. Show that the frequency of the signal is about 200 Hz. (4)",
+     "text": "(b) The student used the apparatus shown. Not to scale loudspeaker stand oscilloscope plastic signal generator bottle air 00100 microphone The student switched on the signal generator so that the loudspeaker made a quiet sound. The microphone detected the sound wave inside the plastic bottle. The student adjusted the signal generator to vary the frequency of the sound. As the frequency varied, the amplitude of the signal produced by the microphone increased. The amplitude reached a maximum value at a particular frequency, as shown on the oscilloscope screen. oscilloscope screen signal one division The horizontal scale was set to 2.0 ms per division. Show that the frequency of the signal is about 200 Hz. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -346,7 +346,7 @@
        }
       }
      ],
-     "text": "(b) The student predicted that the count rate C would vary with d as a C = 2 d where a is a constant. Devise a plan the student could use to test his prediction. You should include the use of a suitable graph. (6)",
+     "text": "(b) The student predicted that the count rate C would vary with d as a C = d 2 where a is a constant. Devise a plan the student could use to test his prediction. You should include the use of a suitable graph. (6)",
      "kindGuessed": "short"
     }
    ],

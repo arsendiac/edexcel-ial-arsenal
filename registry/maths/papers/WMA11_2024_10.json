@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "The line l2 is perpendicular to l1 and passes through the midpoint of AB (b) Find an equation for l2 giving your answer in the form px qy r O 0, where p, q 1 1 and r are integers. (3)",
+     "text": "The line l2 is perpendicular to l1 and passes through the midpoint of AB (b) Find an equation for l2 giving your answer in the form px qy r = 0, where p, q + + and r are integers. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -245,7 +245,7 @@
        }
       }
      ],
-     "text": "(ii) Find the exact value of a such that 16 O a 1 27 4 1 3 1 Write your answer in the form p 3 + q where p and q are fully simplified rational constants. (4)",
+     "text": "(ii) Find the exact value of a such that 16 = a + 27 4 + 3 1 Write your answer in the form p 3 + q where p and q are fully simplified rational constants. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -398,7 +398,7 @@
        }
       }
      ],
-     "text": "(b) (i) Show that when f′(x) = 0 x 1 x 3 O 2 3 10 25 0 (ii) Hence state the value of x for which f′(x) = 0 (5)",
+     "text": "(b) (i) Show that when f′(x) = 0 x + x − = 2 3 10 25 0 (ii) Hence state the value of x for which f′(x) = 0 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -831,7 +831,7 @@
        }
       }
      ],
-     "text": "(a) Sketch the curve C with equation 1 y O x ≠ 2 3 x 2 State on your sketch • the equation of the vertical asymptote • the coordinates of the intersection of C with the y‑axis (3)",
+     "text": "(a) Sketch the curve C with equation 1 y = x ≠ 2 − x 2 State on your sketch • the equation of the vertical asymptote • the coordinates of the intersection of C with the y‑axis (3)",
      "kindGuessed": "draw"
     },
     {
@@ -883,7 +883,7 @@
        }
       }
      ],
-     "text": "The straight line l has equation y = kx – 4, where k is a constant. Given that l cuts C at least once, (b) (i) show that k k  2 3 1 5 4 0 (ii) find the range of possible values for k. (6)",
+     "text": "The straight line l has equation y = kx – 4, where k is a constant. Given that l cuts C at least once, (b) (i) show that k k ≥ 2 − + 5 4 0 (ii) find the range of possible values for k. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -1099,7 +1099,7 @@
        }
       }
      ],
-     "text": "On the opposite page there is a copy of Figure 3 labelled Diagram 1. (c) Using Diagram 1, state the number of solutions of the equation 10 3 x O 3 x 4cos 5 ° giving a reason for your answer. (2) y 5 C1 O Q x P –5 Diagram 1",
+     "text": "On the opposite page there is a copy of Figure 3 labelled Diagram 1. (c) Using Diagram 1, state the number of solutions of the equation 10 − x = − x 4cos 5 π giving a reason for your answer. (2) y 5 C1 O Q x P –5 Diagram 1",
      "kindGuessed": "calc"
     }
    ],
@@ -1306,7 +1306,7 @@
        }
       }
      ],
-     "text": "(a) Deduce the range of values of x for which f(x)  0 (1)",
+     "text": "(a) Deduce the range of values of x for which f(x) ≥ 0 (1)",
      "kindGuessed": "calc"
     },
     {

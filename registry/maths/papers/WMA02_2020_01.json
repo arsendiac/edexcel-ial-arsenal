@@ -81,7 +81,7 @@
        }
       }
      ],
-     "text": "(a) Show that α is a solution of the equation 3 3 2 x x O 3 8 (3)",
+     "text": "(a) Show that α is a solution of the equation 3 − 2 x x = 3 8 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -120,7 +120,7 @@
        }
       }
      ],
-     "text": "The iterative formula 3 3 2 x x 1 O x O 3 n 0 6. n 1 1 8 is used to find an approximate value for α. (b) Calculate the value of x2 and the value of x3 giving your answers to 4 decimal places. (2)",
+     "text": "The iterative formula 3 − 2 x x + = x = 3 n 0 6. n 1 1 8 is used to find an approximate value for α. (b) Calculate the value of x2 and the value of x3 giving your answers to 4 decimal places. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -219,7 +219,7 @@
        }
       }
      ],
-     "text": "2. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 1  1  2 − x 3   4 giving each coefficient in its simplest form. (5)",
+     "text": "2. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 1 ( 1 ) 2 − x 3 4 giving each coefficient in its simplest form. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -431,7 +431,7 @@
        }
       }
      ],
-     "text": "4. (a) Sketch the graph with equation y = ½2x – 7½ + 1 stating the coordinates of the minimum point and the coordinates of the point where the graph cuts the y-axis. (3)",
+     "text": "4. (a) Sketch the graph with equation y = |2x – 7| + 1 stating the coordinates of the minimum point and the coordinates of the point where the graph cuts the y-axis. (3)",
      "kindGuessed": "draw"
     },
     {
@@ -482,7 +482,7 @@
        }
       }
      ],
-     "text": "(b) Solve the equation 14 – x = ½2x – 7½ + 1 (4)",
+     "text": "(b) Solve the equation 14 – x = |2x – 7| + 1 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -521,7 +521,7 @@
        }
       }
      ],
-     "text": "A straight line l has equation y = 1 2x + k, where k is a constant. Given that l does not meet or intersect y = ½2x – 7½ + 1 (c) find the range of possible values of k. (2)",
+     "text": "A straight line l has equation y = 1 2x + k, where k is a constant. Given that l does not meet or intersect y = |2x – 7| + 1 (c) find the range of possible values of k. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -870,7 +870,7 @@
        }
       }
      ],
-     "text": "8. y R O x 2 Figure 3 Figure 3 shows a sketch of the curve with parametric equations π x = 4sin , t y = 3sin 2 , t 0 t 2 The region R, shown shaded in Figure 3, is bounded by the curve, the x-axis and the line with equation x = 2 Find the exact area of R. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
+     "text": "8. y R O x 2 Figure 3 Figure 3 shows a sketch of the curve with parametric equations π ≤≤ x = 4sin , t y = 3sin 2 , t 0 t 2 The region R, shown shaded in Figure 3, is bounded by the curve, the x-axis and the line with equation x = 2 Find the exact area of R. (Solutions relying entirely on calculator technology are not acceptable.) (7)",
      "kindGuessed": "draw"
     }
    ],
@@ -933,7 +933,7 @@
        }
       }
      ],
-     "text": "9. With respect to a fixed origin O, the lines l1 and l2 are given by the equations 2 − 2       r l : = 1 + λ 1 1     3  4  10 a         l : r = c + μ b 2     3 − 2     where a, b and c are constants and λ and μ are scalar parameters. Given that ● l1 and l2 meet when λ = –2 ● l1 and l2 are perpendicular find the value of a, the value of b and the value of c. (6)",
+     "text": "9. With respect to a fixed origin O, the lines l1 and l2 are given by the equations 2 − 2 () ( ) r l : = 1 + λ 1 1 3 4 10 a ( ) ( ) l : r = c + μ b 2 3 − 2 where a, b and c are constants and λ and μ are scalar parameters. Given that ● l1 and l2 meet when λ = –2 ● l1 and l2 are perpendicular find the value of a, the value of b and the value of c. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -1131,7 +1131,7 @@
        }
       }
      ],
-     "text": "11. (a) Prove cos3 θ sin3 θ nπ ∈Z + ≡ cot 2 θ θ ≠ n 2sin θ 2cos θ 2 (4)",
+     "text": "11. (a) Prove cos3 θ sin3 θ nπ ∈ℤ + ≡ cot 2 θ θ ≠ n 2sin θ 2cos θ 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1297,7 +1297,7 @@
        }
       }
      ],
-     "text": "2 t x t 2 t y t O 1 3 O 1 1 3 t (a) Find d y x in terms of t, giving your answer as a simplified fraction. d (4)",
+     "text": "2 t x t 2 t y t = + 3 = ≠ 1 1 − t (a) Find d y x in terms of t, giving your answer as a simplified fraction. d (4)",
      "kindGuessed": "calc"
     },
     {

@@ -361,7 +361,7 @@
        }
       }
      ],
-     "text": "(ii) y 20 10 –6 –4 –2 O 2 4 6 8 x Figure 1 Figure 1 shows a plot of • the line with equation y = x + 5 • the curve with equation y = x (x – 3) On the opposite page there is a copy of Figure 1 labelled Diagram 1. On Diagram 1 represent the following inequality graphically. x + 5  y  x (x – 3) for x  –2 (3) Question 3 continued y 20 10 x –6 –4 –2 O 2 4 6 8 Diagram 1",
+     "text": "(ii) y 20 10 –6 –4 –2 O 2 4 6 8 x Figure 1 Figure 1 shows a plot of • the line with equation y = x + 5 • the curve with equation y = x (x – 3) On the opposite page there is a copy of Figure 1 labelled Diagram 1. On Diagram 1 represent the following inequality graphically. x + 5 ≤ y ≤ x (x – 3) for x ≥ –2 (3) Question 3 continued y 20 10 x –6 –4 –2 O 2 4 6 8 Diagram 1",
      "kindGuessed": "draw"
     }
    ],
@@ -798,7 +798,7 @@
        }
       }
      ],
-     "text": "(a) Deduce the roots of the equation (i) f 1 3 x \u001b\u001a = 0 (ii) f (x – 3) = 0 (2)",
+     "text": "(a) Deduce the roots of the equation (i) f 1 ( ) 3 x = 0 (ii) f (x – 3) = 0 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1378,7 +1378,7 @@
        }
       }
      ],
-     "text": "Copies of Figure 4 (labelled Diagram 1 and Diagram 2) can be found on the following pages. (b) (i) On Diagram 1 sketch a graph of the curve with equation y = 10 – x 2 (ii) Hence find the number of solutions of the equation 2 in the interval –100π  x  100π f (x) = 10 – x (3) (a)___________________________________________________________________________________ (b)(i) y 10 x –2π –π π 2π O –10 Diagram 1 y 10 x –2π –π O π 2π –10 Copy of Diagram 1 Only use this copy if you need to redraw your graph. (b)(ii)_________________________________________________________________________________",
+     "text": "Copies of Figure 4 (labelled Diagram 1 and Diagram 2) can be found on the following pages. (b) (i) On Diagram 1 sketch a graph of the curve with equation y = 10 – x 2 (ii) Hence find the number of solutions of the equation 2 in the interval –100π ≤ x ≤ 100π f (x) = 10 – x (3) (a)___________________________________________________________________________________ (b)(i) y 10 x –2π –π π 2π O –10 Diagram 1 y 10 x –2π –π O π 2π –10 Copy of Diagram 1 Only use this copy if you need to redraw your graph. (b)(ii)_________________________________________________________________________________",
      "kindGuessed": "draw"
     },
     {
@@ -1442,7 +1442,7 @@
        }
       }
      ],
-     "text": "(c) (i) On Diagram 2 sketch a graph of the curve with equation y = tan x –2π  x  2π (ii) Hence find the number of solutions of the equation f (x) = tan x in the interval –100π  x  100π giving a reason for your answer. (4) (c)(i) y 10 x –2π –π π 2π O –10 Diagram 2 y 10 x –2π –π O π 2π –10 Copy of Diagram 2 Only use this copy if you need to redraw your graph. (c)(ii)_________________________________________________________________________________",
+     "text": "(c) (i) On Diagram 2 sketch a graph of the curve with equation y = tan x –2π ≤ x ≤ 2π (ii) Hence find the number of solutions of the equation f (x) = tan x in the interval –100π ≤ x ≤ 100π giving a reason for your answer. (4) (c)(i) y 10 x –2π –π π 2π O –10 Diagram 2 y 10 x –2π –π O π 2π –10 Copy of Diagram 2 Only use this copy if you need to redraw your graph. (c)(ii)_________________________________________________________________________________",
      "kindGuessed": "draw"
     }
    ],

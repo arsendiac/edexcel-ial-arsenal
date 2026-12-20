@@ -306,7 +306,7 @@
        }
       }
      ],
-     "text": "(a) show that the area A m 2 of the sheet metal used to make the container is given by Q 2 A O Px 1 x where P and Q are positive constants to be found. (4)",
+     "text": "(a) show that the area A m 2 of the sheet metal used to make the container is given by Q 2 A = Px + x where P and Q are positive constants to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -955,7 +955,7 @@
        }
       }
      ],
-     "text": "(i) The table below shows values of x and y, where y = log10 (x + 5), for x values between –1 and 4 x –1 0 1 2 3 4 y = log10 (x + 5) log10 4 log10 5 log10 6 log10 7 log10 8 log10 9 Using the trapezium rule with all the y values in the given table, show that 4 3\u001a . / log x 1 5 d x log k 10 10 1 where k is an integer to be found. (3)",
+     "text": "(i) The table below shows values of x and y, where y = log10 (x + 5), for x values between –1 and 4 x –1 0 1 2 3 4 y = log10 (x + 5) log10 4 log10 5 log10 6 log10 7 log10 8 log10 9 Using the trapezium rule with all the y values in the given table, show that 4 −∫ ( ) log x + 5 d x ≈ log k 10 10 1 where k is an integer to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -994,7 +994,7 @@
        }
       }
      ],
-     "text": "(ii) Find the value of a such that . / 3 . / O 2 log 5 3 a log a 1 25 1 5 5 (5)",
+     "text": "(ii) Find the value of a such that ( ) − ( ) = 2 log 5 − a log a + 25 1 5 5 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1361,7 +1361,7 @@
        }
       }
      ],
-     "text": "(a) Show that n 2 2 ° cos ¢ 3tan ¢ 1 sin ¢ 1 ¢ \u001b \u001a \u0019 tan ¢ sin ¢ 2 \u0018 \u0017 (4)",
+     "text": "(a) Show that n ( 2 ) 2 π cos θ 3tan θ + ≡ sin θ + θ ≠ tan θ sin θ 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1400,7 +1400,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, for 0 < x < 2π, the equation 2 x x x cos 3tan 1 O 4sin 3 5 \u001a \u0019 tan x \u0018 \u0017 giving your answers to 3 significant figures. (4)",
+     "text": "(b) Hence solve, for 0 < x < 2π, the equation 2 ( ) x x x cos 3tan + = 4sin − 5 tan x giving your answers to 3 significant figures. (4)",
      "kindGuessed": "calc"
     }
    ],

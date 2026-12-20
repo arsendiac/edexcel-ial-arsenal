@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1 A neutron can decay to produce a proton. Which of the following equations correctly shows neutron decay? A n o p + e+ + ve B n o p + e+ + ve C n o p + e– + ve D n o p + e– + ve",
+     "text": "1 A neutron can decay to produce a proton. Which of the following equations correctly shows neutron decay? A n → p + e+ + ve B n → p + e+ + ve C n → p + e– + ve D n → p + e– + ve",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -227,7 +227,7 @@
        }
       }
      ],
-     "text": "4 The diagram shows equipotential lines about a point charge. 2 V 4 V 6 V Which of the following diagrams shows a possible combination of electric field lines and polarity of point charge to produce this pattern? – – + + A B C D",
+     "text": "4 The diagram shows equipotential lines about a point charge. 2 V 4 V 6 V Which of the following diagrams shows a possible combination of electric field lines and polarity of point charge to produce this pattern? + + – – A B C D",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -334,7 +334,7 @@
        }
       }
      ],
-     "text": "6 A gamma photon of energy 18 MeV produces a particle and its antiparticle. Which of the following will give the maximum possible mass of the particle in kg? A 9 × 1 6 . × 10 − 19 8 3 × 10 6 − 19 B 9 × 10 × 1 6 . × 10 8 3 × 10 − 19 C 9 × 1 6 . × 10 8 2 ( 3 × 10 ) 6 − 19 D 9 × 10 × 1 6 . × 10 8 2 ( 3 × 10 )",
+     "text": "6 A gamma photon of energy 18 MeV produces a particle and its antiparticle. Which of the following will give the maximum possible mass of the particle in kg? A 9 × 1 6 . × 10 − 19 3 × 10 8 B 9 × 10 6 × 1 6 . × 10 − 19 3 × 10 8 C 9 × 1 6 . × 10 − 19 ( 3 × 10 8 2 ) D 9 × 10 6 × 1 6 . × 10 − 19 ( 3 × 10 8 2 )",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -440,7 +440,7 @@
        }
       }
      ],
-     "text": "8 Point charges of +q and –q are placed at X and Y respectively. When another charge is placed at Z, the resultant force on the charge at X is zero. Distance XY equals distance YZ. Y Z X q –q Which of the following is the charge placed at Z? A q 4 B q 2 C 2q D 4q",
+     "text": "8 Point charges of +q and –q are placed at X and Y respectively. When another charge is placed at Z, the resultant force on the charge at X is zero. Distance XY equals distance YZ. X Y Z q –q Which of the following is the charge placed at Z? A q 4 B q 2 C 2q D 4q",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -925,7 +925,7 @@
        }
       }
      ],
-     "text": "(i) Show that tan ș = 2 2 v gd where d is the diameter AB of the curved part of the track. (3)",
+     "text": "(i) Show that tan θ = 2 v 2 gd where d is the diameter AB of the curved part of the track. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -978,7 +978,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the angle ș using the stated design criteria for this track. (2)",
+     "text": "(ii) Calculate the angle θ using the stated design criteria for this track. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1332,7 +1332,7 @@
        }
       }
      ],
-     "text": "(a) The diagram shows the student’s design. R 12 V C The student uses a light emitting diode (LED) and a resistor R. The LED stops emitting light when the potential difference across it falls to 1.4 V. The student assumes the LED has a constant resistance of 340 ȍ. Capacitors with the following capacitances are available: 0.50 F, 0.51 F, 0.54 F, 0.58 F, 0.60 F. Determine which capacitance the student should use. resistance of R 860 ȍ (4)",
+     "text": "(a) The diagram shows the student’s design. R 12 V C The student uses a light emitting diode (LED) and a resistor R. The LED stops emitting light when the potential difference across it falls to 1.4 V. The student assumes the LED has a constant resistance of 340 Ω. Capacitors with the following capacitances are available: 0.50 F, 0.51 F, 0.54 F, 0.58 F, 0.60 F. Determine which capacitance the student should use. resistance of R = 860 Ω (4)",
      "kindGuessed": "calc"
     },
     {

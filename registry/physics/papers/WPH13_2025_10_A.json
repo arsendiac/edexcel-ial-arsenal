@@ -550,7 +550,7 @@
        }
       }
      ],
-     "text": "(ii) The relationship between w and the wavelength λ of the sound waves is given by λD w O s where D is the perpendicular distance between the loudspeakers and the line AB, and s is the separation of the loudspeakers. Determine the value of λ. D = 4.0 m s = 110 cm (2)",
+     "text": "(ii) The relationship between w and the wavelength λ of the sound waves is given by λD w = s where D is the perpendicular distance between the loudspeakers and the line AB, and s is the separation of the loudspeakers. Determine the value of λ. D = 4.0 m s = 110 cm (2)",
      "kindGuessed": "calc"
     },
     {

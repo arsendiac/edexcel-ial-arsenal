@@ -187,7 +187,7 @@
        }
       }
      ],
-     "text": "(i) The table shows the data required to calculate the missing standard deviation for the spinach grown in soil type 2 in the autumn. (x – x )2 0.031 0.009 0.031 0.004 0.013 0.006 0.001 0.024 0.000 0.024 0.055 0.002 Calculate the standard deviation (s) using this data and the formula: ( x 3 x )2 s O n 3 1 Give your answer to an appropriate number of decimal places. (3)",
+     "text": "(i) The table shows the data required to calculate the missing standard deviation for the spinach grown in soil type 2 in the autumn. (x – x )2 0.031 0.009 0.031 0.004 0.013 0.006 0.001 0.024 0.000 0.024 0.055 0.002 Calculate the standard deviation (s) using this data and the formula: ∑( x − x )2 s = n − 1 Give your answer to an appropriate number of decimal places. (3)",
      "kindGuessed": "calc"
     },
     {

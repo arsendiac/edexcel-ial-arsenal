@@ -299,7 +299,7 @@
        }
       }
      ],
-     "text": "(ii) The scientist selected an area that had been allowed to regrow for three years. Five species of plant were identified in this area. The number of individuals of each of these species was recorded. The table shows the results. Species Number of n(n – 1) individual plants (n) P 12 132 Q 18 306 R 1 0 S 4 12 T 6 30 The scientist calculated an index of diversity (D) using the formula: D = N(N 3 1) n(n 3 1) Where: N = the total number of individuals in this area n = the number of individuals of one species Calculate the index of diversity for this area to two decimal places. (2)",
+     "text": "(ii) The scientist selected an area that had been allowed to regrow for three years. Five species of plant were identified in this area. The number of individuals of each of these species was recorded. The table shows the results. Species Number of n(n – 1) individual plants (n) P 12 132 Q 18 306 R 1 0 S 4 12 T 6 30 The scientist calculated an index of diversity (D) using the formula: D = N(N − 1) ∑ n(n − 1) Where: N = the total number of individuals in this area n = the number of individuals of one species Calculate the index of diversity for this area to two decimal places. (2)",
      "kindGuessed": "calc"
     },
     {

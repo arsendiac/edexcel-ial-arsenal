@@ -536,7 +536,7 @@
        }
       }
      ],
-     "text": "(a) Using the trapezium rule with all the values of y in the given table, obtain an estimate for \u0018 x 7 1 x \u001b 3 d \u001a \u0019 2 3 2 giving the answer to one decimal place. (3)",
+     "text": "(a) Using the trapezium rule with all the values of y in the given table, obtain an estimate for ∫ x 7 () 1 x 3 d 2 − 2 giving the answer to one decimal place. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -588,7 +588,7 @@
        }
       }
      ],
-     "text": "Using the answer to part (a) and making your method clear, estimate x 1 \u0017 7 2 1 (b) (i) x 3 \u001b \u001a d \u0019 \u0018 2 3 2 \u001b 7 . / (ii) 3 x 1 x x 2 2 d (3) 3 2",
+     "text": "Using the answer to part (a) and making your method clear, estimate x + ∫ 7 2 () 1 (b) (i) x 3 d 2 − 2 ∫ 7 ( ) (ii) − x + x x 2 2 d (3) − 2",
      "kindGuessed": "calc"
     }
    ],
@@ -663,7 +663,7 @@
        }
       }
      ],
-     "text": "(i) Solve x 1 11 2log2 (4 – x) = 3 + log2 \u001b \u001a 2 \u0019 (5)",
+     "text": "(i) Solve x + ( ) 11 2log2 (4 – x) = 3 + log2 2 (5)",
      "kindGuessed": "calc"
     },
     {
@@ -996,7 +996,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0  x < π, the equation π 3 tan 2 x 1 O \u001b \u001a 3 \u0019 5 \u0018 giving the answers in radians in the form kπ, where k is a rational constant to be found. (3)",
+     "text": "(i) Solve, for 0 ≤ x < π, the equation π ( ) 3 tan 2 x + = 3 5 giving the answers in radians in the form kπ, where k is a rational constant to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1036,7 +1036,7 @@
        }
       }
      ],
-     "text": "(ii) Solve, for 0  θ < 360°, the equation 5 sin θ tan θ = cos θ + 4 giving your answers, in degrees, to one decimal place. (5)",
+     "text": "(ii) Solve, for 0 ≤ θ < 360°, the equation 5 sin θ tan θ = cos θ + 4 giving your answers, in degrees, to one decimal place. (5)",
      "kindGuessed": "calc"
     }
    ],

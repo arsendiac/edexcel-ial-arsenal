@@ -771,7 +771,7 @@
        }
       }
      ],
-     "text": "(ii) Two events, C and D, are such that x 5 P ( ) C O P ( D ) O x 1 5 x where x is a positive constant. By considering P(C) + P(D) show that C and D cannot be mutually exclusive. (4)",
+     "text": "(ii) Two events, C and D, are such that x 5 P ( ) C = P ( D ) = x + 5 x where x is a positive constant. By considering P(C) + P(D) show that C and D cannot be mutually exclusive. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1210,7 +1210,7 @@
        }
       }
      ],
-     "text": "Using the regression line of y on x and the following summary statistics y O 3119 y O 851093 x O 24 500 n O 12 2 2 (d) show that the product moment correlation coefficient for these data is 0.988 to 3 decimal places. (7)",
+     "text": "Using the regression line of y on x and the following summary statistics ∑ ∑ ∑ y = 3119 y = 851093 x = 24 500 n = 12 2 2 (d) show that the product moment correlation coefficient for these data is 0.988 to 3 decimal places. (7)",
      "kindGuessed": "calc"
     },
     {

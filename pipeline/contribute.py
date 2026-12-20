@@ -1,7 +1,7 @@
-"""Community contributions: turn a GitHub issue form into registry data.
+"""Community contributions: turn a suggestion posted on GitHub into registry data.
 
 Anyone with a GitHub account can suggest a fix, a resource or an MCQ explanation from the site: each "Suggest"
-button opens one of the issue forms in .github/ISSUE_TEMPLATE/ with the paper, part or topic filled in. The
+button opens the site's form (src/components/contribute/ContributionDialog.astro), which writes the post. The
 workflow in .github/workflows/contribution.yml then runs this script:
 
     python pipeline/contribute.py check --kind correction --body body.md
@@ -11,6 +11,9 @@ workflow in .github/workflows/contribution.yml then runs this script:
     python pipeline/contribute.py apply --kind correction --body body.md --issue 12 --author someone
         Once a maintainer labels the issue `approved`: writes the change into the registry and prints JSON:
         {"title", "body"} for the pull request. Nothing goes live until that PR is merged.
+
+    python pipeline/contribute.py credit --kind correction --body body.md --issue 12 --author someone
+        For a fix a maintainer made by hand: adds the person to registry/contributors.json, if they asked for credit.
 
 Kinds (one per form): correction, resource, mcq-explanation, recall. Feedback issues are never applied.
 
@@ -34,14 +37,15 @@ import argparse
 import json
 import re
 import sys
-import urllib.error
-import urllib.request
+import os
+import http.client
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reviews  # noqa: E402
+from resource_safety import UnsafeResourceURL, validate_url, probe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry"
@@ -49,8 +53,8 @@ SITE = "https://ial-arsenal.thecodeheist.is-a.dev"
 SUBJECTS = {"physics": "Physics", "chemistry": "Chemistry", "biology": "Biology", "maths": "Maths"}
 LETTERS = ("A", "B", "C", "D")
 
-# The forms' field labels (the "### Heading" GitHub writes into the issue body) → our field ids. Kept in step with
-# .github/ISSUE_TEMPLATE/*.yml; pipeline/test_contribute.py checks every label there is known here.
+# The form's field labels (the "### Heading" lines in a post) → our field ids. Kept in step with
+# src/lib/correctionDraft.ts and suggestionDraft.ts; scripts/test-contribution-post.mjs checks they're known here.
 FIELDS = {
     "Paper": "paper",
     "Question or part": "part",
@@ -118,6 +122,8 @@ def parse(body):
         if m and m.group(1) in FIELDS:
             flush()
             key, buf = FIELDS[m.group(1)], []
+            if key in out:
+                raise Invalid("Repeated form field: " + m.group(1) + ". Keep one answer per field.")
         elif key is not None:
             buf.append(line)
     flush()
@@ -161,6 +167,31 @@ def credit_of(form, author):
         name = one_line(name, 40, "Name to show", required=True)
         return {"name": name}
     return {"name": author, "github": author} if author else None
+
+
+def validated_author(author, author_type, configured_app):
+    """Only the configured App bot is accepted; never give it contributor credit."""
+    if author_type == "Bot" or author.endswith("[bot]"):
+        if (author_type == "Bot" and configured_app and author == configured_app
+                and re.fullmatch(r"[A-Za-z0-9-]{1,39}\[bot\]", author)):
+            return ""
+        raise Invalid("Unrecognised contribution bot.")
+    if author_type not in ("", "User") or not re.fullmatch(r"[A-Za-z0-9-]{0,39}", author):
+        raise Invalid("Invalid contribution author.")
+    return author
+
+
+def validated_contribution_author(body, author, author_type, configured_app):
+    """Keep account-free credit explicit; an issue marker is never proof of identity."""
+    resolved = validated_author(author, author_type, configured_app)
+    if author_type == "Bot":
+        form = parse(body)
+        if form.get("credit") not in ("Don't credit me", "The name below"):
+            raise Invalid("Account-free contributions must choose anonymous or named credit.")
+        if form["credit"] == "Don't credit me" and form.get("name"):
+            raise Invalid("Remove the credit name for an anonymous contribution.")
+        credit_of(form, resolved)
+    return resolved
 
 
 # ---------- the registry ----------
@@ -214,6 +245,11 @@ def expand_ranges(ids, order):
     return out
 
 
+def topic_end(index, order):
+    """The last spec point of the subject's first topic, for an example in that subject's own numbering."""
+    return [p for p in order if index[p]["group"] == index[order[0]]["group"]][-1]
+
+
 def parse_points(subject, text, what, units=False):
     """Spec point ids from a form field. With `units` (a resource), a unit code (WPH14) is allowed too, for
     something that covers a whole unit such as a revision guide, and any number of points from one topic, for
@@ -234,12 +270,12 @@ def parse_points(subject, text, what, units=False):
     if bad:
         raise Invalid(f"**{what}**: {', '.join(f'`{b}`' for b in bad)} isn't a {SUBJECTS[subject]} spec point. "
                       f"The numbers are on the Topics page: {SITE}/papers/{subject}/topics/"
-                      + (" For a whole unit, give its code, like `WPH14`." if units else ""))
+                      + (f" For a whole unit, give its code, like `{data['units'][0]['code']}`." if units else ""))
     one_topic = units and len({index[i].get("group", i) for i in ids}) == 1
     if len(ids) > 6 and not one_topic:
         raise Invalid(f"**{what}**: at most 6 spec points"
-                      + (", or any number from one topic (like `1.1-1.12`). For a whole unit, give its code, "
-                         "like `WPH14`." if units else "."))
+                      + (f", or any number from one topic (like `{order[0]}-{topic_end(index, order)}`). For a whole unit, give "
+                         f"its code, like `{data['units'][0]['code']}`." if units else "."))
     return ids, index
 
 
@@ -248,27 +284,29 @@ def page_link(paper, q=None):
 
 
 def pdf_preview(url):
-    """Can a PDF link be shown in a frame on the site? True, False, or None if we couldn't tell.
+    """Check a maintainer-approved PDF link for frame compatibility, not malware safety.
 
     The site offers "Preview here" only for PDFs whose server allows other sites to frame them: many (Pearson's
     among them) send X-Frame-Options or a CSP frame-ancestors rule, or force a download, and then a frame shows only
-    an error. So it's checked once, when the resource is suggested, and stored as `preview: true` on the entry."""
+    an error. After approval, the public-address-only probe may set `preview: true`."""
     for method, headers in (("HEAD", {}), ("GET", {"Range": "bytes=0-0"})):
-        req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
         try:
-            with urllib.request.urlopen(req, timeout=15) as r:
-                h = r.headers
-                break
-        except urllib.error.HTTPError as e:
-            if method == "GET" or e.code not in (403, 405, 501):
-                return None
-        except (urllib.error.URLError, TimeoutError, OSError):
+            status, h = probe(url, method, {"User-Agent": "Mozilla/5.0 (ial-arsenal bot)", **headers})
+        except UnsafeResourceURL as e:
+            raise Invalid(str(e)) from None
+        except (OSError, http.client.HTTPException):
             return None
-    if "pdf" not in (h.get("Content-Type") or "").lower():
+        if 200 <= status < 300:
+            break
+        if method == "GET" or status not in (403, 405, 501):
+            return None
+    else:
+        return None
+    if "pdf" not in (h.get("content-type") or "").lower():
         return False
-    if h.get("X-Frame-Options") or (h.get("Content-Disposition") or "").lower().startswith("attachment"):
+    if h.get("x-frame-options") or (h.get("content-disposition") or "").lower().startswith("attachment"):
         return False
-    m = re.search(r"frame-ancestors([^;]*)", h.get("Content-Security-Policy") or "", re.I)
+    m = re.search(r"frame-ancestors([^;]*)", h.get("content-security-policy") or "", re.I)
     if m and "*" not in m.group(1).split() and urlparse(SITE).netloc not in m.group(1):
         return False
     return True
@@ -364,9 +402,10 @@ def plan_resource(form, issue, author):
         raise Invalid("**Subject** should be Physics, Chemistry, Biology or Maths.")
     ids, index = parse_points(subject, form.get("points"), "Spec points", units=True)
     url = (form.get("url") or "").strip()
-    u = urlparse(url)
-    if u.scheme not in ("http", "https") or not u.netloc or len(url) > 500 or re.search(r"\s", url):
-        raise Invalid("**Link** should be a full web address starting with https://")
+    try:
+        u, _, _ = validate_url(url)
+    except UnsafeResourceURL as e:
+        raise Invalid(str(e)) from None
     title = one_line(form.get("title"), 120, "Title", required=True)
     rtype = TYPES.get(form.get("type", ""))
     if not rtype:
@@ -384,18 +423,19 @@ def plan_resource(form, issue, author):
     if any(r["url"].rstrip("/") == url.rstrip("/") for r in data["resources"]):
         raise Invalid("That link is already on the site.")
     credit = credit_of(form, author)
-    preview = PREVIEW(url) if u.path.lower().endswith(".pdf") else None
+    is_pdf = u.path.lower().endswith(".pdf")
     entry = {"id": f"r{issue}", "title": title, "url": url, "type": rtype, "creator": creator, "points": ids,
-             **({"time": time} if time else {}), "why": why, **({"preview": True} if preview else {}),
+             **({"time": time} if time else {}), "why": why,
              "issue": issue, "added": date.today().isoformat(), **({"by": credit} if credit else {})}
     summary = [f"**{title}** ({rtype}) by {creator}{f', from {time}' if time else ''}: <{url}>",
                "On: " + ", ".join(f"`{t}` {index[t]['short']}" for t in ids),
                f"Why it's good: {why}"]
-    if preview is not None:
-        summary.append("This PDF can be previewed on the site." if preview else
-                       "Its site doesn't allow previews on other sites, so it will show as a link only.")
+    if is_pdf:
+        summary.append("PDF preview eligibility will be checked only after maintainer approval.")
 
     def do():
+        if is_pdf and PREVIEW(url) is True:
+            entry["preview"] = True
         data["resources"].append(entry)
         write_json(f, data)
     return {"summary": summary, "manual": False, "credit": credit, "do": do,
@@ -579,10 +619,13 @@ def check(kind, body, issue=0, author=""):
     except Invalid as e:
         return {"ok": False, "manual": False, "comment":
                 "Thanks for this! One thing needs changing before it can be reviewed:\n\n"
-                f"- {e}\n\nEdit the issue (the **···** menu at the top right of your post, then **Edit**) and "
-                "this check runs again."}
+                f"- {e}\n\n" + (
+                    "A maintainer can edit this account-free contribution; the check then runs again."
+                    if not author else "Edit the issue (the **···** menu at the top right of your post, then **Edit**) "
+                    "and this check runs again.")}
     who = plan["credit"]
-    credit = (f"You'll be credited as **{who['name']}**." if who else "You asked not to be credited.")
+    credit = ("You asked not to be credited." if not who else f"You'll be credited as **{who['name']}**" +
+              (" once a maintainer has made the fix." if plan["manual"] else "."))
     lead = ("Thanks! Here's what this would change on the site once a maintainer approves it:"
             if not plan["manual"] else "Thanks! A maintainer will take a look:")
     return {"ok": True, "manual": plan["manual"], "comment":
@@ -603,22 +646,43 @@ def apply(kind, body, issue, author):
     return {"title": plan["title"], "body": body}
 
 
+def credit_by_hand(kind, body, issue, author):
+    """Apply can't credit a fix it doesn't make, so a maintainer runs this after making one by hand."""
+    plan = PLANS[kind](parse(body), issue, author)
+    if not plan["manual"]:
+        raise Invalid("Approve this one instead: that makes the change and adds the credit.")
+    if not plan["credit"]:
+        raise Invalid("They asked not to be credited, so there's nothing to add.")
+    add_credit(kind, issue, plan["credit"])
+    return {"credited": plan["credit"]["name"]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("action", choices=["check", "apply"])
+    ap.add_argument("action", choices=["check", "apply", "credit"])
     ap.add_argument("--kind", required=True, choices=sorted(PLANS))
     ap.add_argument("--body", required=True, help="a file holding the issue body")
     ap.add_argument("--issue", type=int, default=0)
     ap.add_argument("--author", default="")
     a = ap.parse_args()
-    body = Path(a.body).read_text(encoding="utf-8", errors="replace")[:20000]
-    if not re.fullmatch(r"[A-Za-z0-9-]{0,39}", a.author):
-        sys.exit("bad author")
+    try:
+        body = Path(a.body).read_text(encoding="utf-8")
+        if len(body) > 20000:
+            raise Invalid("Contribution is too long.")
+        a.author = validated_contribution_author(body, a.author, os.environ.get("AUTHOR_TYPE", ""),
+                                                 os.environ.get("CONTRIBUTION_APP_LOGIN", ""))
+    except (Invalid, UnicodeError) as e:
+        if a.action == "check":
+            print(json.dumps({"ok": False, "manual": False,
+                              "comment": "A maintainer needs to review this contribution before it can proceed.\n\n" + str(e)}))
+            return
+        print(json.dumps({"error": str(e)}))
+        sys.exit(1)
     if a.action == "check":
         print(json.dumps(check(a.kind, body, a.issue, a.author)))
     else:
         try:
-            print(json.dumps(apply(a.kind, body, a.issue, a.author)))
+            print(json.dumps((credit_by_hand if a.action == "credit" else apply)(a.kind, body, a.issue, a.author)))
         except Invalid as e:
             print(json.dumps({"error": str(e)}))
             sys.exit(1)

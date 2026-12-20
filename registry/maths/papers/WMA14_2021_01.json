@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 1 1 1   2 x x − 5 <   4 20 giving each coefficient in its simplest form. (5)",
+     "text": "1. (a) Find the first 4 terms, in ascending powers of x, of the binomial expansion of 1 1 1 ( ) 2 x x − 5 < 4 20 giving each coefficient in its simplest form. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -762,7 +762,7 @@
        }
       }
      ],
-     "text": "Figure 2 shows a sketch of part of the curve with equation y = e2x sin x x  0 The finite region R is bounded by the curve and the x-axis and is shown shaded in Figure 2. 2e π + 1 (b) Show that the exact area of R is 5 (Solutions relying on calculator technology are not acceptable.) (2)",
+     "text": "Figure 2 shows a sketch of part of the curve with equation y = e2x sin x x ≥ 0 The finite region R is bounded by the curve and the x-axis and is shown shaded in Figure 2. 2e π + 1 (b) Show that the exact area of R is 5 (Solutions relying on calculator technology are not acceptable.) (2)",
      "kindGuessed": "draw"
     }
    ],
@@ -849,7 +849,7 @@
        }
       }
      ],
-     "text": "8. With respect to a fixed origin O, the lines l1 and l2 are given by the equations − 1 2 2 4                 l : r = 5 + λ − 1 l : r = − 2 + μ − 3 1     2      4   5   − 5   b  where λ and μ are scalar parameters and b is a constant. Prove that for all values of b ≠ 7, the lines l1 and l2 are skew. (6)",
+     "text": "8. With respect to a fixed origin O, the lines l1 and l2 are given by the equations − 1 2 2 4 ( ) ( ) ( ) ( ) l : r = 5 + λ − 1 l : r = − 2 + μ − 3 1 2 4 5 − 5 b where λ and μ are scalar parameters and b is a constant. Prove that for all values of b ≠ 7, the lines l1 and l2 are skew. (6)",
      "kindGuessed": "calc"
     }
    ],

@@ -336,7 +336,7 @@
        }
       }
      ],
-     "text": "(b) Find P(H < 1.5 ½ 1 < H < 4.5) (4)",
+     "text": "(b) Find P(H < 1.5 | 1 < H < 4.5) (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1225,7 +1225,7 @@
        }
       }
      ],
-     "text": "(d) Find the value of k for which P(X  k) = 0.8 (4)",
+     "text": "(d) Find the value of k for which P(X ≥ k) = 0.8 (4)",
      "kindGuessed": "calc"
     }
    ],

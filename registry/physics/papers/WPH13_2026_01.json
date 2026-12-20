@@ -623,7 +623,7 @@
        }
       }
      ],
-     "text": "ms− (iv) The speed of sound in air is 330 1 . Determine the distance s to the building, using the value of time determined from the oscilloscope. (2)",
+     "text": "(iv) The speed of sound in air is 330 ms− 1 . Determine the distance s to the building, using the value of time determined from the oscilloscope. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -887,7 +887,7 @@
        }
       }
      ],
-     "text": "(c) The student switched off the motor and returned the 1 kg mass to the floor. The student then switched on the motor and immediately started a stopwatch. He stopped the stopwatch when the mass had moved through a height l. He recorded the time t on the stopwatch. He repeated this for different values of l. The student plotted a graph of l on the y-axis against t on the x-axis. The student stated that the efficiency of the motor can be determined from the graph using the formula mg efficiency O gradient IV where m is the mass, I is the current through the motor and V is the potential difference across the motor. Explain whether the student’s statement is correct. (4)",
+     "text": "(c) The student switched off the motor and returned the 1 kg mass to the floor. The student then switched on the motor and immediately started a stopwatch. He stopped the stopwatch when the mass had moved through a height l. He recorded the time t on the stopwatch. He repeated this for different values of l. The student plotted a graph of l on the y-axis against t on the x-axis. The student stated that the efficiency of the motor can be determined from the graph using the formula × mg efficiency = gradient IV where m is the mass, I is the current through the motor and V is the potential difference across the motor. Explain whether the student’s statement is correct. (4)",
      "kindGuessed": "short"
     },
     {
@@ -1135,7 +1135,7 @@
        }
       }
      ],
-     "text": "(d) A student determined the value of h as 6 54 10 34 3 kg m s with an estimated 2 3 1 . percentage uncertainty of 3%. Determine whether this value of h is consistent with the quoted value of h. (2)",
+     "text": "(d) A student determined the value of h as 6 54 . × 10 34 − kg m s with an estimated 2 − 1 percentage uncertainty of 3%. Determine whether this value of h is consistent with the quoted value of h. (2)",
      "kindGuessed": "calc"
     }
    ],

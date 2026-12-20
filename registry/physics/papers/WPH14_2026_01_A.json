@@ -320,7 +320,7 @@
        }
       }
      ],
-     "text": "6 A particle has a mass of 3.17 × 10−27 kg. Which of the following gives the mass in GeV/c2 ? 3 17 . × 10 − 27 × 10 9 × 1 6 . × 10 − 19 A 3 00 . × 10 8 3 17 . × 10 3 27 × 10 9 × 1 6 . × 10 3 19 B . / 2 3 00 . × 10 8 . / 2 3 17 . × 10 3 27 × 3 00 . × 10 8 C 1 6 . × 10 3 19 . / 2 3 17 . × 10 3 27 × 3 00 . × 10 8 D 10 9 × 1 6 . × 10 3 19",
+     "text": "6 A particle has a mass of 3.17 × 10−27 kg. Which of the following gives the mass in GeV/c2 ? 3 17 . × 10 − 27 × 10 9 × 1 6 . × 10 − 19 A 3 00 . × 10 8 3 17 . × 10 − 27 × 10 9 × 1 6 . × 10 − 19 B ( ) 2 3 00 . × 10 8 ( ) 2 3 17 . × 10 − 27 × 3 00 . × 10 8 C 1 6 . × 10 − 19 ( ) 2 3 17 . × 10 − 27 × 3 00 . × 10 8 D 10 9 × 1 6 . × 10 − 19",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -635,7 +635,7 @@
        }
       }
      ],
-     "text": "(b) When the current in the wire is 1.1 A, the wire is at an angle of 10º to the vertical. The length of the wire in the horizontal magnetic field is 3.5 cm. 10 0.053 T 1.1 A wire Determine the force on the wire. magnetic flux density = 0.053 T (3)",
+     "text": "(b) When the current in the wire is 1.1 A, the wire is at an angle of 10º to the vertical. The length of the wire in the horizontal magnetic field is 3.5 cm. 10° 0.053 T 1.1 A wire Determine the force on the wire. magnetic flux density = 0.053 T (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1307,7 +1307,7 @@
        }
       }
      ],
-     "text": "(i) Show that 2 v 2 tan θ O gd where d is the diameter of the semicircular end. (3)",
+     "text": "(i) Show that 2 v 2 tan θ = gd where d is the diameter of the semicircular end. (3)",
      "kindGuessed": "calc"
     },
     {

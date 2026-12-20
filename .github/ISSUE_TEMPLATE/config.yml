@@ -1,5 +1,7 @@
+# There are no issue forms here on purpose: suggestions are written in the site's own form, the first link below.
+# Blank issues have to stay on. The site's form opens one that's already written, and maintainers use them too.
 blank_issues_enabled: true
 contact_links:
-  - name: How contributing works
+  - name: Suggest something or report a problem
     url: https://ial-arsenal.thecodeheist.is-a.dev/contribute/
-    about: What you can suggest, what happens after, and how you're credited. No coding needed.
+    about: Fix a mistake, explain an MCQ, share a video or notes, or tell us an idea or problem. Start here. No coding needed.

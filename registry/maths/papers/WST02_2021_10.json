@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) Find P(F  12) (2)",
+     "text": "(a) Find P(F ≥ 12) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "(b) Find P(8  F < 15) (2)",
+     "text": "(b) Find P(8 ≤ F < 15) (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1270,7 +1270,7 @@
        }
       }
      ],
-     "text": "The cumulative distribution function of Y is F(y) (c) Show that F(y) = 1 2y 3   + 2 y +  for −1 < y  1  14 2 2 (2)",
+     "text": "The cumulative distribution function of Y is F(y) (c) Show that F(y) = 1 2y 3 ( ) + 2 y + for −1 < y ≤ 1 14 2 2 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1388,7 +1388,7 @@
        }
       }
      ],
-     "text": "(f) Find P(4Y  5 | Y  3) (2)",
+     "text": "(f) Find P(4Y ≤ 5 | Y ≤ 3) (2)",
      "kindGuessed": "calc"
     }
    ],

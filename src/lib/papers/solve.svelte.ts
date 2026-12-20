@@ -86,6 +86,10 @@ export const solve = $state({
 export const parts = new SvelteMap<string, PartInfo>();
 
 let ready = false;
+/* The Solve switch is remembered for papers and for mocks apart: choosing to answer a mock on the page shouldn't put
+   answer boxes on every paper opened afterwards. Until a mock has its own choice it follows the papers'. */
+let mock = false;
+const savedOn = () => (store.get<boolean | null>(mock ? 'solve-mock-on' : 'solve-on', null) ?? store.get<boolean>('solve-on', false)) === true;
 const MOCKS_KEPT = 10;
 
 /** Load a paper's answers (or a mock's: its key starts 'mock-'). Called by every island; the first call wires up
@@ -96,7 +100,8 @@ export function initSolve(paper: string) {
   if (ready) flush();
   if (!ready) {
     ready = true;
-    solve.on = store.get<boolean>('solve-on', false) === true;
+    mock = paper.startsWith('mock-');
+    solve.on = savedOn();
     // pagehide is the last chance on desktop; iOS often skips it, but always fires visibilitychange first
     addEventListener('pagehide', () => flush());
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
@@ -145,12 +150,13 @@ async function load(paper: string) {
 
 /** The Solve switch as last left, for a page that shows it before any answers load (the mock setup). */
 export function readSolveOn() {
-  if (!ready) solve.on = store.get<boolean>('solve-on', false) === true;
+  mock = true;
+  if (!ready) solve.on = savedOn();
 }
 
 export function setSolveOn(on: boolean) {
   solve.on = on;
-  store.set('solve-on', on);
+  store.set(mock ? 'solve-mock-on' : 'solve-on', on);
   document.documentElement.toggleAttribute('data-solving', on);
 }
 

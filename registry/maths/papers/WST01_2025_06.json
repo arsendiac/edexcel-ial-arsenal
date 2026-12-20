@@ -527,7 +527,7 @@
        }
       }
      ],
-     "text": "Madison wants to develop a model to describe the relationship between the average daily temperature, t °C, and a household’s daily gas consumption, d m 3, in winter. Madison takes a random sample of 12 days in winter and codes the daily gas consumption so that w = 11.5d These data are summarised as follows 2 S O 26 43 . S O 3 91 55 . w O 339 25 . t O 9 1 . w O 10 036 45 . tt tw (b) Show that Sww = 445.57 to 2 decimal places. (1)",
+     "text": "Madison wants to develop a model to describe the relationship between the average daily temperature, t °C, and a household’s daily gas consumption, d m 3, in winter. Madison takes a random sample of 12 days in winter and codes the daily gas consumption so that w = 11.5d These data are summarised as follows ∑ ∑ ∑ 2 S = 26 43 . S = − 91 55 . w = 339 25 . t = 9 1 . w = 10 036 45 . tt tw (b) Show that Sww = 445.57 to 2 decimal places. (1)",
      "kindGuessed": "calc"
     },
     {

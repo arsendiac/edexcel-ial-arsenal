@@ -900,7 +900,7 @@
        }
       }
      ],
-     "text": "(iii) A person’s BMI is used to put them into a weight category. A person with a BMI of 25 and above, but below 30, is considered to be overweight but not obese. Which describes the body mass of a person who is obese? (1) A BMI > 30 B BMI  30 C BMI < 30 D BMI  30",
+     "text": "(iii) A person’s BMI is used to put them into a weight category. A person with a BMI of 25 and above, but below 30, is considered to be overweight but not obese. Which describes the body mass of a person who is obese? (1) A BMI > 30 B BMI ≥ 30 C BMI < 30 D BMI ≤ 30",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -1310,7 +1310,7 @@
        }
       }
      ],
-     "text": "(i) Lipid nanoparticles are very small. Calculate the diameter of a lipid nanoparticle with a volume of 0.108 µm3. Use the formula = 4 V  r 3 3 Use π = 3.0 (3)",
+     "text": "(i) Lipid nanoparticles are very small. Calculate the diameter of a lipid nanoparticle with a volume of 0.108 µm3. Use the formula = 4 V π r 3 3 Use π = 3.0 (3)",
      "kindGuessed": "calc"
     },
     {

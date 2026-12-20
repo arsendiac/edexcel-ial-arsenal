@@ -4,6 +4,7 @@
      with the camera, picked, dropped or pasted in). "Check with Kernel" marks it against the mark
      scheme with the student's own AI; "Mark it myself" shows the mark scheme and takes their own score; an MCQ with
      a key checks itself. Answers and marks are kept in this browser (solve.svelte.ts). */
+  import { carousel } from '../../lib/ui/jumpCarousel';
   import { onMount } from 'svelte';
   import type { PartKind } from '../../lib/papers/types';
   import type { McqWhy } from '../../lib/papers/registry';
@@ -142,6 +143,8 @@
     { label: 'H₂O', title: 'Formula or equation, set out properly: \\ce{2H2 + O2 -> 2H2O}, state symbols like (aq) work inside', ins: '\\ce{¦}' },
     { label: '⇌', title: 'Equilibrium arrow', ins: '⇌' },
   ];
+  // on a phone the symbols are one row that scrolls sideways with arrows, like every pill row; wider screens wrap them
+  const symCarousel = (track: HTMLElement) => { const c = carousel(track, { list: '.car-list', arrow: '.car-arrow' }); return () => c.destroy(); };
   const SYMBOLS = ['²', '³', '⁻¹', '×', '÷', '±', 'π', '°', 'Ω', 'μ', 'λ', 'θ', 'Δ', '→', '≈', '≤', '≥', '≠', '∝', '½']
     .map((s): Tool => ({ label: s, title: s, ins: s }));
   // a mock's q starts with the paper it came from
@@ -289,7 +292,7 @@
     if (topics.length) lines.push(`This part is on spec point${topics.length === 1 ? '' : 's'} ${topics.map((t) => `${t.id} (${t.short})`).join(', ')}.`);
     lines.push(res && res.got < res.max ? 'Help me understand what I missed and how to get full marks.' : 'Go through it with me: is my method right, and how could I make it better?');
     k.askAbout(ctx);
-    await k.send(lines.join('\n\n'), pic);
+    await k.send(lines.join('\n\n'), pic ? [pic] : []);
   }
   /* An MCQ with a written reason: after a wrong pick, why the key is right and why the pick is not; after a right
      pick, the same behind a "Why" toggle. "Ask Kernel" carries it all into a chat. */
@@ -377,11 +380,15 @@
             <div class="kx-md" {@attach editableMath}>{@html render(mathify(a?.text ?? ''))}</div>
           </div>
         {/if}
-        <div class="pa-syms" role="toolbar" aria-label="Insert maths">
+        <div class="car-track pa-track" {@attach symCarousel}>
+        <button type="button" class="car-arrow" data-dir="-1" aria-label="Earlier symbols" tabindex="-1" onmousedown={(e) => e.preventDefault()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <div class="pa-syms car-list" role="toolbar" aria-label="Insert maths">
           <button type="button" class="pa-eqbtn" class:lead={subject === 'maths'} aria-expanded={eqOpen} onmousedown={(e) => e.preventDefault()} onclick={openEquation}
             title="Write an equation that looks like it does on paper (with the cursor in an equation, edit that one)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12" /></svg>Equation</button>
           {#each tools as t (t.label)}<button type="button" title={t.title} aria-label={t.title} onmousedown={(e) => e.preventDefault()} onclick={() => insert(t.ins)}>{t.label}</button>{/each}
+        </div>
+        <button type="button" class="car-arrow" data-dir="1" aria-label="More symbols" tabindex="-1" onmousedown={(e) => e.preventDefault()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
       {:else}
         {#key solve.answers}
@@ -476,7 +483,7 @@
               <p class="pa-yes"><b>Why {answer}</b> {why.right}</p>
               <div class="pa-whyrow">
                 <span class="kx-ask-pair"><button type="button" class="btn" onclick={askWhy}>Ask Kernel about this</button><AskElsewhere prompt={(as) => askPrompt({ ask: whyAsk(), context: ctx, as })} context={ctx} /></span>
-                {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener">Improve this explanation</a>{/if}
+                {#if isPaperId(srcPaper)}<a class="pa-contrib" href={explainUrl(srcPaper, label)} target="_blank" rel="noopener" data-explanation={JSON.stringify({ idea: why.idea, right: why.right, wrong: why.wrong })}>Improve this explanation</a>{/if}
               </div>
               {#if why.by}<p class="pa-by-credit">Explained by {#if why.by.github}<a href={`https://github.com/${why.by.github}`} rel="noopener">{why.by.name}</a>{:else}{why.by.name}{/if}</p>{/if}
             </div>
@@ -505,8 +512,8 @@
     background: color-mix(in srgb, var(--accent) 5%, transparent); font-size: 14px; line-height: 1.5; }
   .pa-why p { margin: 0; }
   .pa-why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-  .pa-why .pa-not b { color: var(--bad, #d14343); }
-  .pa-why .pa-yes b { color: var(--good, #2f9e5b); }
+  .pa-why .pa-not b { color: var(--bad); }
+  .pa-why .pa-yes b { color: var(--good); }
   .pa-why .btn, .pa-whybtn { align-self: flex-start; }
   .pa-whyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .pa-whyrow .kx-ask-pair { margin-left: 0; }
@@ -551,6 +558,8 @@
   .pa-text:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; border-color: transparent; }
   .pa-syms { display: flex; flex-wrap: wrap; gap: 4px; }
   .pa-syms .pa-eqbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; font-weight: 600; font-size: 13px; }
+  :global(:root[data-surface="phone"]) .pa-syms { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  :global(:root[data-surface="phone"]) .pa-syms button { flex: none; min-width: 36px; height: 34px; }
   .pa-eqbtn svg { width: 14px; height: 14px; }
   .pa-syms .pa-eqbtn.lead, .pa-syms .pa-eqbtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent);
     background: color-mix(in srgb, var(--accent) 8%, var(--raised)); }

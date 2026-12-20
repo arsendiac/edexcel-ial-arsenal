@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "2 Which expression gives the standard enthalpy change, in kJ mol–1, for the reaction shown? BaCO3(s) → BaO(s) + CO2(g) ΔfH d values: BaCO3(s) = –1216 kJ mol–1 BaO(s) = –554 kJ mol–1 CO2(g) = –394 kJ mol–1 A –554 – 394 + 1216 B –554 – 394 – 1216 C 554 + 394 + 1216 D 554 + 394 – 1216",
+     "text": "2 Which expression gives the standard enthalpy change, in kJ mol–1, for the reaction shown? BaCO3(s) → BaO(s) + CO2(g) ΔfH ⦵ values: BaCO3(s) = –1216 kJ mol–1 BaO(s) = –554 kJ mol–1 CO2(g) = –394 kJ mol–1 A –554 – 394 + 1216 B –554 – 394 – 1216 C 554 + 394 + 1216 D 554 + 394 – 1216",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 The standard enthalpy changes of combustion for a series of alkanes are shown. Alkane formula ΔcH d / kJ mol–1 C2H6(g) –1560 C3H8(g) –2219 C4H10(l) –2877 C5H12(l) –3509 Another alkane has an enthalpy change of combustion of –6125 kJ mol–1. Which is the most likely formula for this alkane? A C6H14 B C7H16 C C8H18 D C9H20",
+     "text": "3 The standard enthalpy changes of combustion for a series of alkanes are shown. Alkane formula ΔcH ⦵ / kJ mol–1 C2H6(g) –1560 C3H8(g) –2219 C4H10(l) –2877 C5H12(l) –3509 Another alkane has an enthalpy change of combustion of –6125 kJ mol–1. Which is the most likely formula for this alkane? A C6H14 B C7H16 C C8H18 D C9H20",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -219,7 +219,7 @@
        }
       }
      ],
-     "text": "4 Which row in the table shows the forces between the molecules in the liquid state? Permanent dipole‑dipole Molecule London forces Hydrogen bonding interaction A BF3    B CH4    C NH3    D H2S   ",
+     "text": "4 Which row in the table shows the forces between the molecules in the liquid state? Permanent dipole‑dipole Molecule London forces Hydrogen bonding interaction A BF3 ✗ ✓ ✗ B CH4 ✓ ✗ ✓ C NH3 ✓ ✗ ✗ D H2S ✓ ✓ ✗",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -677,7 +677,7 @@
        }
       }
      ],
-     "text": "12 A mixture of 1.0 cm3 of 0.20 mol dm–3 potassium chromate(VI) and 5.0 cm3 of 1.0 mol dm–3 sulfuric acid forms the equilibrium shown. 2CrO4 2–(aq) + 2H+(aq)  Cr2O7 2–(aq) + H2O(l) yellow orange What would be the effect, if any, on the colour of the solution if 5.0 cm3 of 1.0 mol dm–3 sodium hydroxide were added? A no visible change B the mixture becomes colourless C the mixture becomes more yellow D the mixture becomes more orange",
+     "text": "12 A mixture of 1.0 cm3 of 0.20 mol dm–3 potassium chromate(VI) and 5.0 cm3 of 1.0 mol dm–3 sulfuric acid forms the equilibrium shown. 2CrO4 2–(aq) + 2H+(aq) ⇌ Cr2O7 2–(aq) + H2O(l) yellow orange What would be the effect, if any, on the colour of the solution if 5.0 cm3 of 1.0 mol dm–3 sodium hydroxide were added? A no visible change B the mixture becomes colourless C the mixture becomes more yellow D the mixture becomes more orange",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1142,7 +1142,7 @@
        }
       }
      ],
-     "text": "(ii) State what is meant by standard enthalpy change of neutralisation, ΔneutH d. (2)",
+     "text": "(ii) State what is meant by standard enthalpy change of neutralisation, ΔneutH ⦵. (2)",
      "kindGuessed": "short"
     },
     {
@@ -1995,7 +1995,7 @@
        }
       }
      ],
-     "text": "(c) Between 1960 and 2020 the amount of carbon dioxide in the atmosphere rose from 320 parts per million (ppm) to 420 ppm. The recent rapid increase in the atmospheric carbon dioxide is affecting the chemistry of seawater. Carbon dioxide dissolves in water to form carbonic acid, H2CO3(aq). The carbonic acid dissociates in water according to the equilibrium shown. H2CO3(aq)  H+(aq) + HCO3 –(aq) Explain, in terms of the equilibrium, the effect of the increase in atmospheric carbon dioxide on the acidity of seawater. (3)",
+     "text": "(c) Between 1960 and 2020 the amount of carbon dioxide in the atmosphere rose from 320 parts per million (ppm) to 420 ppm. The recent rapid increase in the atmospheric carbon dioxide is affecting the chemistry of seawater. Carbon dioxide dissolves in water to form carbonic acid, H2CO3(aq). The carbonic acid dissociates in water according to the equilibrium shown. H2CO3(aq) ⇌ H+(aq) + HCO3 –(aq) Explain, in terms of the equilibrium, the effect of the increase in atmospheric carbon dioxide on the acidity of seawater. (3)",
      "kindGuessed": "short"
     }
    ],

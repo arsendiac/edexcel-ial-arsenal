@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. A curve C has parametric equations t −3 y = 1 t x = t + 2 t ∈  t > 3 Show that all points on C lie on the curve with Cartesian equation y = ax −1 bx where a and b are constants to be found. (3)",
+     "text": "1. A curve C has parametric equations t −3 y = 1 t x = t + 2 t ∈ ℝ t > 3 Show that all points on C lie on the curve with Cartesian equation y = ax −1 bx where a and b are constants to be found. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -627,7 +627,7 @@
        }
       }
      ],
-     "text": "  The curve C has equation y = f (x), where f is a function with domain k, 1 + 3 3  (b) Find the exact value of the constant k. (1)",
+     "text": "[ The curve C has equation y = f (x), where f is a function with domain k, 1 + 3 3 ] (b) Find the exact value of the constant k. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -856,7 +856,7 @@
        }
       }
      ],
-     "text": "8. A student was asked to prove by contradiction that “there are no positive integers x and y such that 3x2 + 2xy – y2 = 25” The start of the student’s proof is shown in the box below. Assume that integers x and y exist such that 3x2 + 2xy – y2 = 25 ( ) ( ) = ⇒ 3 x − y x + y 25 ( ) = ( ) = If 3 x − y x + y 1 and 25 3 x − y = 1  . Not integers ⇒ 4 x = 26 ⇒ x = 6 5 . , y = 18 5  x + y = 25  Show the calculations and statements that are needed to complete the proof. (4)",
+     "text": "8. A student was asked to prove by contradiction that “there are no positive integers x and y such that 3x2 + 2xy – y2 = 25” The start of the student’s proof is shown in the box below. Assume that integers x and y exist such that 3x2 + 2xy – y2 = 25 ( ) ( ) = ⇒ 3 x − y x + y 25 ( ) = ( ) = If 3 x − y x + y 1 and 25 3 x − y = 1 } . Not integers ⇒ 4 x = 26 ⇒ x = 6 5 . , y = 18 5 x + y = 25 Show the calculations and statements that are needed to complete the proof. (4)",
      "kindGuessed": "draw"
     }
    ],
@@ -919,7 +919,7 @@
        }
       }
      ],
-     "text": "9. With respect to a fixed origin O, the equations of lines l1 and l2 are given by 2 − 1         l1 : r = 8  + λ 2     10   3  − 4 5         l2 : r = + μ − 1 4      2   8  where λ and μ are scalar parameters. Prove that lines l1 and l2 are skew. (5)",
+     "text": "9. With respect to a fixed origin O, the equations of lines l1 and l2 are given by 2 − 1 ( ) ( ) l1 : r = 8 + λ 2 10 3 − 4 5 ( ) ( ) l2 : r = + μ − 1 4 2 8 where λ and μ are scalar parameters. Prove that lines l1 and l2 are skew. (5)",
      "kindGuessed": "calc"
     }
    ],

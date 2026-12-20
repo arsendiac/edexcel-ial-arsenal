@@ -270,7 +270,7 @@
        }
       }
      ],
-     "text": "5: A wire is used to hang a picture from a hook on a wall. The wire exerts forces T1 and T2 on the picture. The picture has weight W, as shown. hook wire T1 T2 Not to scale W Which of the following describes the relationship between the forces when the picture is hanging on the wall? A W→ = T1 → + T2 → B W→ + T1 → + T2 → = 0 C W→ = T1 → – T2 → D W→ + T1 → – T2 → = 0",
+     "text": "5: A wire is used to hang a picture from a hook on a wall. The wire exerts forces T1 and T2 on the picture. The picture has weight W, as shown. wire hook T1 T2 Not to scale W Which of the following describes the relationship between the forces when the picture is hanging on the wall? A W→ = T1 → + T2 → B W→ + T1 → + T2 → = 0 C W→ = T1 → – T2 → D W→ + T1 → – T2 → = 0",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -371,7 +371,7 @@
        }
       }
      ],
-     "text": "7: The forces acting on a helicopter are shown. The helicopter is represented by the dot. 14 500 N 200 N Not to scale 15 000 N Which of the following expressions gives the magnitude of the resultant force, in newtons, on the helicopter? . / 1 A 2 2 2 15 000 3 14500 200 . / 1 B 2 3 2 2 15 000 14500 200 . / 1 C 15 000 3 14500 2 200 2 . / 1 D 2 2 15 000 3 14500 200",
+     "text": "7: The forces acting on a helicopter are shown. The helicopter is represented by the dot. 14 500 N 200 N Not to scale 15 000 N Which of the following expressions gives the magnitude of the resultant force, in newtons, on the helicopter? ( ) + A 15 000 2 − 14500 2 200 2 ( ) + B 15 000 2 − 14500 2 200 2 ( ) + C 15 000 − 14500 2 200 2 ( ) + D 15 000 − 14500 2 200 2",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -473,7 +473,7 @@
        }
       }
      ],
-     "text": "9: The driver of a car applies the brakes. The frictional force F between the tyres and the road is constant. The average power dissipated by F is 50 kW. The car moves a distance of 13 m in a time of 2.3 s before coming to rest. Which of the following expressions gives F in newtons? 3 50 × 10 × . 2 3 A 13 3 50 × 10 × 13 B 2 3 . 13 C 3 50 × 10 × . 2 3 2 3 . D 3 50 × 10 × 13",
+     "text": "9: The driver of a car applies the brakes. The frictional force F between the tyres and the road is constant. The average power dissipated by F is 50 kW. The car moves a distance of 13 m in a time of 2.3 s before coming to rest. Which of the following expressions gives F in newtons? 50 × 10 3 × . 2 3 A 13 50 × 10 3 × 13 B 2 3 . 13 C 50 × 10 3 × . 2 3 2 3 . D 50 × 10 3 × 13",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -574,7 +574,7 @@
        }
       }
      ],
-     "text": "11: A resultant force of 4800 N acts on a boat. –2. The acceleration of the boat is 0.31 m s Calculate the weight of the boat.",
+     "text": "11: A resultant force of 4800 N acts on a boat. The acceleration of the boat is 0.31 m s –2. Calculate the weight of the boat.",
      "kindGuessed": "calc"
     }
    ],
@@ -780,7 +780,7 @@
        }
       }
      ],
-     "text": "14: The brakes in a car reduce the kinetic energy of the car. In an electric car, some of this energy is transferred to the battery in the car. –1 up a hill, as shown. An electric car of mass 1800 kg moves at a speed of 14 m s 14 m s–1 1800 kg The driver applies the brakes to bring the car to a stop. During braking, the vertical displacement of the car is 0.76 m and the energy stored in the battery increases by 45 kJ. Calculate the efficiency of using the brakes to charge the battery.",
+     "text": "14: The brakes in a car reduce the kinetic energy of the car. In an electric car, some of this energy is transferred to the battery in the car. An electric car of mass 1800 kg moves at a speed of 14 m s –1 up a hill, as shown. 14 m s–1 1800 kg The driver applies the brakes to bring the car to a stop. During braking, the vertical displacement of the car is 0.76 m and the energy stored in the battery increases by 45 kJ. Calculate the efficiency of using the brakes to charge the battery.",
      "kindGuessed": "calc"
     }
    ],
@@ -1100,7 +1100,7 @@
        }
       }
      ],
-     "text": "(a) A force‑extension graph for a sample of one of the strings is shown below. 80 60 Force / N 40 20 0 0 10 20 30 Extension / mm The table shows the stiffness for samples of three of the strings on the violin. Each sample was the same original length as the sample used to obtain the graph. –1 String Stiffness / N m X 1700 Y 2700 Z 6100 Deduce which string was used to obtain the force‑extension graph. (4)",
+     "text": "(a) A force‑extension graph for a sample of one of the strings is shown below. 80 60 Force / N 40 20 0 0 10 20 30 Extension / mm The table shows the stiffness for samples of three of the strings on the violin. Each sample was the same original length as the sample used to obtain the graph. String Stiffness / N m –1 X 1700 Y 2700 Z 6100 Deduce which string was used to obtain the force‑extension graph. (4)",
      "kindGuessed": "short"
     },
     {
@@ -1139,7 +1139,7 @@
        }
       }
      ],
-     "text": "(b) The fourth string on the violin has an original length of 0.750 m. When the tension applied to the string is 36 N, the new length of the string is 0.752 m. –3 m. The radius of the string is 0.85 × 10 Determine the Young modulus of the material used to make the string. (5)",
+     "text": "(b) The fourth string on the violin has an original length of 0.750 m. When the tension applied to the string is 36 N, the new length of the string is 0.752 m. The radius of the string is 0.85 × 10 –3 m. Determine the Young modulus of the material used to make the string. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1243,7 +1243,7 @@
        }
       }
      ],
-     "text": "(b) A student pulls sphere A, so the string is at an angle of 38° to the vertical, as shown. The student then releases sphere A. 38 direction of acceleration Determine the initial acceleration of sphere A when released. (2)",
+     "text": "(b) A student pulls sphere A, so the string is at an angle of 38° to the vertical, as shown. The student then releases sphere A. 38° direction of acceleration Determine the initial acceleration of sphere A when released. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1399,7 +1399,7 @@
        }
       }
      ],
-     "text": "(i) The uniform rail has a length of 1.40 m and a weight of 95 N. The student applies a force F to the handle, perpendicular to the rail. The piston applies a force of 160 N to the rail. The diagram shows these forces acting on the rail. pivot Not to scale 0.37 m 160 N 18 F 95 N 42 Determine the minimum value of F needed to lift the end of the rail off the ground. (5)",
+     "text": "(i) The uniform rail has a length of 1.40 m and a weight of 95 N. The student applies a force F to the handle, perpendicular to the rail. The piston applies a force of 160 N to the rail. The diagram shows these forces acting on the rail. pivot Not to scale 0.37 m 18° 160 N F 95 N 42° Determine the minimum value of F needed to lift the end of the rail off the ground. (5)",
      "kindGuessed": "calc"
     },
     {

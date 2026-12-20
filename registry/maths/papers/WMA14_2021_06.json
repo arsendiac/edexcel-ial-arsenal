@@ -395,7 +395,7 @@
        }
       }
      ],
-     "text": "4. Use algebraic integration and the substitution u = x to find the exact value of 4 10 ∫ d x 5 x + 2 x x 1 Write your answer in the form 4ln a   , where a and b are integers to be found.  b (Solutions relying entirely on calculator technology are not acceptable.) (8)",
+     "text": "4. Use algebraic integration and the substitution u = x to find the exact value of 4 10 ∫ d x 5 x + 2 x x 1 Write your answer in the form 4ln a ( ) , where a and b are integers to be found. b (Solutions relying entirely on calculator technology are not acceptable.) (8)",
      "kindGuessed": "calc"
     }
    ],
@@ -678,7 +678,7 @@
        }
       }
      ],
-     "text": "The curve C has equation y = f (x) where f is the function −2  x  2 f (x) = ax + b and a and b are the constants found in part (b). (c) State the range of f. (1)",
+     "text": "The curve C has equation y = f (x) where f is the function −2 ≤ x ≤ 2 f (x) = ax + b and a and b are the constants found in part (b). (c) State the range of f. (1)",
      "kindGuessed": "calc"
     }
    ],
@@ -909,7 +909,7 @@
        }
       }
      ],
-     "text": "8. (a) Given that y = 1 at x = 0, solve the differential equation 1 d x = 6 y xy 3 y  0 d e 2 x giving your answer in the form y2 = g(x). (7)",
+     "text": "8. (a) Given that y = 1 at x = 0, solve the differential equation 1 d x = 6 y xy 3 y ≥ 0 d e 2 x giving your answer in the form y2 = g(x). (7)",
      "kindGuessed": "calc"
     },
     {
@@ -1051,7 +1051,7 @@
        }
       }
      ],
-     "text": "(ii) Given that n   , prove by contradiction that if n2 is a multiple of 3 then n is a multiple of 3 (5)",
+     "text": "(ii) Given that n ∈ ℕ , prove by contradiction that if n2 is a multiple of 3 then n is a multiple of 3 (5)",
      "kindGuessed": "calc"
     }
    ],

@@ -207,6 +207,18 @@ Only the changed questions get new fingerprints, so every other review and AI re
 ones go back to the AI reader (`ai_read.py todo` lists them); once it has read them with no concern,
 `ai_read.py carry` renews a person's earlier "looks right" (a reviewer may pass a known issue expecting the fix).
 
+### Symbols in the text
+
+Each part's `text` comes from the PDF, and many papers' maths fonts don't say which character a glyph is, or say it
+wrongly. `symbols.py` puts that right, font by font; its opening comment explains how. It is used for the words only,
+so a change there never moves a crop. A glyph it doesn't know comes out as `�`: look at it on the page, add it to the
+table, then bring the registry up to date:
+
+```sh
+pipeline/.venv/bin/python pipeline/retext.py            # which papers' text would change (nothing written)
+pipeline/.venv/bin/python pipeline/retext.py --write    # update it; nothing is cut again and no review lapses
+```
+
 ## The AI reader: checks, kinds and topics
 
 `ai_read.py todo <paper>` prints the kind guide and the paper's topic tags, then the questions still to read:
@@ -222,7 +234,7 @@ its own statements, earlier units for synoptic parts, and on WPH13/16 the practi
 - `registry/<subject>/topics.json`: the spec turned into tags: content statement numbers ("106") and, for the
   practical units, skill bullets ("3.5i").
 - `src/lib/papers/types.ts`: the registry format, shared by the pipeline and the site.
-- `contribute.py`: turns an approved community suggestion (a GitHub issue form) into a `reviews` correction, an
+- `contribute.py`: turns an approved community suggestion (a GitHub post from the site's form) into a `reviews` correction, an
   MCQ explanation or a resource. The GitHub workflow runs it; see `CONTRIBUTING.md`. Test: `python3 pipeline/test_contribute.py`.
 
 ## What the papers look like (WPH14, June 2026)

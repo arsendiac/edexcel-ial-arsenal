@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 When ammonia dissolves in water, an equilibrium results. The equation for this equilibrium is shown. NH3 + H2O  NH+ 4 + OH– Which of these species act as a Brønsted–Lowry acid in this equilibrium? A H2O only B NH3 and OH– C NH+ 4 only D NH+ 4 and H2O",
+     "text": "3 When ammonia dissolves in water, an equilibrium results. The equation for this equilibrium is shown. NH3 + H2O ⇌ NH+ 4 + OH– Which of these species act as a Brønsted–Lowry acid in this equilibrium? A H2O only B NH3 and OH– C NH+ 4 only D NH+ 4 and H2O",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -322,7 +322,7 @@
        }
       }
      ],
-     "text": "(b) The relationship between Kp and Kc is shown. K p O K c . / Δ n R T where T is the temperature in kelvin, R is the gas constant 0.082 dm3 atm mol–1 K–1 and ∆n = moles of product – moles of reactants. What is the value of Kc at 25°C for the equilibrium using Equation 1? (1) A 1.64 × 1023 B 1.95 × 1024 C 8.20 × 1024 D 9.77 × 1025",
+     "text": "(b) The relationship between Kp and Kc is shown. K K = p c ( ) Δ n R × T where T is the temperature in kelvin, R is the gas constant 0.082 dm3 atm mol–1 K–1 and ∆n = moles of product – moles of reactants. What is the value of Kc at 25°C for the equilibrium using Equation 1? (1) A 1.64 × 1023 B 1.95 × 1024 C 8.20 × 1024 D 9.77 × 1025",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -586,7 +586,7 @@
        }
       }
      ],
-     "text": "(a) The equation for the reaction between hydrogen and iodine is shown. H2(g) + I2(g)  2HI(g) What is the effect, if any, of an increase in pressure on the appearance of the equilibrium mixture? (1) A no change B the mixture becomes more purple C the mixture becomes more brown D the mixture becomes less brown",
+     "text": "(a) The equation for the reaction between hydrogen and iodine is shown. H2(g) + I2(g) ⇌ 2HI(g) What is the effect, if any, of an increase in pressure on the appearance of the equilibrium mixture? (1) A no change B the mixture becomes more purple C the mixture becomes more brown D the mixture becomes less brown",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -628,7 +628,7 @@
        }
       }
      ],
-     "text": "(b) The equation for the manufacture of ammonia by the Haber process is shown. N2(g) + 3H2(g)  2NH3(g) ∆H = –92.2 kJ mol–1 (1) Kp = 6.76 × 105 atm–2 at 298 K Which change(s), if any, will result in an increase in the value of Kp? A an increase in pressure only B a decrease in temperature only C an increase in pressure and an increase in temperature D no changes in pressure or temperature will affect the value of Kp",
+     "text": "(b) The equation for the manufacture of ammonia by the Haber process is shown. N2(g) + 3H2(g) ⇌ 2NH3(g) ∆H = –92.2 kJ mol–1 (1) Kp = 6.76 × 105 atm–2 at 298 K Which change(s), if any, will result in an increase in the value of Kp? A an increase in pressure only B a decrease in temperature only C an increase in pressure and an increase in temperature D no changes in pressure or temperature will affect the value of Kp",
      "answerRead": "B",
      "kindGuessed": "mcq"
     },
@@ -670,7 +670,7 @@
        }
       }
      ],
-     "text": "(c) The equation for the equilibrium between nitrogen dioxide and dinitrogen tetroxide is shown. N2O4(g)  2NO2(g) A change in conditions results in Kp increasing from 0.115 atm to 3.89 atm. What can be deduced about the change in position of the equilibrium? (1) A the equilibrium position has shifted towards the products B the equilibrium position has shifted towards the reactants C the equilibrium position is unchanged D there is almost complete conversion of reactants into products",
+     "text": "(c) The equation for the equilibrium between nitrogen dioxide and dinitrogen tetroxide is shown. N2O4(g) ⇌ 2NO2(g) A change in conditions results in Kp increasing from 0.115 atm to 3.89 atm. What can be deduced about the change in position of the equilibrium? (1) A the equilibrium position has shifted towards the products B the equilibrium position has shifted towards the reactants C the equilibrium position is unchanged D there is almost complete conversion of reactants into products",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -834,7 +834,7 @@
        }
       }
      ],
-     "text": "(a) The Henderson–Hasselbalch equation can be used to determine the pH of a buffer solution. This equation is shown. [salt] O 1 pH p K log a [acid] What is the pH of a buffer solution containing 0.100 mol dm–3 ethanoic acid and 0.200 mol dm–3 sodium ethanoate? [Ka(ethanoic acid) = 1.7 × 10–5 mol dm–3 at 298 K] (1) A 4.47 B 4.77 C 5.07 D 5.46",
+     "text": "(a) The Henderson–Hasselbalch equation can be used to determine the pH of a buffer solution. This equation is shown. [salt] pH = p K + log a [acid] What is the pH of a buffer solution containing 0.100 mol dm–3 ethanoic acid and 0.200 mol dm–3 sodium ethanoate? [Ka(ethanoic acid) = 1.7 × 10–5 mol dm–3 at 298 K] (1) A 4.47 B 4.77 C 5.07 D 5.46",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -917,7 +917,7 @@
        }
       }
      ],
-     "text": "(c) The carbonic acid/hydrogencarbonate ion buffer system in the blood involves the equilibria shown. CO2(g) + H2O(l)  H2CO3(aq)  H+(aq) + HCO3 –(aq) How is the pH of blood affected by increased exercise? (1) A there is no effect because the equilibria are not affected by activity B the pH will decrease due to the equilibria shifting to the left C the pH will decrease due to the equilibria shifting to the right D the pH is constant because it is a buffer system",
+     "text": "(c) The carbonic acid/hydrogencarbonate ion buffer system in the blood involves the equilibria shown. CO2(g) + H2O(l) ⇌ H2CO3(aq) ⇌ H+(aq) + HCO3 –(aq) How is the pH of blood affected by increased exercise? (1) A there is no effect because the equilibria are not affected by activity B the pH will decrease due to the equilibria shifting to the left C the pH will decrease due to the equilibria shifting to the right D the pH is constant because it is a buffer system",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1300,7 +1300,7 @@
        }
       }
      ],
-     "text": "(a) There are four ester isomers with the molecular formula C4H8O2 . Their displayed formulae are shown. H H H O O H H H H C C H C C C H O C C O C H H H H H H H Ester P Ester Q O O H H H H H H C H C O C C H O C C C H C H H H H H H H Ester R Ester S Explain which of the four esters can be distinguished from the other three by the numbers of peaks in the carbon-13 (13C) NMR spectra. Justify your answer by labelling any equivalent carbon atoms. (3)",
+     "text": "(a) There are four ester isomers with the molecular formula C4H8O2 . Their displayed formulae are shown. H H H O O H H H H C C H C C C O C C H O C H H H H H H H Ester P Ester Q O O H H H H H H C H C O C C H O C C C H C H H H H H H H Ester R Ester S Explain which of the four esters can be distinguished from the other three by the numbers of peaks in the carbon-13 (13C) NMR spectra. Justify your answer by labelling any equivalent carbon atoms. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1353,7 +1353,7 @@
        }
       }
      ],
-     "text": "(i) The displayed formulae of two of these esters are shown. H H H H O H C H C H O H C C H H C C O C H H O C H C C H H H H H H H Ester X Ester W Esters W and X both have one peak with a relative area of 3 in their low‑resolution proton NMR spectra. Explain how these peaks can be used to distinguish these two esters. (2)",
+     "text": "(i) The displayed formulae of two of these esters are shown. H H H H O H C H C H O H C C H H C C O C H H O C H C C H H H H H H H Ester W Ester X Esters W and X both have one peak with a relative area of 3 in their low‑resolution proton NMR spectra. Explain how these peaks can be used to distinguish these two esters. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2160,7 +2160,7 @@
        }
       }
      ],
-     "text": "(i) Complete the equation for the reaction of one mole of sucrose with nitric acid. (2) HO O + + C12H22O11 + 36HNO3 NO2 H2O O OH",
+     "text": "(i) Complete the equation for the reaction of one mole of sucrose with nitric acid. (2) HO O C12H22O11 + 36HNO3 + NO2 + H2O O OH",
      "kindGuessed": "short"
     },
     {

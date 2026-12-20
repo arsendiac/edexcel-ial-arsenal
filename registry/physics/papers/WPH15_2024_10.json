@@ -267,7 +267,7 @@
        }
       }
      ],
-     "text": "5 The dashed circles on the diagram represent gravitational equipotentials about the planet Mars. –1. The gravitational potential at X is –5.5 MJ kg –1. The gravitational potential at Y is –3.7 MJ kg Mars X Y A meteor of mass 250 kg falls from Y to X. Which of the following is the change in gravitational potential energy of the meteor as it falls? A 450 MJ B 920 MJ C –450 MJ D –920 MJ",
+     "text": "5 The dashed circles on the diagram represent gravitational equipotentials about the planet Mars. The gravitational potential at X is –5.5 MJ kg –1. The gravitational potential at Y is –3.7 MJ kg –1. Mars X Y A meteor of mass 250 kg falls from Y to X. Which of the following is the change in gravitational potential energy of the meteor as it falls? A 450 MJ B 920 MJ C –450 MJ D –920 MJ",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -593,7 +593,7 @@
        }
       }
      ],
-     "text": "11 Helium gas can be used to fill balloons. 24 molecules. The temperature of the gas A cylinder of helium gas contains 1.20 × 10 is 293 K. Calculate the internal energy of the helium gas.",
+     "text": "11 Helium gas can be used to fill balloons. A cylinder of helium gas contains 1.20 × 10 24 molecules. The temperature of the gas is 293 K. Calculate the internal energy of the helium gas.",
      "kindGuessed": "calc"
     }
    ],
@@ -644,7 +644,7 @@
        }
       }
      ],
-     "text": "12 Bronze is a mixture of tin and copper. Tin melts at a much lower temperature than copper. 2.7 kg of solid tin at a temperature of 295 K is added to 10.5 kg of molten copper at a temperature of 1520 K. The tin melts and mixes with the molten copper to form molten bronze. Calculate the final temperature of the molten bronze. –1 K –1 specific heat capacity of molten copper = 572 J kg –1 K –1 specific heat capacity of solid and molten tin = 214 J kg 4 J kg –1 specific latent heat of fusion of tin = 5.92 × 10",
+     "text": "12 Bronze is a mixture of tin and copper. Tin melts at a much lower temperature than copper. 2.7 kg of solid tin at a temperature of 295 K is added to 10.5 kg of molten copper at a temperature of 1520 K. The tin melts and mixes with the molten copper to form molten bronze. Calculate the final temperature of the molten bronze. specific heat capacity of molten copper = 572 J kg –1 K –1 specific heat capacity of solid and molten tin = 214 J kg –1 K –1 specific latent heat of fusion of tin = 5.92 × 10 4 J kg –1",
      "kindGuessed": "calc"
     }
    ],
@@ -748,7 +748,7 @@
        }
       }
      ],
-     "text": "14 Microbes at the bottom of a lake release methane gas. The gas rises to the surface of the lake as bubbles. –3 m is released at the bottom of the lake A methane bubble with a diameter of 1.5 × 10 where the water temperature is 6°C. The water temperature at the surface of the lake is 18°C. 5 Pa. At the bottom of the lake, the pressure due to the depth of water is 1.56 × 10 As the bubble rises through the water, the diameter of the bubble increases, as shown. Not to scale Bubble just before it reaches surface d Bubble at bottom of lake 1.5 × 10–3 m Calculate the diameter d of the bubble just before it reaches the surface of the lake. atmospheric pressure = 1.02 × 10 5 Pa",
+     "text": "14 Microbes at the bottom of a lake release methane gas. The gas rises to the surface of the lake as bubbles. A methane bubble with a diameter of 1.5 × 10 –3 m is released at the bottom of the lake where the water temperature is 6°C. The water temperature at the surface of the lake is 18°C. At the bottom of the lake, the pressure due to the depth of water is 1.56 × 10 5 Pa. As the bubble rises through the water, the diameter of the bubble increases, as shown. Not to scale Bubble just before it reaches surface d Bubble at bottom of lake 1.5 × 10–3 m Calculate the diameter d of the bubble just before it reaches the surface of the lake. atmospheric pressure = 1.02 × 10 5 Pa",
      "kindGuessed": "calc"
     }
    ],
@@ -812,7 +812,7 @@
        }
       }
      ],
-     "text": "27 W. (a) Show that the luminosity of Sirius is about 9.7 × 10 9 m radius of Sirius = 1.18 × 10 surface temperature of Sirius = 9940 K (3)",
+     "text": "(a) Show that the luminosity of Sirius is about 9.7 × 10 27 W. radius of Sirius = 1.18 × 10 9 m surface temperature of Sirius = 9940 K (3)",
      "kindGuessed": "calc"
     },
     {
@@ -851,7 +851,7 @@
        }
       }
      ],
-     "text": "(b) A teacher claims that, from Earth, Sirius appears twice as bright as Canopus. Assess the accuracy of this claim. 30 W luminosity of Canopus = 4.12 × 10 16 m distance of Sirius from the Earth = 8.15 × 10 18 m distance of Canopus from the Earth = 2.93 × 10 (4)",
+     "text": "(b) A teacher claims that, from Earth, Sirius appears twice as bright as Canopus. Assess the accuracy of this claim. luminosity of Canopus = 4.12 × 10 30 W distance of Sirius from the Earth = 8.15 × 10 16 m distance of Canopus from the Earth = 2.93 × 10 18 m (4)",
      "kindGuessed": "short"
     }
    ],
@@ -1106,7 +1106,7 @@
        }
       }
      ],
-     "text": "(a) Galileo made observations of the movement of these moons for 8 days. The largest moon is Ganymede. Deduce whether 8 days would have been enough time for Galileo to be sure that Ganymede was orbiting Jupiter. 9 m radius of orbit of Ganymede = 1.07 × 10 27 kg mass of Jupiter = 1.90 × 10 4 s 1 day = 8.64 × 10 (4)",
+     "text": "(a) Galileo made observations of the movement of these moons for 8 days. The largest moon is Ganymede. Deduce whether 8 days would have been enough time for Galileo to be sure that Ganymede was orbiting Jupiter. radius of orbit of Ganymede = 1.07 × 10 9 m mass of Jupiter = 1.90 × 10 27 kg 1 day = 8.64 × 10 4 s (4)",
      "kindGuessed": "short"
     },
     {
@@ -1145,7 +1145,7 @@
        }
       }
      ],
-     "text": "(b) (i) Show that the gravitational field strength at the surface of Ganymede is –1. about 1.4 N kg radius of Ganymede = 2640 km 23 kg mass of Ganymede = 1.48 × 10 (2)",
+     "text": "(b) (i) Show that the gravitational field strength at the surface of Ganymede is about 1.4 N kg –1. radius of Ganymede = 2640 km mass of Ganymede = 1.48 × 10 23 kg (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1632,7 +1632,7 @@
        }
       }
      ],
-     "text": "(a) (i) Complete the nuclear equation for the decay of uranium-241. (2) 241 − 92U →",
+     "text": "(a) (i) Complete the nuclear equation for the decay of uranium-241. (2) 241 92U → −",
      "kindGuessed": "short"
     },
     {
@@ -1672,7 +1672,7 @@
        }
       }
      ],
-     "text": "(ii) The mass of a nucleus of uranium‑241 is 241.06033 u. –10 J. Show that the binding energy of a nucleus of uranium-241 is about 3 × 10 –27 kg mass of neutron = 1.68 × 10 (5)",
+     "text": "(ii) The mass of a nucleus of uranium‑241 is 241.06033 u. Show that the binding energy of a nucleus of uranium-241 is about 3 × 10 –10 J. mass of neutron = 1.68 × 10 –27 kg (5)",
      "kindGuessed": "calc"
     },
     {

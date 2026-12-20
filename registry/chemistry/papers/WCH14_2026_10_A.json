@@ -583,7 +583,7 @@
       }
      ],
      "ms": [],
-     "text": "12 The dissociation of water can be represented by the equation shown. H2O(l)  H+(aq) + OH−(aq) The reaction is endothermic. What happens to the value of Kw and to the pH of water when the temperature increases? A Kw increases and pH decreases B Kw decreases and pH increases C Kw increases and pH stays the same D Kw decreases and pH stays the same",
+     "text": "12 The dissociation of water can be represented by the equation shown. H2O(l) ⇌ H+(aq) + OH−(aq) The reaction is endothermic. What happens to the value of Kw and to the pH of water when the temperature increases? A Kw increases and pH decreases B Kw decreases and pH increases C Kw increases and pH stays the same D Kw decreases and pH stays the same",
      "kindGuessed": "mcq"
     }
    ],
@@ -695,7 +695,7 @@
       }
      ],
      "ms": [],
-     "text": "14 For a given reaction, what happens to the shape of the Maxwell-Boltzmann distribution curve when a catalyst is added? A The total area under the curve increases B \u0007The total area under the curve remains the same but the curve becomes flattened. C The total area under the curve remains the same but the peak becomes higher D A catalyst has no effect on the shape of the curve",
+     "text": "14 For a given reaction, what happens to the shape of the Maxwell-Boltzmann distribution curve when a catalyst is added? A The total area under the curve increases B The total area under the curve remains the same but the curve becomes flattened. C The total area under the curve remains the same but the peak becomes higher D A catalyst has no effect on the shape of the curve",
      "kindGuessed": "mcq"
     }
    ],

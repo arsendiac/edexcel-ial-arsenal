@@ -130,7 +130,7 @@
        }
       }
      ],
-     "text": "The iterative formula xn x 1 O 5 x 3 e n 1 n with x1 = 1 is used to find an approximate value for the root α. (b) (i) Find the value of x2 to 4 decimal places. (ii) Find, by repeated iteration, the value of α, giving your answer to 4 decimal places. (3)",
+     "text": "The iterative formula xn x + = 5 x − e n 1 n with x1 = 1 is used to find an approximate value for the root α. (b) (i) Find the value of x2 to 4 decimal places. (ii) Find, by repeated iteration, the value of α, giving your answer to 4 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -283,7 +283,7 @@
        }
       }
      ],
-     "text": "The function g is defined by g (x) = x 2 + 5 x ∈ , x > 0 (c) Find the exact value of a for which gf (a) = 7 (3)",
+     "text": "The function g is defined by g (x) = x 2 + 5 x ∈ ℝ, x > 0 (c) Find the exact value of a for which gf (a) = 7 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -385,7 +385,7 @@
        }
       }
      ],
-     "text": "(b) Hence, using algebraic integration, find the exact value of π 8 (5 3 4cos 3 )d 2 x x π 12 (4)",
+     "text": "(b) Hence, using algebraic integration, find the exact value of π ∫ 8 (5 − 4cos 3 )d 2 x x π 12 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -654,7 +654,7 @@
        }
       }
      ],
-     "text": "(a) Show that . / . / 2 d y Ax B 3 ln x 1 k O . / 2 d x x 2 1 k where A and B are constants to be found. (3)",
+     "text": "(a) Show that ( ) ( ) 2 d y Ax B − ln x + k = ( ) 2 d x x 2 + k where A and B are constants to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1000,7 +1000,7 @@
        }
       }
      ],
-     "text": "(b) Show that . / 2 . / ∑ 2 3 x 2 f ( ) x O 2 x 2 x 3 3 e A 3 Bx where A and B are constants to be found. (4)",
+     "text": "(b) Show that ( ) 2 ( ) ′ 2 − x 2 f ( ) x = 2 x 2 x − 3 e A − Bx where A and B are constants to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1157,7 +1157,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve for 0 < x < 360° , where x ≠ (90n)° , n ∈  , the equation 2 cosec 2 2x (1 – cos 2x) = 4 + 3 sec x giving your answers to one decimal place. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
+     "text": "(b) Hence solve for 0 < x < 360° , where x ≠ (90n)° , n ∈ ℕ , the equation 2 cosec 2 2x (1 – cos 2x) = 4 + 3 sec x giving your answers to one decimal place. (Solutions relying entirely on calculator technology are not acceptable.) (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1528,7 +1528,7 @@
        }
       }
      ],
-     "text": "(c) Hence show that d y x can be written in the form d d y 1 O d x q r x s 2 1 ( 1 ) where q, r and s are constants to be found. (3)",
+     "text": "(c) Hence show that d y x can be written in the form d d y 1 = d x q r x s 2 + ( + ) where q, r and s are constants to be found. (3)",
      "kindGuessed": "calc"
     },
     {

@@ -78,7 +78,7 @@
        }
       }
      ],
-     "text": "1. (a) Express 3 sin x – cos x in the form R sin(x – Į), where R and Į are constants, R 0 π. Give the exact value of R and give the value of Į, in radians, to and 0 Į 2 3 decimal places. (3)",
+     "text": "1. (a) Express 3 sin x – cos x in the form R sin(x – α), where R and α are constants, R > 0 π. Give the exact value of R and give the value of α, in radians, to and 0 < α < 2 3 decimal places. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -141,7 +141,7 @@
        }
       }
      ],
-     "text": "The temperature, ș qC, inside a building on a particular day, is modelled by the equation πt πt ⎛ ⎞ ⎛ ⎞ 4 cos 4 ⎠, 0 - t 24 ș = 19 + 3 sin + − + ⎜ ⎟ ⎜ ⎟ 12 12 ⎝ ⎠ ⎝ where t is the number of hours after midnight. (b) Using the answer to part (a), (i) state the minimum value of ș predicted by this model, (ii) find the value of t, to 2 decimal places, when this minimum occurs. (3)",
+     "text": "The temperature, θ °C, inside a building on a particular day, is modelled by the equation πt πt ( ) ( ) 4 cos 4 , 0 ≤ t < 24 θ = 19 + 3 sin + − + 12 12 where t is the number of hours after midnight. (b) Using the answer to part (a), (i) state the minimum value of θ predicted by this model, (ii) find the value of t, to 2 decimal places, when this minimum occurs. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -279,7 +279,7 @@
        }
       }
      ],
-     "text": "2 − (a + bx) µxµ 1 g(x) = 1 ⎛ ⎞ x − ⎝⎜ ⎠⎟ 3 3 where a and b are constants. Given that, in the series expansion of g(x), the coefficient of x is 3 and the coefficient of x2 is 27 (b) find the value of a and the value of b. (3)",
+     "text": "2 − (a + bx) |x| < 1 g(x) = 1 ( ) x − 3 3 where a and b are constants. Given that, in the series expansion of g(x), the coefficient of x is 3 and the coefficient of x2 is 27 (b) find the value of a and the value of b. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -624,7 +624,7 @@
        }
       }
      ],
-     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation x = 1 1 ⎛ ⎞ arctan ⎝⎜ ⎠⎟ 2 2 x (4)",
+     "text": "(a) Show, using calculus, that the x coordinate of P is a solution of the equation x = 1 1 ( ) arctan 2 2 x (4)",
      "kindGuessed": "calc"
     },
     {
@@ -663,7 +663,7 @@
        }
       }
      ],
-     "text": "(b) Starting with x0 = 0.5 use 1 1 ⎛ ⎞ arctan xn + 1 = ⎝⎜ ⎠⎟ 2 2 xn to calculate the value of x1 and the value of x2, giving your answers to 4 decimal places. (3)",
+     "text": "(b) Starting with x0 = 0.5 use 1 1 ( ) arctan xn + 1 = 2 2 xn to calculate the value of x1 and the value of x2, giving your answers to 4 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -860,7 +860,7 @@
        }
       }
      ],
-     "text": "6. (a) Prove that sec sec x x Ł 2 cosec2 x x z nʌ, n  ] − 1 sec 1 sec x x + − (3)",
+     "text": "6. (a) Prove that sec sec x x ≡ 2 cosec2 x x ≠ nπ, n ∈ ℤ − 1 sec 1 sec x x + − (3)",
      "kindGuessed": "calc"
     },
     {
@@ -912,7 +912,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, for 0 ș ʌ sec2 sec2 θ θ − = 3 – 2 cot 2 2ș 1 sec2 1 sec2 + θ − θ giving your answers in radians to 3 significant figures. (Solutions based entirely on graphical or numerical methods are not acceptable.) (6)",
+     "text": "(b) Hence solve, for 0 < θ < π sec2 sec2 θ θ − = 3 – 2 cot 2 2θ 1 sec2 1 sec2 + θ − θ giving your answers in radians to 3 significant figures. (Solutions based entirely on graphical or numerical methods are not acceptable.) (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -1139,7 +1139,7 @@
        }
       }
      ],
-     "text": "11 ⎛ ⎞ ⎜ ⎟ The point P with position vector p ⎟, where p is a constant, lies on l1 ⎜ 6 ⎝ − ⎠ (b) Find the value of p. (1)",
+     "text": "11 ( ) The point P with position vector p , where p is a constant, lies on l1 6 − (b) Find the value of p. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1266,7 +1266,7 @@
        }
       }
      ],
-     "text": "(a) on separate diagrams, sketch the graph with equation (i) y = a – µxµ (ii) y = µ3x – 2aµ Show on each sketch the coordinates, in terms of a, of each point at which the graph crosses or meets the axes. (4)",
+     "text": "(a) on separate diagrams, sketch the graph with equation (i) y = a – |x| (ii) y = |3x – 2a| Show on each sketch the coordinates, in terms of a, of each point at which the graph crosses or meets the axes. (4)",
      "kindGuessed": "draw"
     },
     {
@@ -1305,7 +1305,7 @@
        }
       }
      ],
-     "text": "(b) Find, in terms of a, the values of x for which a – µxµ = µ3x – 2aµ (4)",
+     "text": "(b) Find, in terms of a, the values of x for which a – |x| = |3x – 2a| (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1406,7 +1406,7 @@
        }
       }
      ],
-     "text": "The curve C has equation y = 3 2 x + x 1 2 2 1 x − The finite region R is bounded by C, the x-axis and the lines with equations x = 2 and x = 5 The region R is rotated through 2ʌ radians about the x-axis to form a solid of revolution. (b) Using the result from part (a), find the exact value of the volume of the solid generated. (2)",
+     "text": "The curve C has equation y = 3 2 x + x > 1 2 2 1 x − The finite region R is bounded by C, the x-axis and the lines with equations x = 2 and x = 5 The region R is rotated through 2π radians about the x-axis to form a solid of revolution. (b) Using the result from part (a), find the exact value of the volume of the solid generated. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -2076,7 +2076,7 @@
        }
       }
      ],
-     "text": "The curve C2 has parametric equations x = 12.5 + a cos t, y = 15 + a sin t 0 - t 2ʌ where a is a constant. (b) Find the range of values of a for which the curve C2 does not cross or touch the line l. (5)",
+     "text": "The curve C2 has parametric equations x = 12.5 + a cos t, y = 15 + a sin t 0 ≤ t < 2π where a is a constant. (b) Find the range of values of a for which the curve C2 does not cross or touch the line l. (5)",
      "kindGuessed": "calc"
     }
    ],

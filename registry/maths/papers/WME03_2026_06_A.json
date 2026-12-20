@@ -879,7 +879,7 @@
        }
       }
      ],
-     "text": "The point E is vertically above B, with BE = a. Given that the particle is still moving in a vertical circle when it reaches E (b) show that u  11ga (3)",
+     "text": "The point E is vertically above B, with BE = a. Given that the particle is still moving in a vertical circle when it reaches E (b) show that u ≥ 11ga (3)",
      "kindGuessed": "calc"
     },
     {

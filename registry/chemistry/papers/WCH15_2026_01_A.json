@@ -214,7 +214,7 @@
        }
       }
      ],
-     "text": "2 Methanol can be used as the fuel in a fuel cell. The half-equations for the reactions taking place in acidic conditions are CO2 + 6H+ + 6e−  CH3OH + H2O ½O2 + 2H+ + 2e−  H2O The half-equations for the reactions taking place in alkaline conditions are CO2 + 5H2O + 6e−  CH3OH + 6OH− ½O2 + H2O + 2e−  2OH− The value for E cell in alkaline conditions is exactly the same as E d cell in acidic conditions d because the A acid and alkali are catalysts B E d values for the half-equations are the same C overall reaction is the same D temperature and pressure are the same",
+     "text": "2 Methanol can be used as the fuel in a fuel cell. The half-equations for the reactions taking place in acidic conditions are CO2 + 6H+ + 6e− ⇌ CH3OH + H2O ½O2 + 2H+ + 2e− ⇌ H2O The half-equations for the reactions taking place in alkaline conditions are CO2 + 5H2O + 6e− ⇌ CH3OH + 6OH− ½O2 + H2O + 2e− ⇌ 2OH− The value for E cell in alkaline conditions is exactly the same as E ⦵ cell in acidic conditions ⦵ because the A acid and alkali are catalysts B E ⦵ values for the half-equations are the same C overall reaction is the same D temperature and pressure are the same",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -264,7 +264,7 @@
        }
       }
      ],
-     "text": "3 An electrochemical cell is set up to measure E cell for the reaction d Fe(s) + Sn2+(aq) → Fe2+(aq) + Sn(s) What is the cell diagram for this cell using the conventional representation of half‑cells? A Fe(s) | Fe2+(aq) || Sn(s) | Sn2+(aq) B Fe2+(aq) | Fe(s) || Sn2+(aq) | Sn(s) C Fe(s) | Fe2+(aq) || Sn2+(aq) | Sn(s) D Fe2+(aq) | Fe(s) || Sn(s) | Sn2+(aq)",
+     "text": "3 An electrochemical cell is set up to measure E cell for the reaction ⦵ Fe(s) + Sn2+(aq) → Fe2+(aq) + Sn(s) What is the cell diagram for this cell using the conventional representation of half‑cells? A Fe(s) | Fe2+(aq) || Sn(s) | Sn2+(aq) B Fe2+(aq) | Fe(s) || Sn2+(aq) | Sn(s) C Fe(s) | Fe2+(aq) || Sn2+(aq) | Sn(s) D Fe2+(aq) | Fe(s) || Sn(s) | Sn2+(aq)",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1705,7 +1705,7 @@
        }
       }
      ],
-     "text": "(b) (i) A solution containing chromium(II) ions can be produced in the laboratory by reducing a solution of potassium dichromate(VI) using 50% hydrochloric acid and zinc. This reaction takes place in two steps. First the dichromate(VI) ions are reduced to chromium(III) ions. Then the chromium(III) ions are reduced to chromium(II) ions. Calculate the E cell values for each step, stating why these are spontaneous. d Use your Data Booklet. (3)",
+     "text": "(b) (i) A solution containing chromium(II) ions can be produced in the laboratory by reducing a solution of potassium dichromate(VI) using 50% hydrochloric acid and zinc. This reaction takes place in two steps. First the dichromate(VI) ions are reduced to chromium(III) ions. Then the chromium(III) ions are reduced to chromium(II) ions. Calculate the E cell values for each step, stating why these are spontaneous. ⦵ Use your Data Booklet. (3)",
      "kindGuessed": "calc"
     },
     {

@@ -463,7 +463,7 @@
        }
       }
      ],
-     "text": "(b) Calculate the growth rate constant (k) of these bacteria between 2 hours and 6 hours of culture. (2) Use the equation: k = log N 3 log N 10 t 10 0 0.301 t where: log10Nt = log10 number of cells at 6 hours log10N0 = log10 number of cells at 2 hours.",
+     "text": "(b) Calculate the growth rate constant (k) of these bacteria between 2 hours and 6 hours of culture. (2) Use the equation: k = log N − log N 10 t 10 0 0.301 × t where: log10Nt = log10 number of cells at 6 hours log10N0 = log10 number of cells at 2 hours.",
      "kindGuessed": "calc"
     },
     {
@@ -885,7 +885,7 @@
        }
       }
      ],
-     "text": "(ii) Cellulose and lignin are broken down by enzymes released from the bacteria and fungi. Fungi belong to the domain Eukarya. Which of the following statements are correct for both bacteria and fungi? 1 \u0007 \u0007The enzymes are synthesised on ribosomes 2 \u0007 \u0007The genes coding for these enzymes are found in the nucleus 3 \u0007 \u0007Enzymes are released by endocytosis (1) A 1 only B 1 and 2 only C 2 only D 2 and 3 only",
+     "text": "(ii) Cellulose and lignin are broken down by enzymes released from the bacteria and fungi. Fungi belong to the domain Eukarya. Which of the following statements are correct for both bacteria and fungi? 1 The enzymes are synthesised on ribosomes 2 The genes coding for these enzymes are found in the nucleus 3 Enzymes are released by endocytosis (1) A 1 only B 1 and 2 only C 2 only D 2 and 3 only",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -1320,7 +1320,7 @@
        }
       }
      ],
-     "text": "(i) Which of the following statements are true? (1) 1 \u0007 \u0007Ebola virus has the same type of genetic material as herpes simplex virus 2 \u0007 \u0007Both Ebola virus and human immunodeficiency virus (HIV) have envelope proteins 3 \u0007 \u0007HIV has an icosahedral capsid A Statements 1 and 2 only B Statements 1 and 3 only C Statements 2 and 3 only D Statements 1, 2 and 3",
+     "text": "(i) Which of the following statements are true? (1) 1 Ebola virus has the same type of genetic material as herpes simplex virus 2 Both Ebola virus and human immunodeficiency virus (HIV) have envelope proteins 3 HIV has an icosahedral capsid A Statements 1 and 2 only B Statements 1 and 3 only C Statements 2 and 3 only D Statements 1, 2 and 3",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },

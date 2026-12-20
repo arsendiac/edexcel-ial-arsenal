@@ -97,7 +97,7 @@
     <div class="u-detail">
       <div>
         <span class="u-code">{picked.code}{#if picked.practical}<em>Practical</em>{/if}</span>
-        <h3 id="pp-unit">{picked.title}</h3>
+        <h2 id="pp-unit">{picked.title}</h2>
       </div>
       <div class="pp-meta">
         <span>{picked.papers.length} papers · {span}</span>

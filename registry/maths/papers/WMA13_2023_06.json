@@ -118,7 +118,7 @@
        }
       }
      ],
-     "text": "Using the iteration formula x 1 O 1000 3 2 x with x O 3 6 n 1 n 1 (b) (i) find, to 4 decimal places, the value of x2 (ii) find, by repeated iteration, the value of α. Give your answer to 4 decimal places. (3)",
+     "text": "Using the iteration formula x + = 1000 − 2 x with x = 3 6 n 1 n 1 (b) (i) find, to 4 decimal places, the value of x2 (ii) find, by repeated iteration, the value of α. Give your answer to 4 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -308,7 +308,7 @@
        }
       }
      ],
-     "text": "3. (i) Find d . / writing your answer in simplest form. 2 3 x ln sin dx (2)",
+     "text": "3. (i) Find d ( ) writing your answer in simplest form. 2 3 x ln sin dx (2)",
      "kindGuessed": "calc"
     },
     {
@@ -347,7 +347,7 @@
        }
       }
      ],
-     "text": "(ii) (a) Find d . / 6 x 2 3 3 4 dx (2)",
+     "text": "(ii) (a) Find d ( ) 6 x 2 − 3 4 dx (2)",
      "kindGuessed": "calc"
     },
     {
@@ -387,7 +387,7 @@
        }
       }
      ],
-     "text": "(b) Hence show that 2 \u001b 5 d . / x x 2 3 x O R 3 4 0 where R is an integer to be found. (Solutions relying on calculator technology are not acceptable.) (3)",
+     "text": "(b) Hence show that 2 ∫ 5 d ( ) x x 2 − x = R 3 4 0 where R is an integer to be found. (Solutions relying on calculator technology are not acceptable.) (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -655,7 +655,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0 < x < π . / O . / x 3 2 3 sec x 1 2 0 (3)",
+     "text": "(i) Solve, for 0 < x < π ( ) = ( ) x − 2 3 sec x + 2 0 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -850,7 +850,7 @@
        }
       }
      ],
-     "text": "(c) Solve the inequality 3½x – 2½ – 10 < 5x + 10 (2)",
+     "text": "(c) Solve the inequality 3|x – 2| – 10 < 5x + 10 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -889,7 +889,7 @@
        }
       }
      ],
-     "text": "(d) Solve the equation f(½x½) = 0 (3)",
+     "text": "(d) Solve the equation f(|x|) = 0 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1016,7 +1016,7 @@
        }
       }
      ],
-     "text": "The number of bacteria N in the second population is modelled by the equation –0.6t t  0 N = 60 000e where t is the time in hours from the start of the study. (b) Find the rate of decrease of bacteria in this population exactly 5 hours from the start of the study. Give your answer to 3 significant figures. (2)",
+     "text": "The number of bacteria N in the second population is modelled by the equation –0.6t t ≥ 0 N = 60 000e where t is the time in hours from the start of the study. (b) Find the rate of decrease of bacteria in this population exactly 5 hours from the start of the study. Give your answer to 3 significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1299,7 +1299,7 @@
        }
       }
      ],
-     "text": "(a) Show that nπ x x cos 2 sin 2 1 cosec x x ≠ 2 n ∈  x x sin cos (3)",
+     "text": "(a) Show that nπ x x cos 2 sin 2 + ≡cosec x x ≠ 2 n ∈ ℤ x x sin cos (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1340,7 +1340,7 @@
        }
       }
      ],
-     "text": "π (b) Hence solve, for 0 < θ < 2 2 θ θ  cos2 sin 2  +  = 6 cot θ – 4    θ θ sin cos giving your answers to 3 significant figures as appropriate. (5)",
+     "text": "π (b) Hence solve, for 0 < θ < 2 2 θ θ ( cos2 sin 2 ) + = 6 cot θ – 4 θ θ sin cos giving your answers to 3 significant figures as appropriate. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1392,7 +1392,7 @@
        }
       }
      ],
-     "text": "(c) Using the result from part (a), or otherwise, find the exact value of π ∫ x x cos2 sin 2 4   + x x cot d     x x sin cos π 6 (2) v____________________________________________________________________________________",
+     "text": "(c) Using the result from part (a), or otherwise, find the exact value of π ∫ x x cos2 sin 2 4 ( ) + x x cot d x x sin cos π 6 (2) v____________________________________________________________________________________",
      "kindGuessed": "calc"
     }
    ],

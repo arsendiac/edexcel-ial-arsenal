@@ -66,7 +66,7 @@
        }
       }
      ],
-     "text": "1. (a) Find the first 4 terms of the binomial expansion, in ascending powers of x, of 1 8 . / 3 8 3 3 x x N 3 3 giving each coefficient as a simplified fraction. (4)",
+     "text": "1. (a) Find the first 4 terms of the binomial expansion, in ascending powers of x, of 1 8 ( ) − 8 − 3 x x < 3 3 giving each coefficient as a simplified fraction. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -180,7 +180,7 @@
        }
       }
      ],
-     "text": "2. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. The curve C1 has equation 4 2 8 x ∈  y O x 1 10 x 1 The curve C2 has equation 2 y O 2 x 3 7 x ∈  Use algebra to prove by contradiction that C1 and C2 do not intersect. (4)",
+     "text": "2. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. The curve C1 has equation 4 2 8 x ∈ ℝ y = x + 10 x + The curve C2 has equation 2 y = 2 x − 7 x ∈ ℝ Use algebra to prove by contradiction that C1 and C2 do not intersect. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -268,7 +268,7 @@
        }
       }
      ],
-     "text": "(a) Show that y d θ ≠ 0 x O k cosec θ d where k is a constant to be found. (3)",
+     "text": "(a) Show that y d θ ≠ 0 x = k cosec θ d where k is a constant to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -308,7 +308,7 @@
        }
       }
      ],
-     "text": "π The point P lies on C where θ O 6 (b) Find the equation of the tangent to C at P, giving your answer in the form ax + by + c = 0 where a, b and c are integers. (3)",
+     "text": "π The point P lies on C where θ = 6 (b) Find the equation of the tangent to C at P, giving your answer in the form ax + by + c = 0 where a, b and c are integers. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -348,7 +348,7 @@
        }
       }
      ],
-     "text": "(c) Show that C has Cartesian equation . / 3 2   8 x O 9 2 3 y 3 q x q where q is a constant to be found. (3)",
+     "text": "(c) Show that C has Cartesian equation ( ) 3 2 ≤ ≤ 8 x = 9 2 − y − q x q where q is a constant to be found. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -602,7 +602,7 @@
        }
       }
      ],
-     "text": "(a) Show that 3 πh 4 V O 75 [The volume V of a right circular cone with vertical height h and base radius r is given by the formula V = 1 2h] 3 πr (2)",
+     "text": "(a) Show that 3 πh 4 V = 75 [The volume V of a right circular cone with vertical height h and base radius r is given by the formula V = 1 2h] 3 πr (2)",
      "kindGuessed": "calc"
     },
     {
@@ -716,7 +716,7 @@
        }
       }
      ],
-     "text": "6. Use the substitution u 3 O x 1 1 to show that \u001a 5 9 x . / . / 1 k 3 3 x O x 1 x 3 A c d 2 1 3 x 1 1 where k and A are constants to be found and c is an arbitrary constant. (5)",
+     "text": "6. Use the substitution u 3 = x + 1 to show that ∫ 5 9 x ( ) ( ) + k 3 3 x = x + x − A c d 2 1 3 x + 1 where k and A are constants to be found and c is an arbitrary constant. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -791,7 +791,7 @@
        }
       }
      ],
-     "text": "(a) Show that x B 3 3 1 A 1 x x 1 2 1 2 where A and B are constants to be found. (2)",
+     "text": "(a) Show that x B 3 − 1 ≡ A + x x + 2 + 2 where A and B are constants to be found. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -957,7 +957,7 @@
        }
       }
      ],
-     "text": "The line l2 has equation 3 3 r O p 1 μ 3 4 q 1 \u0018 \u0017 \u0018 \u0017 where p and q are constants and μ is a scalar parameter. Given that l1 and l2 intersect at B, (b) find the value of p and the value of q. (3)",
+     "text": "The line l2 has equation ( 3 ) ( 3 ) r = p + μ − 4 q 1 where p and q are constants and μ is a scalar parameter. Given that l1 and l2 intersect at B, (b) find the value of p and the value of q. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1110,7 +1110,7 @@
        }
       }
      ],
-     "text": "1 9. (a) Express in partial fractions. . / x x 3 2 1 (2)",
+     "text": "1 9. (a) Express in partial fractions. ( ) x x − 2 1 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1150,7 +1150,7 @@
        }
       }
      ],
-     "text": "The height above ground, h metres, of a carriage on a fairground ride is modelled by the differential equation d h 1 t \u001b \u0018 . / h h O 2 3 1 cos \u001a\u0019 \u0017\u0016 d t 50 10 where t seconds is the time after the start of the ride. Given that, at the start of the ride, the carriage is 2.5 m above ground, (b) solve the differential equation to show that, according to the model, 5 h O t \u001a k sin \u001b \u0019\u0018 10 10 3 8 e where k is a constant to be found. (6)",
+     "text": "The height above ground, h metres, of a carriage on a fairground ride is modelled by the differential equation d h 1 t ( ) ( ) h h = 2 − 1 cos d t 50 10 where t seconds is the time after the start of the ride. Given that, at the start of the ride, the carriage is 2.5 m above ground, (b) solve the differential equation to show that, according to the model, 5 h = t ( ) k sin 10 10 − 8 e where k is a constant to be found. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1277,7 +1277,7 @@
        }
       }
      ],
-     "text": "(a) Show that the area of R is π 2 2 k t sin t cos d t t 0 where k is a constant to be found. (3)",
+     "text": "(a) Show that the area of R is π ∫ 2 2 k t sin t cos d t t 0 where k is a constant to be found. (3)",
      "kindGuessed": "calc"
     },
     {

@@ -3,13 +3,19 @@
    To add one, add an entry to TOOLS; the model is told about it automatically, and CAPABILITIES (shown to the
    model and to students who ask "what can you do?") lists it by its `label`.
 
-   Data comes from two static files built with the site: /kernel/index.json (every paper, topic, unit, lab and resource) and
-   /kernel/paper/<id>.json (one paper's questions, with the images Kernel needs to see them). */
+   Data comes from static files built with the site (data.ts): /kernel/index.json (every paper, topic, unit, lab and
+   resource), /kernel/paper/<id>.json (one paper's questions, their text, and the images Kernel needs to see them), and
+   the question bank's own files for searching every question's words. What the student has on screen comes from
+   view.ts. Links in those files are Classic ones: pass each through here() before giving it to the model. */
 
 import type { ToolDef, ToolResult } from '../ai';
 import type { KContext } from './store.svelte';
 import { liveTools, findLiveTool, runLiveTool } from './live';
 import { pick, toQuery, newSeed, type MockPool } from '../papers/mock';
+import type { Bank, BankText } from '../papers/bank';
+import { getIndex, getPaper, getJson, here, questionText, TEXT_WARNING, type Index } from './data';
+import { makeQuiz, QUIZ_SIZES, type Quiz } from './quiz';
+import { onScreen, openPaper, pageView, wordsInView } from './view';
 
 /** What a tool may do to Kernel and the page. Supplied by the store for each answer. */
 export interface ToolHost {
@@ -17,45 +23,19 @@ export interface ToolHost {
   setContext(c: KContext): void;
   /** go to a page on the site once the answer has finished; `then` is work Kernel carries on with once it has loaded */
   navigate(path: string, then?: string): void;
+  /** show a quiz in the chat, which the site runs and marks */
+  quiz(q: Quiz): void;
   /** a short line shown in the chat, so the student can see what Kernel did */
   note(label: string): void;
+  /** the AI is not Kernel but one in the student's browser (webmcp.ts): it can't be sent pictures, and a page opens
+      straight after the tool has answered */
+  outside?: true;
 }
 
 interface Tool extends ToolDef {
   label: string; // what it lets Kernel do, for the capabilities list
   run(args: Record<string, unknown>, host: ToolHost): Promise<ToolResult>;
 }
-
-/* ---------- data ---------- */
-
-interface Index {
-  papers: { id: string; subject: string; unit: string; series: string; year: number; href: string; questions: number; checked: number }[];
-  topics: { subject: string; id: string; unit: string; group: string; short: string; text: string; href: string | null; parts: number; recent: string[] }[];
-  units: { subject: string; code: string; badge: string; title: string }[];
-  tools: { title: string; subject: string; kind: string; blurb: string; href: string; units: string[]; topics: string[] }[];
-  resources: { subject: string; title: string; type: string; creator: string; href: string; time?: string; points: string[]; why: string }[];
-}
-interface PaperFile {
-  id: string; unit: string; unitTitle?: string; series: string; totalMarks: number; durationMin: number;
-  questions: { number: number; marks: number; checked: boolean; parts: { label: string; marks: number; kind: string; topics: string[] }[]; context: KContext | null }[];
-}
-
-let indexP: Promise<Index> | null = null;
-const getIndex = () => (indexP ??= fetch('/kernel/index.json').then((r) => {
-  if (!r.ok) throw new Error('could not load the site index');
-  return r.json() as Promise<Index>;
-}).catch((e) => { indexP = null; throw e; }));
-
-const papersCache = new Map<string, Promise<PaperFile>>();
-const getPaper = (id: string) => {
-  if (!papersCache.has(id)) {
-    papersCache.set(id, fetch(`/kernel/paper/${id}.json`).then((r) => {
-      if (!r.ok) throw new Error(`no paper called ${id}`);
-      return r.json() as Promise<PaperFile>;
-    }).catch((e) => { papersCache.delete(id); throw e; }));
-  }
-  return papersCache.get(id)!;
-};
 
 /* ---------- helpers ---------- */
 
@@ -64,20 +44,57 @@ const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9
 /** a query word matches a word in the text: the same, or one a form of the other (quadratic/quadratics, integrate/integration) */
 const hit = (q: string, h: string) => h === q || (Math.min(q.length, h.length) >= 4 && (h.startsWith(q) || q.startsWith(h) || h.slice(0, 6) === q.slice(0, 6)));
 const MONTH: Record<string, string> = { jan: 'January', january: 'January', jun: 'June', june: 'June', may: 'June', oct: 'October', october: 'October', nov: 'October' };
+/* words that say nothing about which question is meant */
+const STOP = new Set('the and for with from that this are was were is in on of to an it its by as at be or question questions paper about which what one student'.split(' '));
 const SUBJECT = { type: 'string', enum: ['physics', 'chemistry', 'biology', 'maths'], description: 'Subject, if known' };
 
-/** Finds papers from loose words: "WPH11 Jan 2019", "physics unit 1 2019", or an exact id like WPH11_2019_01. */
+/** A unit from what a student calls it: "WPH11", "unit 1", "U4", "P3", "s1". Several when subjects share a number. */
+function matchUnits(idx: Index, said: string, subject: string): string[] {
+  const u = said.toUpperCase().replace(/UNIT|\bU(?=\s*\d)|\s+/g, '');
+  if (!u) return [];
+  const units = idx.units.filter((x) => !subject || x.subject === subject);
+  const exact = idx.units.filter((x) => x.code === u);
+  return (exact.length ? exact : units.filter((x) => x.badge.toUpperCase().replace(/UNIT|\s+/g, '') === u || x.code.endsWith(u))).map((x) => x.code);
+}
+
+/** Finds papers by any of subject, unit, year, series month and variant, newest first. */
 function matchPapers(idx: Index, a: Record<string, unknown>) {
   const subject = str(a.subject).toLowerCase();
-  const unit = str(a.unit).toUpperCase().replace(/\s+/g, '');
+  const units = matchUnits(idx, str(a.unit), subject);
   const year = parseInt(str(a.year), 10);
-  const month = MONTH[str(a.month).toLowerCase().slice(0, 3)] ?? MONTH[str(a.month).toLowerCase()] ?? '';
+  const month = MONTH[str(a.month).toLowerCase().slice(0, 3)] ?? '';
   return idx.papers
     .filter((p) => (!subject || p.subject === subject)
-      && (!unit || p.unit === unit || p.unit.endsWith(unit) || p.id === unit)
+      && (!str(a.unit) || units.includes(p.unit))
       && (!year || p.year === year)
       && (!month || p.series.startsWith(month)))
-    .sort((x, y) => y.year - x.year || y.series.localeCompare(x.series));
+    .sort((x, y) => y.id.slice(6, 13).localeCompare(x.id.slice(6, 13)) || x.id.localeCompare(y.id));
+}
+
+/** The paper meant by an id or loose words ("WPH11_2019_01", "WPH11 Jan 2019", "wch14 june 2023 A"); nothing said
+    means the one on screen. Says what is wrong when it isn't clear, rather than picking a paper that wasn't asked for. */
+function findPaper(idx: Index, said: string): { id: string } | { problem: string } {
+  if (!said) {
+    const id = openPaper() ?? onScreen()?.paper;
+    return id ? { id } : { problem: 'No past paper is open on screen. Give a paper_id, from find_papers.' };
+  }
+  const id = said.toUpperCase().replace(/[\s-]+/g, '_');
+  if (idx.papers.some((p) => p.id === id)) return { id };
+  const unit = /W[A-Z]{2}\d{2}/.exec(id)?.[0];
+  const year = /(?:19|20)\d{2}/.exec(id)?.[0];
+  const month = /JAN|JUN|MAY|OCT|NOV/.exec(id)?.[0];
+  if (!unit || !year) return { problem: `There is no paper ${said}. Use find_papers to get the right id.` };
+  let found = matchPapers(idx, { unit, year, month });
+  const num = /_(\d{2})(?:_|$)/.exec(id.replace(unit, ''))?.[1];
+  if (!month && num) found = found.filter((p) => p.id.slice(11, 13) === num);
+  // the A paper only if it was asked for: the other one is what "Jan 2019" means
+  const wantA = /(?:_|\()A\)?$/.test(id);
+  const main = found.filter((p) => /_A$/.test(p.id) === wantA);
+  if (main.length) found = main;
+  if (found.length === 1) return { id: found[0].id };
+  if (found.length) return { problem: `"${said}" could be ${found.map((p) => `${p.id} (${p.series})`).join(', ')}. Use the one the student means.` };
+  const near = matchPapers(idx, { unit });
+  return { problem: near.length ? `The site has no ${said}. It has these ${unit} papers: ${near.map((p) => p.id).join(', ')}.` : `There is no unit ${unit} on the site.` };
 }
 
 /* ---------- the tools ---------- */
@@ -85,29 +102,20 @@ function matchPapers(idx: Index, a: Record<string, unknown>) {
 export const TOOLS: Tool[] = [
   {
     name: 'current_page',
-    label: 'see which page you are on (a past paper, a topic, a lab)',
-    description: 'What page of the site the student is looking at right now, and which past paper or topic it is if any. Use this when the student says "this question", "this paper" or "this page".',
+    label: 'see which page you are on, and which question, paper, topic or lab is in front of you',
+    description: 'What the student has on screen right now: the page, the past paper and the question in front of them with its words, or the text in view. You were told this at the start of the message; call it only if the page may have changed since.',
     parameters: { type: 'object', properties: {} },
-    async run() {
-      const path = location.pathname;
-      const paper = /^\/papers\/(physics|chemistry|biology|maths)\/([a-z0-9_]+)\/?$/.exec(path);
-      const topic = /^\/papers\/(physics|chemistry|biology|maths)\/topics\/([^/]+)\/?$/.exec(path);
-      const lines = [`Page: ${document.title} (${path})`];
-      if (paper) lines.push(`This is a past paper: id ${paper[2].toUpperCase()}. Use open_question with this id to look at one of its questions.`);
-      if (topic) lines.push(`This is a topic page: ${topic[1]} in ${topic[2]}. Use find_topic_questions to see its questions.`);
-      if (location.hash) lines.push(`Scrolled to: ${location.hash}`);
-      return { text: lines.join('\n') };
-    },
+    async run() { return { text: await pageView(4000) }; },
   },
   {
     name: 'find_papers',
     label: 'find past papers by subject, unit, year and series',
-    description: 'Search the site\'s Edexcel IAL past papers. All filters are optional. Returns paper ids (for open_question) and links.',
+    description: 'List the site\'s Edexcel IAL past papers: every one of them, or those matching the filters (all optional). Returns paper ids (for read_paper and open_question), marks, length and links. Use it for any question about which papers exist.',
     parameters: {
       type: 'object',
       properties: {
         subject: SUBJECT,
-        unit: { type: 'string', description: 'Unit code, e.g. WPH11, WCH14, WMA11' },
+        unit: { type: 'string', description: 'Unit code (WPH11, WCH14, WMA11), or number/badge with the subject (1, P3, S1)' },
         year: { type: 'integer', description: 'e.g. 2019' },
         month: { type: 'string', description: 'Series month: January, June or October' },
       },
@@ -117,48 +125,131 @@ export const TOOLS: Tool[] = [
       const found = matchPapers(idx, a);
       host.note(`Searched past papers${a.unit ? ` · ${str(a.unit).toUpperCase()}` : ''}${a.year ? ` · ${str(a.year)}` : ''}`);
       if (!found.length) return { text: `No papers match. Units available: ${[...new Set(idx.papers.map((p) => p.unit))].join(', ')}.` };
+      if (found.length <= 30) return {
+        text: `${found.length} paper(s), newest first:\n` + found.map((p) => `- ${p.id}: ${p.unit} ${p.series}, ${p.questions} questions, ${p.marks} marks${p.minutes ? `, ${p.minutes} min` : ''}${p.checked < p.questions ? `, ${p.questions - p.checked} still being checked` : ''}${p.noMs ? ', mark scheme not published yet' : ''}, ${here(p.href)}`).join('\n'),
+      };
+      // too many for a line each: every id, by unit, so nothing is left out
+      const units = [...new Set(found.map((p) => p.unit))].sort();
+      const link = here(found[0].href).replace(found[0].id.toLowerCase(), '<id in lower case>');
       return {
-        text: `${found.length} paper(s), newest first${found.length > 25 ? ' (first 25 shown)' : ''}:\n` +
-          found.slice(0, 25).map((p) => `- ${p.id}: ${p.unit} ${p.series}, ${p.checked}/${p.questions} questions on the site, ${p.href}`).join('\n'),
+        text: `${found.length} papers. An id is unit_year_month, with _A for Pearson's second paper of a series. Each one's page is like ${link} (with its own subject).\n`
+          + units.map((u) => { const t = idx.units.find((x) => x.code === u); const ps = found.filter((p) => p.unit === u); return `- ${u}${t ? ` (${t.subject} ${t.badge}: ${t.title})` : ''}, ${ps.length}: ${ps.map((p) => p.id.slice(6)).join(', ')}`; }).join('\n'),
+      };
+    },
+  },
+  {
+    name: 'read_paper',
+    label: 'read a whole past paper: every question, its marks and its topics',
+    description: 'Read a past paper in words: its marks, time, sources, and every question\'s parts with their marks, type, spec points and text. Use it to answer anything about a paper as a whole (what is in it, which question is about something, how the marks split, what to start with), or to read several questions at once. The text comes from the PDF without diagrams, and there is no mark scheme in it: use open_question to see one question as printed with its mark scheme.',
+    parameters: {
+      type: 'object',
+      properties: {
+        paper_id: { type: 'string', description: 'Paper id, e.g. WPH11_2019_01. Leave out for the paper on screen.' },
+        questions: { type: 'array', items: { type: 'integer' }, description: 'Only these question numbers, optional' },
+      },
+    },
+    async run(a, host) {
+      const idx = await getIndex();
+      const f = findPaper(idx, str(a.paper_id));
+      if ('problem' in f) return { text: f.problem };
+      const p = await getPaper(f.id);
+      const row = idx.papers.find((x) => x.id === f.id);
+      const only = (Array.isArray(a.questions) ? a.questions : str(a.questions).split(/[\s,]+/)).map(Number).filter((n) => n > 0);
+      const qs = only.length ? p.questions.filter((q) => only.includes(q.number)) : p.questions;
+      host.note(`Read ${p.unit} ${p.series}${only.length ? ` · Q${only.join(', Q')}` : ''}`);
+      if (!qs.length) return { text: `${p.id} has questions ${p.questions[0]?.number} to ${p.questions.at(-1)?.number}.` };
+      const ids = [...new Set(qs.flatMap((q) => q.parts.flatMap((x) => x.topics)))];
+      const spec = ids.map((id) => idx.topics.find((t) => t.subject === row?.subject && t.id === id)).filter((t) => !!t);
+      return {
+        text: [
+          `${p.id}: ${p.unit} ${p.unitTitle ?? ''}, ${p.series}. ${p.totalMarks} marks${p.durationMin ? `, ${p.durationMin} minutes` : ''}, ${p.questions.length} questions. Page: ${here(row?.href ?? '')} (add #q3 for question 3).`,
+          `Original question paper: ${p.source.qp}. ${p.source.ms ? `Mark scheme: ${p.source.ms}.` : 'Pearson has not published its mark scheme yet.'} Shared by ${p.source.credit}.`,
+          p.note ? `Note to students: ${p.note}` : '',
+          TEXT_WARNING,
+          ...qs.map((q) => q.checked ? questionText(q) : `Q${q.number} (${q.marks} marks): still being checked, so not on the site yet.`),
+          spec.length ? `Spec points: ${spec.map((t) => `${t.id} ${t.short}`).join('; ')}` : '',
+        ].filter(Boolean).join('\n'),
+      };
+    },
+  },
+  {
+    name: 'search_questions',
+    label: 'search the words of every past-paper question',
+    description: 'Search the text of every past-paper question in a subject for words ("trolley ramp light gate", "copper sulfate titration"). Use it when the student remembers what a question said or was about but not which paper it is from, or wants questions with a particular setting. For a syllabus topic use find_topic_questions instead.',
+    parameters: {
+      type: 'object',
+      properties: { query: { type: 'string', description: 'Words the question is likely to contain' }, subject: SUBJECT, unit: { type: 'string', description: 'Unit code or number, optional' } },
+      required: ['query', 'subject'],
+    },
+    async run(a, host) {
+      const subject = str(a.subject).toLowerCase();
+      if (!['physics', 'chemistry', 'biology', 'maths'].includes(subject)) return { text: 'Say which subject: physics, chemistry, biology or maths.' };
+      const q = [...new Set(words(str(a.query)).filter((w) => !STOP.has(w)))];
+      if (!q.length) return { text: 'Give some words from the question.' };
+      const gone = 'could not load the question bank';
+      const [idx, bank, text] = await Promise.all([getIndex(), getJson<Bank>(`/papers/${subject}/bank/data.json`, gone), getJson<BankText>(`/papers/${subject}/bank/text.json`, gone)]);
+      const units = matchUnits(idx, str(a.unit), subject);
+      host.note(`Searched every ${subject} question: “${str(a.query)}”`);
+      const low = text.map((ps) => ps.join(' ').toLowerCase());
+      // a rare word says more about which question it is than a common one
+      const weight = q.map((w) => Math.log(1 + low.length / (1 + low.filter((t) => t.includes(w)).length)));
+      const hits = bank.questions
+        .map((x, i) => ({ x, i, got: q.filter((w) => low[i].includes(w)), score: q.reduce((n, w, k) => n + (low[i].includes(w) ? weight[k] : 0), 0) }))
+        .filter((h) => h.score > 0 && (!units.length || units.includes(bank.papers[h.x.p].unit)))
+        .sort((m, n) => n.score - m.score || bank.papers[n.x.p].series.localeCompare(bank.papers[m.x.p].series))
+        .slice(0, 8);
+      if (!hits.length) return { text: 'No question contains those words. Try other words, or find_topic_questions.' };
+      return {
+        text: `Best matches first. ${TEXT_WARNING}\n` + hits.map(({ x, i, got }) => {
+          const p = bank.papers[x.p];
+          const at = Math.max(0, low[i].indexOf(got[0]) - 120);
+          return `- ${p.id} Q${x.n} (${p.source}, ${x.m} marks; has ${got.join(', ')}): …${text[i].join(' ').slice(at, at + 320)}… ${here(`/papers/${subject}/${p.id.toLowerCase()}/#q${x.n}`)}`;
+        }).join('\n'),
       };
     },
   },
   {
     name: 'open_question',
     label: 'open any past-paper question (with its mark scheme) and read it',
-    description: 'Load one question of a past paper so you can see it and its official mark scheme as images, and show it to the student in the chat. Use the paper id from find_papers or current_page (e.g. WPH11_2019_01).',
+    description: 'See one question of a past paper as printed, with its official mark scheme, as images, and show it to the student in the chat. Always do this before you explain, work out or mark a question whose images you don\'t already have. Leave out both arguments for the question on screen. To compare questions, call it once for each in the same step.',
     parameters: {
       type: 'object',
       properties: {
-        paper_id: { type: 'string', description: 'Paper id, e.g. WPH11_2019_01' },
-        question: { type: 'integer', description: 'Question number' },
+        paper_id: { type: 'string', description: 'Paper id, e.g. WPH11_2019_01. Leave out for the paper on screen.' },
+        question: { type: 'integer', description: 'Question number. Leave out for the question on screen.' },
       },
-      required: ['paper_id', 'question'],
     },
     async run(a, host) {
-      let id = str(a.paper_id).toUpperCase().replace(/\s+/g, '_');
-      const n = parseInt(str(a.question), 10);
       const idx = await getIndex();
-      if (!idx.papers.some((p) => p.id === id)) {
-        // be forgiving: "WPH11 Jan 2019"
-        const m = /^([A-Z]{3}\d{2})\W*([A-Z]*)\W*(\d{4})?/.exec(id.replace(/_/g, ' '));
-        const guess = m ? matchPapers(idx, { unit: m[1], month: m[2], year: m[3] })[0] : undefined;
-        if (!guess) return { text: `There is no paper ${id}. Use find_papers to get the right id.` };
-        id = guess.id;
-      }
+      const f = findPaper(idx, str(a.paper_id));
+      if ('problem' in f) return { text: f.problem };
+      const { id } = f;
+      const seen = onScreen();
+      const n = parseInt(str(a.question), 10) || (seen?.paper === id ? seen.question : NaN);
+      if (!n) return { text: `Say which question of ${id}.` };
       const paper = await getPaper(id);
       const q = paper.questions.find((x) => x.number === n);
-      if (!q) return { text: `${id} has questions 1 to ${paper.questions.length}; there is no question ${n}.` };
-      const href = idx.papers.find((p) => p.id === id)?.href ?? '';
+      if (!q) return { text: `${id} has questions ${paper.questions[0]?.number} to ${paper.questions.at(-1)?.number}; there is no question ${n}.` };
+      const href = here(idx.papers.find((p) => p.id === id)?.href ?? '');
       if (!q.checked || !q.context) {
         host.note(`${paper.unit} ${paper.series} Q${n} isn't on the site yet`);
         return { text: `Question ${n} of ${id} is still being checked, so it isn't on the site yet. The student can read it in the original paper linked from ${href}.` };
       }
       host.setContext(q.context);
       host.note(`Opened ${q.context.title}`);
+      const { qp, ms, answer } = q.context;
+      if (host.outside) {
+        // already in front of them, perhaps in a mock they are sitting: leave the page alone
+        const there = seen?.paper === id && seen.question === n;
+        if (!there) host.navigate(`${href}#q${n}`);
+        const at = (urls: string[]) => urls.map((u) => new URL(u, location.origin).href).join(' ');
+        return {
+          text: `${q.context.title} is ${there ? 'on screen already' : 'opening on screen'}: ${href}#q${n}. Look at the page to see it as printed.\nPictures of the question: ${at(qp)}\n${ms.length ? `Pictures of its official mark scheme: ${at(ms)}` : 'Pearson has not published its mark scheme yet, so say your answer is your own working.'}${answer ? `\nMultiple-choice key from the mark scheme: ${answer}.` : ''}\n${questionText(q)}\n${TEXT_WARNING}`,
+        };
+      }
       return {
-        text: `Loaded ${q.context.title}, ${q.marks} marks. Parts: ${q.parts.map((x) => `${x.label} (${x.marks}${x.topics.length ? `, spec ${x.topics.join('/')}` : ''})`).join(', ')}. The images are the question then its mark scheme. Link: ${q.context.href}`,
-        images: [...q.context.qp, ...q.context.ms],
+        text: `Loaded ${q.context.title}. Its images: ${qp.length} of the question, then ${ms.length ? `${ms.length} of its official mark scheme` : 'none of a mark scheme, because Pearson has not published it yet (say your answer is your own working)'}.${answer ? ` Multiple-choice key from the mark scheme: ${answer}.` : ''} Link: ${href}#q${n}\n${questionText(q)}\n${TEXT_WARNING}`,
+        images: [...qp, ...ms],
       };
     },
   },
@@ -188,7 +279,7 @@ export const TOOLS: Tool[] = [
       host.note(`Looked up topics: “${str(a.query)}”`);
       if (!scored.length) return { text: 'No topic matches those words. Try other words for it.' };
       return {
-        text: scored.map(({ t }) => `- ${t.subject} ${t.unit} · ${t.short} (spec ${t.id}): ${t.text}\n  ${t.parts} question part(s)${t.href ? `, all at ${t.href}` : ''}${t.recent.length ? `\n  recent: ${t.recent.join('; ')}` : ''}`).join('\n'),
+        text: scored.map(({ t }) => `- ${t.subject} ${t.unit} · ${t.short} (spec ${t.id}): ${t.text}\n  ${t.parts} question part(s)${t.href ? `, all at ${here(t.href)}` : ''}${t.recent.length ? `\n  recent: ${t.recent.join('; ')}` : ''}`).join('\n'),
       };
     },
   },
@@ -224,11 +315,11 @@ export const TOOLS: Tool[] = [
         .filter((r) => (!subject || r.subject === subject) && (ids.size ? r.points.some((p) => ids.has(p)) : q.some((w) => words(`${r.title} ${r.why}`).some((h) => hit(w, h)))))
         .slice(0, 8);
       host.note(`Looked for videos and notes${ids.size ? ` · spec ${[...ids].slice(0, 4).join(', ')}` : a.query ? `: “${str(a.query)}”` : ''}`);
-      const pages = subject ? `/papers/${subject}/resources/` : '/papers/physics/resources/, /papers/chemistry/resources/ or /papers/maths/resources/';
+      const pages = (subject ? [subject] : ['physics', 'chemistry', 'biology', 'maths']).map((x) => here(`/papers/${x}/resources/`)).join(', ');
       if (!found.length) return { text: `The site has no checked resources for that yet (they are suggested by students, and the list is still growing). Say so plainly and explain it yourself instead; do not make up a video or link. The student can suggest one, or browse ${pages}.` };
       return {
         text: found.map((r) => `- ${r.title} (${r.type} by ${r.creator}${r.time ? `, from ${r.time}` : ''}): ${r.href}\n  on: ${r.points.map((p) => { const t = name(r.subject, p); return t ? `${t.short} (spec ${p})` : /^W[A-Z]{2}\d{2}$/.test(p) ? `the whole of unit ${p}` : `spec ${p}`; }).join(', ')}\n  why it's good: ${r.why}`).join('\n') +
-          `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: /papers/${found[0].subject}/resources/`,
+          `\nThese open on other sites: link them as they are. All ${found[0].subject} resources: ${here(`/papers/${found[0].subject}/resources/`)}`,
       };
     },
   },
@@ -306,17 +397,51 @@ export const TOOLS: Tool[] = [
       const o = { unit: unit.code, marks, topics: [...new Set(topics)], mcq: a.include_mcq !== false, seed: newSeed() };
       const qs = pick(pool, o);
       if (!qs.length) return { text: `No checked ${unit.code} questions match those topics yet.${unmatched.length ? ` (No topic matched: ${unmatched.join(', ')}.)` : ''} Try fewer or broader topics.` };
-      const path = `/papers/${unit.subject}/mock/?${toQuery(o)}`;
+      const path = here(`/papers/${unit.subject}/mock/?${toQuery(o)}`);
       const total = qs.reduce((n, q) => n + q.marks, 0);
       host.navigate(path);
       host.note(`Built a ${unit.code} mock · ${total} marks`);
       return {
-        text: `Built a ${unit.code} (${unit.title}) mock: ${qs.length} questions, ${total} marks, about ${Math.round(total * pool.minutesPerMark)} minutes. It opens at ${path} when you finish, with a timer and the mark schemes at the end.\n` +
+        text: `Built a ${unit.code} (${unit.title}) mock: ${qs.length} questions, ${total} marks, about ${Math.round(total * pool.minutesPerMark)} minutes. It opens at ${path} ${host.outside ? 'now' : 'when you finish'}, with a timer and the mark schemes at the end.\n` +
           qs.map((q) => `- ${q.source} Q${q.number} (${q.marks} marks)`).join('\n') +
           (o.topics.length ? `\nTopics: ${o.topics.map((id) => idx.topics.find((x) => x.subject === unit.subject && x.id === id)?.short ?? id).join(', ')}` : '') +
           (unmatched.length ? `\nNo topic matched: ${unmatched.join(', ')}` : '') +
-          '\nKeep your answer short: say what you built and wish them luck. Don\'t list the questions again.',
+          (host.outside ? '' : '\nKeep your answer short: say what you built and wish them luck. Don\'t list the questions again.'),
       };
+    },
+  },
+  {
+    name: 'start_quiz',
+    label: 'quiz you with real multiple-choice questions, marked with the official keys',
+    description: 'Start a quiz of real past-paper multiple-choice questions in this chat. The site shows them one at a time and marks them with the official mark scheme. Use this whenever the student asks to be quizzed or tested. Never write quiz questions of your own. Physics, Chemistry and Biology units 1, 2, 4 and 5 have them; maths papers and units 3 and 6 have no multiple choice (offer build_mock).',
+    parameters: {
+      type: 'object',
+      properties: {
+        subject: SUBJECT,
+        unit: { type: 'string', description: 'Unit code like WPH11, or its number with the subject' },
+        topic: { type: 'string', description: 'A topic in words ("moments") or a spec id, optional' },
+        count: { type: 'integer', description: `How many questions, 1 to ${QUIZ_SIZES.at(-1)}. Default 5.` },
+      },
+      required: ['unit'],
+    },
+    async run(a, host) {
+      const idx = await getIndex();
+      const codes = matchUnits(idx, str(a.unit), str(a.subject).toLowerCase());
+      if (codes.length !== 1) return { text: codes.length ? `"${str(a.unit)}" could be ${codes.join(', ')}. Ask which subject they mean.` : `There is no unit "${str(a.unit)}".` };
+      const unit = idx.units.find((u) => u.code === codes[0])!;
+      const said = str(a.topic), w = words(said);
+      const own = idx.topics.filter((t) => t.subject === unit.subject && t.unit === unit.code);
+      const scored = own.map((t) => ({ t, n: w.reduce((n, q) => n + (words(t.short).some((h) => hit(q, h)) ? 3 : words(`${t.text} ${t.group}`).some((h) => hit(q, h)) ? 1 : 0), 0) })).filter((x) => x.n > 0);
+      const top = Math.max(0, ...scored.map((x) => x.n));
+      const exact = own.filter((t) => t.id === said);
+      const topics = exact.length ? exact : scored.filter((x) => x.n === top).map((x) => x.t);
+      if (said && !topics.length) return { text: `No ${unit.code} topic matches "${said}". Try other words, or leave the topic out.` };
+      const n = Math.max(1, Math.min(QUIZ_SIZES.at(-1)!, Math.round(Number(a.count)) || 5));
+      const quiz = await makeQuiz({ subject: unit.subject, unit: unit.code, topics: topics.map((t) => t.id), topic: topics.length === 1 ? topics[0].short : said, n }).catch(() => null);
+      if (!quiz) return { text: `${unit.code} has no multiple-choice questions${said ? ` on ${said}` : ''} on the site. Say so, and offer a mock paper (build_mock) instead. Don't make any up.` };
+      host.quiz(quiz);
+      host.note(`Started a ${unit.code} quiz · ${quiz.items.length} question${quiz.items.length === 1 ? '' : 's'}`);
+      return { text: `The quiz is on screen in the chat now: ${quiz.items.length} real questions from ${unit.code}${said ? ` on ${topics.map((t) => t.short).join(', ')}` : ''}. The student answers with the buttons and the site marks it. Say one short friendly line. Don't write out questions or answers.` };
     },
   },
   {
@@ -332,13 +457,14 @@ export const TOOLS: Tool[] = [
       required: ['path'],
     },
     async run(a, host) {
-      const path = str(a.path);
+      const path = here(str(a.path));
       if (!/^\/(?!\/)[\w\-./#%?=&]*$/.test(path)) return { text: 'That is not a page on this site. Use a path from another tool, starting with /.' };
       // a mock is only real when build_mock picked its questions; a hand-made mock link opens some other paper
       if (/\/mock\/?(?:[?#]|$)/.test(path)) return { text: 'Do not open mock pages directly: nothing has been built yet. Call build_mock with the unit (e.g. "WMA14" or subject maths, unit "P4"), the length and any topics; it builds the mock and opens it.' };
       const then = str(a.then);
       host.navigate(path, then || undefined);
       host.note(`Opening ${path}`);
+      if (host.outside) return { text: `Opening ${path} now.` };
       return {
         text: then
           ? `The page ${path} opens when you finish this answer, and then you automatically carry on with: ${then}. So end now with one short line such as "Opening it now…"; do not explain how to do it by hand and do not ask the student to ask again.`
@@ -413,7 +539,7 @@ const DOM_TOOLS: Tool[] = [
   {
     name: 'read_screen',
     label: 'see what is on the page and use its buttons, tabs, sliders and menus',
-    description: 'Read the page the student has open: its headings, any status text, and every visible control (buttons, tabs, links, sliders, inputs, dropdowns) numbered like [12]. Use the numbers with click and set_value. Call it again after acting, since the page changes. Use the lab-specific tools instead when the page offers them.',
+    description: 'Read the page the student has open: its headings, the words in view, any status text, and every visible control (buttons, tabs, links, sliders, inputs, dropdowns) numbered like [12]. Use the numbers with click and set_value. Call it again after acting, since the page changes. Use the lab-specific tools instead when the page offers them.',
     parameters: { type: 'object', properties: { contains: { type: 'string', description: 'Optional: only list controls whose label contains this text' } } },
     async run(a, host) {
       refs = new Map();
@@ -422,6 +548,8 @@ const DOM_TOOLS: Tool[] = [
       const heads = [...document.querySelectorAll('h1, h2, h3, [role="status"], [aria-live], .statusbar .sb-l')]
         .filter(visible).map((h) => (h as HTMLElement).innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 25);
       if (heads.length) lines.push('Headings and status:', ...heads.map((h) => `  ${h}`));
+      const text = wordsInView(5000);
+      if (text && !filter) lines.push(`Words in view: ${text}`);
       lines.push('Controls:');
       let n = 0;
       for (const el of document.querySelectorAll(CONTROLS)) {

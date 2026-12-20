@@ -590,7 +590,7 @@
        }
       }
      ],
-     "text": "(d) (i) The scientist decided to analyse the data for field A and field B with a t-test using the formula (x 3 x ) t O A B (S ) 2 (S ) 2 A 1 B n n A B where: x– is the mean value for each treatment n is the number of samples for each treatment (SA)2 = 833.2 and (SB)2 = 304.5 Calculate the value of t. (2)",
+     "text": "(d) (i) The scientist decided to analyse the data for field A and field B with a t-test using the formula (x − x ) t = A B (S ) 2 (S ) 2 A + B n n A B where: x– is the mean value for each treatment n is the number of samples for each treatment (SA)2 = 833.2 and (SB)2 = 304.5 Calculate the value of t. (2)",
      "kindGuessed": "calc"
     },
     {

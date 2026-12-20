@@ -320,7 +320,7 @@
        }
       }
      ],
-     "text": "6 Nitrogen reacts with hydrogen and the equilibrium shown is established. N2(g) + 3H2(g)  2NH3(g) The volume of the container is increased at constant temperature. How does the system change? Change in pressure Equilibrium position shift A decrease left B increase left C decrease right D increase right",
+     "text": "6 Nitrogen reacts with hydrogen and the equilibrium shown is established. N2(g) + 3H2(g) ⇌ 2NH3(g) The volume of the container is increased at constant temperature. How does the system change? Change in pressure Equilibrium position shift A decrease left B increase left C decrease right D increase right",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -626,7 +626,7 @@
        }
       }
      ],
-     "text": "11 Which standard enthalpy change does not necessarily refer to one mole of substance? A ∆cH d B ∆f H d C ∆rH d D ∆neutH d",
+     "text": "11 Which standard enthalpy change does not necessarily refer to one mole of substance? A ∆cH ⦵ B ∆f H ⦵ C ∆rH ⦵ D ∆neutH ⦵",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -2229,7 +2229,7 @@
        }
       }
      ],
-     "text": "(i) The equilibrium between chromate(VI) and dichromate(VI) ions is shown. 2CrO4 2−(aq) + 2H+(aq)  Cr2O7 2−(aq) + H2O(l) ∆H positive yellow orange State what would be observed when an orange equilibrium mixture containing these ions is cooled from 50 °C to 5 °C. Justify your answer. (2)",
+     "text": "(i) The equilibrium between chromate(VI) and dichromate(VI) ions is shown. 2CrO4 2−(aq) + 2H+(aq) ⇌ Cr2O7 2−(aq) + H2O(l) ∆H positive yellow orange State what would be observed when an orange equilibrium mixture containing these ions is cooled from 50 °C to 5 °C. Justify your answer. (2)",
      "kindGuessed": "short"
     },
     {

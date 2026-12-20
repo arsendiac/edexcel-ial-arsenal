@@ -4,6 +4,7 @@
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/sim.css';
+import '../styles/flat-lab.css';
 import Kernel from '../components/kernel/Kernel.svelte';
 import SimWorkspace from '../components/ui/SimWorkspace.svelte';
 
@@ -28,20 +29,16 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
+  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
 </head>
 <body class="sim" data-tool={toolSlug} data-resume-title={title}>
@@ -54,12 +51,16 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <Kernel client:load />
   <noscript><p style="text-align:center">This simulation needs JavaScript.</p></noscript>
   <script>
+    import { initUpdates } from '../lib/update';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
     initSurface();
     /* remember exactly where the student is in this tool (view and scroll), in this browser only, for "Continue" */
     const { tool, resumeTitle } = document.body.dataset;
     if (tool) trackResume({ title: resumeTitle!, tool });
+    initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
   <!-- At the end of <body>, not in <head>: their custom elements would end <head> early, and the CSP <meta>

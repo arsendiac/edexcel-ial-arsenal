@@ -366,7 +366,7 @@
        }
       }
      ],
-     "text": "5 Ethanoic acid, CH3COOH, can react with a hydrogensulfite ion, HSO3 – . Which is a correct acid conjugate‑base pair for this reaction? [Ka for ethanoic acid = 1.7 × 10–5 mol dm–3 Ka for hydrogensulfite ion = 6.2 × 10–8 mol dm–3 ] Acid Conjugate‑base A – 2– HSO3 SO3 B – HSO3 H2SO3 C – CH3COOH CH3CO2 D + CH3COOH CH3COOH2",
+     "text": "5 Ethanoic acid, CH3COOH, can react with a hydrogensulfite ion, HSO3 – . Which is a correct acid conjugate‑base pair for this reaction? [Ka for ethanoic acid = 1.7 × 10–5 mol dm–3 Ka for hydrogensulfite ion = 6.2 × 10–8 mol dm–3 ] Acid Conjugate‑base A HSO3 – SO3 2– B HSO3 – H2SO3 C CH3COOH CH3CO2 – D CH3COOH CH3COOH2 +",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -519,7 +519,7 @@
        }
       }
      ],
-     "text": "8 The dissociation of water is an endothermic reaction. H2O(l)  H+(aq) + OH–(aq) ΔH is positive [Kw = 1.0 × 10–14 mol2 dm–6 at 298 K Kw = 2.92 × 10–14 mol2 dm–6 at 313 K] What is the best estimate of the pH of water at 313 K? A 7.8 B 7.0 C 6.8 D 5.8",
+     "text": "8 The dissociation of water is an endothermic reaction. H2O(l) ⇌ H+(aq) + OH–(aq) ΔH is positive [Kw = 1.0 × 10–14 mol2 dm–6 at 298 K Kw = 2.92 × 10–14 mol2 dm–6 at 313 K] What is the best estimate of the pH of water at 313 K? A 7.8 B 7.0 C 6.8 D 5.8",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -569,7 +569,7 @@
        }
       }
      ],
-     "text": "9 Magnesium nitrate decomposes on heating as shown. Mg(NO3)2(s)  MgO(s) + 2NO2(g) + ½O2(g) What is the expression for the equilibrium constant, Kp , for this reaction? A Kp = p(NO2)2 p(O2)½ B Kp = p(NO2)4 p(O2) 2 ½ p (MgO) (NO ) p p (O ) 2 2 C Kp = p (Mg(NO ) ) 3 2 2 4 p (MgO) p (NO ) p (O ) 2 2 D Kp = p (Mg(NO ) ) 2 3 2",
+     "text": "9 Magnesium nitrate decomposes on heating as shown. Mg(NO3)2(s) ⇌ MgO(s) + 2NO2(g) + ½O2(g) What is the expression for the equilibrium constant, Kp , for this reaction? A Kp = p(NO2)2 p(O2)½ B Kp = p(NO2)4 p(O2) p (MgO) (NO ) p 2 p (O ) ½ C Kp = 2 2 p (Mg(NO ) ) 3 2 p (MgO) 2 p (NO ) 4 p (O ) D Kp = 2 2 p (Mg(NO ) ) 2 3 2",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -767,7 +767,7 @@
        }
       }
      ],
-     "text": "11 Some thermodynamic information is shown for four reactions, W, X, Y and Z, at 298 K. ΔH TΔSsystem Reaction negative and with a larger W negative negative value than TΔSsystem X negative positive positive and with a smaller Y positive positive value than ΔH Z positive negative Which of these reactions are feasible at 298 K? A X only B W and X only C Y only D W and Z only",
+     "text": "11 Some thermodynamic information is shown for four reactions, W, X, Y and Z, at 298 K. Reaction ΔH TΔSsystem negative and with a larger W negative negative value than TΔSsystem X negative positive positive and with a smaller Y positive positive value than ΔH Z positive negative Which of these reactions are feasible at 298 K? A X only B W and X only C Y only D W and Z only",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -869,7 +869,7 @@
        }
       }
      ],
-     "text": "13 Ethanoyl chloride reacts with ammonia, forming ethanamide. CH3COCl + NH3 → CH3CONH2 + HCl The first step of the mechanism forms the intermediate shown. :O– H3C C Cl N+ H H H Which diagram shows the movements of electron pairs when ethanamide forms from this intermediate? :O– H3C C Cl A H N+ H H :O– H3C C Cl B H N+ H H :O– Cl H3C C C H N+ H H :O– H3C C Cl D N+ H H H",
+     "text": "13 Ethanoyl chloride reacts with ammonia, forming ethanamide. CH3COCl + NH3 → CH3CONH2 + HCl The first step of the mechanism forms the intermediate shown. :O– H3C C Cl H N+ H H Which diagram shows the movements of electron pairs when ethanamide forms from this intermediate? :O– H3C C Cl A H N+ H H :O– H3C C Cl B H N+ H H :O– H3C C Cl C H N+ H H :O– H3C C Cl D H N+ H H",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1639,7 +1639,7 @@
        }
       }
      ],
-     "text": "(i) Complete the mechanism for the reaction. Include curly arrows, the structure of the intermediate, and any relevant lone pairs and dipoles. (4) H3C slow H CN C O H + CN– intermediate fast OH H3C CN C H",
+     "text": "(i) Complete the mechanism for the reaction. Include curly arrows, the structure of the intermediate, and any relevant lone pairs and dipoles. (4) H3C slow C O H CN H + CN– intermediate fast OH H3C CN C H",
      "kindGuessed": "short"
     },
     {

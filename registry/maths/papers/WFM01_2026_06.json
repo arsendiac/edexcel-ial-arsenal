@@ -430,7 +430,7 @@
        }
       }
      ],
-     "text": "3. (a) Use the standard results for summations to show that for all positive integers n n 1 . / O\u001a . / . / O 2 r 3 3 3 r 1 2 n an 2 1 bn 1 c 2 r 1 where a, b and c are integers to be determined. (4)",
+     "text": "3. (a) Use the standard results for summations to show that for all positive integers n n 1 ( ) =∑ ( ) ( ) = 2 r − 3 3 r + 2 n an 2 + bn + c 2 r 1 where a, b and c are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1405,7 +1405,7 @@
        }
       }
      ],
-     "text": "(ii) 5 3 1 \u001a Q O \u001b \u0019\u0018 5 3 A regular hexagon H with side length x is transformed to another hexagon H′ by the transformation represented by Q. Given that the area of H′ is 200, determine, to 3 significant figures, the value of x. (5)",
+     "text": "(ii) 5 − 1 ( ) Q = 5 3 A regular hexagon H with side length x is transformed to another hexagon H′ by the transformation represented by Q. Given that the area of H′ is 200, determine, to 3 significant figures, the value of x. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1465,7 +1465,7 @@
        }
       }
      ],
-     "text": "8. Prove by induction that, for n ∈  + f (n) = 3 2n+4 – 2 2n is divisible by 5 (5)",
+     "text": "8. Prove by induction that, for n ∈ ℤ + f (n) = 3 2n+4 – 2 2n is divisible by 5 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1581,7 +1581,7 @@
        }
       }
      ],
-     "text": "Given that the point Q cq c • , \u001b\u001a, where q ≠ 0 and p ≠ q, also lies on H q • the normal to H at P meets H again at the point Q (b) show that 3q = –1 p (3)",
+     "text": "Given that the point Q cq c ( ) • , , where q ≠ 0 and p ≠ q, also lies on H q • the normal to H at P meets H again at the point Q (b) show that 3q = –1 p (3)",
      "kindGuessed": "calc"
     },
     {

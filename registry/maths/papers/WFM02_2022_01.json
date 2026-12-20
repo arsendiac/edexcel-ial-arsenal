@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) Express the complex number –4 – 4 3i in the form r(cos θ + i sin θ), where r > 0 and –π < θ  π (3)",
+     "text": "(a) Express the complex number –4 – 4 3i in the form r(cos θ + i sin θ), where r > 0 and –π < θ ≤ π (3)",
      "kindGuessed": "calc"
     },
     {
@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "(b) Solve the equation 3 + 4 + 4 3i = 0 z iθ, where r > 0 and –π < θ  π giving your answers in the form re (4)",
+     "text": "(b) Solve the equation 3 + 4 + 4 3i = 0 z iθ, where r > 0 and –π < θ ≤ π giving your answers in the form re (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -383,7 +383,7 @@
        }
       }
      ],
-     "text": "(a) Sketch, on the polar grid in Figure 2, r = 4 – 3 0  θ < 2π (i) the rest of the curve with equation 2 cos 6θ 0  θ < 2π (ii) the polar curve with equation r = 1 A spare copy of the grid is given on page 15. (3) Only use this grid if you need to redraw your answer to part (a) π / 2 3π / 4 π / 4 π Initial line 0 2 4 5π / 4 7π / 4 3π / 2 Copy of Figure 2",
+     "text": "(a) Sketch, on the polar grid in Figure 2, r = 4 – 3 0 ≤ θ < 2π (i) the rest of the curve with equation 2 cos 6θ 0 ≤ θ < 2π (ii) the polar curve with equation r = 1 A spare copy of the grid is given on page 15. (3) Only use this grid if you need to redraw your answer to part (a) π / 2 3π / 4 π / 4 π Initial line 0 2 4 5π / 4 7π / 4 3π / 2 Copy of Figure 2",
      "kindGuessed": "draw"
     },
     {
@@ -664,7 +664,7 @@
        }
       }
      ],
-     "text": "(a) prove that A − B   arctan A – arctan B = arctan   1 + AB (3)",
+     "text": "(a) prove that A − B ( ) arctan A – arctan B = arctan 1 + AB (3)",
      "kindGuessed": "calc"
     },
     {
@@ -742,7 +742,7 @@
        }
       }
      ],
-     "text": "(c) Hence, using the method of differences, show that n ∑  = π 2 n + p + n + q − − arctan arctan( ) arctan( ) arctan 2    + r  2 (1 ) 4 r = 1 where p and q are integers to be determined. (4)",
+     "text": "(c) Hence, using the method of differences, show that n ∑ ( )= π 2 n + p + n + q − − arctan arctan( ) arctan( ) arctan 2 + r 2 (1 ) 4 r = 1 where p and q are integers to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -781,7 +781,7 @@
        }
       }
      ],
-     "text": "(d) Hence, making your reasoning clear, determine ∞ ∑  2  arctan (   2 1 + r ) r = 1 giving the answer in the form kπ – arctan 2, where k is a constant. (2)",
+     "text": "(d) Hence, making your reasoning clear, determine ∞ ∑ ( 2 ) arctan ( 2 1 + r ) r = 1 giving the answer in the form kπ – arctan 2, where k is a constant. (2)",
      "kindGuessed": "calc"
     }
    ],

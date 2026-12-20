@@ -117,7 +117,7 @@
        }
       }
      ],
-     "text": "2 What is the equation for the third ionisation energy of aluminium? A Al(g) o Al3+(g) + 3e− B Al(s) o Al3+(s) + 3e− C Al2+(g) o Al3+(g) + e− D Al2+(s) o Al3+(s) + e−",
+     "text": "2 What is the equation for the third ionisation energy of aluminium? A Al(g) → Al3+(g) + 3e− B Al(s) → Al3+(s) + 3e− C Al2+(g) → Al3+(g) + e− D Al2+(s) → Al3+(s) + e−",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -671,7 +671,7 @@
        }
       }
      ],
-     "text": "13 What is the atom economy, by mass, for the formation of iron in this reaction? Fe2O3 + 3CO o 2Fe + 3CO2 [Ar values: C = 12.0 O = 16.0 Fe = 55.8] A 29.7 % B 45.8 % C 55.9 % D 71.7 %",
+     "text": "13 What is the atom economy, by mass, for the formation of iron in this reaction? Fe2O3 + 3CO → 2Fe + 3CO2 [Ar values: C = 12.0 O = 16.0 Fe = 55.8] A 29.7 % B 45.8 % C 55.9 % D 71.7 %",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -946,7 +946,7 @@
        }
       }
      ],
-     "text": "18 The structure of a diene is shown. H H C C H H C C H H How many ı bonds and ʌ bonds are there in one molecule of this diene? ı bonds ʌ bonds A 7 2 B 7 4 C 9 2 D 9 4",
+     "text": "18 The structure of a diene is shown. H H C C H H C C H H How many σ bonds and π bonds are there in one molecule of this diene? σ bonds π bonds A 7 2 B 7 4 C 9 2 D 9 4",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1047,7 +1047,7 @@
        }
       }
      ],
-     "text": "20 Propene, C3H6 , is produced in the dehydration of propanol. C3H7OH o C3H6 + H2O What is the mass, in g , of propene formed from 3.42 g of propanol when the yield is 85.2 % ? [Relative molecular masses (Mr): C3H7OH = 60 C3H6 = 42] A 2.04 B 2.39 C 2.91 D 4.16",
+     "text": "20 Propene, C3H6 , is produced in the dehydration of propanol. C3H7OH → C3H6 + H2O What is the mass, in g , of propene formed from 3.42 g of propanol when the yield is 85.2 % ? [Relative molecular masses (Mr): C3H7OH = 60 C3H6 = 42] A 2.04 B 2.39 C 2.91 D 4.16",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1338,7 +1338,7 @@
        }
       }
      ],
-     "text": "(e) A sample of gaseous cyclopentane with a volume of 25 cm3 was mixed with 250 cm3 of oxygen (an excess) and the mixture was ignited. Only gaseous products were formed. 2C5H10(g) + 15O2(g) o 10CO2(g) + 10H2O(g) Calculate the volume of each gas remaining after the reaction. All the gas volumes were measured at the same temperature and pressure. (3)",
+     "text": "(e) A sample of gaseous cyclopentane with a volume of 25 cm3 was mixed with 250 cm3 of oxygen (an excess) and the mixture was ignited. Only gaseous products were formed. 2C5H10(g) + 15O2(g) → 10CO2(g) + 10H2O(g) Calculate the volume of each gas remaining after the reaction. All the gas volumes were measured at the same temperature and pressure. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1446,7 +1446,7 @@
        }
       }
      ],
-     "text": "(ii) Complete the equation for the initiation step of this reaction mechanism. Include appropriate curly arrows. (2) Cl Cl o",
+     "text": "(ii) Complete the equation for the initiation step of this reaction mechanism. Include appropriate curly arrows. (2) Cl Cl →",
      "kindGuessed": "short"
     },
     {
@@ -2073,7 +2073,7 @@
        }
       }
      ],
-     "text": "CH2 o CH3CH2OH (i) CH2 (1)",
+     "text": "CH2 → CH3CH2OH (i) CH2 (1)",
      "kindGuessed": "short"
     },
     {
@@ -2126,7 +2126,7 @@
        }
       }
      ],
-     "text": "CH2 o CH2OHCH2OH (ii) CH2 (1)",
+     "text": "CH2 → CH2OHCH2OH (ii) CH2 (1)",
      "kindGuessed": "short"
     },
     {

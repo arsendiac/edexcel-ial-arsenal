@@ -328,7 +328,7 @@
        }
       }
      ],
-     "text": "4 The equations for three reactions involving hydrogen are shown. J N2(g) + 3H2(g) → 2NH3(g) K N2(g) + 2H2(g) → N2H4(l) L I2(s) + H2(g) → 2HI(g) What is the order of increasing standard entropy change of the system, ΔS d system, for these reactions? A J, K, L B K, L, J C K, J, L D L, K, J",
+     "text": "4 The equations for three reactions involving hydrogen are shown. J N2(g) + 3H2(g) → 2NH3(g) K N2(g) + 2H2(g) → N2H4(l) L I2(s) + H2(g) → 2HI(g) What is the order of increasing standard entropy change of the system, ΔS ⦵ system, for these reactions? A J, K, L B K, L, J C K, J, L D L, K, J",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -378,7 +378,7 @@
        }
       }
      ],
-     "text": "5 Methane reacts with steam to produce carbon dioxide and hydrogen. CH4(g) + 2H2O(g) → CO2(g) + 4H2(g) The standard molar entropies of the reactants and products are given in the table. Substance S d / J K–1 mol–1 CH4(g) 186 H2O(g) 189 CO2(g) 214 H2(g) 131 The value of ΔS d system for this reaction, in J K–1 mol–1, is A –174 B –30 C +30 D +174",
+     "text": "5 Methane reacts with steam to produce carbon dioxide and hydrogen. CH4(g) + 2H2O(g) → CO2(g) + 4H2(g) The standard molar entropies of the reactants and products are given in the table. Substance S ⦵ / J K–1 mol–1 CH4(g) 186 H2O(g) 189 CO2(g) 214 H2(g) 131 The value of ΔS ⦵ system for this reaction, in J K–1 mol–1, is A –174 B –30 C +30 D +174",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -581,7 +581,7 @@
        }
       }
      ],
-     "text": "9 Some equations for acid‑base equilibria are shown. H3PO4 + H2O  H2PO4 – + H3O+ H2PO4 – + H2O  HPO4 2– + H3O+ HPO4 2– + H2O  PO4 3– + H3O+ What is the conjugate acid of HPO4 2–? A H3PO4 B H3O+ C H2PO4 – D PO4 3–",
+     "text": "9 Some equations for acid‑base equilibria are shown. H3PO4 + H2O ⇌ H2PO4 – + H3O+ H2PO4 – + H2O ⇌ HPO4 2– + H3O+ HPO4 2– + H2O ⇌ PO4 3– + H3O+ What is the conjugate acid of HPO4 2–? A H3PO4 B H3O+ C H2PO4 – D PO4 3–",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1579,7 +1579,7 @@
        }
       }
      ],
-     "text": "(a) (i) Complete the Born–Haber cycle for magnesium chloride by adding labels for each of the four energy changes and writing formulae in the two empty boxes. (3) Mg2+(g) + 2Cl(g) + 2e– 2 × electron aﬃnity (Cl) Mg2+(g) + Cl2(g) + 2e– Mg2+(g) + 2Cl–(g) A Mg(s) + Cl2(g) F MgCl2(s)",
+     "text": "(a) (i) Complete the Born–Haber cycle for magnesium chloride by adding labels for each of the four energy changes and writing formulae in the two empty boxes. (3) Mg2+(g) + 2Cl(g) + 2e– 2 × electron affinity (Cl) Mg2+(g) + Cl2(g) + 2e– Mg2+(g) + 2Cl–(g) A Mg(s) + Cl2(g) F MgCl2(s)",
      "kindGuessed": "short"
     },
     {
@@ -1699,7 +1699,7 @@
        }
       }
      ],
-     "text": "(iv) Calculate the standard molar enthalpy change of solution of magnesium chloride, in kJ mol–1, using the data shown and the value for the lattice energy, LE[MgCl2], given in the table. Data ΔhydH d[Mg2+(g)] = –1920 kJ mol–1 ΔhydH d[Cl–(g)] = –364 kJ mol–1 (2)",
+     "text": "(iv) Calculate the standard molar enthalpy change of solution of magnesium chloride, in kJ mol–1, using the data shown and the value for the lattice energy, LE[MgCl2], given in the table. Data ΔhydH ⦵[Mg2+(g)] = –1920 kJ mol–1 ΔhydH ⦵[Cl–(g)] = –364 kJ mol–1 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -2202,7 +2202,7 @@
        }
       }
      ],
-     "text": "(ii) The standard enthalpy change, ΔrH d, for this reaction is close to, but not exactly zero. Explain this statement by considering the type and number of bonds being broken and made. No calculations are required. (2)",
+     "text": "(ii) The standard enthalpy change, ΔrH ⦵, for this reaction is close to, but not exactly zero. Explain this statement by considering the type and number of bonds being broken and made. No calculations are required. (2)",
      "kindGuessed": "short"
     },
     {

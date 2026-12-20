@@ -1,4 +1,4 @@
-"""Tests for contribute.py: the issue forms match its field list, and each kind of suggestion is checked and
+"""Tests for contribute.py: the site's form matches its options, and each kind of suggestion is checked and
 applied correctly. Runs on a temporary copy of the registry files it needs, never the real ones.
 
     python3 pipeline/test_contribute.py
@@ -16,12 +16,12 @@ import contribute  # noqa: E402
 import reviews  # noqa: E402
 
 REAL = Path(__file__).resolve().parent.parent
-FORMS = REAL / ".github" / "ISSUE_TEMPLATE"
+DIALOG = REAL / "src" / "components" / "contribute" / "ContributionDialog.astro"
 PAPER = "WPH11_2023_06"         # has MCQ explanations (the pilot) and a mark scheme
 
 
 def body(fields):
-    """What GitHub writes into an issue from a form: '### Label' then the answer."""
+    """What the site's form writes into a post: '### Label' then the answer."""
     return "\n\n".join(f"### {k}\n\n{v if v else '_No response_'}" for k, v in fields.items()) + "\n"
 
 
@@ -48,21 +48,13 @@ def part(p, label):
     return next(x for q in p["questions"] for x in q["parts"] if x["label"] == label)
 
 
-def test_form_labels_known():
-    for f in FORMS.glob("*.yml"):
-        if f.name in ("config.yml", "feedback.yml"):
-            continue
-        labels = re.findall(r"^\s+label:\s*(.+?)\s*$", f.read_text(), re.M)
-        # checkbox option labels are indented deeper and start with "- label:", so they aren't caught here
-        for label in labels:
-            assert label.strip("\"'") in contribute.FIELDS, f"{f.name}: {label!r} missing from contribute.FIELDS"
-        text = f.read_text()
-        for opt in contribute.WHAT:
-            if f.name == "correction.yml":
-                assert opt in text, f"correction.yml lacks option {opt!r}"
-        if f.name == "resource.yml":
-            for opt in contribute.TYPES:
-                assert opt in text, f"resource.yml lacks type {opt!r}"
+def test_form_options_known():
+    """The site's dropdowns offer exactly the answers contribute.py understands. The field labels are checked by
+    scripts/test-contribution-post.mjs, which sends the site's real posts through `check`."""
+    page = DIALOG.read_text()
+    for name, known in (("what", contribute.WHAT), ("type", contribute.TYPES)):
+        select = re.search(rf'<select name="{name}".*?</select>', page, re.S).group(0)
+        assert re.findall(r"<option>(.+?)</option>", select) == list(known), f"{name}: options differ from contribute.py"
 
 
 def test_labels():
@@ -121,6 +113,16 @@ def test_manual_and_bad_input():
         raise AssertionError("a manual fix must not apply")
     except contribute.Invalid:
         pass
+    # the maintainer makes the fix, then adds the credit the bot promised
+    assert "once a maintainer has made the fix" in c["comment"]
+    contribute.credit_by_hand("correction", b, 1, "a")
+    people = json.loads((contribute.REG / "contributors.json").read_text())["contributions"]
+    assert [x["name"] for x in people if x["issue"] == 1] == ["a"], people
+    try:
+        contribute.credit_by_hand("correction", b.replace("My GitHub username", "Don't credit me"), 2, "a")
+        raise AssertionError("someone who asked not to be credited was")
+    except contribute.Invalid:
+        pass
     assert not contribute.check("correction", b.replace(PAPER, "WPH99_2001_01"))["ok"]
     assert not contribute.check("correction", b.replace("### Question or part\n\n20", "### Question or part\n\n99(z)"))["ok"]
 
@@ -139,12 +141,17 @@ def test_resource():
     r = data["resources"][0]
     assert r["points"] == ["28"] and r["time"] == "2:15" and r["by"] == {"name": "Ria b"} and r["id"] == "r9"
     assert not contribute.check("resource", b, 10, "ria")["ok"]              # already on the site
-    # a PDF is checked for previews once, when suggested
+    # Checking an unapproved PDF must never call the network probe.
     pdf = {**fields, "Link": "https://example.org/framed/notes.pdf", "Type": "Notes or revision sheet", "Start at": ""}
-    assert "can be previewed" in contribute.check("resource", body(pdf), 12, "ria")["comment"]
+    previous = contribute.PREVIEW
+    def forbidden_probe(url):
+        raise AssertionError("unapproved URL was fetched")
+    contribute.PREVIEW = forbidden_probe
+    assert contribute.check("resource", body(pdf), 12, "ria")["ok"]
+    contribute.PREVIEW = previous
     contribute.apply("resource", body(pdf), 12, "ria")
     no = {**pdf, "Link": "https://example.org/blocked/notes.pdf"}
-    assert "link only" in contribute.check("resource", body(no), 13, "ria")["comment"]
+    assert contribute.check("resource", body(no), 13, "ria")["ok"]
     contribute.apply("resource", body(no), 13, "ria")
     # a whole-unit resource, such as a revision guide, takes unit codes; a part's topics never do
     guide = {**pdf, "Link": "https://example.org/guide.pdf", "Spec points": "wph14, WPH15"}
@@ -222,6 +229,36 @@ A: The displacement."""
         assert not contribute.check("recall", body({**fields, k: v}), 23)["ok"], (k, v)
     ok = contribute.check("recall", body({**fields, "Questions": "Q: What is the unit\nof acceleration?\nA: m s⁻²"}), 24)
     assert ok["ok"] and "What is the unit of acceleration?" in ok["comment"], ok
+
+
+def test_account_free_author():
+    app = "arsenal-contributions-test[bot]"
+    marker = "<!-- arsenal-submission: 71c54968-430a-41a2-9922-e45a48bdca7d -->\n\n"
+    anonymous = marker + body({"Credit": "Don't credit me", "Name to show": ""})
+    named = marker + body({"Credit": "The name below", "Name to show": "Kai"})
+    for draft, expected in [(anonymous, None), (named, {"name": "Kai"})]:
+        author = contribute.validated_contribution_author(draft, app, "Bot", app)
+        assert author == ""
+        assert contribute.credit_of(contribute.parse(draft), author) == expected
+    assert contribute.validated_contribution_author(anonymous, "student", "User", app) == "student"
+    assert contribute.credit_of({"credit": "My GitHub username"}, "student") == {
+        "name": "student", "github": "student"}
+    bad = [
+        (anonymous, "other[bot]", "Bot", app),
+        (anonymous, app, "User", app),
+        (anonymous, app, "Bot", ""),
+        (body({"Credit": "My GitHub username"}), app, "Bot", app),
+        (body({"Credit": "Don't credit me", "Name to show": "Kai"}), app, "Bot", app),
+        (body({"Credit": "The name below", "Name to show": ""}), app, "Bot", app),
+        (body({"Credit": ""}), app, "Bot", app),
+    ]
+    for args in bad:
+        try:
+            contribute.validated_contribution_author(*args)
+        except contribute.Invalid:
+            pass
+        else:
+            raise AssertionError("Accepted an invalid account-free identity or credit.")
 
 
 if __name__ == "__main__":

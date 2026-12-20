@@ -180,7 +180,7 @@
        }
       }
      ],
-     "text": "2. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. n n O O Use the standard results for r and r to show that for all positive integers n 2 r 1 r 1 n n O\u001a . / O 2 . / . / 7 r 5 6 7 n 1 An B 3 1 1 r 1 where A and B are integers to be determined. (6)",
+     "text": "2. In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. n n =∑ =∑ Use the standard results for r and r to show that for all positive integers n 2 r 1 r 1 n n =∑ ( ) = 2 ( ) ( ) 7 r 5 6 7 n 1 An B − + + r 1 where A and B are integers to be determined. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -501,7 +501,7 @@
        }
       }
      ],
-     "text": "Ä Ç to find another (b) Use linear interpolation once on the interval 0 15 0 25 . , . approximation to α Give your answer to 3 decimal places. (3)",
+     "text": "[ ] to find another (b) Use linear interpolation once on the interval 0 15 0 25 . , . approximation to α Give your answer to 3 decimal places. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -627,7 +627,7 @@
        }
       }
      ],
-     "text": "(b) Determine, in simplest form in terms of k, the value of α β 1 β 2 α 2 (4)",
+     "text": "(b) Determine, in simplest form in terms of k, the value of α β + β 2 α 2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -667,7 +667,7 @@
        }
       }
      ],
-     "text": "(c) Determine a quadratic equation which has roots α β2 and β α2 giving your answer in the form px qx r where p, q and r are integer 2 1 1 O 0 values in terms of k (3)",
+     "text": "(c) Determine a quadratic equation which has roots α β2 and β α2 giving your answer in the form px qx r where p, q and r are integer 2 + + = 0 values in terms of k (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -795,7 +795,7 @@
        }
       }
      ],
-     "text": "(b) Show that the normal to H at the point P has equation . / ty 3 t x 3 3 2 5 1 3 t 4 O 0 (4)",
+     "text": "(b) Show that the normal to H at the point P has equation ( ) ty − t x 3 − 2 5 1 − t 4 = 0 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -835,7 +835,7 @@
        }
       }
      ],
-     "text": "The points A and B lie on H O 3 1 The point A has parameter t = c and the point B has parameter t , where c 2 c is a constant. The normal to H at A meets H again at B (c) Determine the possible values of c (4)",
+     "text": "The points A and B lie on H = −1 The point A has parameter t = c and the point B has parameter t , where c 2 c is a constant. The normal to H at A meets H again at B (c) Determine the possible values of c (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1093,7 +1093,7 @@
        }
       }
      ],
-     "text": "(ii) The transformation W is represented by the matrix \u001b 3 2 2 3 \u0019\u0019 2 3 2 \u001a Show that there is a real number λ for which W maps the point (λ, 1) onto the point (4λ, 4), giving the exact value of λ (5)",
+     "text": "(ii) The transformation W is represented by the matrix ( ) − 2 2 3 2 3 2 Show that there is a real number λ for which W maps the point (λ, 1) onto the point (4λ, 4), giving the exact value of λ (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1205,7 +1205,7 @@
        }
       }
      ],
-     "text": "(a) Show that k 2 1 4 a 2 PS O 4 a (3)",
+     "text": "(a) Show that k 2 + 4 a 2 PS = 4 a (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1360,7 +1360,7 @@
        }
       }
      ],
-     "text": "9. Prove by induction that for all positive integers n n log ( 2 n )! \u001b \u0018 O\u0015 . / O log 2 r 3 1 \u001a\u0019 \u0017\u0016 2 n n ! (6) r 1",
+     "text": "9. Prove by induction that for all positive integers n n log ( 2 n )! ( ) =∑ ( ) = log 2 r − 1 2 n n ! (6) r 1",
      "kindGuessed": "calc"
     }
    ],

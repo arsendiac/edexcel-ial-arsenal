@@ -167,7 +167,7 @@
        }
       }
      ],
-     "text": "3 The diagram shows a ray of light incident at a boundary between oil and water. The refractive index of water is 1.33 15 Not to scale oil water 17 Which of the following expressions gives the refractive index of the oil? sin 17 ° A 1 33 . sin 15 ° B 1 33 . sin 17 ° sin 15 ° sin 15 ° C 1 33 . sin 17 ° D 1 33 . sin 15 ° sin 17 °",
+     "text": "3 The diagram shows a ray of light incident at a boundary between oil and water. The refractive index of water is 1.33 15° Not to scale oil water 17° Which of the following expressions gives the refractive index of the oil? sin 17 ° A 1 33 . sin 15 ° B 1 33 . sin 17 ° sin 15 ° sin 15 ° C 1 33 . sin 17 ° D 1 33 . sin 15 ° sin 17 °",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -317,7 +317,7 @@
        }
       }
      ],
-     "text": "6 Which of the following describes threshold frequency? A \u0007The frequency of light that causes photoelectrons to have maximum kinetic energy. B \u0007The frequency of light emitted when excited electrons fall to the ground state. C The minimum frequency of light that can cause an electron to leave a surface. D \u0007The maximum frequency of light which excites an electron in the ground state.",
+     "text": "6 Which of the following describes threshold frequency? A The frequency of light that causes photoelectrons to have maximum kinetic energy. B The frequency of light emitted when excited electrons fall to the ground state. C The minimum frequency of light that can cause an electron to leave a surface. D The maximum frequency of light which excites an electron in the ground state.",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -367,7 +367,7 @@
        }
       }
      ],
-     "text": "7 The diagram shows part of an electrical circuit. 2 Ω 3 Ω 6 Ω X Y 4 Ω Which of the following expressions gives the total resistance, in ohms, between X and Y? 1 A 1 1 + + 6 + 2 3 4 1 1 B + + 6 2 + 3 4 1 + 6 C 1 1 1 + + 2 3 4 1 + 6 D 1 1 + 2 + 3 4",
+     "text": "7 The diagram shows part of an electrical circuit. 2 Ω 3 Ω 6 Ω X Y 4 Ω Which of the following expressions gives the total resistance, in ohms, between X and Y? 1 A 1 1 + + 6 2 + 3 4 1 1 B + + 6 2 + 3 4 1 + 6 C 1 1 1 + + 2 3 4 1 + 6 D 1 1 + 2 + 3 4",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -519,7 +519,7 @@
        }
       }
      ],
-     "text": "10 Light of wavelength λ travelling at speed c is incident on a metal surface. Photoelectrons are emitted from the surface with a maximum kinetic energy 1 2 mvmax. 2 The graph shows the relationship between 1 / λ and 1 mvmax. 2 2 1 / λ 1 mv2 max 2 Which of the following shows how the gradient of the graph can be used to determine the Planck constant h? 1 A h = gradient 1 B h = c × gradient c C h = gradient D h = gradient",
+     "text": "10 Light of wavelength λ travelling at speed c is incident on a metal surface. Photoelectrons are emitted from the surface with a maximum kinetic energy 1 mvmax. 2 2 The graph shows the relationship between 1 / λ and 1 mvmax. 2 2 1 / λ 1 mv2 2 max Which of the following shows how the gradient of the graph can be used to determine the Planck constant h? 1 A h = gradient 1 B h = c × gradient c C h = gradient D h = gradient",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -568,7 +568,7 @@
        }
       }
      ],
-     "text": "11 A student wearing polarising sunglasses observes a mobile phone screen. The student rotates the mobile phone through 90°, as shown. The screen then appears completely black. mobile phone rotated through 90 mobile phone Explain why the screen appears completely black when the student rotates the mobile phone through 90°.",
+     "text": "11 A student wearing polarising sunglasses observes a mobile phone screen. The student rotates the mobile phone through 90°, as shown. The screen then appears completely black. mobile phone mobile phone rotated through 90° Explain why the screen appears completely black when the student rotates the mobile phone through 90°.",
      "kindGuessed": "short"
     }
    ],
@@ -733,7 +733,7 @@
        }
       }
      ],
-     "text": "(a) The transducer emits a pulse of sound and detects an echo from a fish after a time of 37 ms. –1 speed of sound in water = 1500 m s Calculate the distance between the transducer and the fish. (3)",
+     "text": "(a) The transducer emits a pulse of sound and detects an echo from a fish after a time of 37 ms. speed of sound in water = 1500 m s –1 Calculate the distance between the transducer and the fish. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1201,7 +1201,7 @@
        }
       }
      ],
-     "text": "(c) The student determined the frequency and wavelength of sound waves produced in different pipes and plotted the graph shown. 0.50 0.45 0.40 Wavelength / m 0.35 0.30 0.25 0.0010 0.0012 0.0014 0.0016 1 3 1 / Hz frequency Determine a value for the speed of sound. (2)",
+     "text": "(c) The student determined the frequency and wavelength of sound waves produced in different pipes and plotted the graph shown. 0.50 0.45 0.40 Wavelength / m 0.35 0.30 0.25 0.0010 0.0012 0.0014 0.0016 1 / Hz − 1 frequency Determine a value for the speed of sound. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1241,7 +1241,7 @@
        }
       }
      ],
-     "text": "–1. The student produced a stationary (d) On another day the speed of sound was 340 m s wave using the longest pipe. The pipe has a length of 28.2 cm, as shown. A 28.2 cm stationary wave N Determine the frequency of this wave. (3)",
+     "text": "(d) On another day the speed of sound was 340 m s –1. The student produced a stationary wave using the longest pipe. The pipe has a length of 28.2 cm, as shown. A 28.2 cm stationary wave N Determine the frequency of this wave. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -1530,7 +1530,7 @@
        }
       }
      ],
-     "text": "(i) Show that the maximum speed of the emitted electrons is about 5.3 × 10 5 m s –1. –19 J work function of metal = 6.30 × 10 (3)",
+     "text": "(i) Show that the maximum speed of the emitted electrons is about 5.3 × 10 5 m s –1. work function of metal = 6.30 × 10 –19 J (3)",
      "kindGuessed": "calc"
     },
     {

@@ -18,18 +18,27 @@ export function mcqWhy(p: Paper, label: string): McqWhy | undefined {
 export interface Resource {
   id: string; title: string; url: string; type: 'video' | 'lecture' | 'notes' | 'examples' | 'interactive' | 'other';
   creator: string; points: string[]; time?: string; why: string; issue: number; added: string; by?: Credit;
-  /** a PDF whose site allows it to be shown in a frame here (checked by contribute.py when it was suggested) */
+  /** a reviewed PDF whose server allowed embedding at approval time; not a malware guarantee */
   preview?: boolean;
 }
 const RESOURCE_FILES = import.meta.glob<{ resources: Resource[] }>('/registry/*/resources.json', { eager: true, import: 'default' });
-/* Resource links become hrefs and frame sources on the site. contribute.py only accepts http(s) links, but a hand
-   edit to resources.json skips that check, and a javascript: link there would run in every visitor's browser. So the
-   build fails on any other scheme instead of shipping it. */
+/* A hand edit to resources.json skips pipeline checks. Reject unsafe-looking addresses at build time, too.
+   DNS and redirects are checked only by the pipeline's network probe; a syntactically public domain can change. */
 for (const [file, { resources }] of Object.entries(RESOURCE_FILES)) {
   for (const r of resources) {
     let ok = false;
-    try { ok = ['http:', 'https:'].includes(new URL(r.url).protocol); } catch { /* not a full URL */ }
-    if (!ok) throw new Error(`${file}: resource ${r.id} has a link that isn't http(s): ${r.url}`);
+    try {
+      const u = new URL(r.url);
+      const labels = u.hostname.toLowerCase().split('.');
+      const last = labels.at(-1) ?? '';
+      ok = ['http:', 'https:'].includes(u.protocol) && /^https?:\/\//i.test(r.url) &&
+        !u.username && !u.password && !u.port && !/^https?:\/\/[^/?#]*@/i.test(r.url) &&
+        r.url.length <= 500 && !/[\s\\\x00-\x1f\x7f-\x9f]/u.test(r.url) &&
+        u.hostname.length <= 253 && labels.length >= 2 && /^[a-z][a-z0-9-]*$/i.test(last) &&
+        !['localhost','local','internal','lan','home','test','invalid','onion'].includes(last) &&
+        labels.every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+    } catch { /* not a full URL */ }
+    if (!ok) throw new Error(`${file}: resource ${r.id} has an invalid public HTTP(S) resource URL`);
   }
 }
 export function resourcesFor(subject: Subject, point?: string): Resource[] {
@@ -58,13 +67,13 @@ export function youtubeId(url: string): string | undefined {
   } catch { return undefined; }
 }
 /** Where a resource can be previewed in a frame on the page, or undefined. A Google Drive file always can, through
-    Drive's own viewer (which works on phones too); a PDF only if its site allowed it when it was suggested. */
+    Drive's own viewer (which works on phones too); a HTTPS PDF only if its site allowed it when approved. */
 export function previewOf(r: Resource): { src: string; drive: boolean } | undefined {
   try {
     const u = new URL(r.url);
     const drive = u.hostname === 'drive.google.com' && /^\/file\/d\/([\w-]+)/.exec(u.pathname)?.[1];
     if (drive) return { src: `https://drive.google.com/file/d/${drive}/preview`, drive: true };
-    if (r.preview && /\.pdf$/i.test(u.pathname)) return { src: r.url, drive: false };
+    if (r.preview && u.protocol === 'https:' && /\.pdf$/i.test(u.pathname)) return { src: r.url, drive: false };
   } catch { /* not a URL: no preview */ }
   return undefined;
 }
@@ -177,4 +186,10 @@ export function notesFor(p: Paper): PaperNotes {
 
 export function questionNote(p: Paper, q: Question): string | undefined {
   return notesFor(p).questions?.[String(q.number)];
+}
+
+let withMcqs: Set<string> | undefined;
+/** Units whose papers have multiple-choice questions (no Maths or practical paper does). */
+export function mcqUnits(): Set<string> {
+  return withMcqs ??= new Set(Object.values(PAPER_FILES).filter((p) => p.questions.some((q) => q.parts.some((x) => x.kind === 'mcq'))).map((p) => p.unit));
 }

@@ -169,7 +169,7 @@
        }
       }
      ],
-     "text": "3 A light bulb with an efficiency of 12% is positioned 2.0 m above a light sensor. The intensity of light at the light sensor is 0.14 W m−2. Which of the following could be used to calculate the power of the light bulb? A (0.14) × (0.12) × (4π) × (2.0)2 °/ 2 B ( . 0 14 ) ( 4 ( . ) 2 0 0 12 . C (0.14) × (0.12) × (π) × (2.0)2 °/ 2 D ( . 0 14 ) ( ( . ) 2 0 0 12 .",
+     "text": "3 A light bulb with an efficiency of 12% is positioned 2.0 m above a light sensor. The intensity of light at the light sensor is 0.14 W m−2. Which of the following could be used to calculate the power of the light bulb? A (0.14) × (0.12) × (4π) × (2.0)2 × × π) 2 B ( . 0 14 ) ( 4 ( . ) 2 0 0 12 . C (0.14) × (0.12) × (π) × (2.0)2 × × π) 2 D ( . 0 14 ) ( ( . ) 2 0 0 12 .",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -270,7 +270,7 @@
        }
       }
      ],
-     "text": "5 A moving electron has a de Broglie wavelength of 656 nm. Which of the following could be used to determine the speed of the electron? 3 34 6 63 . 10 A 3 3 9 31 ( 656 10 ) ( . 9 11 10 ) 3 3 9 31 ( 656 10 ) ( . 9 11 10 ) B 3 34 6 63 . 10 3 3 9 34 C ( 656 10 ) ( . 6 63 10 ) 3 31 9 11 10 . 3 31 9 11 10 . D 3 3 9 34 ( 656 10 ) ( . 6 63 10 )",
+     "text": "5 A moving electron has a de Broglie wavelength of 656 nm. Which of the following could be used to determine the speed of the electron? × − 6 63 . 10 34 A × − × − ( 656 10 9 ) ( . 9 11 10 31 ) × − × − ( 656 10 9 ) ( . 9 11 10 31 ) B × − 6 63 . 10 34 × − × − C ( 656 10 9 ) ( . 6 63 10 34 ) × − 9 11 10 . 31 × − 9 11 10 . 31 D × − × − ( 656 10 9 ) ( . 6 63 10 34 )",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }

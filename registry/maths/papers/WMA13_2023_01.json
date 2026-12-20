@@ -485,7 +485,7 @@
        }
       }
      ],
-     "text": "(a) Find the values of the constants A, B, C and D such that D . / O f x Ax 1 Bx 1 C 1 2 . / 2 x 1 3 (4)",
+     "text": "(a) Find the values of the constants A, B, C and D such that D ( ) = f x Ax + Bx + C + 2 ( ) 2 x + 3 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -525,7 +525,7 @@
        }
       }
      ],
-     "text": "(b) Hence find, . / f x d x (3)",
+     "text": "(b) Hence find, ( ) ∫ f x d x (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -815,7 +815,7 @@
        }
       }
      ],
-     "text": "(b) Find, in simplest form in terms of a, the values of x for which 3 x 3 5 a 3 2 a O x 3 2 a (4)",
+     "text": "(b) Find, in simplest form in terms of a, the values of x for which 3 x − 5 a − 2 a = x − 2 a (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -904,7 +904,7 @@
        }
       }
      ],
-     "text": "(a) Show that d y a O d x x 2 1 b where a and b are integers to be found. (4)",
+     "text": "(a) Show that d y a = d x x 2 + b where a and b are integers to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1158,7 +1158,7 @@
        }
       }
      ],
-     "text": "The point P with x coordinate α lies on C. Given that the tangent to C at P passes through the origin, as shown in Figure 3, (b) show that x = α is a solution of the equation 2 2 4 x 2 e x 3 4 e x 3 3 O 0 (3)",
+     "text": "The point P with x coordinate α lies on C. Given that the tangent to C at P passes through the origin, as shown in Figure 3, (b) show that x = α is a solution of the equation 2 2 4 x 2 e x − 4 e x − 3 = 0 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1236,7 +1236,7 @@
        }
       }
      ],
-     "text": "(d) Show that the equation in part (b) can be written in the form 1 2 x O 4 1 3 e 3 x 2 (1)",
+     "text": "(d) Show that the equation in part (b) can be written in the form 1 2 x = 4 + 3 e − x 2 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1287,7 +1287,7 @@
        }
       }
      ],
-     "text": "The iteration formula 1 2 xn O 4 1 3 e 3 xn 1 1 2 is used to find an approximation for α. with x1 = 1 (e) Use the iteration formula to find, to 4 decimal places, the value of (i) x3 (ii) α (3)",
+     "text": "The iteration formula 1 2 xn = 4 + 3 e − xn + 1 2 is used to find an approximation for α. with x1 = 1 (e) Use the iteration formula to find, to 4 decimal places, the value of (i) x3 (ii) α (3)",
      "kindGuessed": "calc"
     }
    ],

@@ -402,7 +402,7 @@
        }
       }
      ],
-     "text": "4. (i) f(x) = x arccos x −1  x  1 Find the exact value of f ′(0.5). (3)",
+     "text": "4. (i) f(x) = x arccos x −1 ≤ x ≤ 1 Find the exact value of f ′(0.5). (3)",
      "kindGuessed": "calc"
     },
     {
@@ -527,7 +527,7 @@
        }
       }
      ],
-     "text": "(a) Prove that for n  2 n − 2 x + (n − 2)In − 2 (n − 1)In = tan x sec (6)",
+     "text": "(a) Prove that for n ≥ 2 n − 2 x + (n − 2)In − 2 (n − 1)In = tan x sec (6)",
      "kindGuessed": "calc"
     },
     {

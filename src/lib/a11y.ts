@@ -35,18 +35,6 @@ let started = false;
 let guideEl: HTMLDivElement | null = null;
 let guideWired = false;
 let liveEl: HTMLDivElement | null = null;
-let dyslexiaFontLoaded = false;
-
-function ensureDyslexiaFont() {
-  if (dyslexiaFontLoaded || typeof document === 'undefined') return;
-  dyslexiaFontLoaded = true;
-  if (document.querySelector('link[data-a11y-font="atkinson"]')) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.dataset.a11yFont = 'atkinson';
-  link.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap';
-  document.head.appendChild(link);
-}
 
 function syncGuide(on: boolean) {
   if (typeof document === 'undefined') return;
@@ -88,7 +76,6 @@ function apply() {
   }
   if (state.font === 'dyslexia') {
     root.setAttribute('data-font', 'dyslexia');
-    ensureDyslexiaFont();
   } else {
     root.removeAttribute('data-font');
   }

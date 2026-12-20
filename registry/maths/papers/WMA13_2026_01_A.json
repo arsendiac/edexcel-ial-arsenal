@@ -68,7 +68,7 @@
        }
       }
      ],
-     "text": "1. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. The curve C has equation x 3 3 2 y x O ) 2 x 3 2 ( 2 The point P on C has x coordinate 4 Find an equation of the normal to C at the point P in the form ax + by + c = 0, where a, b and c are integers. (6)",
+     "text": "1. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. The curve C has equation x − 3 2 y x = ≠ ) 2 x − 2 ( 2 The point P on C has x coordinate 4 Find an equation of the normal to C at the point P in the form ax + by + c = 0, where a, b and c are integers. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -387,7 +387,7 @@
        }
       }
      ],
-     "text": "x 3 x 1 2 3 6 (b) Hence find x d x 1 2 (3)",
+     "text": "∫ x − x + 2 3 6 (b) Hence find x d x + 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -428,7 +428,7 @@
        }
       }
      ],
-     "text": "(ii) Using algebraic integration, find the exact value of π . / 2 6 cos θ 3 sin θ d ¢ 0 (5)",
+     "text": "(ii) Using algebraic integration, find the exact value of π ( ) ∫ 2 6 cos θ − sin θ d θ 0 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -503,7 +503,7 @@
        }
       }
      ],
-     "text": "4. Given that π π 3 y = 8 tan (2x) < x < 4 4 show that x A d O y B 1 y 2 d where A and B are integers to be found. (4)",
+     "text": "4. Given that π π − y = 8 tan (2x) < x < 4 4 show that x A d = y B + y 2 d where A and B are integers to be found. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -579,7 +579,7 @@
        }
       }
      ],
-     "text": "(a) Show that x 2 cot x 2 cos 1 x 2 1 cot (3)",
+     "text": "(a) Show that x 2 cot x ≡ 2 cos + x 2 1 cot (3)",
      "kindGuessed": "calc"
     },
     {
@@ -619,7 +619,7 @@
        }
       }
      ],
-     "text": "(b) Hence solve, for 0  x < 360° x 2 cot O x 1 x 8 cos 2 2 cos 1 x 2 1 cot Give each solution in degrees to one decimal place. (5)",
+     "text": "(b) Hence solve, for 0 ≤ x < 360° x 2 cot = x + x 8 cos 2 2 cos + x 2 1 cot Give each solution in degrees to one decimal place. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -873,7 +873,7 @@
        }
       }
      ],
-     "text": "π (a) Express 5 cos θ 3 2sin θ in the form R cos (θ + α), where R > 0 and 0 < α < 2 State the value of R and give the value of α to 4 significant figures. (3)",
+     "text": "π (a) Express 5 cos θ − 2sin θ in the form R cos (θ + α), where R > 0 and 0 < α < 2 State the value of R and give the value of α to 4 significant figures. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -925,7 +925,7 @@
        }
       }
      ],
-     "text": "(b) Solve, for –π < θ < π, 5 cos θ 3 2sin θ O 0.5 giving your answers to 3 significant figures. (4)",
+     "text": "(b) Solve, for –π < θ < π, 5 cos θ − 2sin θ = 0.5 giving your answers to 3 significant figures. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -977,7 +977,7 @@
        }
       }
      ],
-     "text": "f (x) = . / A 5 cos θ 3 2sin θ 1 B θ ∈  where A and B are constants. Given that the range of f is –15  f (x)  33 (c) find the value of B and the possible values of A. (4)",
+     "text": "f (x) = ( ) A 5 cos θ − 2sin θ + B θ ∈ ℝ where A and B are constants. Given that the range of f is –15 ≤ f (x) ≤ 33 (c) find the value of B and the possible values of A. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1076,7 +1076,7 @@
        }
       }
      ],
-     "text": "(a) on separate diagrams, sketch the graph with equation (i) y = a – ½x½ (ii) y = ½3x – 2a½ Show on each sketch the coordinates, in terms of a, of each point at which the graph crosses or meets the axes. (4)",
+     "text": "(a) on separate diagrams, sketch the graph with equation (i) y = a – |x| (ii) y = |3x – 2a| Show on each sketch the coordinates, in terms of a, of each point at which the graph crosses or meets the axes. (4)",
      "kindGuessed": "draw"
     },
     {
@@ -1115,7 +1115,7 @@
        }
       }
      ],
-     "text": "(b) Find, in terms of a, the values of x for which a – ½x½ = ½3x – 2a½ (4)",
+     "text": "(b) Find, in terms of a, the values of x for which a – |x| = |3x – 2a| (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1189,7 +1189,7 @@
        }
       }
      ],
-     "text": "π π , sketch the graph of y = g (x) where 9. (a) Given that 3 < g (x) < 2 2 g (x) = arctan x x ∈  (2)",
+     "text": "π π , sketch the graph of y = g (x) where 9. (a) Given that − < g (x) < 2 2 g (x) = arctan x x ∈ ℝ (2)",
      "kindGuessed": "draw"
     },
     {
@@ -1267,7 +1267,7 @@
        }
       }
      ],
-     "text": "1 The equation arctan x 3 1 x O 0 has a positive root at x = α radians. 4 2 (c) Show that 5 < α < 6 (2)",
+     "text": "1 The equation arctan x − + x = 0 has a positive root at x = α radians. 4 2 (c) Show that 5 < α < 6 (2)",
      "kindGuessed": "calc"
     },
     {

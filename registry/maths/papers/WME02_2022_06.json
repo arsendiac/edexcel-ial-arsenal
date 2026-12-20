@@ -119,7 +119,7 @@
        }
       }
      ],
-     "text": "At time T seconds, T  0 , P is moving in the direction of (2i + j) (b) Find the value of T (3)",
+     "text": "At time T seconds, T ≥ 0 , P is moving in the direction of (2i + j) (b) Find the value of T (3)",
      "kindGuessed": "calc"
     }
    ],

@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. The curve C has equation y = 1 2 arcosh (2x) 7 2  x  13 Using calculus, determine the exact length of the curve C. Give your answer in the form p q , where p and q are constants to be found. (6)",
+     "text": "1. The curve C has equation y = 1 2 arcosh (2x) 7 2 ≤ x ≤ 13 Using calculus, determine the exact length of the curve C. Give your answer in the form p q , where p and q are constants to be found. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -755,7 +755,7 @@
        }
       }
      ],
-     "text": "(a) Prove that, for n  5 n − 1 In = 1 π − 1   2 4 (n − 1)(n − 3) In − 4     2 2 (6)",
+     "text": "(a) Prove that, for n ≥ 5 n − 1 In = 1 π − 1 ( ) 2 4 (n − 1)(n − 3) In − 4 2 2 (6)",
      "kindGuessed": "calc"
     },
     {

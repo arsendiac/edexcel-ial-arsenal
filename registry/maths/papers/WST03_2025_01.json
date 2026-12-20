@@ -312,7 +312,7 @@
        }
       }
      ],
-     "text": ". / 2 O 3 E \u001b After combining these cells, the manager calculates that O 12 2. E correct to 3 significant figures. (d) Carry out the manager’s test at the 1% significance level. You should clearly state the hypotheses, the degrees of freedom and the critical value used. (4)",
+     "text": "( ) 2 O − E ∑ After combining these cells, the manager calculates that = 12 2. E correct to 3 significant figures. (d) Carry out the manager’s test at the 1% significance level. You should clearly state the hypotheses, the degrees of freedom and the critical value used. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -800,7 +800,7 @@
        }
       }
      ],
-     "text": "2 ( O 3 E ) Before the two classes for Biology are included O 4 549 . E to 3 decimal places. (c) Test at the 10% level of significance, whether or not a student’s favourite science subject is independent of the place where they live. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
+     "text": "2 ( O − E ) ∑ Before the two classes for Biology are included = 4 549 . E to 3 decimal places. (c) Test at the 10% level of significance, whether or not a student’s favourite science subject is independent of the place where they live. Show your working clearly, stating your hypotheses, the degrees of freedom, the test statistic and the critical value used. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -1153,7 +1153,7 @@
        }
       }
      ],
-     "text": "A random sample of (n + 1) short boards is taken, with weights S1, S2, S3, ..., Sn+1 The random variable T is defined as n 1 1 T O nS 3 Sr 1 r O 2 Given that, to 4 decimal places, P(T > 2) = 0.0233 (c) calculate the value of n (6)",
+     "text": "A random sample of (n + 1) short boards is taken, with weights S1, S2, S3, ..., Sn+1 The random variable T is defined as n + 1 ∑ T = nS − Sr 1 r = 2 Given that, to 4 decimal places, P(T > 2) = 0.0233 (c) calculate the value of n (6)",
      "kindGuessed": "calc"
     }
    ],

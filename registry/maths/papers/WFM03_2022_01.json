@@ -178,7 +178,7 @@
        }
       }
      ],
-     "text": "y 2. C O x Figure 1 Figure 1 shows a sketch of the curve C with parametric equations π x = ln (sec θ + tan θ) – sin θ y = cos θ 0  θ  4 The curve C is rotated through 2π radians about the x-axis and is used to form a solid of revolution S. Using calculus, show that the total surface area of S is given by π p ( ) + q 2 2 where p and q are integers to be determined. (8)",
+     "text": "y 2. C O x Figure 1 Figure 1 shows a sketch of the curve C with parametric equations π x = ln (sec θ + tan θ) – sin θ y = cos θ 0 ≤ θ ≤ 4 The curve C is rotated through 2π radians about the x-axis and is used to form a solid of revolution S. Using calculus, show that the total surface area of S is given by π p ( ) + q 2 2 where p and q are integers to be determined. (8)",
      "kindGuessed": "draw"
     }
    ],
@@ -288,7 +288,7 @@
        }
       }
      ],
-     "text": "3. (a) Given that y = arsech x    , where 0 < x  2, show that  2 y p d = x d 2 x q − x where p and q are constants to be determined. (4)",
+     "text": "3. (a) Given that y = arsech x ( ) , where 0 < x ≤ 2, show that 2 y p d = x d 2 x q − x where p and q are constants to be determined. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -327,7 +327,7 @@
        }
       }
      ],
-     "text": "In part (b) solutions based entirely on calculator technology are not acceptable. f(x) = artanh(x) + arsech x   0 < x  1   2 (b) Determine, in simplest form, the exact value of x for which f′(x) = 0 (5)",
+     "text": "In part (b) solutions based entirely on calculator technology are not acceptable. f(x) = artanh(x) + arsech x ( ) 0 < x ≤ 1 2 (b) Determine, in simplest form, the exact value of x for which f′(x) = 0 (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -655,7 +655,7 @@
        }
       }
      ],
-     "text": "(a) Show that x n − e sin 1 x n n ( − 1 ) n  2 I = (sin x − n cos ) x + I n n − 2 n 2 + 1 n 2 + 1 (6)",
+     "text": "(a) Show that x n − e sin 1 x n n ( − 1 ) n ≥ 2 I = (sin x − n cos ) x + I n n − 2 n 2 + 1 n 2 + 1 (6)",
      "kindGuessed": "calc"
     },
     {

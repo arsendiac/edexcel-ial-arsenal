@@ -67,7 +67,7 @@
        }
       }
      ],
-     "text": "1. Find the first 4 terms of the binomial expansion, in ascending powers of x, of 1 x < 1 . / x 8 1 32 3 4 giving each term in simplest form. (4)",
+     "text": "1. Find the first 4 terms of the binomial expansion, in ascending powers of x, of 1 x < 1 ( ) x 8 + 32 3 4 giving each term in simplest form. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -194,7 +194,7 @@
        }
       }
      ],
-     "text": "(b) Hence find \u001b 2 x 2 3 x 1 11 x d . / . / x 1 2 2 x 3 3 (3)",
+     "text": "(b) Hence find ∫ 2 x 2 − x + 11 x d ( ) ( ) x + 2 2 x − 3 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -344,7 +344,7 @@
        }
       }
      ],
-     "text": "(a) Show that the Cartesian equation of C is ax 1 b d y O x 3 cx 1 d c where a, b, c and d are integers to be found. (3)",
+     "text": "(a) Show that the Cartesian equation of C is ax + b d y = x ≠− cx + d c where a, b, c and d are integers to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -384,7 +384,7 @@
        }
       }
      ],
-     "text": "The line l has equation y 1 1 O 3 x (b) Use algebra to prove by contradiction that l and C do not intersect. (4)",
+     "text": "The line l has equation y + 1 = − x (b) Use algebra to prove by contradiction that l and C do not intersect. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -458,7 +458,7 @@
        }
       }
      ],
-     "text": "5. Use the substitution u x 1 to show that O 2 3 \u001a x 1 . / . / 1 d x O A 2 x 3 1 x 1 B k 2 x 3 2 1 where A and B are constants to be found, and k is an arbitrary constant. (5)",
+     "text": "5. Use the substitution u x 1 to show that = 2 − ∫ x 1 ( ) ( ) + d x = A 2 x − 1 x + B k 2 x − 2 1 where A and B are constants to be found, and k is an arbitrary constant. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -572,7 +572,7 @@
        }
       }
      ],
-     "text": ". / Given that the point P 3 3 lies on C, 4 , 6 (b) find the equation of the normal to C at P, giving the answer in the form y mx c O 1 where m and c are constants. (3)",
+     "text": "( ) Given that the point P − − lies on C, 4 , 6 (b) find the equation of the normal to C at P, giving the answer in the form y mx c = + where m and c are constants. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -903,7 +903,7 @@
        }
       }
      ],
-     "text": "8. (a) Use integration to show that x x x Ax x B x c cos 2 d O sin 2 1 cos 2 1 where A and B are constants to be found, and c is an arbitrary constant. (3)",
+     "text": "8. (a) Use integration to show that ∫ x x x Ax x B x c cos 2 d = sin 2 + cos 2 + where A and B are constants to be found, and c is an arbitrary constant. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -944,7 +944,7 @@
        }
       }
      ],
-     "text": "y R x O ￼ Figure 1 Figure 1 shows a sketch of part of the curve with equation y O x 1 x 4 3 cos 2 The finite region R, shown shaded in Figure 1, is bounded by the curve, the line with equation x O ° , the x-axis and the line with equation x O ° 2 4 The region R is rotated through 2π radians about the x-axis to form a solid of revolution S. (b) Use algebraic integration to find the exact volume of S, giving the answer in the form . 3 1 / p q r ° ° ° 1 where p, q and r are constants. (6)",
+     "text": "y R x O ￼ Figure 1 Figure 1 shows a sketch of part of the curve with equation y = x + x 4 3 cos 2 The finite region R, shown shaded in Figure 1, is bounded by the curve, the line with equation x = π , the x-axis and the line with equation x = π 2 4 The region R is rotated through 2π radians about the x-axis to form a solid of revolution S. (b) Use algebraic integration to find the exact volume of S, giving the answer in the form ( 3 + ) p q r π π π + where p, q and r are constants. (6)",
      "kindGuessed": "draw"
     }
    ],
@@ -1031,7 +1031,7 @@
        }
       }
      ],
-     "text": "(a) solve the differential equation to show that, according to the model, 3 kt ¢ O A e 1 B where A and B are integers to be found. (5)",
+     "text": "(a) solve the differential equation to show that, according to the model, − kt θ = A e + B where A and B are integers to be found. (5)",
      "kindGuessed": "calc"
     },
     {
@@ -1198,7 +1198,7 @@
        }
       }
      ],
-     "text": "(a) Use calculus to show that l has equation y O p 3 x 1 q 3 where p and q are rational constants to be found. (4)",
+     "text": "(a) Use calculus to show that l has equation y = p 3 x + q 3 where p and q are rational constants to be found. (4)",
      "kindGuessed": "calc"
     },
     {

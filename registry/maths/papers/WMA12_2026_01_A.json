@@ -284,7 +284,7 @@
        }
       }
      ],
-     "text": "99 iO (c) ui (2) 1",
+     "text": "99 i=∑ (c) ui (2) 1",
      "kindGuessed": "calc"
     }
    ],
@@ -399,7 +399,7 @@
        }
       }
      ],
-     "text": "Use your answer to part (a) to find the approximate value of 3 6 (b) ( 2 x 1 4 x 1 8 ) d x 2 (3)",
+     "text": "Use your answer to part (a) to find the approximate value of −∫ 6 (b) ( 2 x + 4 x + 8 ) d x 2 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -640,7 +640,7 @@
        }
       }
      ],
-     "text": "5. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Given that k is a constant and 4 \u0017 4 \u001b 1 k d x O 30 \u001a\u0019 x 2 find the exact value of k. (5)",
+     "text": "5. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Given that k is a constant and 4 ∫ ( 4 ) + k d x = 30 x 2 find the exact value of k. (5)",
      "kindGuessed": "calc"
     }
    ],

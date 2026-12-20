@@ -123,7 +123,7 @@
        }
       }
      ],
-     "text": "1 (b) The standard electrode potentials for this cell are shown. Zn2+(aq) + 2e–  Zn(s) Ed cell = –0.76 V Ag+(aq) e–  + Ag(s) Ed cell = +0.80 V What is the Ed cell value? A +1.56 V B –1.56 V C +0.04 V D –0.04 V (1)",
+     "text": "1 (b) The standard electrode potentials for this cell are shown. Zn2+(aq) + 2e– ⇌ Zn(s) E⦵ cell = –0.76 V Ag+(aq) + e– ⇌ Ag(s) E⦵ cell = +0.80 V What is the E⦵ cell value? A +1.56 V B –1.56 V C +0.04 V D –0.04 V (1)",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },
@@ -215,7 +215,7 @@
        }
       }
      ],
-     "text": "2 What is Ed cell directly proportional to? A the entropy change of the system, ΔSsystem B the equilibrium constant, K C the total entropy change, ΔStotal D the entropy change of the surroundings, ΔSsurroundings",
+     "text": "2 What is E⦵ cell directly proportional to? A the entropy change of the system, ΔSsystem B the equilibrium constant, K C the total entropy change, ΔStotal D the entropy change of the surroundings, ΔSsurroundings",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1213,7 +1213,7 @@
        }
       }
      ],
-     "text": "15 (a) (iii) Deduce, by calculating the E d cell value, whether or not this disproportionation reaction is feasible under standard conditions. (2)",
+     "text": "15 (a) (iii) Deduce, by calculating the E ⦵ cell value, whether or not this disproportionation reaction is feasible under standard conditions. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2203,7 +2203,7 @@
        }
       }
      ],
-     "text": "20 (a) (iii) Step 2 \u0007The nitrobenzene is heated under reflux with tin and concentrated hydrochloric acid. Write the balanced equation for this reaction in the Answer Book. (1) NO2 NH3 + + + +",
+     "text": "20 (a) (iii) Step 2 The nitrobenzene is heated under reflux with tin and concentrated hydrochloric acid. Write the balanced equation for this reaction in the Answer Book. (1) NO2 NH3 + + + +",
      "kindGuessed": "short"
     },
     {

@@ -3,11 +3,11 @@
    - HTML navigations & JSON data: network-first in bounded RUNTIME_CACHE, falling back to /offline/ when offline.
    - /offline/ is a normal page of the site: on install its styles and scripts are stored too, so it looks right offline. */
 
-const STATIC_CACHE = 'ial-static-v3';
+const STATIC_CACHE = 'ial-static-v5';
 const RUNTIME_CACHE = 'ial-runtime-v2';
 const MAX_RUNTIME_ITEMS = 120;
 const OFFLINE = '/offline/';
-const PRECACHE = ['/', '/chemistry/', '/physics/', '/maths/', '/papers/', '/favicon.svg', '/manifest.webmanifest'];
+const PRECACHE = ['/', '/chemistry/', '/physics/', '/maths/', '/papers/', '/next/', '/favicon2.svg', '/manifest.webmanifest'];
 
 /* The offline page, and every hashed stylesheet and script it links to. */
 async function precacheOffline(cache) {
@@ -49,9 +49,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/version.json') return; // asks which version is live: a kept copy would be a wrong answer
 
   // Immutable Vite/Astro hashed assets & static brand artwork: cache-first in static cache
-  if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/brand/') || url.pathname === '/favicon.svg') {
+  if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/brand/') || url.pathname === '/favicon2.svg') {
     e.respondWith(
       caches.match(req).then((hit) =>
         hit || fetch(req).then((res) => {

@@ -1142,7 +1142,7 @@
        }
       }
      ],
-     "text": "(ii) The number of individuals of different species in this area of the lake was measured before the appearance of the New Zealand pygmy weed. The table shows these results. Species Number of individuals (n) (n – 1) n(n – 1) A 54 53 2862 B 12 C 3 2 6 D 31 30 930 E 7 6 42 F 46 45 Total (N) = 3 = n(n 1) Calculate the index of diversity (D) for this area of the lake using the formula: N N ( 3 )1 D O n(n 3 1) Use the table to help you. Give your answer to two decimal places. (3)",
+     "text": "(ii) The number of individuals of different species in this area of the lake was measured before the appearance of the New Zealand pygmy weed. The table shows these results. Species Number of individuals (n) (n – 1) n(n – 1) A 54 53 2862 B 12 C 3 2 6 D 31 30 930 E 7 6 42 F 46 45 Total (N) = ∑ n(n − 1) = Calculate the index of diversity (D) for this area of the lake using the formula: N N ( − )1 D = ∑ n(n − 1) Use the table to help you. Give your answer to two decimal places. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1259,7 +1259,7 @@
        }
       }
      ],
-     "text": "(a) The table shows some structures found in living cells. Complete the table to show in which type of cells these structures are present () or absent (). (4) Animal cell Plant cell Prokaryotic cell Structure  = present  = present  = present  = absent  = absent  = absent amyloplast circular DNA mitochondria nucleolus",
+     "text": "(a) The table shows some structures found in living cells. Complete the table to show in which type of cells these structures are present (✓) or absent (✗). (4) Animal cell Plant cell Prokaryotic cell Structure ✓ = present ✓ = present ✓ = present ✗ = absent ✗ = absent ✗ = absent amyloplast circular DNA mitochondria nucleolus",
      "kindGuessed": "short"
     },
     {
@@ -1299,7 +1299,7 @@
        }
       }
      ],
-     "text": "(b) The smallest living cell has a diameter of 0.2 µm. The volume of a sphere is calculated using the formula: 4 r 3 3 Which of the following shows the volume of this cell in standard form? (1) A 4.2 × 10–3 µm³ B 4.2 × 103 µm³ C 3.4 × 10–2 µm³ D 3.4 × 102 µm³",
+     "text": "(b) The smallest living cell has a diameter of 0.2 µm. The volume of a sphere is calculated using the formula: 4 πr 3 3 Which of the following shows the volume of this cell in standard form? (1) A 4.2 × 10–3 µm³ B 4.2 × 103 µm³ C 3.4 × 10–2 µm³ D 3.4 × 102 µm³",
      "answerRead": "A",
      "kindGuessed": "mcq"
     },

@@ -40,6 +40,9 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import units  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from crops import erase_frame_line  # noqa: E402
+import symbols  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "pipeline" / "cache"
@@ -181,9 +184,10 @@ def unshift(text):
     return "".join(chr(ord(c) + 29) if ord(c) < 94 and c not in " \t" else c for c in text)
 
 
-def read_lines(doc, skip_cover=True, top=COL_Y0, ms=False):
+def read_lines(doc, skip_cover=True, top=COL_Y0, ms=False, read=lambda span: span["text"]):
     """Text lines in the printed column. `top`: mark-scheme pages have no furniture above the column, and
-    a table row continued onto a new page can put its label at y≈29 (FP3 Jan 2024), so they read from 20."""
+    a table row continued onto a new page can put its label at y≈29 (FP3 Jan 2024), so they read from 20. `read` gives a span's
+    text."""
     lines = []
     right = right_edge(doc)
     for pno, page in enumerate(doc):
@@ -200,7 +204,7 @@ def read_lines(doc, skip_cover=True, top=COL_Y0, ms=False):
                 x0, y0, x1, y1 = l["bbox"]
                 if x1 < x_left or x0 > x_right or y0 < top or y0 > y_bot:
                     continue
-                text = " ".join("".join(unshift(s["text"]) for s in l["spans"]).split())
+                text = " ".join("".join(unshift(read(s)) for s in l["spans"]).split())
                 if STAMP.search(text):
                     continue                    # a stamp added by whoever first shared the paper, not Pearson's
                 if ms and text == "PMT" and y0 < 20 and x0 > page.rect.width - 50:
@@ -226,6 +230,12 @@ def read_lines(doc, skip_cover=True, top=COL_Y0, ms=False):
             if marks(best) > 0:
                 lines = [l for l in lines if best[0] <= l.page < best[1]]
     return lines
+
+
+def read_words(paper_id):
+    """The paper's lines again, with its maths symbols read right (symbols.py), for text_in(). Never for the layout:
+    mended fonts can break a line in another place, which would move a crop's edge by a point and lapse its review."""
+    return read_lines(symbols.add_maps(open_pdf(PDF / f"{paper_id}_qp.pdf")), read=symbols.span_text)
 
 
 def content_items(doc, lines, ms=False):
@@ -1888,7 +1898,8 @@ def ms_x_range(ms_doc):
 
 def render_bands(doc, bands, name, out_dir, paper_id, x0=COL_X0, x1=None):
     crops = []
-    x1 = x1 if x1 is not None else right_edge(doc)
+    question = x1 is None               # mark-scheme bands always come with their table's own edges
+    x1 = right_edge(doc) if question else x1
     for i, (page, y0, y1) in enumerate(bands):
         fname = name + (f"_{i + 1}" if len(bands) > 1 else "") + ".webp"
         px1 = min(x1, doc[page].rect.width - 4)
@@ -1900,6 +1911,8 @@ def render_bands(doc, bands, name, out_dir, paper_id, x0=COL_X0, x1=None):
             draw, sc = ImageDraw.Draw(img), DPI / 72
             for mx0, my0, mx1, my1 in mk:
                 draw.rectangle([(mx0 - x0) * sc, (my0 - y0) * sc, (mx1 - x0) * sc, (my1 - y0) * sc], fill=255)
+        if question:
+            erase_frame_line(img)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=QUALITY, method=6)
         (out_dir / fname).write_bytes(buf.getvalue())
@@ -1916,7 +1929,7 @@ KIND_SHORT = re.compile(r"^\W*(State|Explain|Describe|Give|Write down|Interpret|
 def text_in(bands, lines):
     out = [l.text for page, y0, y1 in bands for l in lines
            if l.page == page and y0 <= l.mid <= y1 and not RULED.match(l.text)]
-    return " ".join(" ".join(out).split())
+    return symbols.clean(" ".join(out))
 
 
 def guess_kind(text):
@@ -2284,6 +2297,7 @@ def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_it
     for old in crops.glob("*.webp"):
         old.unlink()
     book = answer_book(paper_id)
+    words = read_words(paper_id)
     qs = []
     for q in questions:
         stem = next((n for n in q.nodes if n.role == "stem"), None)
@@ -2305,11 +2319,11 @@ def export(paper_id, doc, questions, lines, ms_doc, rows, notes, ms_lines, ms_it
                     if mk:
                         MASKS[(ms_doc.name, bp, by0, by1)] = mk
                 ms_crop_bands += rb
-            text = text_in(n.bands, lines)
+            text = text_in(n.bands, words)
             parts.append({
                 "label": n.label,
                 "marks": n.marks,
-                "kind": guess_kind((text_in(n.intro.bands, lines) + " " if n.intro else "") + text),
+                "kind": guess_kind((text_in(n.intro.bands, words) + " " if n.intro else "") + text),
                 "topics": [],
                 "tagStatus": "none",
                 **({"intro": intro} if intro else {}),

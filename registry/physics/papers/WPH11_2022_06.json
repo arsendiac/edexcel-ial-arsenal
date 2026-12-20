@@ -525,7 +525,7 @@
        }
       }
      ],
-     "text": "10 When compressed by a force of 50 N, a spring had a length of 12.0 cm. When compressed by a force of 70 N, the same spring had a length of 7.1 cm. Which of the following expressions gives the stiffness k of the spring in N cm–1? 70 50 A − 12 0 . 7 1 . − ( 70 50 ) B − ( 12 0 . 7 1 . ) 50 70 C − 7 1 . 12 0 . ( 70 − 50 ) D ( 12 0 . − 4 9 . )",
+     "text": "10 When compressed by a force of 50 N, a spring had a length of 12.0 cm. When compressed by a force of 70 N, the same spring had a length of 7.1 cm. Which of the following expressions gives the stiffness k of the spring in N cm–1? 70 50 A − 12 0 . 7 1 . ( 70 − 50 ) B ( 12 0 . − 7 1 . ) 50 70 C − 7 1 . 12 0 . ( 70 − 50 ) D ( 12 0 . − 4 9 . )",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }

@@ -217,7 +217,7 @@
        }
       }
      ],
-     "text": "4 The Hubble constant is related to the age of the universe. 10 years. A recent estimate of the age of the universe is 1.37 × 10 –1? Which of the following expressions gives a value for the Hubble constant in s 7 s 1 year = 3.15 × 10 7 3 15 . 10 × A 10 1 37 . 10 × 10 B 1 37 . 10 × 7 3 15 . 10 × 1 C 10 7 1 37 . 10 3 15 . 10 × × × D 1.37 × 10 10 × 3.15 × 10 7",
+     "text": "4 The Hubble constant is related to the age of the universe. A recent estimate of the age of the universe is 1.37 × 10 10 years. Which of the following expressions gives a value for the Hubble constant in s –1? 1 year = 3.15 × 10 7 s 3 15 . 10 7 × A 1 37 . 10 10 × B 1 37 . 10 10 × 3 15 . 10 7 × 1 C 1 37 . 10 10 3 15 . 10 7 × × × D 1.37 × 10 10 × 3.15 × 10 7",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -317,7 +317,7 @@
        }
       }
      ],
-     "text": "6 Star X and star Y have the same luminosity. The distance of star Y from the Earth is d. When viewed from Earth, the intensity of star X is four times the intensity of star Y. Which of the following is a possible value for the distance of star X from the Earth? d A 4 B \u0007d 2 C 2d D \u00074d",
+     "text": "6 Star X and star Y have the same luminosity. The distance of star Y from the Earth is d. When viewed from Earth, the intensity of star X is four times the intensity of star Y. Which of the following is a possible value for the distance of star X from the Earth? d A 4 B d 2 C 2d D 4d",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -519,7 +519,7 @@
        }
       }
      ],
-     "text": "10 A container is filled with a mixture of xenon gas and argon gas, at a constant temperature. The mass of a molecule of xenon is three times the mass of a molecule of argon. 2 c of xenon Which of the following is the ratio ? 2 c of argon 1 A 3 B 1 3 C 3 D 3",
+     "text": "10 A container is filled with a mixture of xenon gas and argon gas, at a constant temperature. The mass of a molecule of xenon is three times the mass of a molecule of argon. c 2 of xenon Which of the following is the ratio ? c 2 of argon 1 A 3 B 1 3 C 3 D 3",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -568,7 +568,7 @@
        }
       }
      ],
-     "text": "11 The closest planet to Earth outside our solar system is Proxima Centauri b. 24 kg and a radius 40% greater Scientists believe that the planet has a mass of 7.0 × 10 than the radius of Earth. Calculate the gravitational field strength at the surface of Proxima Centauri b. radius of Earth = 6.4 × 10 6 m",
+     "text": "11 The closest planet to Earth outside our solar system is Proxima Centauri b. Scientists believe that the planet has a mass of 7.0 × 10 24 kg and a radius 40% greater than the radius of Earth. Calculate the gravitational field strength at the surface of Proxima Centauri b. radius of Earth = 6.4 × 10 6 m",
      "kindGuessed": "calc"
     }
    ],
@@ -684,7 +684,7 @@
        }
       }
      ],
-     "text": "GM 2 (a) Show that v e = R (2)",
+     "text": "2 GM (a) Show that v e = R (2)",
      "kindGuessed": "calc"
     },
     {
@@ -723,7 +723,7 @@
        }
       }
      ],
-     "text": "(b) Sagittarius A* is a black hole at the centre of our galaxy. Nothing can escape from a black hole, not even light. Calculate the maximum radius of Sagittarius A*. 30 kg mass of Sun M = 1.99 × 10 6 M mass of Sagittarius A* = 4.30 × 10 (2)",
+     "text": "(b) Sagittarius A* is a black hole at the centre of our galaxy. Nothing can escape from a black hole, not even light. Calculate the maximum radius of Sagittarius A*. mass of Sun M☉ = 1.99 × 10 30 kg mass of Sagittarius A* = 4.30 × 10 6 M☉ (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1063,7 +1063,7 @@
        }
       }
      ],
-     "text": "(a) The mug changes back to its original colour when the temperature of the mug falls below 65 °C. The instructions claim that after filling the mug with water at a temperature of 100 °C, it will take 300 s for the mug to change colour. Evaluate the accuracy of this claim. Ignore the specific heat capacity of the mug. –4 m 3 volume of water in mug = 3.0 × 10 –1 K –1 specific heat capacity of water = 4200 J kg –3 density of water = 960 kg m (4)",
+     "text": "(a) The mug changes back to its original colour when the temperature of the mug falls below 65 °C. The instructions claim that after filling the mug with water at a temperature of 100 °C, it will take 300 s for the mug to change colour. Evaluate the accuracy of this claim. Ignore the specific heat capacity of the mug. volume of water in mug = 3.0 × 10 –4 m 3 specific heat capacity of water = 4200 J kg –1 K –1 density of water = 960 kg m –3 (4)",
      "kindGuessed": "short"
     },
     {
@@ -1163,7 +1163,7 @@
        }
       }
      ],
-     "text": "(a) Complete the nuclear equation for the decay of strontium‑90. (2) 0v– 90 – + 0 38Sr → e",
+     "text": "(a) Complete the nuclear equation for the decay of strontium‑90. (2) 0v– 90 38Sr → – + 0 e",
      "kindGuessed": "short"
     },
     {
@@ -1241,7 +1241,7 @@
        }
       }
      ],
-     "text": "(ii) Scientists have estimated that the strontium‑90 released from the reactor had an 15 Bq. initial activity of 8.0 × 10 It is suggested on a website that the activity of the caesium‑137 released from the reactor would take 1000 years to become equal to the initial activity of the strontium‑90. Deduce whether this suggestion is accurate. 7 s 1 year = 3.15 × 10 (3)",
+     "text": "(ii) Scientists have estimated that the strontium‑90 released from the reactor had an initial activity of 8.0 × 10 15 Bq. It is suggested on a website that the activity of the caesium‑137 released from the reactor would take 1000 years to become equal to the initial activity of the strontium‑90. Deduce whether this suggestion is accurate. 1 year = 3.15 × 10 7 s (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1399,7 +1399,7 @@
        }
       }
      ],
-     "text": "(i) It is claimed on a website that the radius of Arcturus is about 25 times greater than the radius of the Sun. Evaluate the accuracy of this claim. 28 W m –2 luminosity of Arcturus = 6.54 × 10 –7 m for radiation emitted by Arcturus λmax = 6.76 × 10 8 m radius of Sun = 6.96 × 10 (5)",
+     "text": "(i) It is claimed on a website that the radius of Arcturus is about 25 times greater than the radius of the Sun. Evaluate the accuracy of this claim. luminosity of Arcturus = 6.54 × 10 28 W m –2 for radiation emitted by Arcturus λmax = 6.76 × 10 –7 m radius of Sun = 6.96 × 10 8 m (5)",
      "kindGuessed": "short"
     },
     {
@@ -1656,7 +1656,7 @@
        }
       }
      ],
-     "text": "56 (b) (i) Show that the binding energy per nucleon of 28Fe is about 9 MeV. proton mass = 1.00728 u neutron mass = 1.00867 u 56Fe nucleus = 55.93494 u mass of (6)",
+     "text": "(b) (i) Show that the binding energy per nucleon of 56 28Fe is about 9 MeV. proton mass = 1.00728 u neutron mass = 1.00867 u mass of 56Fe nucleus = 55.93494 u (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1920,7 +1920,7 @@
        }
       }
      ],
-     "text": "(i) The satellite will appear to be fixed in place in the night sky, as it will be in an orbit above the equator with an orbital period of 24 hours. Calculate the height of the satellite above the surface of the Earth. 6 m radius of Earth = 6.4 × 10 24 kg mass of Earth = 6.0 × 10 (4)",
+     "text": "(i) The satellite will appear to be fixed in place in the night sky, as it will be in an orbit above the equator with an orbital period of 24 hours. Calculate the height of the satellite above the surface of the Earth. radius of Earth = 6.4 × 10 6 m mass of Earth = 6.0 × 10 24 kg (4)",
      "kindGuessed": "calc"
     },
     {

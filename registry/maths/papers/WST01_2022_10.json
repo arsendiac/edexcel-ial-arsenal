@@ -79,7 +79,7 @@
        }
       }
      ],
-     "text": "(a) Calculate the exact area of the bar representing the 42  x < 45 class. (2)",
+     "text": "(a) Calculate the exact area of the bar representing the 42 ≤ x < 45 class. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1029,7 +1029,7 @@
        }
       }
      ],
-     "text": "(a) Write down the value of (i) P(A) (ii) P(A½B) (iii) P(A½C) (3)",
+     "text": "(a) Write down the value of (i) P(A) (ii) P(A|B) (iii) P(A|C) (3)",
      "kindGuessed": "short"
     },
     {
@@ -1069,7 +1069,7 @@
        }
       }
      ],
-     "text": "Given that P(B¢ ∩ D¢) = 7 10 and P(C½D) = 3 5 (b) find the exact value of q and the exact value of r (6)",
+     "text": "Given that P(B′ ∩ D′) = 7 10 and P(C|D) = 3 5 (b) find the exact value of q and the exact value of r (6)",
      "kindGuessed": "calc"
     },
     {
@@ -1108,7 +1108,7 @@
        }
       }
      ],
-     "text": "Given also that P(B ∪ C¢) = 5 8 (c) find the exact value of s (2)",
+     "text": "Given also that P(B ∪ C′) = 5 8 (c) find the exact value of s (2)",
      "kindGuessed": "calc"
     }
    ],

@@ -257,7 +257,7 @@
        }
       }
      ],
-     "text": "It is also modelled that every member of the adult population gives 5 to local charity at the start of each year. (b) Find, according to these models, the total amount of money that would be given to local charity by the adult population of the town from 2019 to 2032 inclusive. Give your answer to the nearest 1 000 (3)",
+     "text": "It is also modelled that every member of the adult population gives £5 to local charity at the start of each year. (b) Find, according to these models, the total amount of money that would be given to local charity by the adult population of the town from 2019 to 2032 inclusive. Give your answer to the nearest £1 000 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -331,7 +331,7 @@
        }
       }
      ],
-     "text": "3. (a) Find the first 4 terms, in ascending powers of x, in the binomial expansion of 12 x ⎛ ⎞ + 1 ⎝⎜ ⎠⎟ 4 giving each coefficient in its simplest form. (3)",
+     "text": "3. (a) Find the first 4 terms, in ascending powers of x, in the binomial expansion of 12 x ( ) + 1 4 giving each coefficient in its simplest form. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -370,7 +370,7 @@
        }
       }
      ],
-     "text": "(b) Find the term independent of x in the expansion of 12 x x 2 + 8 ⎛ ⎞ ⎛ ⎞ 1 + ⎝⎜ ⎠⎟ ⎝⎜ ⎠⎟ x 5 4 (3)",
+     "text": "(b) Find the term independent of x in the expansion of 12 x x 2 + 8 ( ) ( ) 1 + x 5 4 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -457,7 +457,7 @@
        }
       }
      ],
-     "text": "(a) State the remainder when f௘(x) is divided by (x í 3). (1)",
+     "text": "(a) State the remainder when f (x) is divided by (x − 3). (1)",
      "kindGuessed": "short"
     },
     {
@@ -496,7 +496,7 @@
        }
       }
      ],
-     "text": "Given (3x í 2) is a factor of f௘(x \u000f (b) show that a í17 (2)",
+     "text": "Given (3x − 2) is a factor of f (x), (b) show that a = −17 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -536,7 +536,7 @@
        }
       }
      ],
-     "text": "(c) Using algebra and showing each step of your working, fully factorise f௘(x \u0011 (5)",
+     "text": "(c) Using algebra and showing each step of your working, fully factorise f (x). (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -610,7 +610,7 @@
        }
       }
      ],
-     "text": "5. (a) Given 0 a 1, sketch the curve with equation y = D࣠x showing the coordinates of the point at which the curve crosses the y-axis. (2)",
+     "text": "5. (a) Given 0 < a < 1, sketch the curve with equation y = a x showing the coordinates of the point at which the curve crosses the y-axis. (2)",
      "kindGuessed": "draw"
     },
     {
@@ -649,7 +649,7 @@
        }
       }
      ],
-     "text": "x 2 \u0015\u0011\u0018 \u0016 \u0016\u0011\u0018 \u0017 y \u0017\u0011\u0015\u0018 \u0019\u0011\u0017\u0015\u001a \u0011\u0014\u0015\u0018 \u0014\u0015\u0011\u0016\u0017 \u0014\u0019\u0011\u0013\u0019 x ⎛ 1 ⎞ The table above shows corresponding values of x and y for y = [࣠2 + ⎝⎜ ⎠⎟ 2 The values of y are given to 4 significant figures as appropriate. Using the trapezium rule with all the values of y in the given table, 4 x \u0006 1 1 \u0006 (b) obtain an estimate for x x 2 \b\b d \u0005\u0005 \u0004\u0005 \u0007\b 2 \u0004 \u0007 2 (3)",
+     "text": "x 2 2.5 3 3.5 4 y 4.25 6.427 9.125 12.34 16.06 x ( 1 ) The table above shows corresponding values of x and y for y = x 2 + 2 The values of y are given to 4 significant figures as appropriate. Using the trapezium rule with all the values of y in the given table, 4 x ( ) ∫ + ( 1 ) (b) obtain an estimate for x x 2 d 2 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -689,7 +689,7 @@
        }
       }
      ],
-     "text": "Using your answer to part (b) and making your method clear, estimate 4 x \u0006 1 1 \u0006 (c) x x x 3 \u0005\u0005 ( 3 ) \b\b d \u0004\u0005 \u0007\b 2 \u0004 \u0007 2 (2)",
+     "text": "Using your answer to part (b) and making your method clear, estimate 4 x ( ) ∫ 1 + ( ) (c) x x x − ( 3 ) d 2 2 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -903,7 +903,7 @@
        }
       }
      ],
-     "text": "⎛ ⎞ a (i) ORJa ⎝⎜ ⎠⎟ b (2)",
+     "text": "( ) a (i) loga b (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1057,7 +1057,7 @@
        }
       }
      ],
-     "text": "8. Solutions relying on calculator technology are not acceptable in this question. L y R O 2 \u0017 x Figure 2 Figure 2 shows a sketch of part of a curve with equation x y = 8 − 5 x 0 x 2 2 The region R, shown shaded in Figure 2, is bounded by the curve, the line with equation x = 2, the x-axis and the line with equation x = \u0017 Find the exact area of R. (5)",
+     "text": "8. Solutions relying on calculator technology are not acceptable in this question. (i) y R O 2 4 x Figure 2 Figure 2 shows a sketch of part of a curve with equation x y = 8 − 5 x > 0 x 2 2 The region R, shown shaded in Figure 2, is bounded by the curve, the line with equation x = 2, the x-axis and the line with equation x = 4 Find the exact area of R. (5)",
      "kindGuessed": "draw"
     },
     {
@@ -1096,7 +1096,7 @@
        }
       }
      ],
-     "text": "(ii) Find the value of the constant k such that 6 1 3 \u0006 x 1 k x O 2 d 55 \u0004\u0005 \u0007\b 2 3 (4)",
+     "text": "(ii) Find the value of the constant k such that 6 1 −∫ ( ) x + k x = 2 d 55 2 3 (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1183,7 +1183,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0 - ș 180, the equation 3 sin (2ș í \u0014\u0013 = \u0014 giving your answers to one decimal place. (4)",
+     "text": "(i) Solve, for 0 ≤ θ < 180°, the equation 3 sin (2θ − 10°) = 1 giving your answers to one decimal place. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1237,7 +1237,7 @@
        }
       }
      ],
-     "text": "(a) Show that 2 cos Į 3 sin2 Į (3)",
+     "text": "(a) Show that 2 cos α = 3 sin2 α (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1291,7 +1291,7 @@
        }
       }
      ],
-     "text": "Given that ʌ Į 2ʌ , (b) find, showing all working, the value of Į to 3 decimal places. (5)",
+     "text": "Given that π < α < 2π , (b) find, showing all working, the value of α to 3 decimal places. (5)",
      "kindGuessed": "calc"
     }
    ],

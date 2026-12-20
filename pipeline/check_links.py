@@ -18,9 +18,9 @@ import argparse
 import json
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
+import http.client
+from resource_safety import UnsafeResourceURL, validate_url, probe
 from pathlib import Path
 
 REG = Path(__file__).resolve().parent.parent / "registry"
@@ -30,17 +30,16 @@ DEAD = {404, 410}
 
 
 def status(url, method="HEAD"):
-    req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.status
-    except urllib.error.HTTPError as e:
-        return e.code
+    code, _ = probe(url, method, {"User-Agent": UA, **({"Range": "bytes=0-0"} if method == "GET" else {})}, timeout=20)
+    return code
 
 
 def check(url):
     """None if the link works (or can't be judged), else why it looks dead."""
-    host = urllib.parse.urlparse(url).netloc.lower()
+    try:
+        _, host, _ = validate_url(url)
+    except UnsafeResourceURL:
+        return "unsafe resource address; review or remove"
     target = url
     if host in YT:
         target = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(url, safe="")
@@ -52,7 +51,9 @@ def check(url):
             if host in YT and code in (400, 401, 403, 404):
                 return f"video gone or private ({code})"
             return f"HTTP {code}" if code in DEAD else None
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except UnsafeResourceURL:
+            return "unsafe address or redirect; review or remove"
+        except (TimeoutError, OSError, http.client.HTTPException) as e:
             if attempt:
                 return f"no answer ({getattr(e, 'reason', e)})"
             time.sleep(5)

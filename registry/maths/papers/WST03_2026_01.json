@@ -453,7 +453,7 @@
        }
       }
      ],
-     "text": "The manager uses the estimated value of p to 2 decimal places and calculates expected frequencies to 2 decimal places as follows. Number of rotten apples 0 1 2 3 4 5  6 Expected frequency 20.62 45.26 44.71 26.17 10.05 r s (b) Show that the value of r is 2.65 to 2 decimal places. (1)",
+     "text": "The manager uses the estimated value of p to 2 decimal places and calculates expected frequencies to 2 decimal places as follows. Number of rotten apples 0 1 2 3 4 5 ≥ 6 Expected frequency 20.62 45.26 44.71 26.17 10.05 r s (b) Show that the value of r is 2.65 to 2 decimal places. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -531,7 +531,7 @@
        }
       }
      ],
-     "text": "The manager says that the cells for 4, 5 and  6 need to be combined into a single cell. (d) Explain why it is necessary for the manager to do this. (1)",
+     "text": "The manager says that the cells for 4, 5 and ≥ 6 need to be combined into a single cell. (d) Explain why it is necessary for the manager to do this. (1)",
      "kindGuessed": "calc"
     },
     {
@@ -571,7 +571,7 @@
        }
       }
      ],
-     "text": ". / 2 O 3 E The value of for the first 4 frequencies given in each table is 2.51 E (e) Using a 10% significance level, test whether or not a binomial distribution is a suitable model. You must state your hypotheses, test statistic and the critical value used. (7)",
+     "text": "( ) 2 O − E ∑ The value of for the first 4 frequencies given in each table is 2.51 E (e) Using a 10% significance level, test whether or not a binomial distribution is a suitable model. You must state your hypotheses, test statistic and the critical value used. (7)",
      "kindGuessed": "calc"
     }
    ],

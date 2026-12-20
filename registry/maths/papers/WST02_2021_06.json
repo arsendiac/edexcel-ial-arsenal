@@ -687,7 +687,7 @@
        }
       }
      ],
-     "text": "(e) Find the value of y for which P(Y  y) = 0.9 Give your answer to 3 significant figures. (4)",
+     "text": "(e) Find the value of y for which P(Y ≥ y) = 0.9 Give your answer to 3 significant figures. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -940,7 +940,7 @@
        }
       }
      ],
-     "text": "The continuous random variable R represents the distance, in metres, the point is from the arrow for the red turntable. The distribution of R is modelled by a continuous uniform distribution over the interval [d, 3d]     11 5 Given that P R = Y > >  P   5 3 (c) find the value of d (3)",
+     "text": "The continuous random variable R represents the distance, in metres, the point is from the arrow for the red turntable. The distribution of R is modelled by a continuous uniform distribution over the interval [d, 3d] ( ) ( ) 11 5 Given that P R = Y > > P 5 3 (c) find the value of d (3)",
      "kindGuessed": "calc"
     },
     {

@@ -370,7 +370,7 @@
        }
       }
      ],
-     "text": "7 Which intermolecular forces exist between the molecules of the compound shown? HO O A hydrogen bonding and London forces only B hydrogen bonding and permanent dipole‑permanent dipole forces only C London forces and permanent dipole‑permanent dipole forces only D \u0007hydrogen bonding, permanent dipole‑permanent dipole forces and London forces",
+     "text": "7 Which intermolecular forces exist between the molecules of the compound shown? HO O A hydrogen bonding and London forces only B hydrogen bonding and permanent dipole‑permanent dipole forces only C London forces and permanent dipole‑permanent dipole forces only D hydrogen bonding, permanent dipole‑permanent dipole forces and London forces",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -977,7 +977,7 @@
        }
       }
      ],
-     "text": "18 Which conditions give the highest yield for the forward reaction? NH4Cl(s)  NH3(g) + HCl(g) ΔH = +176 kJ mol−1 A high temperature, high pressure B high temperature, low pressure C low temperature, high pressure D low temperature, low pressure",
+     "text": "18 Which conditions give the highest yield for the forward reaction? NH4Cl(s) ⇌ NH3(g) + HCl(g) ΔH = +176 kJ mol−1 A high temperature, high pressure B high temperature, low pressure C low temperature, high pressure D low temperature, low pressure",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1027,7 +1027,7 @@
        }
       }
      ],
-     "text": "19 Nitrogen dioxide and dinitrogen tetroxide exist in equilibrium. 2NO2(g)  N2O4(g) brown gas colourless gas When an equilibrium is set up in a gas syringe, the mixture is pale brown. When the mixture is compressed the colour becomes A darker B lighter C darker and then lighter D lighter and then darker",
+     "text": "19 Nitrogen dioxide and dinitrogen tetroxide exist in equilibrium. 2NO2(g) ⇌ N2O4(g) brown gas colourless gas When an equilibrium is set up in a gas syringe, the mixture is pale brown. When the mixture is compressed the colour becomes A darker B lighter C darker and then lighter D lighter and then darker",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1397,7 +1397,7 @@
        }
       }
      ],
-     "text": "(i) State why no ∆fH d value has been given for oxygen. (1)",
+     "text": "(i) State why no ∆fH ⦵ value has been given for oxygen. (1)",
      "kindGuessed": "short"
     },
     {
@@ -1542,7 +1542,7 @@
        }
       }
      ],
-     "text": "(c) The value for ΔcH obtained in part (a)(ii) is much less exothermic than ΔcH d calculated in (b)(iii). Suggest two reasons for this other than non‑standard conditions. (2)",
+     "text": "(c) The value for ΔcH obtained in part (a)(ii) is much less exothermic than ΔcH ⦵ calculated in (b)(iii). Suggest two reasons for this other than non‑standard conditions. (2)",
      "kindGuessed": "short"
     }
    ],

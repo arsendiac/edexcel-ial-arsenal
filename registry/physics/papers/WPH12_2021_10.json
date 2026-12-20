@@ -320,7 +320,7 @@
        }
       }
      ],
-     "text": "6 The speed of waves on a vibrating string is investigated using the apparatus shown. L pulley vibrator L 3 hanging masses length of string between vibrator and pulley = L length of string between pulley and hanging masses = L 3 mass of whole string = m mass of hanging masses = M Which of the following expressions represents the speed of the waves on the string? MgL 4   A   m 3 MgL 2   B   m 3 MgL   C   m MgL   D   3 m",
+     "text": "6 The speed of waves on a vibrating string is investigated using the apparatus shown. L pulley vibrator L 3 hanging masses length of string between vibrator and pulley = L length of string between pulley and hanging masses = L 3 mass of whole string = m mass of hanging masses = M Which of the following expressions represents the speed of the waves on the string? ( 4 MgL ) A 3 m ( 2 MgL ) B 3 m ( MgL ) C m ( MgL ) D 3 m",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -371,7 +371,7 @@
        }
       }
      ],
-     "text": "7 A microwave oven has a source that emits microwaves in all directions into the oven. The diagram shows the paths of two microwave rays that meet at point L as shown. L 8 cm 22 cm source 27 cm 15 cm The interference between the waves following these two paths could cause heating effects at L depending on the wavelength of the microwaves. Which row of the table is possible at point L? Heating effect at L Wavelength / cm A maximum heating 24 B maximum heating 18 C no heating 24 D no heating 18",
+     "text": "7 A microwave oven has a source that emits microwaves in all directions into the oven. The diagram shows the paths of two microwave rays that meet at point L as shown. 8 cm L 22 cm source 27 cm 15 cm The interference between the waves following these two paths could cause heating effects at L depending on the wavelength of the microwaves. Which row of the table is possible at point L? Heating effect at L Wavelength / cm A maximum heating 24 B maximum heating 18 C no heating 24 D no heating 18",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -422,7 +422,7 @@
        }
       }
      ],
-     "text": "8 A current-carrying wire AB of length x and uniform diameter is connected in a circuit as shown. x A B S y V R1 R2 The slider S is moved along the wire until the reading on the voltmeter is 0 V. Which of the following equations is correct? R y A = 1 x R 2 R y B = 1 x − y R 2 R x C = 1 y R 2 R x D = 1 y R + R 1 2",
+     "text": "8 A current-carrying wire AB of length x and uniform diameter is connected in a circuit as shown. x A B S y V R1 R2 The slider S is moved along the wire until the reading on the voltmeter is 0 V. Which of the following equations is correct? y R A = 1 x R 2 y R B = 1 x − y R 2 x R C = 1 y R 2 x R D = 1 y R + R 1 2",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }

@@ -466,7 +466,7 @@
        }
       }
      ],
-     "text": "(b) What is the expression for the equilibrium constant, Kp , for this reaction? (1) + 3 p ( N ) p ( H ) A 2 2 p ( NH ) 2 3 2 p ( NH ) B 3 p ( N ) + p ( H ) 3 2 2 2 p ( NH ) C 3 p ( N ) × p ( H ) 3 2 2 × 3 p ( N ) p ( H ) D 2 2 p ( NH ) 2 3",
+     "text": "(b) What is the expression for the equilibrium constant, Kp , for this reaction? (1) p ( N ) + p ( H ) 3 A 2 2 p ( NH ) 2 3 p ( NH ) 2 B 3 p ( N ) + p ( H ) 3 2 2 p ( NH ) 2 C 3 p ( N ) × p ( H ) 3 2 2 p ( N ) × p ( H ) 3 D 2 2 p ( NH ) 2 3",
      "answerRead": "C",
      "kindGuessed": "mcq"
     },
@@ -1706,7 +1706,7 @@
        }
       }
      ],
-     "text": "(b) The rate constant, k, for the decomposition of CH3CHO was determined between 1000 K and 1700 K. The results are plotted on the graph of ln k against 1 / T. 10 8 ln k 6 4 2 0 0.00055 0.00065 0.00075 0.00085 0.00095 0.00105 -2 1/T / K–1 -4 -6 -8 -10 Determine the activation energy, Ea, for this reaction. Give your answer to three significant figures and include units. E 1 O 3 1 R = 8.31 J mol–1 K–1 lnk a constant R T (4)",
+     "text": "(b) The rate constant, k, for the decomposition of CH3CHO was determined between 1000 K and 1700 K. The results are plotted on the graph of ln k against 1 / T. 10 8 ln k 6 4 2 0 0.00055 0.00065 0.00075 0.00085 0.00095 0.00105 -2 1/T / K–1 -4 -6 -8 -10 Determine the activation energy, Ea, for this reaction. Give your answer to three significant figures and include units. E 1 lnk = − a × + constant R = 8.31 J mol–1 K–1 R T (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -2330,7 +2330,7 @@
        }
       }
      ],
-     "text": "(e) Propanone, CH3COCH3, reacts with hydroxylamine, NH2OH, under mildly acidic conditions. The first stage of the reaction is a nucleophilic addition. Add curly arrows to complete the mechanism for this reaction. (4) H H H HO HO HO H N N N+ H H3C H+ H3C C H3C C O C O O– H3C H3C H+ H3C H H HO HO H HO H+ N+ N N C C H3C C O+ H H3C CH3 H3C CH3 H3C H2O H",
+     "text": "(e) Propanone, CH3COCH3, reacts with hydroxylamine, NH2OH, under mildly acidic conditions. The first stage of the reaction is a nucleophilic addition. Add curly arrows to complete the mechanism for this reaction. (4) H H H HO HO HO H N N N+ H H3C H+ H3C C H3C C O C O O– H3C H3C H+ H3C H H HO H HO HO H+ N+ N N C H3C C C O+ H H3C CH3 H3C CH3 H3C H2O H",
      "kindGuessed": "short"
     }
    ],
@@ -2624,7 +2624,7 @@
        }
       }
      ],
-     "text": "(b) 4‑Hydroxybenzoic acid, HOC6H4COOH, is a diprotic acid, which dissociates in two stages. Each stage has a different pKa value. Stage 1 HOC6H4COOH  H+ + HOC6H4COO– pKa1 = 4.5 Stage 2 HOC6H4COO–  H+ + –OC6H4COO– pKa2 = 9.3 In a titration, 75.0 cm3 of 0.025 mol dm–3 NaOH was added to 25.0 cm3 of 0.025 mol dm–3 HOC6H4COOH. Complete the titration curve. (3) 12 11 10 9 8 7 pH 6 5 4 3 2 0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 Volume NaOH / cm3",
+     "text": "(b) 4‑Hydroxybenzoic acid, HOC6H4COOH, is a diprotic acid, which dissociates in two stages. Each stage has a different pKa value. Stage 1 HOC6H4COOH ⇌ H+ + HOC6H4COO– pKa1 = 4.5 Stage 2 HOC6H4COO– ⇌ H+ + –OC6H4COO– pKa2 = 9.3 In a titration, 75.0 cm3 of 0.025 mol dm–3 NaOH was added to 25.0 cm3 of 0.025 mol dm–3 HOC6H4COOH. Complete the titration curve. (3) 12 11 10 9 8 7 pH 6 5 4 3 2 0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 Volume NaOH / cm3",
      "kindGuessed": "short"
     },
     {

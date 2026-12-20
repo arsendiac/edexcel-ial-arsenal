@@ -27,7 +27,19 @@
 }
 @supports (corner-shape: squircle){ :root[data-ui="flat"]{ --r-canvas:28px } .flat .canvas{corner-shape:squircle} }
 
+/* Light mode: the palettes' muted grey and subject colours are too pale as small text on the tinted canvas, so text
+   mixes them towards the ink (--muted-0 keeps the palette's own: a variable can't be built from itself). */
+:root[data-ui="flat"]{--muted-0:var(--muted)}
+:root[data-mode="light"] .flat{--muted:color-mix(in srgb,var(--muted-0) 72%,var(--ink))}
+.flat,.flat [style*="--hue"]{--hue-ink:var(--hue)}
+:root[data-mode="light"] .flat,:root[data-mode="light"] .flat [style*="--hue"]{--hue-ink:color-mix(in srgb,var(--hue,var(--accent)) 38%,var(--ink))}
+/* headings follow the text-size setting too, but only so far: at 150% a long one wouldn't fit the line */
+.flat{--th:clamp(.9,var(--ts,1),1.2)}
+:root[data-surface="phone"] .flat{--th:clamp(.9,var(--ts,1),1.08)}
+
 /* ---------- the window: frame + canvas ---------- */
+/* the scrollbar's track shows the frame through it, instead of a strip of another colour down the right edge */
+:root[data-ui="flat"]{background:linear-gradient(color-mix(in srgb,var(--b2) 32%,var(--frame)),var(--frame) 50%,color-mix(in srgb,var(--b3) 30%,var(--frame))) fixed;scrollbar-color:color-mix(in srgb,var(--ink) 30%,transparent) transparent}
 .flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.55}
 .flat .frame{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
@@ -38,50 +50,63 @@
 /* a whisper of grain, so the gradients read as a material rather than a screen fill */
 .flat .frame::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-:root[data-aurora="off"] .flat .frame::after{display:none}
+:root[data-aurora="off"] .flat .frame::after,:root[data-surface="phone"] .flat .frame::after{display:none}   /* a phone's canvas covers the frame */
+/* Nothing in the redesign blurs what's behind it: the blur is worked out again on every frame the page scrolls, which
+   a weak device can't keep up with. Whatever sits over content gets a solid fill instead. These are the parts shared
+   with Classic that blur there (the rest are under "shared components, flattened"); add any new one here, not with a
+   rule for every element, which costs more than it saves. */
+.flat :is(.app-sheet-bg,.mock-bar,.bank-bar,.q-jump,.ip-bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){background:var(--card)!important}
+/* Keep :has() off big containers (body, .canvas, main): the browser then re-checks the whole page on every change
+   inside, which nearly doubled the styling work while Home loads. The shell, or the part itself, puts a class on
+   <body> instead: no-ribbon and prose-page (Shell.astro), in-mock (MockPaper.svelte). */
 
 .flat .canvas{position:relative;z-index:1;display:flex;flex-direction:column;min-height:calc(100dvh - var(--gap) * 2);
   background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas);overflow:clip;
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
-:root[data-contrib-banner="off"] .flat{padding-top:var(--gap)}
+:root[data-contrib-banner="off"] .flat,.flat.no-ribbon{padding-top:var(--gap)}
 /* A modal, settings popover, or mobile explorer dropdown opened from inside the canvas must sit above the tab bar and Kernel button. */
 .flat .canvas:has(.modal-bg,.perf-pop,.app-sheet),:root[data-ex-open] .flat .canvas{z-index:120}
 .flat .sheet-in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
+/* With a side window open the canvas is narrow, and 4vw still goes by the whole window: the room goes to the content */
+:root:is([data-booklet-docked],[data-explorer]) .flat .sheet-in{padding-inline:14px}
 .flat main{flex:1}
 
-/* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards */
-.flat .bloom{position:absolute;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
+/* the bloom: a soft wash of two palette hues behind the top of the canvas, fading out downwards.
+   z-index:-1 keeps it above the canvas's own fill but under everything on it: without it the wash tints the cards and text.
+   It holds still. Drifting, it made the browser redraw most of the window on every frame, for as long as the page was
+   open: without a graphics card that took a whole processor core. */
+.flat .bloom{position:absolute;z-index:-1;inset:0 0 auto;height:min(820px,110vh);pointer-events:none;overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
 .flat .bloom i{position:absolute;width:62%;aspect-ratio:1.3;border-radius:50%}
-.flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent);animation:bloom 26s ease-in-out infinite alternate}
-.flat .bloom i:nth-child(2){right:-16%;top:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 32%,transparent),transparent);animation:bloom 32s ease-in-out -9s infinite alternate-reverse}
-@keyframes bloom{to{transform:translate(5%,6%) scale(1.08)}}
-:root[data-aurora="off"] .flat .bloom i,:root[data-motion="reduced"] .flat .bloom i{animation:none}
-@media (prefers-reduced-motion: reduce){ .flat .bloom i{animation:none} }
+.flat .bloom i:nth-child(1){left:-14%;top:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b1) 40%,transparent),transparent)}
+.flat .bloom i:nth-child(2){right:-16%;top:-6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--b2) 32%,transparent),transparent)}
+:root[data-aurora="off"] .flat .bloom{display:none}
 
 /* ---------- ribbon (the contribute banner, sitting on the frame) ---------- */
 .flat .contrib-banner{margin:0;padding:7px 8px;background:none;border:0;box-shadow:none;font-size:12.5px;color:var(--ink)}
 .flat .cb-in{justify-content:center;gap:10px;max-width:none}
 .flat .cb-in p{flex:0 1 auto;text-align:center}
-.flat .contrib-banner .cb-more{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.flat .contrib-banner .cb-more{color:var(--ink)}
 .flat .cb-short{display:none}
 :root[data-surface="phone"] .flat .cb-long{display:none}
 :root[data-surface="phone"] .flat .cb-short{display:inline}
-.flat .contrib-banner .cb-link{text-decoration:none}
+.flat .contrib-banner .cb-link{text-decoration:none;color:color-mix(in srgb,var(--accent) 45%,var(--ink))}
 .flat .contrib-banner .cb-link:hover{text-decoration:underline}
-.flat .contrib-banner .cb-close{width:24px;height:24px;font-size:11px;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.flat .contrib-banner .cb-close{width:24px;height:24px;font-size:11px;color:var(--ink)}
 .flat .contrib-banner .cb-close:hover{background:var(--wash)}
 
 /* ---------- the bar (brand, subject pills or the page's chip, tools), sticky at the top of the canvas ---------- */
 .flat .bar{--ctl:34px;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;min-height:58px;padding:10px clamp(14px,2vw,22px);isolation:isolate}
-/* the fill sits on ::before: a backdrop-filter on .bar itself would trap the fixed modals inside it */
+/* the fill sits on ::before, so it can fade in once the page has scrolled under the bar */
 .flat .bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
-  background:color-mix(in srgb,var(--canvas) 82%,transparent);border-bottom:1px solid var(--hair);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+  background:var(--canvas);border-bottom:1px solid var(--hair)}
 .flat .bar.stuck::before{opacity:1}
 .flat .bar:has(.modal-bg,.perf-pop,.app-sheet){z-index:120}
+/* this bar has no light/dark switch of its own, so Settings shows the Appearance row on every screen, not only phones (app-shell.css) */
+.flat .pp-mode-row{display:flex}
 .flat .bar-brand{display:none;align-items:center;gap:8px;flex:none;color:var(--ink);text-decoration:none;font:700 16px/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
-.flat .bar-brand img{width:24px;height:24px}
+.flat .bar-brand img,.flat .bar-brand svg{width:24px;height:24px;flex:none}
 .flat:not(.has-masthead) .bar-brand{display:inline-flex}
 .flat.has-masthead.past-mast .bar-brand{display:inline-flex;animation:rise .35s var(--ease-out)}
 .flat .bar-nav{--ctl:34px;flex:none;gap:2px;padding:2px}
@@ -90,7 +115,7 @@
 .flat .bar-r{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
 .flat .bar-stats{display:flex;gap:6px;margin-right:6px}
 .flat .stat{background:var(--card);border-color:var(--hair);box-shadow:none;padding:6px 10px;height:var(--ctl);align-items:center}
-.flat .stat small{font-size:10px}
+.flat .stat small{font-size:11px}
 .flat .stat b{font-size:12.5px}
 /* the bar's left slot (the home page's Continue / New chip, NowChip.svelte) */
 .flat .bar-l{display:flex;min-width:0}
@@ -102,7 +127,7 @@
 .flat .now-i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
 .flat .now-chip[data-kind="new"] .now-i{background:color-mix(in srgb,var(--amph) 16%,transparent);color:var(--amph)}
 .flat .now-i svg{width:13px;height:13px}
-.flat .now-l{font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .now-l{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flat .now-t{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .flat .now-m{color:var(--muted);font-variant-numeric:tabular-nums}
 .flat .now-m::before{content:"·";margin-right:8px}
@@ -115,7 +140,7 @@
 :root[data-surface="phone"] .flat .now-chip.on-phone{display:inline-flex;max-width:100%;margin-bottom:18px}
 /* search is the bar's widest tool: icon plus its keyboard shortcut (data-os="mac" is set by Shell's script) */
 .flat .bar .perf-btn.cmd-trigger{width:auto;gap:8px;padding:0 6px 0 10px;border:1px solid var(--hair);background:var(--card)}
-.flat .bar .cmd-trigger::after{content:"Ctrl K";padding:3px 6px;border-radius:6px;background:var(--wash);font:600 10.5px/1 var(--f-mono);color:var(--muted)}
+.flat .bar .cmd-trigger::after{content:"Ctrl K";padding:3px 6px;border-radius:6px;background:var(--wash);font:600 11px/1 var(--f-mono);color:var(--muted)}
 :root[data-os="mac"] .flat .bar .cmd-trigger::after{content:"⌘K"}
 :root[data-surface="phone"] .flat .bar .cmd-trigger,:root[data-surface="tablet"] .flat .bar .cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
 :root[data-surface="phone"] .flat .bar .cmd-trigger::after,:root[data-surface="tablet"] .flat .bar .cmd-trigger::after{display:none}
@@ -133,25 +158,39 @@
    the canvas's top and carries the reading position across. */
 /* A paper's question tree is the same on the left (<html data-explorer>, set by the paper page), so either side
    window, or both, turns the canvas into the page's scroller. */
+/* The window's scrollbar is thin everywhere because the canvas's is: the same width comes off the right either way, so
+   the bar's buttons stay put when a side window opens or the next page has one. Change the two together. */
+:root[data-ui="flat"]{scrollbar-width:thin}
 :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:hidden;scrollbar-gutter:auto}
 :root[data-ui="flat"][data-booklet-docked]{--db-gutter:var(--gap)}
 :root:is([data-booklet-docked],[data-explorer]) body.flat{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 :root[data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-w) + var(--gap) * 2)}
 :root[data-explorer] body.flat{padding-left:calc(var(--ex-w) + var(--gap) * 2)}
-/* with both side windows open, the booklet gives way so the paper keeps at least 560px */
-:root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 560px - var(--gap) * 4)))}
+/* with both side windows open, the booklet gives way so the paper keeps at least 650px, which its top bar needs */
+:root[data-explorer][data-booklet-docked]{--db-dock-cap:max(300px,min(var(--db-dock-w),calc(100vw - var(--ex-w) - 650px - var(--gap) * 4)))}
 :root[data-explorer][data-booklet-docked] body.flat{padding-right:calc(var(--db-dock-cap) + var(--gap) * 2)}
-:root[data-explorer][data-booklet-docked] .flat .db-dock{width:var(--db-dock-cap)}
+:root[data-explorer][data-booklet-docked] .flat :is(.db-dock,.kx-panel.docked){width:var(--db-dock-cap)}
+:root[data-explorer][data-booklet-docked] .kx-panel:not(.docked){right:calc(var(--db-dock-cap) + 20px)}
 :root:is([data-booklet-docked],[data-explorer]) .flat .canvas{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 @media (max-width:1400px){
   :root[data-explorer] .flat :is(.bar .db-lbl,.bar-stats){display:none}
   :root[data-explorer] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0}
 }
-.flat .db-dock{top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
+/* the list can be dragged wide enough to leave the bar 830px: short subject names make room for the Ask button */
+@media (max-width:1500px){ :root[data-explorer] .flat .bar-nav .lg{display:none} :root[data-explorer] .flat .bar-nav .sm{display:inline} }
+/* dragged wide (explorerDock.ts sets data-ex-wide), the list squeezes the bar on bigger screens too */
+@media (max-width:1960px){
+  :root[data-ex-wide][data-explorer] .flat :is(.bar .db-lbl,.bar-stats,.bar-nav .lg){display:none}
+  :root[data-ex-wide][data-explorer] .flat .bar-nav .sm{display:inline}
+  :root[data-ex-wide][data-explorer] .flat .bar .perf-btn.db-btn{width:var(--ctl);padding:0}
+  :root[data-ex-wide][data-explorer][data-booklet-docked] .flat .bar-word{display:none}
+}
+@media (max-width:1250px){ :root[data-explorer][data-booklet-docked] .flat .bar-kx{margin-left:0;padding:0;width:var(--ctl);justify-content:center} :root[data-explorer][data-booklet-docked] .flat .bar-kx span{display:none} }
+.flat :is(.db-dock,.kx-panel.docked){top:var(--db-dock-top,var(--gap));right:var(--gap);bottom:var(--gap);border:1px solid var(--hair);border-radius:var(--r-canvas);
   box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 5%,transparent),0 30px 80px -40px var(--shadow)}
 /* the panel can't clip (its resize handle sits outside it, in the gutter), so its scrolling body rounds its own corners */
 .flat .db-dock>.modal-body{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
-@supports (corner-shape: squircle){ .flat .db-dock,.flat .db-dock>.modal-body{corner-shape:squircle} }
+@supports (corner-shape: squircle){ .flat .db-dock,.flat .db-dock>.modal-body,.flat .kx-panel.docked,.flat .kx-panel.docked>:last-child{corner-shape:squircle} }
 /* The canvas loses the booklet's width while it's docked, but the give-way rules below follow the window, so the bar
    goes compact here on its own: the open booklet's button is just its (highlighted) icon. */
 :root[data-booklet-docked] .flat :is(.bar .db-lbl,.bar-stats,.now-l){display:none}
@@ -161,10 +200,70 @@
 :root[data-booklet-docked] .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1560px){ :root[data-booklet-docked] .flat .bar-nav .lg{display:none} :root[data-booklet-docked] .flat .bar-nav .sm{display:inline} }
 @media (max-width:1340px){ :root[data-booklet-docked] .flat .bar-word{display:none} }
-:root[data-booklet-docked] .flat .s-head h1{font-size:clamp(44px,4.6vw,72px)}
-:root[data-booklet-docked] .flat .pp-head h1{font-size:clamp(40px,4.2vw,64px)}
-:root[data-booklet-docked] .flat .hero h2{font-size:clamp(38px,4.4vw,64px)}
+@media (max-width:1760px){ :root[data-explorer][data-booklet-docked] .flat .bar-word{display:none} }
+:root[data-booklet-docked] .flat .s-head h1{font-size:calc(clamp(44px,4.6vw,72px)*var(--th))}
+:root[data-booklet-docked] .flat .pp-head h1{font-size:calc(clamp(40px,4.2vw,64px)*var(--th))}
+:root[data-booklet-docked] .flat .hero h2{font-size:calc(clamp(38px,4.4vw,64px)*var(--th))}
 @media (max-width:1280px){ :root[data-booklet-docked] .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
+/* Kernel's button, and its only one on these pages: a pill whose edge is a ring of the palette's hues with a soft glow of the
+   same. The ring holds still at rest, as everything in the redesign does (a light that always moves keeps a weak device
+   busy for as long as the page is open). It turns, and the sparkle twinkles, once as the page loads, while pointed at,
+   and while Kernel is answering. */
+@property --kx-a{syntax:"<angle>";inherits:false;initial-value:210deg}
+.flat .kx-fab{display:none}
+.flat .bar-kx{position:relative;display:inline-flex;align-items:center;gap:6px;height:var(--ctl);margin-left:4px;padding:0 13px 0 10px;border:1.5px solid transparent;border-radius:999px;cursor:pointer;
+  color:var(--ink);font:650 13px/1 var(--f-body);
+  background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--kx-a),var(--accent),var(--ligand),var(--redox),var(--amph),var(--accent)) border-box;
+  box-shadow:0 0 12px -1px color-mix(in srgb,var(--accent) 48%,transparent),0 0 5px -1px color-mix(in srgb,var(--ligand) 45%,transparent);
+  transition:box-shadow .25s,transform .25s var(--spring);animation:kx-turn 2.6s var(--ease-out) .5s 1}
+.flat .bar-kx svg{width:17px;height:17px;flex:none;color:var(--accent);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 60%,transparent))}
+.flat .bar-kx svg path{fill:color-mix(in srgb,currentColor 26%,transparent);transform-box:fill-box;transform-origin:center}
+.flat .bar-kx .tw{color:var(--ligand);stroke:var(--ligand)}
+.flat .bar-kx:hover,:root.kx-busy .flat .bar-kx{box-shadow:0 0 18px 0 color-mix(in srgb,var(--accent) 58%,transparent),0 0 8px 0 color-mix(in srgb,var(--ligand) 52%,transparent)}
+.flat .bar-kx:is(:hover,:focus-visible),:root.kx-busy .flat .bar-kx{animation:kx-turn 3s linear infinite}
+.flat .bar-kx:is(:hover,:focus-visible) svg path,:root.kx-busy .flat .bar-kx svg path{animation:kx-twinkle 1.4s ease-in-out infinite}
+.flat .bar-kx:is(:hover,:focus-visible) .tw,:root.kx-busy .flat .bar-kx .tw{animation-delay:-.7s}
+.flat .bar-kx:active{transform:scale(.96)}
+.flat .bar-kx[aria-expanded="true"]{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box,linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--kx-a),var(--accent),var(--ligand),var(--redox),var(--amph),var(--accent)) border-box}
+@keyframes kx-turn{to{--kx-a:570deg}}
+@keyframes kx-twinkle{50%{transform:scale(.62);opacity:.55}}
+:root.kx-busy .flat .bar-kx::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--canvas)}
+:root:is([data-motion="reduced"],[data-lite]) .flat .bar-kx,:root:is([data-motion="reduced"],[data-lite]) .flat .bar-kx svg path{animation:none!important}
+@media (prefers-reduced-motion: reduce){ .flat .bar-kx,.flat .bar-kx svg path{animation:none!important} }
+/* high contrast: a plain solid edge says "button" better than a glow */
+:root[data-palette="hc"] .flat .bar-kx{border-color:var(--ink);background:var(--bg);box-shadow:none}
+@media (forced-colors: active){ .flat .bar-kx{border-color:ButtonText;background:ButtonFace;box-shadow:none} }
+/* told once to students who knew the floating button */
+.kx-moved{position:fixed;z-index:80;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 20px));padding:10px 10px 10px 14px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--hair));
+  border-radius:var(--r-md);background:var(--card);color:var(--ink);box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px;line-height:1.45}
+.kx-moved .btn{flex:none}
+
+/* Kernel's panel in the redesign's look: a plain card with a hairline under its header, not a coloured title bar. Docked, it
+   has the booklet's place and shape; popped out, it floats bottom right with nothing under it, as there's no bubble. */
+.flat .kx-head{padding:10px 10px 10px 14px;color:var(--ink);background:none;border-bottom:1px solid var(--hair)}
+.flat .kx-head .kx-icon-btn{color:var(--muted);opacity:1}
+.flat .kx-head :is(.kx-icon-btn:hover,.kx-icon-btn.on){color:var(--accent);background:var(--accent-soft)}
+.flat .kx-logo{background:var(--accent-soft);color:var(--accent)}
+/* the note under the text box already says it's a beta, and the buttons need the room */
+.flat .kx-beta{display:none}
+.flat .kx-online{box-shadow:0 0 0 2px var(--card)}
+:root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){border-radius:var(--r-canvas);box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
+.flat .kx-meter,.flat .kx-composer{background:none}
+.flat .kx-inputrow{background:var(--canvas)}
+/* answers read as text on the page, the full width of the panel: a bubble takes room that working and equations need */
+.flat .kx-answer{max-width:none;width:auto;padding:0;border:0;border-radius:0;background:none}
+.flat .kx-panel.docked{z-index:90;width:var(--db-dock-w);height:auto;overflow:visible;transform:none;transition:none}
+.flat .kx-panel.docked .kx-maxbtn{display:none}
+/* Kernel and the booklet share this place, so their two headers match to the pixel: switching tabs must not move anything.
+   (The booklet's is inside the top bar's markup, whose smaller switches would otherwise apply to it.) */
+.flat .kx-panel.docked .kx-head,.flat .db-dock .modal-head{box-sizing:border-box;height:60px;padding:0 10px}
+.flat .side-tabs.side-tabs.side-tabs{padding:3px;border:1px solid var(--hair);background:var(--card)}
+.flat .side-tabs.side-tabs.side-tabs button{padding:6px 13px;font-size:13px;line-height:20px}
+.flat .db-dock .db-head-r{gap:2px}
+.flat .db-dock .modal-head .modal-x{width:34px;height:34px;border-color:transparent;background:none;box-shadow:none;color:var(--muted)}
+.flat .db-dock .modal-head .modal-x svg{width:17px;height:17px}
+.flat .db-dock .modal-head .modal-x:hover{color:var(--accent);background:var(--accent-soft)}
+:root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){bottom:max(20px,env(safe-area-inset-bottom));transform-origin:100% 0}
 /* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
 .flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}
 .flat .bar .perf-btn:hover{background:var(--wash)}
@@ -177,7 +276,7 @@
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
 .flat :is(.perf-pop,.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
-.flat .modal-bg{background:color-mix(in srgb,var(--bg) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.flat .modal-bg{background:color-mix(in srgb,var(--bg) 66%,transparent)}
 .flat .seg>.ind{box-shadow:none}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
 .flat .btn{background:var(--card);border-color:var(--hair);box-shadow:none;transition:border-color .2s,background-color .2s,transform .2s var(--spring)}
@@ -187,7 +286,7 @@
 .flat .btn:active{transform:scale(.97)}
 .flat .btn.primary svg{transition:transform .25s var(--spring)}
 .flat .btn.primary:hover svg{transform:translateX(3px)}
-.flat .chip{background:transparent;border:1px solid var(--hair);font-size:10.5px;padding:4px 7px;color:var(--muted)}
+.flat .chip{background:transparent;border:1px solid var(--hair);font-size:11px;padding:4px 7px;color:var(--muted)}
 .flat .search{height:40px;border-color:var(--hair);transition:border-color .2s,box-shadow .2s}
 .flat .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 /* the spotlight that follows the mouse takes the card's own subject colour */
@@ -195,20 +294,21 @@
 
 /* ---------- masthead (home) ---------- */
 .flat .masthead{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 0}
-.flat .wordmark{font-size:clamp(28px,2.6vw,36px);line-height:1.1;letter-spacing:-.015em}
-.flat .tagline{margin:12px 0 0;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 10.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.flat .wordmark{display:inline-flex;align-items:center;gap:.34em;font-size:calc(clamp(28px,2.6vw,36px)*var(--th));line-height:1.1;letter-spacing:-.015em}
+.flat .wordmark .mast-logo{width:.98em;height:.98em;flex:none}
+.flat .tagline{margin:12px 0 0;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 60%,var(--ink));font:600 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- hero ---------- */
 .flat .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,7vh,72px) 0 clamp(36px,6vh,64px)}
-.flat .hero h2{font-size:clamp(40px,6.2vw,80px);line-height:1.02;letter-spacing:-.025em;max-width:18ch}
-.flat .hero .lede{margin:22px 0 0;max-width:56ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
+.flat .hero h2{font-size:calc(clamp(40px,6.2vw,80px)*var(--th));line-height:1.02;letter-spacing:-.025em;max-width:18ch}
+.flat .hero .lede{margin:22px 0 0;max-width:56ch;font-size:calc(clamp(15.5px,1.4vw,18px)*var(--th));color:var(--muted)}
 .flat .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .flat .ctas .btn.big{--ctl:46px;padding:0 20px;font-weight:600}
 
 /* ---------- sections ---------- */
 .flat .sec{margin-top:clamp(28px,5vh,56px)}
 .flat .sec-h{margin-bottom:20px}
-.flat .sec-h h2,.flat #all-tools h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.015em}
+.flat .sec-h h2,.flat #all-tools h2{font-size:calc(clamp(26px,2.8vw,36px)*var(--th));letter-spacing:-.015em}
 .flat .sec-h>p:last-child,.flat .section-h p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 
 /* subject cards */
@@ -217,16 +317,17 @@
   background:var(--card);border:1px solid var(--hair);color:var(--ink);text-decoration:none;
   transition:transform .3s var(--spring),border-color .25s,background-color .25s}
 .flat .subject .glyph{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-md);margin-bottom:18px;
-  background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue);font:700 18px/1 var(--f-display)}
+  background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue-ink);font:700 18px/1 var(--f-display)}
+.flat .subject .glyph svg{width:22px;height:22px}
 @supports (corner-shape: squircle){ .flat .subject,.flat .subject .glyph,.flat .card{corner-shape:squircle} }
 .flat .subject h3{font-size:24px}
 .flat .subject p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);flex:1}
-.flat .subject .count{align-self:stretch;margin-top:18px;padding-top:14px;border-top:1px solid var(--hair);font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.flat .subject .count{align-self:stretch;margin-top:18px;padding-top:14px;border-top:1px solid var(--hair);font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .flat .subject .go{margin-top:12px;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
 .flat .subject .go>span{display:inline-block;transition:transform .25s var(--spring)}
 /* the whole card is the link, so its only cue is an arrow in the corner that slides in on hover */
 .flat .subject .arrow{position:absolute;top:20px;right:20px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
-  color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,transparent);font-size:15px;opacity:0;transform:translateX(-6px);
+  color:var(--hue-ink);background:color-mix(in srgb,var(--hue) 12%,transparent);font-size:15px;opacity:0;transform:translateX(-6px);
   transition:opacity .25s,transform .3s var(--spring)}
 .flat .subject:focus-visible .arrow{opacity:1;transform:none}
 @media (hover:none){ .flat .subject .arrow{opacity:.85;transform:none} }
@@ -254,12 +355,12 @@
 .flat .card .art svg{height:100px}
 @supports (corner-shape: squircle){ .flat .card .art{corner-shape:squircle} }
 .flat .card .kind{flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 10px}
-.flat .card .kind span{--k:var(--accent);padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--k) 13%,transparent);color:var(--k);font-size:10px;letter-spacing:.12em}
+.flat .card .kind span{--k:var(--accent);padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--k) 13%,transparent);color:color-mix(in srgb,var(--k) 36%,var(--ink));font-size:11px;letter-spacing:.12em}
 .flat .card[data-kind="simulation"] .kind>span{display:none}
 .flat .card[data-kind="calculator"] .kind span{--k:var(--amph)}
 .flat .card[data-kind="drill"] .kind span{--k:var(--acidbase)}
 .flat .card[data-kind="reference"] .kind span{--k:var(--ligand)}
-.flat .card .kind small{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.flat .card .kind small{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .flat .card .kind .subj{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .flat .card .kind small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hue)}
 .flat .card h3{margin:0;font-size:19px}
@@ -268,26 +369,32 @@
 .flat .card .meta .chip:nth-child(n+2){display:none}
 @media (hover:hover){ .flat .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 .flat .empty-state{border-style:dashed;background:transparent}
+.flat.prose-page main>*{max-width:860px;margin-inline:auto}
+.flat .flat-prose{border-radius:var(--r-lg)}
+@supports (corner-shape: squircle){ .flat .flat-prose{corner-shape:squircle} }
 
 /* ---------- subject page (/next/<subject>/) ---------- */
 /* the bloom takes the subject's own colour, so each subject page has its own tint */
 .flat.has-hue .bloom i:nth-child(1){background:radial-gradient(closest-side,color-mix(in srgb,var(--hue) 34%,transparent),transparent)}
 .flat .s-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(28px,6vh,64px) 0 4px}
 .flat .s-glyph{display:grid;place-items:center;width:58px;height:58px;border-radius:var(--r-lg);margin-bottom:26px;
-  background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 25px/1 var(--f-display)}
+  background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink);font:700 25px/1 var(--f-display)}
+.flat .s-glyph svg{width:28px;height:28px}
 @supports (corner-shape: squircle){ .flat .s-glyph,.flat .s-study{corner-shape:squircle} }
-.flat .s-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.flat .s-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hue)}
-.flat .s-head h1{margin:14px 0 0;font-size:clamp(48px,7.4vw,96px);line-height:.98;letter-spacing:-.03em}
-.flat .s-head .lede{margin:18px 0 0;max-width:44ch;font-size:clamp(15.5px,1.4vw,18px);color:var(--muted)}
+.flat .s-eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:600 11px/1.45 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .s-eyebrow::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--hue,var(--accent))}
+.flat .s-head h1{margin:14px 0 0;font-size:calc(clamp(48px,7.4vw,96px)*min(var(--th),1.04));line-height:.98;letter-spacing:-.03em}
+.flat .s-head .lede{margin:18px 0 0;max-width:44ch;font-size:calc(clamp(15.5px,1.4vw,18px)*var(--th));color:var(--muted)}
 /* everything past papers can do, as one list card: one row each, the papers row carrying the count */
 .flat .s-study{min-width:0;display:flex;flex-direction:column;padding:6px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card)}
 .flat .s-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:var(--r-md);color:var(--ink);text-decoration:none;transition:background-color .2s}
-.flat .s-row+.s-row{box-shadow:0 -1px 0 var(--hair)}
-.flat .s-row:hover+.s-row,.flat .s-row:hover{box-shadow:none}
+/* a straight line of its own: as the row's shadow it curled round the row's corners */
+.flat .s-row{position:relative}
+.flat .s-row+.s-row::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--hair)}
+.flat .s-row:hover+.s-row::before,.flat .s-row:hover::before{opacity:0}
 .flat .s-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--wash);color:var(--muted);transition:background-color .2s,color .2s}
 .flat .s-ic svg{width:16px;height:16px}
-.flat .s-row:first-child .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+.flat .s-row:first-child .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink)}
 .flat .s-tx{display:flex;flex-direction:column;min-width:0;flex:1}
 .flat .s-tx b{font-size:14.5px;font-weight:600}
 .flat .s-tx small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -295,8 +402,8 @@
 .flat .s-go{flex:none;width:20px;text-align:center;color:var(--muted);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .25s var(--spring)}
 @media (hover:hover){
   .flat .s-row:hover{background:var(--card-hover)}
-  .flat .s-row:hover .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
-  .flat .s-row:hover .s-go{opacity:1;transform:none;color:var(--hue)}
+  .flat .s-row:hover .s-ic{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink)}
+  .flat .s-row:hover .s-go{opacity:1;transform:none;color:var(--hue-ink)}
 }
 .flat .s-row:focus-visible .s-go{opacity:1;transform:none}
 /* the unit pills: a row that scrolls sideways once it outgrows the page (Maths has fourteen units) */
@@ -314,15 +421,15 @@
 .flat .u-pill[aria-pressed="true"]{border-color:color-mix(in srgb,var(--hue) 55%,var(--hair));background:color-mix(in srgb,var(--hue) 12%,var(--card));color:var(--ink)}
 .flat .u-b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:var(--wash);font:700 11px/1 var(--f-mono);color:var(--muted)}
 .flat .u-pill[aria-pressed="true"] .u-b{background:var(--hue);color:var(--canvas)}
-.flat .u-n{font:600 10.5px/1 var(--f-mono);color:var(--muted)}
+.flat .u-n{font:600 11px/1 var(--f-mono);color:var(--muted)}
 .flat .u-n::before{content:"·";margin-right:6px}
 /* the picked unit's full title and its papers, between the pills and the grid */
 .flat .u-detail{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 16px;padding:14px 16px;
   border-radius:var(--r-lg);background:color-mix(in srgb,var(--hue) 7%,transparent);animation:flat-up .35s var(--ease-out)}
-.flat .u-code{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .u-code{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flat .u-code em{font-style:normal;padding:3px 6px;border-radius:5px;background:var(--wash)}
-.flat .u-detail h3{margin:6px 0 0;font-size:20px}
-.flat .u-papers{font-size:13.5px;font-weight:600;color:var(--hue);text-decoration:none;white-space:nowrap}
+.flat .u-detail :is(h2,h3){margin:6px 0 0;font-size:20px}
+.flat .u-papers{font-size:13.5px;font-weight:600;color:var(--hue-ink);text-decoration:none;white-space:nowrap}
 .flat .u-papers span{display:inline-block;transition:transform .25s var(--spring)}
 .flat .u-papers:hover span{transform:translateX(4px)}
 
@@ -330,8 +437,8 @@
 .flat .s-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px}
 .flat .s-unit{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card);
   color:var(--ink);text-decoration:none;transition:border-color .25s,background-color .25s,transform .3s var(--spring)}
-.flat .s-unit .u-b{min-width:32px;height:32px;font-size:13px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
-.flat .s-unit .s-tx small{font:600 10.5px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.flat .s-unit .u-b{min-width:32px;height:32px;font-size:13px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink)}
+.flat .s-unit .s-tx small{font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
 .flat .s-unit .s-tx b{font-size:14.5px;line-height:1.35}
 .flat .s-unit.soon{background:transparent;border-style:dashed}
 .flat .s-unit.soon .u-b{background:var(--wash);color:var(--muted)}
@@ -347,8 +454,8 @@
 .flat .pp-back span{transition:transform .25s var(--spring)}
 .flat .pp-back:hover{color:var(--ink);border-color:color-mix(in srgb,var(--hue) 45%,var(--hair))}
 .flat .pp-back:hover span{transform:translateX(-3px)}
-.flat .pp-head h1{margin:22px 0 0;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.03em}
-.flat .pp-head .lede{margin:14px 0 0;max-width:52ch;font-size:clamp(15px,1.3vw,17px);color:var(--muted)}
+.flat .pp-head h1{margin:22px 0 0;font-size:calc(clamp(44px,6.4vw,84px)*var(--th));line-height:.98;letter-spacing:-.03em}
+.flat .pp-head .lede{margin:14px 0 0;max-width:52ch;font-size:calc(clamp(15px,1.3vw,17px)*var(--th));color:var(--muted)}
 /* the credit every page showing papers carries: one quiet line under the calendar, never hidden */
 .flat .pp-credit{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.55;color:var(--muted)}
 .flat .pp-credit a{color:var(--accent);font-weight:600;text-decoration:none}
@@ -372,7 +479,7 @@
 /* the Paper A tile never shrinks: the main tile beside it gives up the room instead */
 .flat .pp-tile.alt{flex:0 0 auto;min-width:46px;align-items:center}
 .flat .pp-m{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;line-height:1.3}
-.flat .pp-m em{padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);font:700 10px/1.2 var(--f-mono);font-style:normal}
+.flat .pp-m em{padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink);font:700 11px/1.2 var(--f-mono);font-style:normal}
 .flat .pp-bang{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;
   background:color-mix(in srgb,var(--amph) 16%,transparent);color:var(--amph);font:700 11px/1 var(--f-mono)}
 .flat .pp-none{display:block;height:48px;border:1px dashed var(--hair);border-radius:var(--r-md)}
@@ -382,7 +489,7 @@
 /* ---------- practice by topic (/next/<subject>/topics/) ---------- */
 .flat .tp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px}
 .flat .tp-bar .search{flex:1 1 260px;max-width:380px}
-.flat .tp-print{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--hue);text-decoration:none;white-space:nowrap}
+.flat .tp-print{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--hue-ink);text-decoration:none;white-space:nowrap}
 .flat .tp-print span{display:inline-block;transition:transform .25s var(--spring)}
 .flat .tp-print:hover span{transform:translateX(4px)}
 .flat .tp-match-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 14px;
@@ -395,9 +502,9 @@
   animation:flat-up .35s var(--ease-out) backwards;animation-delay:calc(min(var(--i,0),10) * 25ms)}
 @supports (corner-shape: squircle){ .flat .tp-group{corner-shape:squircle} }
 .flat .tp-gh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
-.flat .tp-gid{flex:none;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue);
+.flat .tp-gid{flex:none;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue-ink);
   font:700 11px/1.2 var(--f-mono);font-variant-numeric:tabular-nums}
-.flat .tp-gh h4{margin:0;font-size:15.5px;line-height:1.35;font-weight:650}
+.flat .tp-gh :is(h2,h3,h4){margin:0;font-size:15.5px;line-height:1.35;font-weight:650}
 .flat .tp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
 .flat .tp-row{display:flex;align-items:center;gap:10px;min-height:38px;padding:7px 10px;border-radius:var(--r-md);
   color:var(--ink);text-decoration:none;transition:background-color .15s}
@@ -408,8 +515,8 @@
   font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s}
 @media (hover:hover){
   .flat a.tp-row:hover{background:var(--card-hover)}
-  .flat a.tp-row:hover .tp-id{color:var(--hue)}
-  .flat a.tp-row:hover .tp-n{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+  .flat a.tp-row:hover .tp-id{color:var(--hue-ink)}
+  .flat a.tp-row:hover .tp-n{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink)}
 }
 .flat a.tp-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:740px){ .flat .tp-list{grid-template-columns:minmax(0,1fr)} }
@@ -418,8 +525,8 @@
 /* ---------- one past paper (/next/<subject>/papers/<paper>/) ---------- */
 .flat .pq-head{padding:clamp(22px,4vh,44px) 0 0}
 .flat .pq-head .s-eyebrow{margin-top:22px}
-.flat .pq-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.025em}
-.flat .pq-variant{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue);
+.flat .pq-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;font-size:calc(clamp(36px,5vw,64px)*var(--th));line-height:1;letter-spacing:-.025em}
+.flat .pq-variant{padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue-ink);
   font:700 12px/1 var(--f-mono);letter-spacing:.04em;cursor:help}
 .flat .pq-facts{margin:12px 0 0;font:600 12.5px/1.4 var(--f-mono);color:var(--muted)}
 .flat .tp-spec{margin:14px 0 0;max-width:68ch;font-size:15px;line-height:1.55;color:var(--muted)}
@@ -429,7 +536,7 @@
 .flat .pq-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0}
 .flat .pq-acts .px{margin-left:auto}
 .flat .pq-acts .px-now{display:none}
-.flat .pq-ext{padding:2px 5px;border-radius:5px;background:var(--wash);font:700 9.5px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.flat .pq-ext{padding:2px 5px;border-radius:5px;background:var(--wash);font:700 11px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--muted)}
 .flat .pq-head .paper-note,.flat .pq-head .pending-note{margin:14px 0 0}
 .flat .pq-head .pending-note{font-size:13px;color:var(--amph)}
 .flat .pq-credit{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.55;color:var(--muted)}
@@ -438,35 +545,45 @@
 .flat .pq-body{margin-top:24px}
 /* the question tree's window: on a desktop, a window of its own left of the canvas (the docked booklet's twin);
    elsewhere, a dropdown under the question bar */
-:root{--ex-w:clamp(232px,17vw,280px)}
+/* --ex-want: the width the student dragged it to (explorerDock.ts), capped so the page and its top bar keep room; with the
+   booklet docked too, the cap leaves space for both */
+:root{--ex-w:min(var(--ex-want,clamp(232px,17vw,280px)),max(232px,100vw - 860px),40vw)}
+:root[data-booklet-docked]{--ex-w:min(var(--ex-want,clamp(232px,17vw,280px)),max(232px,100vw - 990px),40vw)}
 .flat .pq-ex,.flat .pq-ex-bg{display:none}
 .flat .pq-ex{flex-direction:column;background:var(--canvas);border:1px solid var(--hair);overflow:hidden}
 :root[data-explorer] .flat .pq-ex{display:flex;position:fixed;z-index:60;left:var(--gap);top:var(--ex-top,var(--gap));bottom:var(--gap);
-  width:var(--ex-w);border-radius:var(--r-canvas);animation:flat-fade .3s var(--ease-out)}
+  width:var(--ex-w);border-radius:var(--r-canvas);overflow:visible;animation:flat-fade .3s var(--ease-out)}
+/* docked, it can't clip (the resize handle sits outside it, in the gutter), so its last part rounds its own corners */
+:root[data-explorer] .flat .pq-ex>:last-child{border-radius:0 0 calc(var(--r-canvas) - 1px) calc(var(--r-canvas) - 1px)}
+/* the resize handle, the booklet's twin (.db-resize in controls.css): the gutter just right of the window */
+.flat .pq-ex-resize{display:none;position:absolute;top:0;bottom:0;right:calc(-1 * var(--gap) - 1px);z-index:2;width:var(--gap);cursor:ew-resize;touch-action:none;outline:none}
+:root[data-explorer] .flat .pq-ex-resize{display:block}
+.flat .pq-ex-resize::after{content:"";position:absolute;top:50%;left:calc(50% - 2px);width:4px;height:44px;border-radius:999px;transform:translateY(-50%);
+  background:var(--rim);opacity:0;transition:opacity .18s,background-color .18s,height .2s var(--spring)}
+.flat .pq-ex-resize:is(:hover,:focus-visible,.on)::after{opacity:1;background:var(--accent);height:64px}
+:root[data-ex-drag]{user-select:none;-webkit-user-select:none;cursor:ew-resize}
 @supports (corner-shape: squircle){ :root[data-explorer] .flat .pq-ex{corner-shape:squircle} }
 :root[data-ex-open]:not([data-explorer]) .flat .pq-ex{display:flex;position:fixed;z-index:140;left:50%;transform:translateX(-50%);
   top:var(--ex-drop,120px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - var(--ex-drop,120px) - 24px);
   border-radius:var(--r-lg);box-shadow:var(--shadow);animation:flat-fade .18s var(--ease-out)}
 :root[data-ex-open]:not([data-explorer]) .flat .pq-ex-bg{display:block;position:fixed;inset:0;z-index:139;background:color-mix(in srgb,var(--ink) 16%,transparent)}
 .flat .pq-ex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 10px 16px;border-bottom:1px solid var(--hair)}
-.flat .pq-ex-cap{display:block;font:600 10px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-ex-cap{display:block;font:600 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flat .pq-ex-head b{display:block;margin-top:3px;font-size:14px}
 .flat .pq-ex-head .modal-x{flex:none}
 .flat .pq-ex-head .modal-x svg{width:16px;height:16px}
 .flat .pq-ex-dock,.flat .pq-ex-x{display:none}
-:root[data-explorer] .flat .pq-ex-hide{display:grid}
-:root:not([data-explorer]) .flat .pq-ex-hide{display:none}
+:root[data-explorer] .flat :is(.pq-ex-hide,.pq-ex-drop){display:grid}
+:root:not([data-explorer]) .flat :is(.pq-ex-hide,.pq-ex-drop){display:none}
 :root:not([data-explorer]) .flat .pq-ex-x{display:grid}
 @media (min-width:1024px){ :root[data-surface="desktop"]:not([data-explorer]) .flat .pq-ex-dock{display:grid} }
 .flat .pq-ex-btns{display:flex;gap:4px}
 .flat .pq-ex .type-filter{margin:0;padding:10px 12px 8px;border-bottom:1px solid var(--hair)}
 .flat .pq-ex .type-filter .frow b{display:none}
 .flat .pq-ex .fchip{flex:none;padding:3px 9px;font-size:11.5px}
-/* in the tree's window the type chips are one row, with arrows when they don't fit (like every pill row) */
+/* in the tree's window the type chips wrap: one row there had space for only one and a half of them */
 .flat .pq-ex .tf-track{flex:1 1 auto;min-width:0}
-.flat .pq-ex .tf-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.flat .pq-ex .tf-list::-webkit-scrollbar{display:none}
-.flat .pq-ex .car-arrow{width:26px;height:26px}
+.flat .pq-ex .tf-list{gap:5px}
 .flat .pq-ex .type-filter-status{margin-top:6px;font-size:12px}
 .flat .pq-ex-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 14px;scrollbar-width:thin}
 /* the tree: a question per row, its parts as a sub-tree hanging from a guide line */
@@ -486,7 +603,7 @@
 .flat .qt-p .qt-name{font:500 12.5px/1 var(--f-mono)}
 .flat .qt-row.pending .qt-name{color:var(--muted)}
 .flat .qt-star{flex:none;color:var(--amph);font-size:11px}
-.flat .qt-note{flex:none;padding:2px 5px;border-radius:5px;background:var(--wash);font:600 9.5px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.flat .qt-note{flex:none;padding:2px 5px;border-radius:5px;background:var(--wash);font:600 11px/1.2 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .flat .qt-end{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
 .flat .qt-m{font:600 11px/1 var(--f-mono);color:var(--muted)}
 .flat .qt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent)}
@@ -501,14 +618,13 @@
 .flat .pq-pg{display:inline-flex;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid var(--hair);border-radius:var(--r-lg);
   background:var(--card);color:var(--ink);font:600 14.5px/1.2 var(--f-body);text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
 .flat .pq-pg.next{margin-left:auto;text-align:right}
-.flat .pq-pg small{display:block;margin-bottom:3px;font:600 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .pq-pg small{display:block;margin-bottom:3px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flat .pq-pg svg,.flat .pq-nb svg,.flat .pq-caret{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){ .flat .pq-pg:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)} }
 @supports (corner-shape: squircle){ .flat .pq-pg{corner-shape:squircle} }
 .flat .pq-top{display:none}
 :root:not([data-explorer]) .flat .pq-top{display:flex;position:sticky;top:58px;z-index:30;align-items:center;gap:6px;margin:0 0 12px;padding:5px;
-  border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--canvas) 90%,transparent);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  border:1px solid var(--hair);border-radius:999px;background:var(--canvas)}
 :root[data-surface="phone"] .flat .pq-top{top:54px}
 /* on a phone the dropdown reaches down past the tab bar, which it covers while open */
 :root[data-surface="phone"][data-ex-open] .flat .app-tabbar{visibility:hidden}
@@ -517,6 +633,8 @@
 .flat .pq-which{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0;height:38px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
 .flat .pq-which b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flat .pq-which small{font:600 11px/1 var(--f-mono);color:var(--muted);white-space:nowrap}
+.flat .pq-clock{color:var(--ink)}
+.flat .pq-clock.over{color:var(--bad)}
 .flat .pq-which:hover{background:var(--wash)}
 .flat .pq-caret{transition:transform .2s var(--ease-out)}
 .flat .pq-caret.up{transform:rotate(180deg)}
@@ -534,19 +652,49 @@
 /* in a narrow canvas (both side windows open) the question's buttons wrap under its title instead of squeezing it */
 .flat .qhead{flex-wrap:wrap;row-gap:8px}
 .flat .qhead h3,.flat .qhead .btn{white-space:nowrap}
+/* the mark scheme opens from a button, not a line of blue text */
+.flat .ms:not(.article)>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);font-size:13.5px;transition:border-color .2s,background-color .2s}
+.flat .ms:not(.article)>summary:hover{border-color:var(--hair-2);background:var(--card-hover)}
+.flat .ms:not(.article)>summary::before{content:"";width:7px;height:7px;margin:0 2px 0 1px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.flat .ms[open]:not(.article)>summary::before{transform:translateY(-2px) rotate(45deg)}
+.flat .ms[open]:not(.article)>summary{margin-bottom:6px}
+.flat .seen-more>summary{display:none}
+:root[data-surface="phone"] .flat .seen-more>summary{display:block;width:max-content;padding:8px 0 4px;font-weight:600;color:var(--accent);cursor:pointer}
 :root[data-surface="tablet"] .flat .qcard{scroll-margin-top:122px}
 @supports (corner-shape: squircle){ .flat .qcard{corner-shape:squircle} }
 .flat .paper-note{border-radius:var(--r-md)}
 
+/* the enlarged question (src/lib/ui/cropZoom.ts) */
+.flat .cz{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--canvas);color:var(--ink)}
+.flat .cz[open]{display:flex;flex-direction:column}
+.flat .cz-bar{display:flex;align-items:center;gap:8px;flex:none;padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 8px calc(16px + env(safe-area-inset-left,0px));border-bottom:1px solid var(--hair)}
+.flat .cz-bar span{flex:1;font-size:13px;color:var(--muted)}
+.flat .cz-bar .btn{justify-content:center;width:44px;height:44px;padding:0;font-size:18px}
+.flat .cz-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+/* it takes the focus when the window opens, and a ring around the whole screen says nothing */
+.flat .cz-view:focus-visible{outline:none}
+.flat .cz-view img.crop{max-width:none;margin-bottom:8px}
+
 /* ---------- mock paper (/next/<subject>/mock/) ---------- */
+/* once the mock is made, its questions have the page: the title and intro step aside (kept for screen readers) */
+.flat.in-mock main .pp-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.flat.in-mock main .pp-head+.sec{margin-top:clamp(12px,2vh,20px)}
+/* back on the setup screen, the mock you left is one tap away */
+.flat .mk-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px;padding:12px 16px;border-radius:var(--r-lg)}
+.flat .mk-resume span{font-size:14px;color:var(--muted)}
+.flat .mk-resume b{color:var(--ink)}
 .flat .mk-flat{gap:20px}
 .flat .mk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .flat .mk-narrow{padding-top:16px;border-top:1px solid var(--hair)}
 .flat .mk-narrow-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .flat .mk-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-  background:var(--accent);color:var(--accent-ink);font:700 10.5px/1 var(--f-mono)}
+  background:var(--accent);color:var(--accent-ink);font:700 11px/1 var(--f-mono)}
 .flat .mk-filters{margin-top:16px;display:grid;gap:16px}
 .flat .mock-bar{top:58px;border:1px solid var(--hair);background:color-mix(in srgb,var(--canvas) 92%,transparent)}
+:root[data-ui="flat"] .flat .mock-bar.mk-bar-flat{position:static;margin-inline:0;border:1px solid var(--hair);border-radius:var(--r-lg)}
+/* it stays in view only beside the docked question tree; everywhere else the question bar sticks, and has the clock */
+:root[data-ui="flat"][data-explorer] .flat .mock-bar.mk-bar-flat{position:sticky;top:66px}
 .flat .mk-bar-flat{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
 .flat .mk-bar-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%}
 .flat .mk-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
@@ -575,6 +723,82 @@
 .flat .bk-picked{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .flat .bk-drawer{padding-top:14px;border-top:1px solid var(--hair);display:grid;gap:12px}
 .flat .bank-results{scroll-margin-top:72px}
+
+/* ---------- resources (/next/<subject>/resources/) ---------- */
+.flat .res-bar .res-suggest-btn{margin-left:auto;white-space:nowrap}
+.flat .res-bar .res-suggest-btn svg,.flat .res-empty-acts .btn svg{width:15px;height:15px;flex:none}
+.flat .res-types{display:flex;flex-wrap:wrap;gap:6px}
+.flat .res-types .fchip small{margin-left:4px;font:600 11px/1 var(--f-mono);opacity:.78}
+.flat .res-mt{margin-top:14px}
+.flat .tp-gh:has(.res-gh-note,.res-gh-action){flex-wrap:wrap}
+.flat .res-gh-note{margin-left:auto;font:600 11px/1.3 var(--f-mono);color:var(--muted)}
+.flat .res-gh-action{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.flat .res-gh-action:hover{text-decoration:underline}
+.flat .res-buckets{display:flex;flex-direction:column;gap:14px}
+.flat .res-bucket{position:relative;padding-top:14px;border-top:1px solid var(--hair);scroll-margin-top:84px}
+.flat .res-bucket:first-child{padding-top:0;border-top:0}
+.flat .res-anchor{position:absolute;top:-84px;left:0;width:1px;height:1px;pointer-events:none}
+.flat .res-bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;margin-bottom:10px}
+.flat .res-bhead :is(h4,h5){margin:0;flex:1 1 18ch;font-size:14.5px;font-weight:650;line-height:1.35}
+.flat .res-bacts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.flat .res-range{flex:none;padding:3px 7px;border-radius:6px;background:var(--wash);font:700 11px/1.2 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .res-prac-link{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.flat .res-prac-link span{display:inline-block;transition:transform .2s var(--spring)}
+.flat .res-prac-link:hover span{transform:translateX(3px)}
+.flat .res-prac-link:hover{text-decoration:underline}
+.flat .res-cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.flat .res-card{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--wash) 55%,var(--card));scroll-margin-top:84px}
+@supports (corner-shape: squircle){ .flat .res-card,.flat .res-gaps-box,.flat .res-empty-unit{corner-shape:squircle} }
+.flat .res-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted)}
+.flat .res-kind{padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--ink);
+  font:700 11px/1.1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.flat .res-time,.flat .res-ubadge{padding:3px 7px;border-radius:6px;background:var(--wash);font:600 11px/1.1 var(--f-mono);color:var(--muted)}
+.flat .res-card .res-title{align-self:flex-start;font-size:15.5px;font-weight:650;line-height:1.35;color:var(--ink);text-decoration:none}
+.flat .res-card .res-title:hover{color:var(--accent);text-decoration:underline}
+.flat .res-ext{font-size:12.5px;color:var(--muted)}
+.flat .res-card .res-why{margin:0;font-size:13.8px;line-height:1.55;color:var(--ink)}
+.flat .res-card .res-by{padding-top:4px}
+.flat .res-pt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.flat .res-pt-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--hair);border-radius:999px;
+  background:var(--card);color:var(--ink);font-size:12.5px;text-decoration:none;transition:border-color .15s,background-color .15s}
+.flat .res-pt-chip.none{color:var(--muted);border-style:dashed}
+@media (hover:hover){
+  .flat a.res-pt-chip:hover{border-color:color-mix(in srgb,var(--hue) 45%,var(--hair));background:var(--card-hover)}
+  .flat a.res-pt-chip:hover .tp-id{color:var(--ink)}
+}
+.flat .res-whole-ref{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.flat .res-whole-ref a{font-weight:600;color:var(--ink);text-decoration:none}
+.flat .res-whole-ref a:hover{color:var(--accent);text-decoration:underline}
+.flat .res-noscript-empty{margin:0;font-size:13.5px;color:var(--muted)}
+.flat .res-noscript-empty a{font-weight:600;color:var(--ink)}
+.flat .res-pts-drawer li,.flat .res-pt-chip{scroll-margin-top:84px}
+.flat .res-pts-drawer{margin-top:10px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--card)}
+.flat .res-pts-drawer summary,.flat .res-gaps-box>summary{list-style:none;cursor:pointer}
+.flat .res-pts-drawer summary::-webkit-details-marker,.flat .res-gaps-box>summary::-webkit-details-marker{display:none}
+.flat .res-pts-drawer summary{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.flat .res-pts-drawer summary .tp-n{margin-left:auto}
+.flat .res-pts-drawer summary::after,.flat .res-gaps-box>summary::after{content:"▾";flex:none;font-size:12px;color:var(--muted);transition:transform .2s var(--ease-out)}
+.flat .res-pts-drawer[open] summary::after,.flat .res-gaps-box[open]>summary::after{transform:rotate(180deg)}
+.flat .res-pts-drawer .tp-list{padding:8px 10px 10px;border-top:1px solid var(--hair)}
+.flat .res-gaps-box{margin-top:14px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--card)}
+.flat .res-gaps-box>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:13px 16px;font-size:14px;font-weight:650;color:var(--ink)}
+.flat .res-gaps-sub{margin-left:auto;font-size:12.5px;font-weight:400;color:var(--muted)}
+.flat .res-gaps-groups{padding:14px;border-top:1px solid var(--hair)}
+.flat .res-gaps-groups .tp-group{background:color-mix(in srgb,var(--wash) 45%,var(--card))}
+.flat .res-gap-row{display:flex;align-items:center;gap:8px;min-height:38px;padding:5px 8px;border-radius:var(--r-md);scroll-margin-top:84px;transition:background-color .15s}
+@media (hover:hover){ .flat .res-gap-row:hover{background:var(--card-hover)} }
+.flat .res-gap-topic{flex:1;min-width:0;display:inline-flex;align-items:baseline;gap:6px;font-size:13.5px;line-height:1.35;color:var(--ink);text-decoration:none}
+.flat .res-gap-topic:not(.plain):hover{color:var(--accent);text-decoration:underline}
+.flat .res-gap-topic small{flex:none;font:600 11px/1 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.flat .res-sug-pill{flex:none;padding:4px 9px;border:1px solid var(--hair);border-radius:999px;background:var(--card);color:var(--muted);
+  font:600 11.5px/1.1 var(--f-body);text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s,background-color .15s}
+.flat .res-sug-pill:hover{border-color:color-mix(in srgb,var(--hue) 50%,var(--hair));background:color-mix(in srgb,var(--hue) 10%,var(--card));color:var(--ink)}
+.flat :is(.res-pts-drawer summary,.res-gaps-box>summary,.res-sug-pill,.res-gap-topic,a.res-pt-chip,.res-card .res-title):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.flat .res-empty-unit{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:18px 20px;margin:0 0 14px;border-radius:var(--r-lg)}
+.flat .res-empty-unit :is(h3,h4){margin:0;font-size:16.5px}
+.flat .res-empty-unit p{margin:0;max-width:62ch;font-size:13.8px;line-height:1.55;color:var(--muted)}
+.flat .res-empty-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media print{
   :root[data-ui="flat"]:is([data-booklet-docked],[data-explorer]){overflow:visible !important}
   :root:is([data-booklet-docked],[data-explorer]) body.flat{display:block !important;height:auto !important;overflow:visible !important;padding:0 !important}
@@ -594,15 +818,17 @@
 .flat .foot nav{gap:22px}
 .flat .foot nav a{color:var(--ink);font-weight:500}
 .flat .foot nav a:hover{color:var(--accent)}
-.flat .foot-legal{margin:18px 0 0;font:500 10.5px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flat .foot-legal{margin:18px 0 0;font:500 11px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ---------- */
+/* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ----------
+   <html data-lite> is a device that looks weak and whose owner hasn't chosen a performance setting (boot-site.js,
+   perf.ts): it skips the load-in animations, which run just when it's busiest, and keeps the rest. */
 @keyframes flat-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes flat-fade{from{opacity:0}to{opacity:1}}
 /* every load: the bar fades in, then the wordmark, tagline and hero rise one after another (pure CSS, so the
    first paint already animates and nothing flashes) */
 .flat .bar{animation:flat-fade .5s var(--ease-out) backwards}
-.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .7s var(--ease-out) backwards}
+.flat .masthead>*,.flat .hero>*,.flat .s-id>*,.flat .s-study,.flat .pp-head>*{animation:flat-up .5s var(--ease-out) backwards}
 .flat .masthead>:nth-child(1){animation-delay:.04s}
 .flat .masthead>:nth-child(2){animation-delay:.1s}
 .flat .hero>h2{animation-delay:.16s}
@@ -614,7 +840,6 @@
 .flat .s-study{animation-delay:.28s}
 .flat .pp-head>h1{animation-delay:.06s}
 .flat .pp-head>.lede{animation-delay:.12s}
-.flat .bloom{animation:flat-fade 1.4s ease-out backwards}
 /* below the fold: reveal() in motion.ts adds .rv, then .in once the element scrolls into view */
 .flat .rv{opacity:0;transform:translateY(16px)}
 .flat .rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) var(--rd,0ms),transform .7s var(--ease-out) var(--rd,0ms)}
@@ -625,10 +850,10 @@
   .flat .subject:hover .glyph{transform:rotate(-8deg) scale(1.08)}
   .flat .card:hover .kind small::before{transform:scale(1.6)}
 }
-:root[data-motion="reduced"] .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
-:root[data-motion="reduced"] .flat .rv{opacity:1;transform:none;transition:none}
+:root:is([data-motion="reduced"],[data-lite]) .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+:root:is([data-motion="reduced"],[data-lite]) .flat .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion: reduce){
-  .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
+  .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.u-detail,.pp-head>*,.pp-table tbody tr,.tp-group){animation:none}
   .flat .rv{opacity:1;transform:none;transition:none}
 }
 
@@ -643,7 +868,7 @@
    0.1s the pill takes to get there, or it would sit invisible on the bar before the pill arrives.
    The content fades through rather than crossfading: the old page is gone before the new one rises in, so two
    pages' headings are never drawn over each other.
-   A page that arrived through a transition skips its load animations (the bar's and bloom's fades, the heading
+   A page that arrived through a transition skips its load animations (the bar's fade, the heading
    rising in): the transition already brought the page in, and playing both made a finished page look like it was
    still loading. Under .theming (the theme switch's own reveal, theme.ts) none of this applies. */
 .flat .bar{view-transition-name:bar}
@@ -654,7 +879,7 @@
 ::view-transition-group(*.tab-l){z-index:2}
 ::view-transition-old(*.tab-on),::view-transition-new(*.tab-on){animation-delay:.1s}
 :root.vt .flat main{view-transition-name:page}
-:root.vt-in .flat :is(.bar,.bloom,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
+:root.vt-in .flat :is(.bar,.masthead>*,.hero>*,.s-id>*,.s-study,.pp-head>*){animation:none}
 ::view-transition-group(page){animation:none}
 ::view-transition-old(page){animation:vt-out .1s ease-in both}
 ::view-transition-new(page){animation:vt-rise .26s var(--ease-out) .09s both}
@@ -676,13 +901,12 @@
 
 /* ---------- narrower screens ---------- */
 /* As the bar narrows, things give way in this order, so the Continue chip's title and the pills stay readable:
-   stats, the chip's CONTINUE/NEW label, the booklet's label, the search shortcut and the subject names (short
-   ones instead), then the brand's wordmark (the logo stays), the chip's meta and arrow. */
-@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-l{display:none} }
+   stats, the chip's meta (its CONTINUE/NEW label stays: without it the name alone says nothing), the booklet's label, the search shortcut and the subject names (short
+   ones instead), then the brand's wordmark (the logo stays) and the chip's arrow. */
+@media (max-width:1180px){ .flat .bar-stats{display:none} .flat .now-m{display:none} }
 @media (max-width:1040px){ .flat .bar .cmd-trigger::after{display:none} .flat .bar .perf-btn.cmd-trigger{width:var(--ctl);padding:0;border-color:transparent;background:transparent}
   .flat .bar-nav .lg{display:none} .flat .bar-nav .sm{display:inline} }
 @media (max-width:900px){ .flat .bar-word{display:none} .flat .now-go{display:none} }
-@media (max-width:720px){ .flat .now-m{display:none} }
 .flat .now-t{min-width:6ch}
 @media (max-width:1080px){ .flat .subjects{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .flat .s-head{grid-template-columns:minmax(0,1fr);align-items:start} }
@@ -692,16 +916,22 @@
 :root[data-surface="phone"] .flat{padding-left:0;padding-right:0;padding-top:0}
 :root[data-surface="phone"] .flat .contrib-banner{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;font-size:12px}
 :root[data-surface="phone"] .flat .canvas{min-height:100dvh;border-width:1px 0 0;border-radius:var(--r-canvas) var(--r-canvas) 0 0;box-shadow:none}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas{border-radius:0;border-top:0}
-:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .canvas,:root[data-surface="phone"] .flat.no-ribbon .canvas{border-radius:0;border-top:0}
+:root[data-surface="phone"][data-contrib-banner="off"] .flat .bar,:root[data-surface="phone"] .flat.no-ribbon .bar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .bar{gap:10px;min-height:54px;padding-inline:14px}
 :root[data-surface="phone"] .flat .bar-brand{display:inline-flex;font-size:15.5px}
-:root[data-surface="phone"] .flat .bar-nav,
+/* the bottom tab bar has the subjects here: the pills would repeat them and push search, the booklet and Settings off the screen */
+:root[data-surface="phone"] .flat .bar-nav{display:none}
 :root[data-surface="phone"] .flat .bar-r{gap:2px}
-:root[data-surface="phone"] .flat .masthead{display:none}
+/* just the icon on a phone: the bar has no room for the word */
+:root[data-surface="phone"] .flat .bar-kx{width:var(--ctl);padding:0;margin-left:4px;justify-content:center}
+:root[data-surface="phone"] .flat .bar-kx span{display:none}
+/* no wordmark on a phone, but it's still the page's main heading, so it stays for screen readers */
+:root[data-surface="phone"] .flat .masthead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+:root[data-surface="phone"] .flat .now-chip.on-phone .now-l{display:inline}
 :root[data-surface="phone"] .flat .sheet-in{padding-inline:18px}
 :root[data-surface="phone"] .flat .hero{align-items:flex-start;text-align:left;padding:22px 0 8px}
-:root[data-surface="phone"] .flat .hero h2{font-size:clamp(36px,11vw,46px)}
+:root[data-surface="phone"] .flat .hero h2{font-size:calc(clamp(36px,11vw,46px)*var(--th))}
 :root[data-surface="phone"] .flat .hero .lede{margin-top:14px;font-size:15.5px}
 :root[data-surface="phone"] .flat .ctas{display:grid;grid-template-columns:1fr;width:100%;margin-top:22px;gap:8px}
 :root[data-surface="phone"] .flat .ctas .btn{justify-content:center}
@@ -717,7 +947,7 @@
 :root[data-surface="phone"] .flat .tools{gap:10px}
 :root[data-surface="phone"] .flat .card{padding:16px}
 :root[data-surface="phone"] .flat .pp-head{padding-top:18px}
-:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:clamp(38px,11vw,48px)}
+:root[data-surface="phone"] .flat .pp-head h1{margin-top:18px;font-size:calc(clamp(38px,11vw,48px)*var(--th))}
 :root[data-surface="phone"] .flat .pp-table .pp-ycol{width:42px}
 :root[data-surface="phone"] .flat .pp-table tbody th{padding-right:4px;font-size:12px}
 :root[data-surface="phone"] .flat .pp-table td{padding:3px}
@@ -735,20 +965,57 @@
 :root[data-surface="phone"] .flat .tp-group{padding:12px}
 :root[data-surface="phone"] .flat .tp-list{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .tp-row{padding:8px}
-:root[data-surface="phone"] .flat .pq-head h1{font-size:clamp(32px,9.5vw,42px)}
+:root[data-surface="phone"] .flat .res-bar .res-suggest-btn{margin-left:0;width:100%;justify-content:center}
+:root[data-surface="phone"] .flat .tp-gh :is(h2,h3,h4){flex:1;min-width:0}
+:root[data-surface="phone"] .flat .res-gaps-sub{margin-left:0;width:100%}
+:root[data-surface="phone"] .flat .res-gh-note{margin-left:0;flex-basis:100%}
+:root[data-surface="phone"] .flat .res-gaps-groups{padding:10px}
+:root[data-surface="phone"] .flat .res-card{padding:12px}
+:root[data-surface="phone"] .flat .res-empty-acts{width:100%}
+:root[data-surface="phone"] .flat .res-empty-acts .btn{flex:1 1 auto;justify-content:center}
+:root[data-surface="phone"] .flat .pq-head h1{font-size:calc(clamp(32px,9.5vw,42px)*var(--th))}
 /* phone: Solve and Browse side by side, the two PDFs as a smaller pair under them */
-:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root[data-surface="phone"] .flat .pq-acts{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px}
+/* (the order goes on Solve's own button: its parent here is the island's wrapper, which has no box to order) */
+:root[data-surface="phone"] .flat .pq-acts .sb-top{display:contents}
+:root[data-surface="phone"] .flat .pq-acts .sb-toggle{order:-2;min-height:42px}
+:root[data-surface="phone"] .flat .pq-acts .sb-stat{grid-column:1/-1;padding:4px 2px}
 :root[data-surface="phone"] .flat .pq-acts .px{order:-1;margin:0}
-:root[data-surface="phone"] .flat .pq-acts>:first-child{order:-2}
+:root[data-surface="phone"] .flat .pq-acts .px-trigger{padding-inline:8px}
+/* the papers panel drops over the page, as wide as both columns (Browse is the right-hand one) */
+:root[data-surface="phone"] .flat .pq-acts .px-panel{position:absolute;right:0;width:calc(200% + 8px);margin:0}
+/* its own buttons keep their size (a rule below makes the row's buttons full width), and it's only as tall as its list */
+:root[data-surface="phone"] .flat .pq-acts .px-head .btn{width:auto;flex:none;min-height:34px;white-space:nowrap}
+:root[data-surface="phone"] .flat .pq-acts .px-cols{height:auto;max-height:min(380px,46dvh)}
+:root[data-surface="phone"] .flat .pq-acts .px-col{max-height:inherit}
+:root[data-surface="phone"] .flat .px-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-surface="phone"] .flat .px-all{flex:none}
+/* a printed question is shown at about half size on a phone: a tap enlarges it (src/lib/ui/cropZoom.ts) */
+:root[data-surface="phone"] .flat .qcard img.crop[width]{cursor:zoom-in}
+:root[data-surface="phone"] .flat .qcard:has(img.crop[width]) .qhead::after{content:"Tap the question to enlarge it";flex-basis:100%;font-size:12px;color:var(--muted)}
 :root[data-surface="phone"] .flat .pq-acts .btn{justify-content:center;width:100%}
 :root[data-surface="phone"] .flat .pq-acts>a.btn{min-height:36px;font-size:12.5px}
+:root[data-surface="phone"] .flat .pq-acts .own-ai{grid-column:1/-1}
+:root[data-surface="phone"] .flat .pq-acts .own-ai>.btn{min-height:36px;font-size:12.5px}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts{display:flex;flex-wrap:wrap}
 :root[data-surface="phone"] .flat .pq-acts.tp-acts .btn{width:auto;flex:1 1 auto}
-:root[data-surface="phone"] .flat .pq-which{gap:6px}
-:root[data-surface="phone"] .flat .pq-which b{font-size:13.5px}
+/* the question's name over its marks, so neither is cut short */
+:root[data-surface="phone"] .flat .pq-which{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:center;gap:3px 8px;height:44px;padding:0 4px}
+:root[data-surface="phone"] .flat .pq-which b{font-size:14px;line-height:1.2}
+:root[data-surface="phone"] .flat .pq-which small{grid-column:1;grid-row:2}
+:root[data-surface="phone"] .flat .pq-which .pq-caret{grid-column:2;grid-row:1/3;align-self:center}
+/* the question's buttons get a row of their own, with words on both */
+:root[data-surface="phone"] .flat .qhead:has(.kx-ask-pair)::before{content:"";order:1;flex-basis:100%;margin-top:-8px}
+:root[data-surface="phone"] .flat .qhead .kx-ask-pair{order:2;margin-left:0}
+:root[data-surface="phone"] .flat .qhead .suggest{order:2;margin-left:auto}
+:root[data-surface="phone"] .flat .qhead .suggest span{display:inline}
+:root[data-surface="phone"] .flat .qhead::after{order:3}
+@media (max-width:350px){ :root[data-surface="phone"] .flat .qhead .suggest span{display:none} }
+/* during a mock the top bar scrolls away, so only the question bar stays over the paper */
+:root[data-surface="phone"] .flat.in-mock .canvas .bar{position:relative}
+:root[data-surface="phone"] .flat.in-mock .canvas .pq-top{top:calc(6px + env(safe-area-inset-top,0px))}
 :root[data-surface="phone"] .flat .mk-row{grid-template-columns:minmax(0,1fr)}
 :root[data-surface="phone"] .flat .mock-bar{top:54px;margin-inline:-18px;padding-inline:14px}
-:root[data-surface="phone"] .flat .mk-bar-flat{position:static;margin-inline:0;border-inline:1px solid var(--hair);border-radius:var(--r-lg)}
 :root[data-surface="phone"] .flat .mk-bar-r{margin-left:0;width:100%}
 :root[data-surface="phone"] .flat .mk-bar-r .btn{flex:1 1 auto;justify-content:center}
 :root[data-surface="phone"] .flat .bk-unit-track{margin-inline:-14px}
@@ -759,18 +1026,43 @@
 :root[data-surface="phone"] .flat .card p{-webkit-line-clamp:2;line-clamp:2}
 :root[data-surface="phone"] .flat .s-head{gap:22px;padding-top:20px}
 :root[data-surface="phone"] .flat .s-glyph{width:48px;height:48px;font-size:21px;margin-bottom:18px}
-:root[data-surface="phone"] .flat .s-head h1{font-size:clamp(42px,13vw,56px)}
+:root[data-surface="phone"] .flat .s-glyph svg{width:24px;height:24px}
+:root[data-surface="phone"] .flat .s-head h1{font-size:calc(clamp(42px,13vw,56px)*var(--th))}
 :root[data-surface="phone"] .flat .s-head .lede{margin-top:12px;font-size:15.5px}
 :root[data-surface="phone"] .flat .unit-track{margin-inline:-18px}
-:root[data-surface="phone"] .flat .unit-rail{padding-inline:18px}
+:root[data-surface="phone"] .flat .unit-rail{padding-inline:18px;scroll-padding-inline:18px}
 :root[data-surface="phone"] .flat .car-arrow[data-dir="-1"]{left:8px}
 :root[data-surface="phone"] .flat .car-arrow[data-dir="1"]{right:8px}
-:root[data-surface="phone"] .flat .u-detail h3{font-size:17px}
-:root[data-surface="phone"] .flat .foot{margin-top:40px}
+:root[data-surface="phone"] .flat .u-detail :is(h2,h3){font-size:17px}
+/* the room for the tab bar belongs to the footer, not the page under the canvas, where it showed as an empty strip */
+:root[data-surface="phone"] body.flat{padding-bottom:0}
+:root[data-surface="phone"] .flat .foot{margin-top:40px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+:root[data-surface="phone"] .flat .res-gaps-box>summary{position:relative;padding-right:38px}
+:root[data-surface="phone"] .flat .res-gaps-box>summary::after{position:absolute;right:16px;top:16px}
 :root[data-surface="phone"] .flat .foot nav{gap:18px}
 /* the bottom tab bar: solid, with a hairline, no glass */
-:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:color-mix(in srgb,var(--canvas) 94%,transparent);box-shadow:none;border-top:1px solid var(--hair);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar{background:var(--canvas);box-shadow:none;border-top:1px solid var(--hair)}
+/* Keep the shared phone navigation out of the page's root crossfade. */
+:root.vt[data-ui="flat"][data-surface="phone"]:not(.theming) .app-tabbar{view-transition-name:app-tabbar}
+:root[data-ui="flat"]:not(.theming)::view-transition-group(app-tabbar){animation:none;z-index:3}
+:root[data-ui="flat"]:not(.theming)::view-transition-old(app-tabbar){animation:none;opacity:0}
+:root[data-ui="flat"]:not(.theming)::view-transition-new(app-tabbar){animation:none;opacity:1}
 
 /* tablets keep the desktop layout with a slimmer frame */
 :root[data-ui="flat"][data-surface="tablet"]{--gap:8px}
+
+/* ---------- fingers: small links and buttons get a taller target without growing on the page ---------- */
+@media (pointer:coarse){
+  .flat .topics .chip,.flat .res-by a,.flat .res-recall-add,.flat .if-more{padding-block:6px}
+  .flat .contrib-banner .cb-link{padding-block:7px;margin-block:-7px}
+  .flat .contrib-banner .cb-close{width:32px;height:32px;margin-block:-4px}
+  .flat .foot nav a,.flat .foot-by a{display:inline-block;padding-block:7px}
+  .flat :is(.res-title,.res-prac-link,.res-gh-action,.tp-print,.u-papers){padding-block:5px}
+  .flat :is(.pp-credit,.pq-credit) a{padding-block:4px}
+}
+/* a segmented control that wraps at a large text size is a rounded box, not a lopsided pill */
+:root[data-a11y-text] .flat .seg{border-radius:var(--r-lg)}
+:root[data-a11y-text] .flat .seg>.ind{border-radius:var(--r-md)}
+/* small counts inside chips and legends (their components set them in em, which came out under 10px) */
+.flat :is(.fchip,legend,.if-seen) small,.flat .if-bv small{font-size:11px}
+:root[data-ui="flat"][data-surface="phone"] .app-tabbar .app-tab-l{font-size:11px}

@@ -1145,7 +1145,7 @@
        }
       }
      ],
-     "text": "(c) The graph shows the effect of temperature and cholesterol on membrane fluidity. without cholesterol with cholesterol Membrane ﬂuidity Temperature Describe the effect of temperature and cholesterol on membrane fluidity. (3)",
+     "text": "(c) The graph shows the effect of temperature and cholesterol on membrane fluidity. without cholesterol with cholesterol Membrane fluidity Temperature Describe the effect of temperature and cholesterol on membrane fluidity. (3)",
      "kindGuessed": "short"
     },
     {
@@ -1839,7 +1839,7 @@
        }
       }
      ],
-     "text": "(iii) Calculate the blood pressure of a person who has a systolic blood pressure (SBP) of 11.0 kPa and a diastolic blood pressure (DBP) of 6.7 kPa, using the formula: SBP + (2 DBP) blood pressure O 3 (1)",
+     "text": "(iii) Calculate the blood pressure of a person who has a systolic blood pressure (SBP) of 11.0 kPa and a diastolic blood pressure (DBP) of 6.7 kPa, using the formula: SBP + (2 × DBP) blood pressure = 3 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -1958,7 +1958,7 @@
        }
       }
      ],
-     "text": "(v) The graphs show some of the results from this study. 20 Key: 16 males females 12 Proportion of healthy endothelial cells / a.u. 8 4 0 0 2 4 6 8 Number of neutrophils in saliva / × 104 cells cm–3 25 20 15 Proportion of healthy endothelial cells / a.u. 10 5 0 Low count ( 2.5) High count (> 2.5) Number of neutrophils in saliva / × 104 cells cm–3 Comment on the relationships between the number of neutrophils and the proportion of healthy endothelial cells of the males and females in this study. (4)",
+     "text": "(v) The graphs show some of the results from this study. 20 Key: 16 males females 12 Proportion of healthy endothelial cells / a.u. 8 4 0 0 2 4 6 8 Number of neutrophils in saliva / × 104 cells cm–3 25 20 15 Proportion of healthy endothelial cells / a.u. 10 5 0 Low count (≤ 2.5) High count (> 2.5) Number of neutrophils in saliva / × 104 cells cm–3 Comment on the relationships between the number of neutrophils and the proportion of healthy endothelial cells of the males and females in this study. (4)",
      "kindGuessed": "short"
     }
    ],

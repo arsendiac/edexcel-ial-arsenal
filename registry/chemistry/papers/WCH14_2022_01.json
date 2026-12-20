@@ -173,7 +173,7 @@
        }
       }
      ],
-     "text": "2 Some energy changes are given in the table. Value / kJ mol–1 Energy change Lattice energy for CaCl2(s) –2258 Enthalpy change of solution of CaCl2(s) –120 Enthalpy change of hydration of Cl–(g) –364 Use these data to calculate the enthalpy change of hydration of Ca2+(g). A –1410 kJ mol–1 B –1650 kJ mol–1 C –2014 kJ mol–1 D –3106 kJ mol–1",
+     "text": "2 Some energy changes are given in the table. Energy change Value / kJ mol–1 Lattice energy for CaCl2(s) –2258 Enthalpy change of solution of CaCl2(s) –120 Enthalpy change of hydration of Cl–(g) –364 Use these data to calculate the enthalpy change of hydration of Ca2+(g). A –1410 kJ mol–1 B –1650 kJ mol–1 C –2014 kJ mol–1 D –3106 kJ mol–1",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -329,7 +329,7 @@
        }
       }
      ],
-     "text": "4 The equation for the precipitation of lead(II) chloride is shown. Pb2+(aq) + 2Cl–(aq)  PbCl2(s) What are the units of the equilibrium constant, Kc? A dm9 mol–3 B dm6 mol–2 C mol2 dm–6 D mol3 dm–9",
+     "text": "4 The equation for the precipitation of lead(II) chloride is shown. Pb2+(aq) + 2Cl–(aq) ⇌ PbCl2(s) What are the units of the equilibrium constant, Kc? A dm9 mol–3 B dm6 mol–2 C mol2 dm–6 D mol3 dm–9",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -432,7 +432,7 @@
        }
       }
      ],
-     "text": "6 At 25 °C, the pH of pure water is 7.00 and at 100 °C, the pH of pure water is 6.14. What can be deduced from this information? Enthalpy change of Concentration of hydrogen ions dissociation of water higher at 100 °C than at 25 °C A endothermic lower at 100 °C than at 25 °C B endothermic higher at 100 °C than at 25 °C C exothermic lower at 100 °C than at 25 °C D exothermic",
+     "text": "6 At 25 °C, the pH of pure water is 7.00 and at 100 °C, the pH of pure water is 6.14. What can be deduced from this information? Enthalpy change of Concentration of hydrogen ions dissociation of water A endothermic higher at 100 °C than at 25 °C B endothermic lower at 100 °C than at 25 °C C exothermic higher at 100 °C than at 25 °C D exothermic lower at 100 °C than at 25 °C",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -1283,7 +1283,7 @@
        }
       }
      ],
-     "text": "(a) (i) Complete the mechanism for this reaction by adding curly arrows, and relevant lone pairs and dipoles to Step 1 and Step 2. (4) H H H H H H Step 1 O– H C C C H C C C O H H H H C N intermediate –C N H C N H H H Step 2 H C C C O– products H H C N intermediate",
+     "text": "(a) (i) Complete the mechanism for this reaction by adding curly arrows, and relevant lone pairs and dipoles to Step 1 and Step 2. (4) H H H H H H Step 1 H C C C H C C C O– O H H H H C N intermediate –C N H C N H H H Step 2 H C C C O– products H H C N intermediate",
      "kindGuessed": "short"
     },
     {
@@ -2100,7 +2100,7 @@
        }
       }
      ],
-     "text": "(a) At 298 K the standard entropy change of the system, ΔS d system = –98 J K–1 mol–1. Calculate the standard entropy of one mole of ammonia. Use the value of ΔS d system and the data in the table. Substance Standard molar entropy, S d / J K–1 mol–1 N2 192 H2 131 (2)",
+     "text": "(a) At 298 K the standard entropy change of the system, ΔS ⦵ system = –98 J K–1 mol–1. Calculate the standard entropy of one mole of ammonia. Use the value of ΔS ⦵ system and the data in the table. Substance Standard molar entropy, S ⦵ / J K–1 mol–1 N2 192 H2 131 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -2152,7 +2152,7 @@
        }
       }
      ],
-     "text": "(b) The value of the total entropy change, ΔS total, varies with temperature. Data for the value of ΔS total at different temperatures but at standard pressure of 100 kPa are given for this reaction. 1/T / K–1 ΔS total / kJ K–1 mol–1 Temperature / K 250 4.00 × 10–3 8.27 × 10–2 375 2.67 × 10–3 2.25 × 10–2 500 2.00 × 10–3 –0.764 × 10–2 625 1.60 × 10–3 –2.57 × 10–2 750 1.33 × 10–3 –3.77 × 10–2 Plot a graph of ΔS total against 1/T on the grid. Include a line of best fit. (2) 0.10 0.08 0.06 0.04 ΔS total / kJ K–1 mol–1 0.02 1/T 0 / K–1 0.0005 0.001 0.0015 0.002 0.0025 0.003 0.0035 0.004 0.0045 –0.02 –0.04 –0.06",
+     "text": "(b) The value of the total entropy change, ΔS total, varies with temperature. Data for the value of ΔS total at different temperatures but at standard pressure of 100 kPa are given for this reaction. Temperature / K 1/T / K–1 ΔS total / kJ K–1 mol–1 250 4.00 × 10–3 8.27 × 10–2 375 2.67 × 10–3 2.25 × 10–2 500 2.00 × 10–3 –0.764 × 10–2 625 1.60 × 10–3 –2.57 × 10–2 750 1.33 × 10–3 –3.77 × 10–2 Plot a graph of ΔS total against 1/T on the grid. Include a line of best fit. (2) 0.10 0.08 0.06 0.04 ΔS total / kJ K–1 mol–1 0.02 1/T 0 / K–1 0.0005 0.001 0.0015 0.002 0.0025 0.003 0.0035 0.004 0.0045 –0.02 –0.04 –0.06",
      "kindGuessed": "short"
     },
     {

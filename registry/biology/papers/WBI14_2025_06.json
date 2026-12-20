@@ -580,7 +580,7 @@
        }
       }
      ],
-     "text": "(i) A mammal had been dead for 15 hours. Calculate the body temperature of this mammal in °C. Use the formula: 5 × (temperature in F 3 32) Temperature in °C = 9 Give your answer to one decimal place. (2)",
+     "text": "(i) A mammal had been dead for 15 hours. Calculate the body temperature of this mammal in °C. Use the formula: 5 × (temperature in F ° − 32) Temperature in °C = 9 Give your answer to one decimal place. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1677,7 +1677,7 @@
        }
       }
      ],
-     "text": "(c) The scientists cultured the bacteria at different pHs and different temperatures. The graphs show the results. Key Number of bacteria Concentration of pigment Number of Concentration of bacteria pigment 5 6 7 8 9 10 pH Number of Concentration of bacteria pigment 10 15 20 25 30 35 40 Temperature / C Describe three conclusions that can be made from the data shown in these graphs. (3)",
+     "text": "(c) The scientists cultured the bacteria at different pHs and different temperatures. The graphs show the results. Key Number of bacteria Concentration of pigment Number of Concentration of bacteria pigment 5 6 7 8 9 10 pH Number of Concentration of bacteria pigment 10 15 20 25 30 35 40 Temperature / °C Describe three conclusions that can be made from the data shown in these graphs. (3)",
      "kindGuessed": "short"
     },
     {

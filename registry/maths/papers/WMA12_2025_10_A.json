@@ -181,7 +181,7 @@
        }
       }
      ],
-     "text": "2. Find the first 3 terms in ascending powers of x of 6 x \u001b 2 3 \u001a\u0019 2 giving each term in its simplest form. (4)",
+     "text": "2. Find the first 3 terms in ascending powers of x of 6 x ( ) 2 − 2 giving each term in its simplest form. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -256,7 +256,7 @@
        }
       }
      ],
-     "text": "(a) Use the trapezium rule with all the values of y from the table to find an approximate value, to 2 decimal places, for 11 12 x d 2 x 3 2 2 (3)",
+     "text": "(a) Use the trapezium rule with all the values of y from the table to find an approximate value, to 2 decimal places, for 11 ∫ 12 x d 2 x − 2 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -296,7 +296,7 @@
        }
       }
      ],
-     "text": "(b) Use your answer to part (a) to estimate a value for 11 \u0017 \u001a 6 x 1 1 d \u001b\u001b \u0018\u0018 \u0015 2 x 3 \u0016 2 \u0019 2 (3)",
+     "text": "(b) Use your answer to part (a) to estimate a value for 11 ∫ ( ) 6 x 1 + d 2 x − 2 2 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -850,7 +850,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0  θ < 180°, the equation 7 sin 2θ = 5 cos 2θ giving your answers, in degrees, to one decimal place. (4)",
+     "text": "(i) Solve, for 0 ≤ θ < 180°, the equation 7 sin 2θ = 5 cos 2θ giving your answers, in degrees, to one decimal place. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -890,7 +890,7 @@
        }
       }
      ],
-     "text": "(ii) Solve, for 0  x < 2π, the equation 24 tan x = 5 cos x giving your answers, in radians, to 3 decimal places. (5)",
+     "text": "(ii) Solve, for 0 ≤ x < 2π, the equation 24 tan x = 5 cos x giving your answers, in radians, to 3 decimal places. (5)",
      "kindGuessed": "calc"
     }
    ],
@@ -1018,7 +1018,7 @@
        }
       }
      ],
-     "text": "(b) Using the answer to part (a) and explaining your reasoning, find the area of the 1 \u0019 finite region bounded by the curve with equation y 2 and O ( 3 x 1 6 ) 2 3 x \u001b\u001a \u0018\u0017 2 the x-axis. (2)",
+     "text": "(b) Using the answer to part (a) and explaining your reasoning, find the area of the ( 1 ) finite region bounded by the curve with equation y 2 and = ( 3 x + 6 ) 2 − x 2 the x-axis. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1298,7 +1298,7 @@
        }
       }
      ],
-     "text": "(a) show that the perimeter, P metres, of the stage, is given by 30 P O 4 r 1 r (4)",
+     "text": "(a) show that the perimeter, P metres, of the stage, is given by 30 P = 4 r + r (4)",
      "kindGuessed": "calc"
     },
     {

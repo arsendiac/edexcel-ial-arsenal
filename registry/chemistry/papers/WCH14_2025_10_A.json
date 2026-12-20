@@ -314,7 +314,7 @@
        }
       }
      ],
-     "text": "4 The water gas reaction is used in the manufacture of hydrogen. C(s) + H2O(g)  CO(g) + H2(g) ΔH d = +131.2 kJ mol–1 What is the equilibrium constant, Kc, expression for this reaction? Kc = [CO][H ] A Kc = [CO][H2] B 2 [C] Kc = [CO][H ] Kc = [CO][H ] C 2 D 2 [H O] [H O][C] 2 2",
+     "text": "4 The water gas reaction is used in the manufacture of hydrogen. C(s) + H2O(g) ⇌ CO(g) + H2(g) ΔH ⦵ = +131.2 kJ mol–1 What is the equilibrium constant, Kc, expression for this reaction? Kc = [CO][H ] A Kc = [CO][H2] B 2 [C] Kc = [CO][H ] Kc = [CO][H ] C 2 D 2 [H O] [H O][C] 2 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -365,7 +365,7 @@
        }
       }
      ],
-     "text": "5 When ethanoic acid and chloroethanoic acid are mixed, an equilibrium is set up. CH3COOH + CH2ClCOOH  CH3COOH+ 2 + CH2ClCOO– The Brønsted‑Lowry acids in this equilibrium are A CH3COOH and CH2ClCOOH B CH3COOH and CH3COOH+ 2 C CH2ClCOOH and CH3COOH+ 2 D CH3COOH+ 2 and CH2ClCOO–",
+     "text": "5 When ethanoic acid and chloroethanoic acid are mixed, an equilibrium is set up. CH3COOH + CH2ClCOOH ⇌ CH3COOH+ 2 + CH2ClCOO– The Brønsted‑Lowry acids in this equilibrium are A CH3COOH and CH2ClCOOH B CH3COOH and CH3COOH+ 2 C CH2ClCOOH and CH3COOH+ 2 D CH3COOH+ 2 and CH2ClCOO–",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -2021,7 +2021,7 @@
        }
       }
      ],
-     "text": "(iii) Determine the activation energy, Ea , in kJ mol–1 using your graph. You should include the value and units of the gradient of the line. The Arrhenius equation is ln k = – E 1 a 1 constant R T (3)",
+     "text": "(iii) Determine the activation energy, Ea , in kJ mol–1 using your graph. You should include the value and units of the gradient of the line. The Arrhenius equation is ln k = – E 1 a × + constant R T (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2191,7 +2191,7 @@
        }
       }
      ],
-     "text": "(ii) Predict the sign of the standard entropy change of the system (ΔS d system ) for this reaction. Justify your choice with two reasons. (2)",
+     "text": "(ii) Predict the sign of the standard entropy change of the system (ΔS ⦵ system ) for this reaction. Justify your choice with two reasons. (2)",
      "kindGuessed": "short"
     },
     {
@@ -2244,7 +2244,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the standard molar entropy change of the system, ΔS d system , for this reaction at 298 K. Use the data in the table. (3)",
+     "text": "(i) Calculate the standard molar entropy change of the system, ΔS ⦵ system , for this reaction at 298 K. Use the data in the table. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -2351,7 +2351,7 @@
        }
       }
      ],
-     "text": "(iii) Calculate the total entropy change for this reaction, ΔS d total , at 298 K using your answers to (b)(i) and (b)(ii). Include a sign and units in your answer. (3)",
+     "text": "(iii) Calculate the total entropy change for this reaction, ΔS ⦵ total , at 298 K using your answers to (b)(i) and (b)(ii). Include a sign and units in your answer. (3)",
      "kindGuessed": "calc"
     },
     {

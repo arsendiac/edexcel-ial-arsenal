@@ -206,7 +206,7 @@
        }
       }
      ],
-     "text": "(i) Solve, for 0 < x  2π, the equation 2 x + cos x = 0 1 + sin (3)",
+     "text": "(i) Solve, for 0 < x ≤ 2π, the equation 2 x + cos x = 0 1 + sin (3)",
      "kindGuessed": "calc"
     },
     {
@@ -385,7 +385,7 @@
        }
       }
      ],
-     "text": "(b) Given instead that • the sequence is periodic of period 4 50 iO • ui O 141 1 find the value of u3 (3)",
+     "text": "(b) Given instead that • the sequence is periodic of period 4 50 i=∑ • ui = 141 1 find the value of u3 (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -472,7 +472,7 @@
        }
       }
      ],
-     "text": "(i) Show by counterexample that the statement 5 5 . / O “f n n 3 3 n 2 3 19 n 1 20 is a perfect cube for all positive integers n” 2 2 is not true. (3)",
+     "text": "(i) Show by counterexample that the statement 5 5 ( ) = “f n n 3 − n 2 − 19 n + 20 is a perfect cube for all positive integers n” 2 2 is not true. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -751,7 +751,7 @@
        }
       }
      ],
-     "text": "6. (i) (a) Sketch a graph of the curve with equation 1 y O 1 3 x ∈  x 5 Show on your sketch • the coordinates of any points at which the curve crosses the axes • the equation of any asymptotes (3)",
+     "text": "6. (i) (a) Sketch a graph of the curve with equation 1 y = + 3 x ∈ ℝ x 5 Show on your sketch • the coordinates of any points at which the curve crosses the axes • the equation of any asymptotes (3)",
      "kindGuessed": "draw"
     },
     {
@@ -791,7 +791,7 @@
        }
       }
      ],
-     "text": "(b) Using logarithms and making your method clear, solve the equation 1 x 1 3 O 23 5 giving the answer to 3 significant figures. (2)",
+     "text": "(b) Using logarithms and making your method clear, solve the equation 1 x + 3 = 23 5 giving the answer to 3 significant figures. (2)",
      "kindGuessed": "calc"
     },
     {
@@ -897,7 +897,7 @@
        }
       }
      ],
-     "text": "2 (b) log4 \u001b\u001a 2 x (3)",
+     "text": "2 ( ) (b) log4 2 x (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -971,7 +971,7 @@
        }
       }
      ],
-     "text": "7. (a) Find, in ascending powers of x, up to and including the term in x 2, the binomial expansion of 10 5 \u001b x 1 1 \u001a\u0019 16 fully simplifying each coefficient. (4)",
+     "text": "7. (a) Find, in ascending powers of x, up to and including the term in x 2, the binomial expansion of 10 5 ( ) x 1 + 16 fully simplifying each coefficient. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1010,7 +1010,7 @@
        }
       }
      ],
-     "text": "10 (b) Use x = 1 10 and the answer to part (a) to show that an estimate for 33 \u001b\u001a is 32 1389 k where k is an integer to be found. (3)",
+     "text": "10 (b) Use x = 1 10 and the answer to part (a) to show that an estimate for 33 ( ) is 32 1389 k where k is an integer to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1176,7 +1176,7 @@
        }
       }
      ],
-     "text": "The parabola S 3 2 • has equation y O ax 3 x 3 3 2 • intersects C on the y-axis at the point A (0, –3) • intersects C again at the point B where AB is a diameter of C Given that B is the minimum point of S, (b) show that a = 3 32 (3)",
+     "text": "The parabola S 3 2 • has equation y = ax − x − 3 2 • intersects C on the y-axis at the point A (0, –3) • intersects C again at the point B where AB is a diameter of C Given that B is the minimum point of S, (b) show that a = 3 32 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1316,7 +1316,7 @@
        }
       }
      ],
-     "text": "(a) Show that the area, A cm 2, of the design is given by π x . / 2 A xy O 1 3 10 8 (2)",
+     "text": "(a) Show that the area, A cm 2, of the design is given by π x ( ) 2 A xy = + − 10 8 (2)",
      "kindGuessed": "calc"
     },
     {
@@ -1356,7 +1356,7 @@
        }
       }
      ],
-     "text": "Given that • the total area of the design is one square metre π • the perimeter, P cm, of the design is given by P O 2 y 1 2 1 x 3 5 π \u001b \u0018\u0017 2 \u001a (b) show that π π 20000 3 2 5 P O 1 2 1 x \u001b \u001a x 4 \u0018 \u0017 (4)",
+     "text": "Given that • the total area of the design is one square metre π ( ) • the perimeter, P cm, of the design is given by P = 2 y + 2 + x − 5 π 2 (b) show that π π 20000 − 2 5 ( ) P = + 2 + x x 4 (4)",
      "kindGuessed": "calc"
     },
     {

@@ -168,7 +168,7 @@
        }
       }
      ],
-     "text": "3 Two different springs, S1 and S2, are suspended from a fixed support. Masses are attached to the bottom of S1 and S2 as shown. fixed support S1 S2 x 3 x 2m m The extension of S1 is x, and the extension of S2 is x 3 . The elastic strain energy in spring S1 is E. Which of the following is the elastic strain energy in spring S2? A 6E E 3 B 2 E 2 C 3 E D 6",
+     "text": "3 Two different springs, S1 and S2, are suspended from a fixed support. Masses are attached to the bottom of S1 and S2 as shown. fixed support S1 S2 x 3 x 2m m The extension of S1 is x, and the extension of S2 is x 3 . The elastic strain energy in spring S1 is E. Which of the following is the elastic strain energy in spring S2? A 6E 3 E B 2 2 E C 3 E D 6",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -270,7 +270,7 @@
        }
       }
      ],
-     "text": "5 A beam is supported by a pivot as shown in the diagrams. The centre of gravity of the beam is at G. The beam is acted on by a force F. Which diagram shows an arrangement where the beam could not be in equilibrium? A B F F G G C F D F G G A B C D",
+     "text": "5 A beam is supported by a pivot as shown in the diagrams. The centre of gravity of the beam is at G. The beam is acted on by a force F. Which diagram shows an arrangement where the beam could not be in equilibrium? A F B F G G C F D F G G A B C D",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -728,7 +728,7 @@
        }
       }
      ],
-     "text": "(b) The aluminium sphere has an initial velocity of 10.0 m s–1. Immediately after the collision the velocity of the steel sphere is 5.0 m s–1. 10 m s–1 Before collision aluminium steel 2.7 kg 7.9 kg 5.0 m s–1 v After collision aluminium steel 2.7 kg 7.9 kg Calculate the velocity v of the aluminium sphere immediately after the collision. mass of aluminium sphere = 2.7 kg mass of steel sphere = 7.9 kg (3)",
+     "text": "(b) The aluminium sphere has an initial velocity of 10.0 m s–1. Immediately after the collision the velocity of the steel sphere is 5.0 m s–1. 10 m s–1 Before collision aluminium steel 2.7 kg 7.9 kg v 5.0 m s–1 After collision aluminium steel 2.7 kg 7.9 kg Calculate the velocity v of the aluminium sphere immediately after the collision. mass of aluminium sphere = 2.7 kg mass of steel sphere = 7.9 kg (3)",
      "kindGuessed": "calc"
     }
    ],

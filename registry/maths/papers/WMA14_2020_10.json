@@ -191,7 +191,7 @@
        }
       }
      ],
-     "text": "2 1 kx where k is a constant and x < 4 . / O f x 4 3 5 x 5 Given that the series expansion of f(x), in ascending powers of x, is 3 1 + x + mx 2 + ... where m is a constant 10 (b) find the value of k, (2)",
+     "text": "2 + kx where k is a constant and x < 4 ( ) = f x 4 − 5 x 5 Given that the series expansion of f(x), in ascending powers of x, is 3 1 + x + mx 2 + ... where m is a constant 10 (b) find the value of k, (2)",
      "kindGuessed": "calc"
     },
     {
@@ -602,7 +602,7 @@
        }
       }
      ],
-     "text": "Figure 3 shows a sketch of part of the curve with equation 1 x 1 x 3 2 ln x > 0.5 y O x 2 The finite region R, shown shaded in Figure 3, is bounded by the curve, the line with equation x = 2, the x-axis and the line with equation x = 4 (b) Use the answer to part (a) to find the exact area of R, writing your answer in simplest form. (4)",
+     "text": "Figure 3 shows a sketch of part of the curve with equation + x + x 3 2 ln x > 0.5 y = x 2 The finite region R, shown shaded in Figure 3, is bounded by the curve, the line with equation x = 2, the x-axis and the line with equation x = 4 (b) Use the answer to part (a) to find the exact area of R, writing your answer in simplest form. (4)",
      "kindGuessed": "draw"
     }
    ],
@@ -1096,7 +1096,7 @@
        }
       }
      ],
-     "text": "(a) show that 2 pt \u001a A O \u001b \u0019\u0018 qt 1 r where p, q and r are integers to be found. (7)",
+     "text": "(a) show that 2 ( pt ) A = qt + r where p, q and r are integers to be found. (7)",
      "kindGuessed": "calc"
     },
     {

@@ -170,7 +170,7 @@
        }
       }
      ],
-     "text": "3 The gas nitrogen dioxide, NO2 , exists in equilibrium with another gas, dinitrogen tetroxide, N2O4 . 2NO2(g)  N2O4(g) brown colourless What happens to the colour of the equilibrium mixture when a catalyst is added? A becomes darker B becomes paler C becomes darker, then becomes paler D no change",
+     "text": "3 The gas nitrogen dioxide, NO2 , exists in equilibrium with another gas, dinitrogen tetroxide, N2O4 . 2NO2(g) ⇌ N2O4(g) brown colourless What happens to the colour of the equilibrium mixture when a catalyst is added? A becomes darker B becomes paler C becomes darker, then becomes paler D no change",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -378,7 +378,7 @@
        }
       }
      ],
-     "text": "6 Which line on the sketch graph best shows the trend in boiling temperature for the hydrides of elements in Group 6? P Boiling temperature of hydride Q / C R S 2 3 4 5 Period A P B Q C R D S",
+     "text": "6 Which line on the sketch graph best shows the trend in boiling temperature for the hydrides of elements in Group 6? P Boiling temperature of hydride Q / °C R S 2 3 4 5 Period A P B Q C R D S",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -685,7 +685,7 @@
        }
       }
      ],
-     "text": "11 A student studies a graph of rate against time for both forward and backward reactions in a reversible reaction. forward Rate backward Time / s The student makes these statements. 1. the reaction reaches equilibrium 2. \u0007the forward reaction is fast initially because the concentration of reactants is at its highest 3. the rate of both the reactions at equilibrium is 0.00 mol dm–3 s–1 How many of the statements made by the student are correct? A three of the statements B two of the statements C one of the statements D none of the statements",
+     "text": "11 A student studies a graph of rate against time for both forward and backward reactions in a reversible reaction. forward Rate backward Time / s The student makes these statements. 1. the reaction reaches equilibrium 2. the forward reaction is fast initially because the concentration of reactants is at its highest 3. the rate of both the reactions at equilibrium is 0.00 mol dm–3 s–1 How many of the statements made by the student are correct? A three of the statements B two of the statements C one of the statements D none of the statements",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -988,7 +988,7 @@
        }
       }
      ],
-     "text": "17 A Hess cycle is shown which could be used to calculate the enthalpy change of combustion of propane, ΔcH. ΔcH C3H8(g) + 5O2(g) 3CO2(g) + 4H2O(l) enthalpy change x 3C(s) + 4H2(g) + 5O2(g) Which expression is equal to the enthalpy change x, shown on the diagram? A –1 × ΔfH d(H2O(l)) B 1 × ΔfH d(H2O(l)) C –4 × ΔfH d(H2O(l)) D 4 × ΔfH d(H2O(l))",
+     "text": "17 A Hess cycle is shown which could be used to calculate the enthalpy change of combustion of propane, ΔcH. ΔcH C3H8(g) + 5O2(g) 3CO2(g) + 4H2O(l) enthalpy change x 3C(s) + 4H2(g) + 5O2(g) Which expression is equal to the enthalpy change x, shown on the diagram? A –1 × ΔfH ⦵(H2O(l)) B 1 × ΔfH ⦵(H2O(l)) C –4 × ΔfH ⦵(H2O(l)) D 4 × ΔfH ⦵(H2O(l))",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -2302,7 +2302,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the maximum temperature, in °C, of the water at the end of the experiment. You should assume that there is complete combustion and that all energy produced is transferred to the water. [Data: \u0007Specific heat capacity of water = 4.18 J K–1 mol–1 ΔcH d(biopropanol) = –2021 kJ mol–1] (4)",
+     "text": "(i) Calculate the maximum temperature, in °C, of the water at the end of the experiment. You should assume that there is complete combustion and that all energy produced is transferred to the water. [Data: Specific heat capacity of water = 4.18 J K–1 mol–1 ΔcH ⦵(biopropanol) = –2021 kJ mol–1] (4)",
      "kindGuessed": "calc"
     },
     {

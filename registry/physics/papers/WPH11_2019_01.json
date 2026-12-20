@@ -218,7 +218,7 @@
        }
       }
      ],
-     "text": "4 A force of 90 N is used to push a box along a ramp of length 10 m, up to a platform. The platform is 4 m above the ground. The weight of the box is 200 N. 4 m 200 N Which of the following expressions could be used to determine the efficiency of the ramp? 90 10 × A 200 4 × 200 4 × B ( 90 10 ) ( 200 4 ) × + × C 200 4 × 90 10 × 90 10 × D ( 90 10 ) ( 200 4 ) × + ×",
+     "text": "4 A force of 90 N is used to push a box along a ramp of length 10 m, up to a platform. The platform is 4 m above the ground. The weight of the box is 200 N. 4 m 200 N Which of the following expressions could be used to determine the efficiency of the ramp? 90 × 10 A 200 × 4 200 × 4 B ( 90 × 10 ) + ( 200 × 4 ) C 200 × 4 90 × 10 90 × 10 D ( 90 × 10 ) + ( 200 × 4 )",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -521,7 +521,7 @@
        }
       }
      ],
-     "text": "10 A student used a balance to measure the mass of a small cube with sides of length x. x On 50.00 g Tare The student also measured the mass of a larger cube with sides of length 1.5 x. 1.5 x On 50.00 g Tare Which of the following is the density ȡL of the larger cube in terms of the density ȡS of the smaller cube? A ȡL = 3.4 ȡS B ȡL = 1.5 ȡS C ȡL = 0.67 ȡS D ȡL = 0.30 ȡS",
+     "text": "10 A student used a balance to measure the mass of a small cube with sides of length x. x On 50.00 g Tare The student also measured the mass of a larger cube with sides of length 1.5 x. 1.5 x On 50.00 g Tare Which of the following is the density ρL of the larger cube in terms of the density ρS of the smaller cube? A ρL = 3.4 ρS B ρL = 1.5 ρS C ρL = 0.67 ρS D ρL = 0.30 ρS",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -571,7 +571,7 @@
        }
       }
      ],
-     "text": "11 The graph shows how the velocity of an object varies with time. 20 10 time / s 0 5 10 15 20 –10 –20 –30 Describe how the acceleration of the object varies with time. Your answer should include calculations. (3)",
+     "text": "11 The graph shows how the velocity of an object varies with time. 20 10 0 time / s 5 10 15 20 –10 –20 –30 Describe how the acceleration of the object varies with time. Your answer should include calculations. (3)",
      "kindGuessed": "short"
     }
    ],
@@ -1393,7 +1393,7 @@
        }
       }
      ],
-     "text": "(a) An athlete accelerates down a straight section of the track as shown. The track is at an angle ș to the horizontal. ș Draw a free-body force diagram for the sledge and athlete. You should consider the relative sizes of the forces when drawing your diagram. (4)",
+     "text": "(a) An athlete accelerates down a straight section of the track as shown. The track is at an angle θ to the horizontal. θ Draw a free-body force diagram for the sledge and athlete. You should consider the relative sizes of the forces when drawing your diagram. (4)",
      "kindGuessed": "short"
     },
     {

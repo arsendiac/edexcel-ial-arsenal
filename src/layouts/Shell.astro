@@ -20,8 +20,11 @@ import '../styles/global.css';
 import '../styles/flat.css';
 import PerfPicker from '../components/ui/PerfPicker.svelte';
 import Kernel from '../components/kernel/Kernel.svelte';
+import ContributionDialog from '../components/contribute/ContributionDialog.astro';
 import CommandPalette from '../components/ui/CommandPalette.svelte';
 import DataBooklet from '../components/ui/DataBooklet.svelte';
+import LayoutPrompt from '../components/ui/LayoutPrompt.svelte';
+import Logo from '../components/ui/Logo.astro';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import type { Subject as PaperSubjectId } from '../lib/papers/types';
 
@@ -36,14 +39,21 @@ interface Props {
   hue?: string;
   /** a page worth coming back to (a past paper): its name for the home page's Continue chip, as on Base.astro */
   resume?: string;
+  /** load this page normally instead of swapping it in (src/lib/softnav.ts): pages whose scripts expect a fresh
+      document, like the paper and topic pages */
+  hardNav?: boolean;
+  /** a page of plain reading (About and the like): its content keeps to a narrower column */
+  prose?: boolean;
 }
-const { title, description, tab, stats = [], masthead = false, hue, resume } = Astro.props;
+const { title, description, tab, stats = [], masthead = false, hue, resume, hardNav = false, prose = false } = Astro.props;
 const fullTitle = title ? `${title} · Edexcel IAL Arsenal` : 'Edexcel IAL Arsenal';
 const REPO = 'https://github.com/TheCodeHeist/edexcel-ial-arsenal';
 const PREVIEW = '/next/';
+const onContribute = Astro.url.pathname.startsWith('/next/contribute');
 // No Past papers tab: every subject page leads with its own past papers, so a separate tab only repeated them.
-const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW },
-  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/` }))];
+const HOME_ICON = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>';
+const tabs = [{ id: 'home', name: 'Home', short: 'Home', href: PREVIEW, icon: HOME_ICON },
+  ...NEXT_SUBJECTS.map((s) => ({ id: s.id, name: s.name, short: s.short, href: `${PREVIEW}${s.id}/`, icon: s.icon }))];
 // The before-first-paint script is inline (no extra request) and allowed by its hash; see src/lib/cspInline.ts.
 import boot from '../scripts/boot-site.js?raw';
 import bootTransitions from '../scripts/boot-transitions.js?raw';
@@ -64,20 +74,16 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo-colorful.png', Astro.site)} />
+  <meta property="og:image" content={new URL('/brand/ial-arsenal-logo2-colorful.png', Astro.site)} />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo-colorful.png" />
+  <link rel="icon" href="/favicon2.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/ial-arsenal-logo2-colorful.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#eff1f5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IAL Arsenal" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <script is:inline set:html={boot}></script>
   <script is:inline set:html={bootTransitions}></script>
   <script is:inline type="speculationrules" set:html={SPECULATION_RULES}></script>
@@ -85,18 +91,20 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
        appears half drawn. Chromium only; other browsers ignore it. #site-foot is the footer, right after <main>. -->
   <link rel="expect" href="#site-foot" blocking="render" />
 </head>
-<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume}>
+<body class:list={['flat', { 'has-masthead': masthead, 'has-hue': hue, 'no-ribbon': onContribute, 'prose-page': prose }]} style={hue ? `--hue:var(${hue})` : undefined} data-resume-title={resume} data-softnav={hardNav ? undefined : ''}>
   <a class="skip" href="#content">Skip to content</a>
   <div class="frame" aria-hidden="true"></div>
   <div class="nav-progress" aria-hidden="true"></div>
 
-  <aside class="contrib-banner" aria-label="Help improve the site">
-    <div class="cb-in">
-      <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it on GitHub. No coding needed.</span></p>
-      <a class="cb-link" href="/contribute/">How to help <span aria-hidden="true">→</span></a>
-      <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
-    </div>
-  </aside>
+  {!onContribute && (
+    <aside class="contrib-banner" aria-label="Help improve the site">
+      <div class="cb-in">
+        <p><b><span class="cb-long">Spotted a mistake, or know a great video for a topic?</span><span class="cb-short">Spotted a mistake?</span></b> <span class="cb-more">Suggest it. No coding needed.</span></p>
+        <a class="cb-link" href="/next/contribute/">How to help <span aria-hidden="true">→</span></a>
+        <button type="button" class="cb-close" aria-label="Hide this message">✕</button>
+      </div>
+    </aside>
+  )}
 
   <!-- a page's own side window, beside the canvas (the paper page's question tree) -->
   <slot name="side" />
@@ -106,7 +114,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
 
     <header class="bar">
       <a class="bar-brand" href={PREVIEW} aria-label="Edexcel IAL Arsenal, home">
-        <img src="/brand/ial-arsenal-logo-colorful.svg" width="24" height="24" alt="" />
+        <Logo size={24} />
         <span class="bar-word"><span class="d">E</span>dexcel IAL Arsenal</span>
       </a>
       {!masthead && (
@@ -123,14 +131,18 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       <div class="bar-r">
         {stats.length > 0 && <div class="bar-stats">{stats.map((s) => <span class="stat"><small>{s.label}</small><b>{s.value}</b></span>)}</div>}
         <CommandPalette client:load />
-        <PerfPicker client:load />
         <DataBooklet client:load />
+        <PerfPicker client:load />
+        {/* Kernel's one place on these pages: a floating button covered the page. Its glowing edge is in flat.css. */}
+        <button type="button" class="bar-kx" data-kernel-open aria-haspopup="dialog" aria-keyshortcuts="Alt+K" title="Ask Kernel (Alt+K)" aria-label="Ask Kernel, the AI helper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9Z" /><path class="tw" d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" /></svg><span>Ask</span>
+        </button>
       </div>
     </header>
 
     {masthead && (
       <div class="masthead">
-        <h1 class="wordmark"><span class="d">E</span>dexcel IAL Arsenal</h1>
+        <h1 class="wordmark"><Logo class="mast-logo" size={36} /><span><span class="d">E</span>dexcel IAL Arsenal</span></h1>
         <p class="tagline">International A Level · Free · Open source · By students</p>
       </div>
     )}
@@ -145,7 +157,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
           <p class="foot-mark"><span class="d">E</span>dexcel IAL Arsenal</p>
           <p class="foot-by">Made by <a href="https://github.com/TheCodeHeist">Md Riyasat Hossain</a></p>
         </div>
-        <nav aria-label="Site"><a href="/about/">About</a><a href="/accessibility/">Accessibility</a><a href="/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
+        <nav aria-label="Site"><a href="/next/about/">About</a><a href="/next/accessibility/">Accessibility</a><a href="/next/contribute/">Contribute</a><a href={REPO}>GitHub <span aria-hidden="true">↗</span></a></nav>
       </div>
       <p class="foot-legal">By students, for students · Open source · Not affiliated with Pearson Edexcel</p>
     </footer>
@@ -155,53 +167,34 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     {tabs.map((t) => (
       <a href={t.href} aria-label={t.name} aria-current={tab === t.id ? 'page' : undefined}>
         <span class="app-tab-i" aria-hidden="true">
-          {t.id === 'home' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>}
-          {t.id === 'chemistry' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>}
-          {t.id === 'physics' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>}
-          {t.id === 'maths' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 19V5"/><path d="M6 16c2.5-8 5.5-8 8 0s4.5 1 5-6"/></svg>}
-          {t.id === 'biology' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21 14 12"/></svg>}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={t.icon} />
         </span>
         <span class="app-tab-l">{t.short}</span>
       </a>
     ))}
   </nav>
   <Kernel client:load />
+  <ContributionDialog />
+  <LayoutPrompt client:load />
   <script>
+    import { initUpdates } from '../lib/update';
     import { glint } from '../lib/motion';
     import { initSurface } from '../lib/surface';
     import { trackResume } from '../lib/resume';
+    import { initWebMcp } from '../lib/webmcp';
+    import { initSoftNav, onPage } from '../lib/softnav';
+    import { initCropZoom } from '../lib/ui/cropZoom';
+    /* Once per tab: these hold for every page, including ones swapped in by the soft navigation (src/lib/softnav.ts). */
     initSurface();
-    /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
-    if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
+    initSoftNav();
+    initCropZoom();
     const root = document.documentElement;
     /* the search button's shortcut badge reads ⌘K on Apple devices and Ctrl K elsewhere */
     if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) root.setAttribute('data-os', 'mac');
-    /* the "help improve the site" ribbon: hidden for good on this device once closed */
-    document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
-      const el = document.querySelector<HTMLElement>('.contrib-banner')!;
-      try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
-      const hide = () => root.setAttribute('data-contrib-banner', 'off');
-      if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
-      el.style.overflow = 'hidden';
-      el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
-        { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
-    });
-    /* On the home page the bar starts without the brand (the big wordmark is right below it) and slides the small
-       brand in once the wordmark has scrolled away. */
-    const mast = document.querySelector('.masthead .wordmark');
-    if (mast && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => document.body.classList.toggle('past-mast', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' }).observe(mast);
-    }
-    /* the bar gets a hairline once the page has scrolled under it */
-    const bar = document.querySelector('.bar')!;
-    /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
-    const canvas = document.querySelector<HTMLElement>('.canvas')!;
-    const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
-    addEventListener('scroll', onScroll, { passive: true }); canvas.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    glint('.card,.subject');
     /* Loading feedback: a thin bar along the top of the frame from the moment a link to another page is clicked
        until that page takes over. It waits 120 ms before showing, so a page that was prerendered on hover (or is
-       simply fast) never flashes it. Clicks that stay on this page, open a new tab or download are left alone. */
+       simply fast) never flashes it. Clicks that stay on this page, open a new tab or download are left alone, and so
+       are soft navigations, which cancel the click and show the bar themselves. */
     document.addEventListener('click', (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
@@ -212,7 +205,42 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     });
     /* coming back through the back/forward cache, the old page must not still show the bar */
     addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('navigating'); });
+    initUpdates();
+    initWebMcp();
     if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    glint('.card,.subject');
+
+    /* Every page, the first and each one swapped in after it. Listeners on window or document take the signal, so
+       they go when the page does; listeners on the page's own elements go with the elements. */
+    onPage(import.meta.url, (signal) => {
+      /* past papers: remember the exact question and scroll position (src/lib/resume.ts) */
+      if (document.body.dataset.resumeTitle) trackResume({ title: document.body.dataset.resumeTitle });
+      /* the "help improve the site" ribbon: hidden for good on this device once closed */
+      document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
+        const el = document.querySelector<HTMLElement>('.contrib-banner')!;
+        try { localStorage.setItem('arsenal-contrib-banner', 'false'); } catch {}
+        const hide = () => root.setAttribute('data-contrib-banner', 'off');
+        if (root.getAttribute('data-motion') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return hide();
+        el.style.overflow = 'hidden';
+        el.animate([{ height: `${el.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBlock: '0px' }],
+          { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(hide, hide);
+      });
+      /* On the home page the bar starts without the brand (the big wordmark is right below it) and slides the small
+         brand in once the wordmark has scrolled away. */
+      const mast = document.querySelector('.masthead .wordmark');
+      if (mast && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([e]) => document.body.classList.toggle('past-mast', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' });
+        io.observe(mast);
+        signal.addEventListener('abort', () => io.disconnect());
+      }
+      /* the bar gets a hairline once the page has scrolled under it */
+      const bar = document.querySelector('.bar')!;
+      /* (while the booklet is docked the canvas is the scroller, not the window: see flat.css) */
+      const canvas = document.querySelector<HTMLElement>('.canvas')!;
+      const onScroll = () => bar.classList.toggle('stuck', scrollY > 8 || canvas.scrollTop > 8);
+      addEventListener('scroll', onScroll, { passive: true, signal }); canvas.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(() => setTimeout(onScroll));   // after the first frame: asking for the position now would force a layout
+    });
   </script>
   <!-- At the end of <body>, not in <head>: see the same note in Base.astro. -->
   <PageAnalytics />

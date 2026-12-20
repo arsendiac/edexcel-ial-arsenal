@@ -548,7 +548,7 @@
        }
       }
      ],
-     "text": "10 In a series circuit, 3.1 ´ 1019 electrons pass a particular point in a time of 30 seconds. Which of the following gives the magnitude of the current in amperes in this circuit? × 19 × × − 19 A ( . 3 1 10 ) ( . 1 6 10 ) 30 × 19 3 1 . 10 B × − 19 × ( . 1 6 10 ) 30 C ( . × 19 × × − 19 × 3 1 10 ) ( . 1 6 10 ) 30 × 19 × D ( . 3 1 10 ) 30 × − 19 1 6 . 10",
+     "text": "10 In a series circuit, 3.1 × 1019 electrons pass a particular point in a time of 30 seconds. Which of the following gives the magnitude of the current in amperes in this circuit? × 19 × × − 19 A ( . 3 1 10 ) ( . 1 6 10 ) 30 × 19 3 1 . 10 B × − 19 × ( . 1 6 10 ) 30 C ( . × 19 × × − 19 × 3 1 10 ) ( . 1 6 10 ) 30 × 19 × D ( . 3 1 10 ) 30 × − 19 1 6 . 10",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -597,7 +597,7 @@
        }
       }
      ],
-     "text": "11 A copper wire of radius 0.40 mm carries a current of 5.1 A. Calculate the drift velocity of the electrons in the wire. number of charge carriers per m3 for copper = 8.5 ´ 1028 (2)",
+     "text": "11 A copper wire of radius 0.40 mm carries a current of 5.1 A. Calculate the drift velocity of the electrons in the wire. number of charge carriers per m3 for copper = 8.5 × 1028 (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -1387,7 +1387,7 @@
        }
       }
      ],
-     "text": "(i) Determine the resistivity of nichrome. cross sectional area of nichrome wire = 5.31´10−8 m2 (4)",
+     "text": "(i) Determine the resistivity of nichrome. cross sectional area of nichrome wire = 5.31×10−8 m2 (4)",
      "kindGuessed": "calc"
     },
     {

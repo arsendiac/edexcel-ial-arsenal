@@ -1268,7 +1268,7 @@
        }
       }
      ],
-     "text": "The constraint y = 2z reduces the problem to the following Minimise P = 300x + 600y subject to 11x + 10y  220 10x + 7y  140 x + y  15 2x + 3y  36 x  0, y  0 (c) Represent these constraints on Diagram 1 in the answer book. Hence determine, and label, the feasible region, R. (4)",
+     "text": "The constraint y = 2z reduces the problem to the following Minimise P = 300x + 600y subject to 11x + 10y ≤ 220 10x + 7y ≤ 140 x + y ≤ 15 2x + 3y ≥ 36 x ≥ 0, y ≥ 0 (c) Represent these constraints on Diagram 1 in the answer book. Hence determine, and label, the feasible region, R. (4)",
      "kindGuessed": "calc"
     },
     {

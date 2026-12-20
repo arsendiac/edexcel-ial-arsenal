@@ -439,7 +439,7 @@
        }
       }
      ],
-     "text": "Given that in the expansion of  1  ( ) 6 3 − x 2 + px   2 the coefficient of x2 is −3 4 (b) find the possible values of p. (4)",
+     "text": "Given that in the expansion of ( 1 ) ( ) 6 3 − x 2 + px 2 the coefficient of x2 is −3 4 (b) find the possible values of p. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -501,7 +501,7 @@
        }
       }
      ],
-     "text": "5. (i) Use algebra to prove that for all x  0 3x + 1  2 3x (3)",
+     "text": "5. (i) Use algebra to prove that for all x ≥ 0 3x + 1 ≥ 2 3x (3)",
      "kindGuessed": "calc"
     },
     {
@@ -602,7 +602,7 @@
        }
       }
      ],
-     "text": "6. (a) Show that the equation θ θ 3sin cos = 5 tan θ sin θ  1 2sin θ − 1 2 can be written in the form 3 sin3 θ + 10 sin2 θ − 8 sin θ = 0 (4)",
+     "text": "6. (a) Show that the equation θ θ 3sin cos = 5 tan θ sin θ ≠ 1 2sin θ − 1 2 can be written in the form 3 sin3 θ + 10 sin2 θ − 8 sin θ = 0 (4)",
      "kindGuessed": "calc"
     },
     {

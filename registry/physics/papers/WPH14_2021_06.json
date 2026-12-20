@@ -421,7 +421,7 @@
        }
       }
      ],
-     "text": "8 The diagram shows two metal plates with a potential difference V across them. The path of an electron travelling between the plates is shown. +V θ electron path 0 The electron is deviated through an angle θ. Which row of the table shows changes that will cause θ to decrease? Distance between plates V A doubled halved B doubled unchanged C halved doubled D unchanged halved",
+     "text": "8 The diagram shows two metal plates with a potential difference V across them. The path of an electron travelling between the plates is shown. +V θ electron path 0 The electron is deviated through an angle θ. Which row of the table shows changes that will cause θ to decrease? V Distance between plates A doubled halved B doubled unchanged C halved doubled D unchanged halved",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -471,7 +471,7 @@
        }
       }
      ],
-     "text": "9 A proton travelling at speed v enters a magnetic field of magnetic flux density 5.00 T, as shown. path of proton 5.00 T A force of 1.20 × 10–11 N is exerted on the proton. Which of the following gives the speed of the proton in m s–1? 1 20 . 10 3 11 A 5 00 . 1 67 . 10 3 27 1 20 . 10 3 11 B 5 00 . 1 60 . 10 3 19 C 5 00 . 1 67 . 10 3 27 1 20 . 10 3 11 3 19 5 00 . 1 60 . 10 D 3 11 1 20 . 10",
+     "text": "9 A proton travelling at speed v enters a magnetic field of magnetic flux density 5.00 T, as shown. path of proton 5.00 T A force of 1.20 × 10–11 N is exerted on the proton. Which of the following gives the speed of the proton in m s–1? × − 11 1 20 . 10 A × × − 27 5 00 . 1 67 . 10 × − 11 1 20 . 10 B × × − 19 5 00 . 1 60 . 10 × × − 27 C 5 00 . 1 67 . 10 × − 11 1 20 . 10 × × − 19 5 00 . 1 60 . 10 D × − 11 1 20 . 10",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -851,7 +851,7 @@
        }
       }
      ],
-     "text": "*14 \u0007A student carried out an investigation of Lenz’s law. A copper tube was suspended from a force meter, as shown. A magnet was released at the top of the tube. When the magnet was falling through the tube, there was an increased reading on the force meter. force meter magnet copper tube Explain why there was an increased reading on the force meter.",
+     "text": "*14 A student carried out an investigation of Lenz’s law. A copper tube was suspended from a force meter, as shown. A magnet was released at the top of the tube. When the magnet was falling through the tube, there was an increased reading on the force meter. force meter magnet copper tube Explain why there was an increased reading on the force meter.",
      "kindGuessed": "extended"
     }
    ],
@@ -1283,7 +1283,7 @@
        }
       }
      ],
-     "text": "(c) The charges at X and Y are replaced by charges of twice the magnitude. 8.0 cm 2.5 cm 2.5 cm C D X Y C and D are points between the charges. Determine the magnitude of the potential difference between points C and D. charge at X = +5.0 × 10–7 C charge at Y = –5.0 × 10–7 C (4)",
+     "text": "(c) The charges at X and Y are replaced by charges of twice the magnitude. 8.0 cm 2.5 cm 2.5 cm X C D Y C and D are points between the charges. Determine the magnitude of the potential difference between points C and D. charge at X = +5.0 × 10–7 C charge at Y = –5.0 × 10–7 C (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1453,7 +1453,7 @@
        }
       }
      ],
-     "text": "(ii) Show that the p.d V across the capacitor when it is charging is given by V = V0 – V0 e–t / RC where \u0007V0 is the e.m.f. of the battery t is the time R is the resistance of the resistor and C is the capacitance of the capacitor. (3)",
+     "text": "(ii) Show that the p.d V across the capacitor when it is charging is given by V = V0 – V0 e–t / RC where V0 is the e.m.f. of the battery t is the time R is the resistance of the resistor and C is the capacitance of the capacitor. (3)",
      "kindGuessed": "calc"
     },
     {

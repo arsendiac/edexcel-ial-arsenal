@@ -387,7 +387,7 @@
        }
       }
      ],
-     "text": ". / O 2 O 3 E \u001b Given that for the other 8 classes 7 444 . to 3 decimal places, E (b) test, at a 5% level of significance, whether or not there is evidence of an association between when the car first experienced an engine problem and the type of engine. You should state the hypotheses, the test statistic, the degrees of freedom and the critical value used for this test. (7)",
+     "text": "( ) = 2 O − E ∑ Given that for the other 8 classes 7 444 . to 3 decimal places, E (b) test, at a 5% level of significance, whether or not there is evidence of an association between when the car first experienced an engine problem and the type of engine. You should state the hypotheses, the test statistic, the degrees of freedom and the critical value used for this test. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -695,7 +695,7 @@
        }
       }
      ],
-     "text": "2 . / O E 3 The value of for the given values in the table excluding r is 5.70 to E 2 decimal places. (c) Using a 5% significance level, test whether or not a binomial distribution is a suitable model for the number of male puppies born in these 250 litters. You should state the hypotheses, the degrees of freedom and the critical value used. (7)",
+     "text": "2 ( ) O E − ∑ The value of for the given values in the table excluding r is 5.70 to E 2 decimal places. (c) Using a 5% significance level, test whether or not a binomial distribution is a suitable model for the number of male puppies born in these 250 litters. You should state the hypotheses, the degrees of freedom and the critical value used. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -887,7 +887,7 @@
        }
       }
      ],
-     "text": "14 20 aX 1 bX Given that S = aX − bX i i 1 2 and T = i O i O are each used as an unbiased 1 15 2 20 estimator of μ , where a and b are constants, (d) find the value of a and the value of b (4)",
+     "text": "14 20 ∑ ∑ aX + bX Given that S = aX − bX i i 1 2 and T = i = i = are each used as an unbiased 1 15 2 20 estimator of μ , where a and b are constants, (d) find the value of a and the value of b (4)",
      "kindGuessed": "calc"
     }
    ],

@@ -1,10 +1,11 @@
-/* Kernel, the AI helper (src/components/kernel/): floating bubble, sidebar (wide screens) / full-screen sheet (phones). */
+/* Kernel, the AI helper (src/components/kernel/): the floating bubble and window, and a full-screen sheet on phones. The
+   redesign's look, its bar button and the window beside the page are in flat.css. */
 
 /* ===== Launcher: a round bubble, bottom-right, that turns into a "minimise" chevron while the chat is open ===== */
 .kx-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:96;width:58px;height:58px;padding:0;
   border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--accent-ink);
-  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 60%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px -8px color-mix(in srgb,var(--accent) 80%,transparent),0 3px 10px var(--shadow);
+  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--accent) 70%,var(--accent-ink)),var(--accent) 60%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent-ink) 40%,transparent),0 12px 30px -8px color-mix(in srgb,var(--accent) 80%,transparent),0 3px 10px var(--shadow);
   transition:transform .35s var(--spring),box-shadow .2s}
 .kx-fab:hover{transform:scale(1.06)}
 .kx-fab:active{transform:scale(.94)}
@@ -21,23 +22,30 @@
 .kx-panel{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 72px);z-index:95;
   width:min(var(--kx-w,390px),calc(100vw - 40px));height:min(var(--kx-h,640px),calc(100dvh - 112px));display:flex;flex-direction:column;overflow:hidden;
   border-radius:20px;border:1px solid var(--rim);background:var(--solid);
-  box-shadow:0 30px 70px -20px rgba(0,0,0,.45),0 8px 24px -8px var(--shadow);
+  box-shadow:0 30px 70px -20px var(--shadow),0 8px 24px -8px var(--shadow);
   transform-origin:calc(100% - 29px) calc(100% + 44px);transform:translateY(14px) scale(.92);opacity:0;visibility:hidden;
   transition:transform .38s var(--spring),opacity .22s,visibility 0s .38s}
 .kx-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .38s var(--spring),opacity .18s,visibility 0s}
 .kx-panel.resizing{transition:none;user-select:none;-webkit-user-select:none}
-/* resize grips: the window is pinned bottom-right, so it grows from the left edge, the top edge and the top-left corner */
+/* once the student has moved or resized it (Kernel.svelte) it has a place of its own, above the bubble */
+.kx-panel.placed.placed{left:var(--kx-x);top:var(--kx-y);right:auto;bottom:auto;width:var(--kx-pw);height:var(--kx-ph);z-index:97;transform-origin:50% 0}
+/* resize grips: every edge and corner. The header moves the window. */
 .kx-grip{position:absolute;z-index:3;touch-action:none}
-.kx-grip.x{left:0;top:16px;bottom:16px;width:7px;cursor:ew-resize}
-.kx-grip.y{top:0;left:16px;right:16px;height:6px;cursor:ns-resize}
-.kx-grip.xy{left:0;top:0;width:18px;height:18px;cursor:nwse-resize}
-.kx-grip.xy::after{content:"";position:absolute;left:5px;top:5px;width:8px;height:8px;border-left:2px solid rgba(255,255,255,.55);border-top:2px solid rgba(255,255,255,.55);border-top-left-radius:4px;opacity:0;transition:opacity .2s}
-.kx-panel:hover .kx-grip.xy::after{opacity:1}
+.kx-grip:is(.n,.s){left:14px;right:14px;height:6px;cursor:ns-resize}
+.kx-grip:is(.w,.e){top:14px;bottom:14px;width:6px;cursor:ew-resize}
+/* (big enough to reach inside the rounded corner, which a pointer can't hit) */
+.kx-grip:is(.nw,.ne,.sw,.se){width:20px;height:20px;z-index:4}
+.kx-grip:is(.n,.nw,.ne){top:0}.kx-grip:is(.s,.sw,.se){bottom:0}.kx-grip:is(.w,.nw,.sw){left:0}.kx-grip:is(.e,.ne,.se){right:0}
+.kx-grip:is(.nw,.se){cursor:nwse-resize}.kx-grip:is(.ne,.sw){cursor:nesw-resize}
+.kx-panel:not(.docked) .kx-head{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.kx-panel.resizing .kx-head{cursor:grabbing}
 :root[data-motion="reduced"] .kx-panel,:root[data-motion="reduced"] .kx-fab-i{transition:none}
 
 /* Phones: the chat takes the whole screen, like Messenger; the launcher hides while it's open. */
-@media (max-width:600px){
-  .kx-grip,.kx-maxbtn{display:none}
+/* (and phones turned sideways, where a floating window would be a strip) */
+@media (max-width:600px),(max-height:500px) and (pointer:coarse){
+  .kx-grip,.kx-actions .kx-maxbtn{display:none}
+  .kx-panel:not(.docked) .kx-head{cursor:auto;touch-action:auto}
   .kx-panel{inset:0;width:100%;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top);transform-origin:bottom right;transform:translateY(30px);}
   .kx-fab{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px}
   .kx-fab.open{opacity:0;pointer-events:none}
@@ -47,15 +55,16 @@
 @media (min-width:601px) and (max-width:760px){ body.sim .kx-fab{bottom:84px} }
 
 .kx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 12px 14px;flex:none;color:var(--accent-ink);
-  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 72%,var(--ligand,#8839ef)))}
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 72%,var(--ligand)))}
 .kx-title{display:flex;align-items:center;gap:10px;min-width:0}
+.kx-title>div{min-width:0}
 .kx-title b{display:block;font-size:16px;line-height:1.15}
-.kx-beta{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10px/1.5 var(--f-mono,monospace);letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,currentColor 16%,transparent);border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.kx-beta{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 11px/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,currentColor 16%,transparent);border:1px solid color-mix(in srgb,currentColor 35%,transparent)}
 .kx-title small{display:block;font:500 12px/1.3 var(--f-body);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kx-logo{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);color:inherit}
+.kx-logo{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,currentColor 22%,transparent);color:inherit}
 .kx-logo svg{width:20px;height:20px}
-.kx-online{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#40c463;box-shadow:0 0 0 2px var(--accent)}
-.kx-online.off{background:#9ca0b0}
+.kx-online{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--accent)}
+.kx-online.off{background:var(--muted)}
 .kx-actions{display:flex;gap:2px}
 .kx-icon-btn{flex:none;display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:999px;border:1px solid transparent;background:none;
   color:var(--muted);cursor:pointer;font:600 11px/1 var(--f-mono);transition:color .2s,background-color .2s,border-color .2s}
@@ -64,7 +73,7 @@
 .kx-icon-btn svg{width:17px;height:17px}
 .kx-icon-btn.sm{min-width:30px;height:30px}
 .kx-head .kx-icon-btn{color:inherit;opacity:.9}
-.kx-head .kx-icon-btn:hover,.kx-head .kx-icon-btn.on{color:inherit;opacity:1;background:rgba(255,255,255,.2)}
+.kx-head .kx-icon-btn:hover,.kx-head .kx-icon-btn.on{color:inherit;opacity:1;background:color-mix(in srgb,currentColor 20%,transparent)}
 
 /* allowance meter */
 .kx-meter{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line);background:var(--raised);font:500 11.5px/1.3 var(--f-mono);color:var(--muted);flex:none}
@@ -74,7 +83,7 @@
 .kx-bar.low i{background:var(--bad)}
 
 .kx-body{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}
-.kx-fine{margin:0;font:500 11px/1.45 var(--f-body);color:var(--muted)}
+.kx-fine{margin:0;font:500 12px/1.45 var(--f-body);color:var(--muted)}
 .kx-msg{margin:0;font:500 12.5px/1.45 var(--f-body);color:var(--good);white-space:pre-line;overflow-wrap:anywhere}
 .kx-msg.bad{color:var(--bad)}
 .kx-link{border:0;background:none;padding:0;color:var(--accent);font:600 12.5px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -107,6 +116,8 @@
 .kx-bubble p{margin:0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .kx-bubble .kx-md{font-size:14px;line-height:1.5;overflow-x:auto}.kx-bubble .kx-md p{white-space:normal}.kx-bubble .kx-md p+p{margin-top:6px}
 .kx-photo{display:block;max-width:100%;max-height:200px;border-radius:10px;margin-bottom:6px}
+.kx-photos.many{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.kx-photos.many .kx-photo{width:100%;height:110px;object-fit:cover;margin:0}
 .kx-answer{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;max-width:92%;width:fit-content;padding:9px 13px;border-radius:16px 16px 16px 4px;
   background:color-mix(in srgb,var(--ink) 7%,var(--solid));border:1px solid var(--line)}
 .kx-answer:has(.kx-md){width:auto}
@@ -121,6 +132,19 @@
 .kx-handoff{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rim)}
 .kx-handoff .kx-fine{margin:0}
 .kx-handoff .kx-else{align-self:flex-start}
+/* the buttons under an answer */
+.kx-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0 -6px}
+.kx-acts .kx-icon-btn+.kx-fine:empty{display:none}
+.kx-acts .kx-else{margin-left:6px}
+.kx-re{border:1px solid var(--rim);background:none;border-radius:999px;padding:5px 11px;cursor:pointer;font:500 12.5px/1.4 var(--f-body);color:var(--ink);transition:border-color .2s,color .2s}
+.kx-re:disabled{opacity:.45;cursor:default}
+.kx-re[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.kx-re:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+/* editing the last message */
+.kx-pen{align-self:center;margin-right:4px}
+.kx-edit{width:100%;display:flex;flex-direction:column;gap:8px}
+.kx-edit textarea{width:100%;box-sizing:border-box;resize:none;border:1px solid var(--accent);border-radius:14px;background:var(--raised);color:var(--ink);font:500 14px/1.5 var(--f-body);padding:9px 13px;outline:none}
+.kx-edit div{display:flex;justify-content:flex-end;gap:6px}
 .kx-tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .kx-tools li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:500 11.5px/1.3 var(--f-mono)}
 .kx-tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -143,7 +167,58 @@
 .kx-md .kx-math{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%}
 .kx-md .katex-display{margin:.5em 0}
 
+/* questions in this chat */
+.kx-qs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.kx-q{display:inline-flex;align-items:center;border:1px solid var(--rim);border-radius:999px;overflow:hidden;font:500 12.5px/1.4 var(--f-body)}
+.kx-q button{border:0;background:none;color:var(--ink);font:inherit;padding:5px 4px 5px 11px;cursor:pointer}
+.kx-q button+button{padding:5px 10px 5px 4px;color:var(--muted)}
+.kx-q button:hover:not(:disabled){color:var(--accent)}
+.kx-q.on{border-color:var(--accent);background:var(--accent-soft)}
+/* words selected on the page */
+.kx-asksel{position:fixed;z-index:98;background:var(--solid);box-shadow:0 8px 22px -8px var(--shadow)}
+.kx-asksel svg{width:14px;height:14px;color:var(--accent)}
+.kx-quote{display:flex;align-items:flex-start;gap:8px;margin:0 2px 8px;padding:7px 8px 7px 11px;border-left:3px solid var(--accent);border-radius:8px;background:var(--accent-soft);font-size:12.5px;line-height:1.45}
+.kx-quote span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.kx-quote button{border:0;background:none;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:2px 4px}
+.kx-quoted{margin:0 0 6px;padding-left:9px;border-left:2px solid currentColor;font-size:13px;line-height:1.45;opacity:.9;max-height:8.7em;overflow:auto;overflow-wrap:anywhere}
+/* how to help, and quiz me */
+.kx-tools-row{display:flex;gap:6px;margin:0 2px 8px}
+.kx-help{position:relative}
+.kx-help>.kx-re{display:inline-flex;align-items:center;gap:5px}
+.kx-help>.kx-re svg{width:12px;height:12px;color:var(--muted)}
+.kx-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:6;width:min(290px,80vw);padding:5px;border:1px solid var(--rim);border-radius:14px;background:var(--solid);box-shadow:0 14px 34px -10px var(--shadow)}
+.kx-menu button{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:10px;color:var(--ink);cursor:pointer}
+.kx-menu b{display:block;font-size:13.5px}
+.kx-menu small{display:block;margin-top:1px;font:500 12px/1.4 var(--f-body);color:var(--muted)}
+.kx-menu button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.kx-menu [aria-checked="true"]{background:var(--accent-soft)}
+/* a quiz */
+.kx-quiz{width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised)}
+.kx-answer:has(.kx-quiz){width:100%;box-sizing:border-box}
+.kx-quiz header{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.kx-quiz header span{flex:none;color:var(--muted);font:600 12px/1.6 var(--f-mono)}
+.kx-qdots{display:flex;flex-wrap:wrap;gap:5px}
+.kx-qdots button{min-width:28px;height:28px;padding:0 4px;border-radius:999px;border:1px solid var(--rim);background:none;color:var(--muted);font:600 12px/1 var(--f-mono);cursor:pointer}
+.kx-qdots .right{color:var(--good);border-color:var(--good)}.kx-qdots .wrong{color:var(--bad);border-color:var(--bad)}
+.kx-qdots .on{background:var(--accent-soft);color:var(--ink);box-shadow:0 0 0 1px var(--accent)}
+.kx-qpaper{max-height:min(420px,48vh);min-height:60px;overflow-y:auto;border-radius:var(--r-sm);background:#fff}
+.kx-qpaper img{display:block;width:100%;height:auto}
+:root[data-mode="dark"] .kx-qpaper{background:var(--solid)}
+:root[data-mode="dark"] .kx-qpaper img{filter:invert(.88) hue-rotate(180deg)}
+.kx-qopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kx-qopts button{height:42px;border-radius:12px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:650 15px/1 var(--f-body);cursor:pointer}
+.kx-qopts button:hover:not([aria-disabled="true"]){border-color:var(--accent);color:var(--accent)}
+.kx-qopts [aria-disabled="true"]{cursor:default}
+.kx-qopts .right{border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.kx-qopts .wrong{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.kx-qres,.kx-qend{margin:0;font-size:13.5px;line-height:1.5}
+.kx-qres b{color:var(--good)}.kx-qres b.bad{color:var(--bad)}
+.kx-quiz .kx-acts{margin:0}
+.kx-quiz a{color:var(--accent)}
+
 /* history */
+.kx-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding:6px 8px 6px 12px;border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised);font-size:13px}
+.kx-undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kx-history{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .kx-history li{display:flex;align-items:center;gap:4px;border-radius:var(--r-md)}
 .kx-history li.current{background:var(--accent-soft)}
@@ -151,24 +226,38 @@
 .kx-hrow:hover{background:var(--accent-soft)}
 .kx-hrow b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kx-hrow small{display:block;font:500 11px/1.4 var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* (16px on touch screens, or an iPhone zooms the page in) */
+.kx-find,.kx-name input{width:100%;box-sizing:border-box;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rim);background:var(--raised);color:var(--ink);font:500 13.5px var(--f-body);outline:none;-webkit-user-select:text;user-select:text}
+.kx-find:focus,.kx-name input:focus{border-color:var(--accent)}
+@media (pointer:coarse){.kx-find,.kx-name input,.kx-edit textarea{font-size:16px}}
+.kx-name{flex:1;padding:6px 4px}
+.kx-h.kx-day{margin:18px 10px 8px}
+.kx-h.kx-day:first-of-type{margin-top:12px}
 .kx-empty{margin:20px 4px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 
 /* composer */
-.kx-composer{flex:none;border-top:1px solid var(--line);padding:10px 10px max(8px,env(safe-area-inset-bottom));background:var(--solid)}
+.kx-composer{position:relative;flex:none;border-top:1px solid var(--line);padding:10px 10px max(8px,env(safe-area-inset-bottom));background:var(--solid)}
 .kx-inputrow{display:flex;align-items:flex-end;gap:6px;border:1px solid var(--rim);background:var(--raised);border-radius:22px;padding:4px}
 .kx-inputrow:focus-within{border-color:var(--accent)}
 .kx-inputrow textarea{flex:1;min-width:0;resize:none;border:0;background:none;outline:none;color:var(--ink);font:500 14px/1.45 var(--f-body);padding:7px 4px;max-height:160px;
   -webkit-user-select:text;user-select:text}
+/* The whole row shows the focus ring, so the site's own ring would only draw a box inside it. */
+.kx-inputrow textarea:is(:focus,:focus-visible){box-shadow:none!important;outline:none}
 .kx-inputrow textarea::placeholder{color:var(--muted)}
 .kx-send{flex:none;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--accent);color:var(--accent-ink);transition:opacity .2s,transform .25s var(--spring)}
 .kx-send svg{width:17px;height:17px}
 .kx-send:disabled{opacity:.35;cursor:default}
 .kx-send:active:not(:disabled){transform:scale(.9)}
 .kx-send.stop{background:var(--ink);color:var(--bg)}
+.kx-attached{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
 .kx-attach{position:relative;display:inline-block;margin:0 0 8px 4px}
-.kx-attach img{display:block;height:64px;border-radius:10px;border:1px solid var(--rim)}
+.kx-latest{position:absolute;left:50%;top:-46px;margin-left:-18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--rim);background:var(--solid);color:var(--ink);box-shadow:0 6px 16px -6px var(--shadow)}
+.kx-latest:hover{color:var(--accent);border-color:var(--accent)}
+.kx-latest svg{width:17px;height:17px}
+.kx-drop{position:absolute;inset:8px;z-index:5;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent-soft) 60%,var(--solid));color:var(--ink);font-size:15px;pointer-events:none}
+.kx-attach img{display:block;height:64px;max-width:120px;object-fit:cover;border-radius:10px;border:1px solid var(--rim)}
 .kx-attach button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1px solid var(--rim);background:var(--solid);color:var(--ink);cursor:pointer;line-height:1}
-.kx-disclaim{text-align:center;margin-top:6px;font-size:10.5px}
+.kx-disclaim{text-align:center;margin-top:6px;font-size:11px}
 .kx-mic.on{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .kx-mic.on svg{animation:kx-pulse 1.2s ease-in-out infinite}
 :root[data-motion="reduced"] .kx-mic.on svg{animation:none}
@@ -209,7 +298,7 @@
 .kx-h{margin:0;font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .kx-seg{width:100%}
 .kx-seg button{flex:1;padding:7px 10px;font-size:13px}
-.kx-seg small{font:600 9.5px var(--f-mono);text-transform:uppercase;opacity:.7;margin-left:3px}
+.kx-seg small{font:600 11px var(--f-mono);text-transform:uppercase;opacity:.7;margin-left:3px}
 .kx-card{border:1px solid var(--rim);border-radius:var(--r-md);background:var(--raised);padding:12px 14px;width:100%}
 .kx-card p{margin:0;font-size:13.5px;line-height:1.5}
 .kx-card code{font:600 12px var(--f-mono)}
@@ -225,6 +314,17 @@
 .kx-field{display:flex;align-items:center;gap:10px;width:100%;font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .kx-field select{font-family:var(--f-body);text-transform:none;letter-spacing:0}
 .danger-btn{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--rim))}
+
+/* about me */
+.kx-units{width:100%}
+.kx-units summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:3px 0}
+.kx-units summary small{margin-left:8px;font:500 12px var(--f-mono);color:var(--muted)}
+.kx-units div{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}
+.kx-units .kx-re small{margin-left:5px;font:500 11px var(--f-mono);color:var(--muted)}
+.kx-note{width:100%;display:flex;flex-direction:column;gap:5px}
+.kx-note textarea{width:100%;box-sizing:border-box;resize:vertical;padding:8px 12px;border-radius:14px;border:1px solid var(--rim);background:var(--solid);color:var(--ink);font:500 13.5px/1.5 var(--f-body);outline:none}
+.kx-note textarea:focus{border-color:var(--accent)}
+@media (pointer:coarse){.kx-note textarea{font-size:16px}}
 
 /* "Ask Kernel" on past-paper questions */
 .kx-ask{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12.5px}
@@ -255,4 +355,20 @@
 .kx-cc-why:empty{display:none}
 .kx-howto{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .kx-cc-text{width:100%;box-sizing:border-box;border:1px solid var(--rim);border-radius:10px;background:var(--raised);color:var(--ink);font:12px/1.4 var(--f-mono);padding:8px;resize:vertical}
-@media print{ .kx-fab,.kx-panel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }
+/* "Use in your own AI" on a paper page (OwnAI.svelte): the same card, with more in it */
+.own-ai{display:inline-flex}
+.own-card{width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;gap:12px;font-size:13px}
+.own-card section{display:flex;flex-direction:column;gap:7px}
+.own-card section+section,.own-card>details{border-top:1px solid var(--line);padding-top:11px}
+.own-card h3{margin:0;font:700 13.5px/1.3 var(--f-body)}
+.own-card p{margin:0}
+.own-msg{color:var(--accent);font-weight:600}
+.own-msg:empty{display:none}
+.own-card summary,.own-set summary{cursor:pointer;font-weight:700}
+.own-tutor{display:flex;flex-direction:column;gap:9px;padding-top:9px;font-size:12.5px;line-height:1.45}
+.own-tutor p,.own-tutor ul{margin:0}
+.own-tutor ul{padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.own-me{display:flex;align-items:center;gap:8px;cursor:pointer}
+.own-me input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
+:root[data-surface="phone"] .own-card .btn,:root[data-surface="phone"] .own-tutor .btn{min-height:40px;width:auto!important}
+@media print{ .own-ai,.kx-fab,.kx-panel,.kx-asksel,.kx-scrim,.kx-ask,.kx-else{display:none !important} html.kx-open body{padding-right:0} }

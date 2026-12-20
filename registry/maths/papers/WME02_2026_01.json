@@ -207,7 +207,7 @@
        }
       }
      ],
-     "text": "(a) Show that a a 1 d 2 ( 2 3 ) x O a d 1 ( ) (5)",
+     "text": "(a) Show that a a + d 2 ( 2 3 ) x = a d + ( ) (5)",
      "kindGuessed": "calc"
     },
     {
@@ -347,7 +347,7 @@
        }
       }
      ],
-     "text": "(a) Show that mg 5 tan θ O 8 T (4)",
+     "text": "(a) Show that mg 5 tan θ = 8 T (4)",
      "kindGuessed": "calc"
     },
     {
@@ -601,7 +601,7 @@
        }
       }
      ],
-     "text": "When t = 1, P is at the point with position vector 1 \u001b i j 3 7 \u001a\u0019m. 3 (c) Find the distance OP when t = 4 (6)",
+     "text": "When t = 1, P is at the point with position vector 1 ( ) i j − 7 m. 3 (c) Find the distance OP when t = 4 (6)",
      "kindGuessed": "calc"
     }
    ],

@@ -8,7 +8,8 @@
     "build": "astro check && svelte-check --threshold warning && astro build && node scripts/a11y-check.mjs",
     "a11y": "node scripts/a11y-check.mjs",
     "preview": "astro preview",
-    "check": "astro check && svelte-check --threshold warning"
+    "check": "astro check && svelte-check --threshold warning",
+    "test:contribution": "python3 pipeline/test_contribute.py && python3 pipeline/test_contribution_guard.py && python3 pipeline/test_resource_safety.py && python3 pipeline/test_moderation_workflows.py && node scripts/test-correction-draft.mjs && node scripts/test-suggestion-draft.mjs && node scripts/test-suggestion-data.mjs && node scripts/test-contribution-post.mjs && node scripts/test-resource-registry.mjs && node scripts/test-contribution-motion.mjs && node scripts/test-contribution-sizing.mjs && node scripts/test-contribution-gateway.mjs && node scripts/test-contribution-dialog-lifecycle.mjs && node scripts/test-contribution-dialog-lifecycle.mjs https://ial-arsenal.thecodeheist.is-a.dev && node scripts/test-contribution-dialog-lifecycle.mjs https://edexcel-ial-arsenal.vercel.app"
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.6",
@@ -23,7 +24,8 @@
     "pdf-lib": "1.17.1",
     "perfect-freehand": "^1.2.3",
     "svelte": "^5.60.2",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

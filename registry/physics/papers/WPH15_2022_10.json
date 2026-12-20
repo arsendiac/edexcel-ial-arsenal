@@ -318,7 +318,7 @@
        }
       }
      ],
-     "text": "6 A graph of red shift against distance in metres was plotted for a range of nearby galaxies. The value of the gradient of the graph was 5.4 × 10–27 Which of the following expressions gives a value for the Hubble constant in s–1? A 5.4 × 10–27 3 10 × 8 B 5 4 . 10 × − 27 1 C 3 10 5 4 . 10 × 8 × × − 27 D 3 × 108 × 5.4 × 10–27",
+     "text": "6 A graph of red shift against distance in metres was plotted for a range of nearby galaxies. The value of the gradient of the graph was 5.4 × 10–27 Which of the following expressions gives a value for the Hubble constant in s–1? A 5.4 × 10–27 3 × 10 8 B 5 4 . × 10 − 27 1 C 3 × 10 8 × 5 4 . × 10 − 27 D 3 × 108 × 5.4 × 10–27",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -368,7 +368,7 @@
        }
       }
      ],
-     "text": "7 A space shuttle of mass m is returning to Earth of mass M. The space shuttle falls from a height R above the Earth, where R is equal to the radius of the Earth. Which of the following gives the change in gravitational potential energy, ΔEgrav , of the space shuttle? 1 1   A Δ E = GMm −   grav R R 2     1 1 B E = GMm − Δ   R R grav   2 GMm C E = Δ R grav GMm D E = Δ R grav 2",
+     "text": "7 A space shuttle of mass m is returning to Earth of mass M. The space shuttle falls from a height R above the Earth, where R is equal to the radius of the Earth. Which of the following gives the change in gravitational potential energy, ΔEgrav , of the space shuttle? ( 1 1 ) A Δ E = GMm − grav 2 R R ( ) 1 1 B E = GMm − Δ grav R R 2 GMm C E = Δ grav R GMm D E = Δ grav R 2",
      "answerRead": "A",
      "kindGuessed": "mcq"
     }
@@ -418,7 +418,7 @@
        }
       }
      ],
-     "text": "8 A ‘seconds’ pendulum has a period of 2 seconds. Which of the following gives the length of the pendulum in metres? π 2 A 4 × 9.81 4 × 9.81 B π 2 9.81 C 2 π 9.81 D 2 4π",
+     "text": "8 A ‘seconds’ pendulum has a period of 2 seconds. Which of the following gives the length of the pendulum in metres? π 2 A 4 × 9.81 4 × 9.81 B π 2 9.81 C π 2 9.81 D 4π 2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -468,7 +468,7 @@
        }
       }
      ],
-     "text": "9 Canopus and Sirius are two stars. Radiation from Sirius has 3 times the intensity of radiation from Canopus. The distance of Canopus from Earth is 36 times the distance of Sirius from Earth. Canopus has a luminosity LC and Sirius has a luminosity LS . Which of the following is equal to the ratio L ? C L S 2 A 1 × 1 \u001b\u001a 3 36 2 1 × B 3 \u001b\u001a 36 C 1 × ( 36 2 ) 3 D 3 × (36)2",
+     "text": "9 Canopus and Sirius are two stars. Radiation from Sirius has 3 times the intensity of radiation from Canopus. The distance of Canopus from Earth is 36 times the distance of Sirius from Earth. Canopus has a luminosity LC and Sirius has a luminosity LS . Which of the following is equal to the ratio L C ? L S 2 A 1 ×( 1 ) 3 36 2 ×( 1 ) B 3 36 C 1 × ( 36 2 ) 3 D 3 × (36)2",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -1284,7 +1284,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate the energy released, in joules, in this nuclear reaction. Mass / GeV / c2 Particle 1X 0.9396 4α 3.7274 27Al 25.1333 30P 27.9206 (4)",
+     "text": "(ii) Calculate the energy released, in joules, in this nuclear reaction. Particle Mass / GeV / c2 1X 0.9396 4α 3.7274 27Al 25.1333 30P 27.9206 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1662,7 +1662,7 @@
        }
       }
      ],
-     "text": "(b) (i) Caesium-137 decays by emitting beta radiation. Complete the nuclear equation for the decay of caesium-137. 0 ν– 55 Cs → 137 (2)",
+     "text": "(b) (i) Caesium-137 decays by emitting beta radiation. Complete the nuclear equation for the decay of caesium-137. 0 ν– 137 55 Cs → (2)",
      "kindGuessed": "short"
     },
     {

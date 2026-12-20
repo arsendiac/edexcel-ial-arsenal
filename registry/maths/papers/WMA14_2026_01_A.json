@@ -131,7 +131,7 @@
        }
       }
      ],
-     "text": "Using your answer to part (a), find the series expansion in ascending powers of x, 3, of up to and including the term in x 27 3 (b) g x O x < ( ) 1 x 2 ( 3 5 ) 5 (1)",
+     "text": "Using your answer to part (a), find the series expansion in ascending powers of x, 3, of up to and including the term in x 27 3 (b) g x = x < ( ) + x 2 ( 3 5 ) 5 (1)",
      "kindGuessed": "calc"
     },
     {
@@ -170,7 +170,7 @@
        }
       }
      ],
-     "text": "27 (c) h x O x < ( ) 3 3 x 2 ( 3 ) (2)",
+     "text": "27 (c) h x = x < ( ) 3 − x 2 ( 3 ) (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -344,7 +344,7 @@
        }
       }
      ],
-     "text": "(a) solve the differential equation to show that at 2 h O 1 bt 2 1( ) where a and b are constants to be found. (6)",
+     "text": "(a) solve the differential equation to show that at 2 h = + bt 2 1( ) where a and b are constants to be found. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -471,7 +471,7 @@
        }
       }
      ],
-     "text": "4. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Find 3 x 1 2 3 8 x x d x 3 2 4 1 giving the answer in the form a + b ln 3 where a and b are constants. (7)",
+     "text": "4. In this question you must show all stages of your working. Solutions relying on calculator technology are not acceptable. Find 3 x ∫ + 2 3 8 x x d x − 2 4 1 giving the answer in the form a + b ln 3 where a and b are constants. (7)",
      "kindGuessed": "calc"
     }
    ],
@@ -546,7 +546,7 @@
        }
       }
      ],
-     "text": "5. With respect to a fixed origin O, the lines l1 and l2 are given by the equations 2 3 2 \u001b \u001b l : r O 1 1 λ 1 \u001b \u001b 1 \u001b \u001b 3 4 \u0018 \u0017 \u0018 \u0017 10 a l : r O c 1 μ b 2 3 3 2 \u0018 \u0017 \u0018 \u0017 where a, b and c are constants and λ and μ are scalar parameters. Given that • l1 and l2 meet when λ = –2 • l1 and l2 are perpendicular find the value of a, the value of b and the value of c. (6)",
+     "text": "5. With respect to a fixed origin O, the lines l1 and l2 are given by the equations 2 − 2 () ( ) l : r = 1 + λ 1 1 3 4 10 a ( ) ( ) l : r = c + μ b 2 3 − 2 where a, b and c are constants and λ and μ are scalar parameters. Given that • l1 and l2 meet when λ = –2 • l1 and l2 are perpendicular find the value of a, the value of b and the value of c. (6)",
      "kindGuessed": "calc"
     }
    ],
@@ -621,7 +621,7 @@
        }
       }
      ],
-     "text": "(a) Use algebraic integration and the substitution u = 2x – 1 to show that x 5 1 2 ( 3 2 ) 49 x O 1 d 72 ln 3 x 3 2 1 8 2 (6)",
+     "text": "(a) Use algebraic integration and the substitution u = 2x – 1 to show that x ∫ 5 + 2 ( 3 2 ) 49 x = + d 72 ln 3 x − 2 1 8 2 (6)",
      "kindGuessed": "calc"
     },
     {
@@ -660,7 +660,7 @@
        }
       }
      ],
-     "text": "The curve C has equation x 1 3 2 y x O > 1 x 3 2 2 1 The finite region R is bounded by C, the x-axis and the lines with equations x = 2 and x = 5 The region R is rotated through 2π radians about the x-axis to form a solid of revolution. (b) Using the result from part (a), find the exact value of the volume of the solid generated. (2)",
+     "text": "The curve C has equation x + 3 2 y x = > 1 x − 2 2 1 The finite region R is bounded by C, the x-axis and the lines with equations x = 2 and x = 5 The region R is rotated through 2π radians about the x-axis to form a solid of revolution. (b) Using the result from part (a), find the exact value of the volume of the solid generated. (2)",
      "kindGuessed": "calc"
     }
    ],
@@ -826,7 +826,7 @@
        }
       }
      ],
-     "text": "The finite region S, shown shaded in Figure 1, is bounded by the curve C, the line l, the y-axis and the x-axis. (c) Show that the area of S is given by π 3 2 4 4 1 144 (sin θ cos θ 3 sin θ cos θ )d θ 0 (6)",
+     "text": "The finite region S, shown shaded in Figure 1, is bounded by the curve C, the line l, the y-axis and the x-axis. (c) Show that the area of S is given by π ∫ 3 2 4 4 + 144 (sin θ cos θ − sin θ cos θ )d θ 0 (6)",
      "kindGuessed": "calc"
     },
     {

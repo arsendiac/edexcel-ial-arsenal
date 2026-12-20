@@ -157,7 +157,7 @@
        }
       }
      ],
-     "text": "(c) y = ½f(x)½ (1)",
+     "text": "(c) y = |f(x)| (1)",
      "kindGuessed": "calc"
     }
    ],
@@ -271,7 +271,7 @@
        }
       }
      ],
-     "text": "(b) Show that the equation f(x) = 0 can be written as 2 x x 5 3 4 1 7 x O 3 x (1)",
+     "text": "(b) Show that the equation f(x) = 0 can be written as 2 x x 5 − 4 + 7 x = 3 x (1)",
      "kindGuessed": "calc"
     },
     {
@@ -322,7 +322,7 @@
        }
       }
      ],
-     "text": "The iterative formula 2 x x 5 3 4 1 7 x 1 O n n 3 n 1 x n is used to find α (c) Starting with x1 = 2 and using the iterative formula, (i) find, to 4 decimal places, the value of x2 (ii) find, to 4 decimal places, the value of α (3)",
+     "text": "The iterative formula 2 x x 5 − 4 + 7 x + = n n 3 n 1 x n is used to find α (c) Starting with x1 = 2 and using the iterative formula, (i) find, to 4 decimal places, the value of x2 (ii) find, to 4 decimal places, the value of α (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -653,7 +653,7 @@
        }
       }
      ],
-     "text": "The function g is defined by x  1 g(x) = 3 + 2 ln x –1 (c) Find g (3)",
+     "text": "The function g is defined by x ≥ 1 g(x) = 3 + 2 ln x –1 (c) Find g (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1052,7 +1052,7 @@
        }
       }
      ],
-     "text": "The curve has two turning points, at point P and point Q, also shown in Figure 1. (b) Show that, at points P and Q, 2 a x 1 b x 1 c O sin sin 0 where a, b and c are integers to be found. (4)",
+     "text": "The curve has two turning points, at point P and point Q, also shown in Figure 1. (b) Show that, at points P and Q, 2 a x + b x + c = sin sin 0 where a, b and c are integers to be found. (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1246,7 +1246,7 @@
        }
       }
      ],
-     "text": "Given also that k < 3 (c) find the equation of the normal to C at P, writing your answer in the form ax 1 by 1 c O 0, where a, b and c are integers to be found. (3)",
+     "text": "Given also that k < 3 (c) find the equation of the normal to C at P, writing your answer in the form ax + by + c = 0, where a, b and c are integers to be found. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1286,7 +1286,7 @@
        }
       }
      ],
-     "text": "(d) show, using algebraic integration that, 3 \u001b 16 ) x O λ d ln10 x 3 k 9(3 1 where λ is a constant to be found. (4)",
+     "text": "(d) show, using algebraic integration that, 3 ∫ 16 ) x = λ d ln10 x − k 9(3 1 where λ is a constant to be found. (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1520,7 +1520,7 @@
        }
       }
      ],
-     "text": "On page 24 there is a copy of Figure 2 called Diagram 1. (b) On Diagram 1, sketch the graph with equation y O x 3 1 (2) y O x Diagram 1",
+     "text": "On page 24 there is a copy of Figure 2 called Diagram 1. (b) On Diagram 1, sketch the graph with equation y = x −1 (2) y O x Diagram 1",
      "kindGuessed": "draw"
     },
     {
@@ -1559,7 +1559,7 @@
        }
       }
      ],
-     "text": "intersect at x = –3 and x = 5 Given that the graphs y 3 1 and y 2 O x O a 3 x 3 b (c) find the value of a and the value of b (4)",
+     "text": "intersect at x = –3 and x = 5 Given that the graphs y −1 and y 2 = x = a − x − b (c) find the value of a and the value of b (4)",
      "kindGuessed": "calc"
     }
    ],
@@ -1662,7 +1662,7 @@
        }
       }
      ],
-     "text": "(a) Show that the equation 3sin θ cos θ O 1 θ θ 3 θ (2 sec2 )(cos sin ) θ θ cos 1 sin can be written in the form θ θ 3sin 2 3 4cos2 O 2 (3)",
+     "text": "(a) Show that the equation 3sin θ cos θ = + θ θ − θ (2 sec2 )(cos sin ) θ θ cos + sin can be written in the form θ θ 3sin 2 − 4cos2 = 2 (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1702,7 +1702,7 @@
        }
       }
      ],
-     "text": "3 π (b) Hence solve for π x N N 2 x x 3 sin cos O 1 x x 3 x ( 2 sec 2 )(cos sin ) cos x 1 sin x giving the answer to 3 significant figures. (5)",
+     "text": "3 π (b) Hence solve for π x < < 2 x x 3 sin cos = + x x − x ( 2 sec 2 )(cos sin ) cos x + sin x giving the answer to 3 significant figures. (5)",
      "kindGuessed": "calc"
     }
    ],

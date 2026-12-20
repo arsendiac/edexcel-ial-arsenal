@@ -269,7 +269,7 @@
        }
       }
      ],
-     "text": "5 A bat is an animal that locates objects using a pulse‑echo technique. A bat emits a pulse of sound waves that travel to an object. The bat detects the reflected pulse 6.0 ms later. –1 speed of sound = 340 m s Which of the following gives the distance, in metres, of the object from the bat? A 340 × 3.0 B 340 × 6.0 C 340 × 0.0030 D 340 × 0.0060",
+     "text": "5 A bat is an animal that locates objects using a pulse‑echo technique. A bat emits a pulse of sound waves that travel to an object. The bat detects the reflected pulse 6.0 ms later. speed of sound = 340 m s –1 Which of the following gives the distance, in metres, of the object from the bat? A 340 × 3.0 B 340 × 6.0 C 340 × 0.0030 D 340 × 0.0060",
      "answerRead": "C",
      "kindGuessed": "mcq"
     }
@@ -569,7 +569,7 @@
        }
       }
      ],
-     "text": "5 m s –1 has a de Broglie wavelength 11 A particle travelling at a speed of 9.89 × 10 –10 m. of 7.37 × 10 Deduce whether this particle has a mass equal to the electron mass.",
+     "text": "11 A particle travelling at a speed of 9.89 × 10 5 m s –1 has a de Broglie wavelength of 7.37 × 10 –10 m. Deduce whether this particle has a mass equal to the electron mass.",
      "kindGuessed": "short"
     }
    ],
@@ -1140,7 +1140,7 @@
        }
       }
      ],
-     "text": "(i) Calculate the minimum efficiency of the panel of solar cells that will operate the pump. –2 intensity of sunlight on solar cells = 1040 W m (4)",
+     "text": "(i) Calculate the minimum efficiency of the panel of solar cells that will operate the pump. intensity of sunlight on solar cells = 1040 W m –2 (4)",
      "kindGuessed": "calc"
     },
     {
@@ -1558,7 +1558,7 @@
        }
       }
      ],
-     "text": "(i) Photoelectrons are released from the plate with a maximum speed 5 m s –1. of 3.51 × 10 Calculate the energy of these photoelectrons in eV. (3)",
+     "text": "(i) Photoelectrons are released from the plate with a maximum speed of 3.51 × 10 5 m s –1. Calculate the energy of these photoelectrons in eV. (3)",
      "kindGuessed": "calc"
     },
     {
@@ -1612,7 +1612,7 @@
        }
       }
      ],
-     "text": "(ii) The table shows typical values of work function for four different metals. –19 J Metal Work function / 10 Magnesium 5.89 Aluminium 6.53 Zinc 6.88 Iron 7.20 The ultraviolet light used in the experiment had a wavelength of 310 nm. Deduce which of the metals was most likely to have been used as the metal plate. (4)",
+     "text": "(ii) The table shows typical values of work function for four different metals. Metal Work function / 10 –19 J Magnesium 5.89 Aluminium 6.53 Zinc 6.88 Iron 7.20 The ultraviolet light used in the experiment had a wavelength of 310 nm. Deduce which of the metals was most likely to have been used as the metal plate. (4)",
      "kindGuessed": "short"
     },
     {

@@ -605,7 +605,7 @@
        }
       }
      ],
-     "text": "(a) Show that ( ) n x 3 − 1 n − 1 1 ( ) − n  3 I = x + 3 I 2 2 n n n n − 2 (6)",
+     "text": "(a) Show that ( ) n x 3 − 1 n − 1 1 ( ) − n ≥ 3 I = x + 3 I 2 2 n n n n − 2 (6)",
      "kindGuessed": "calc"
     },
     {
@@ -907,7 +907,7 @@
        }
       }
      ],
-     "text": "(a) Show that the length of the curve C is given by 3 ∫ 1 + x 4  2  d x   1 − x 2 1 2 (4)",
+     "text": "(a) Show that the length of the curve C is given by 3 ∫ 1 + x 4 ( 2 ) d x 1 − x 2 1 2 (4)",
      "kindGuessed": "calc"
     },
     {

@@ -280,7 +280,7 @@
        }
       }
      ],
-     "text": "(a) Show that C has Cartesian equation 12 y = x p  x  q ( 7 − x )( 1 + ) where p and q are constants to be found. (6)",
+     "text": "(a) Show that C has Cartesian equation 12 y = x p ≤ x ≤ q ( 7 − x )( 1 + ) where p and q are constants to be found. (6)",
      "kindGuessed": "calc"
     },
     {
@@ -319,7 +319,7 @@
        }
       }
      ],
-     "text": "(b) Hence, find a Cartesian equation for C in the form a c y = + p  x  q x + b x + d where a, b, c and d are constants. (3)",
+     "text": "(b) Hence, find a Cartesian equation for C in the form a c y = + p ≤ x ≤ q x + b x + d where a, b, c and d are constants. (3)",
      "kindGuessed": "calc"
     }
    ],
@@ -965,7 +965,7 @@
        }
       }
      ],
-     "text": "The line l2 has equation 3 1         r =  + μ 1 5     4   9  where μ is a scalar parameter. (b) Show that l1 and l2 do not meet. (4)",
+     "text": "The line l2 has equation 3 1 ( ) ( ) r = + μ 1 5 4 9 where μ is a scalar parameter. (b) Show that l1 and l2 do not meet. (4)",
      "kindGuessed": "calc"
     },
     {

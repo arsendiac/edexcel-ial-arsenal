@@ -3,13 +3,14 @@
      On phone (data-surface="phone"), collapses into a native 48px app bar:
      [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens native Tools Action Sheet).
      On desktop & tablet, renders the standard header & mode strip untouched. */
-  import { tick } from 'svelte';
+  import { tick, onMount } from 'svelte';
   import ThemePicker from './ThemePicker.svelte';
   import PerfPicker from './PerfPicker.svelte';
   import CommandPalette from './CommandPalette.svelte';
   import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
   import { focusTrap } from '../../lib/a11y';
+  import { initLayout, getLayout, onLayout, mapHrefToLayout, type LayoutChoice } from '../../lib/layoutChoice';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
   import { askPrompt } from '../../lib/kernel/handoff';
@@ -22,6 +23,14 @@
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
   let toolsSheet = $state(false);
+  let ly = $state<LayoutChoice>('classic');
+  const backHref = $derived(mapHrefToLayout(back.href, ly));
+
+  onMount(() => {
+    initLayout();
+    ly = getLayout();
+    return onLayout((s) => (ly = s));
+  });
 
   const manyTabs = $derived(tabs.length >= 5);
   const activeTab = $derived(tabs.find(([v]) => v === value) ?? tabs[0]);
@@ -62,7 +71,7 @@
 <header class="top" class:many-tabs={manyTabs}>
   <div class="brand">
     <div class="sim-back-row">
-      <a class="home-link" href={back.href} aria-label={`Back to ${back.label}`}>
+      <a class="home-link" href={backHref} aria-label={`Back to ${back.label}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>

@@ -1035,7 +1035,7 @@
   .ip-shapes { display: inline-flex; align-items: center; gap: 2px; }
   .ip-menu { display: inline-flex; gap: 2px; padding-left: 4px; margin-left: 2px; border-left: 1px solid var(--line); }
   .ip-dot { width: 26px; height: 26px; margin: 0 2px; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor: pointer;
-    box-shadow: inset 0 0 0 2px var(--surf, #fff); }
+    box-shadow: inset 0 0 0 2px var(--surf); }
   :global(:root[data-mode="dark"]) .ip-dot { background: var(--cd, var(--c)); }
   .ip-dot[aria-pressed="true"] { border-color: var(--accent); }
   .ip-size { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
@@ -1067,7 +1067,7 @@
   .ip-pentip b { color: var(--ink); font-weight: 600; }
   .ip-pentip .ip-btn { min-width: 28px; height: 28px; font-size: 18px; line-height: 1; }
   .ip-thick { position: absolute; z-index: 20; padding: 10px 12px 8px; border-radius: 16px; border: 1px solid var(--rim);
-    background: var(--surf, #fff); box-shadow: 0 14px 34px -14px rgba(0,0,0,.5); }
+    background: var(--surf); box-shadow: 0 14px 34px -14px rgba(0,0,0,.5); }
   .ip-thick canvas { display: block; width: 100%; height: 64px; border-radius: 10px; background: var(--raised); }
   :global(:root[data-mode="dark"]) .ip-thick canvas { background: color-mix(in srgb, var(--surf) 70%, #000); }
   .ip-thick-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -1078,7 +1078,7 @@
   .ip-ring { width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 1.5px solid var(--ink); opacity: .7; }
   .ip-thick output { min-width: 30px; text-align: right; font: 600 12px/1 var(--f-mono); color: var(--ink); }
   .ip-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 7px 12px; border-radius: 16px;
-    background: var(--ink); color: var(--bg, #fff); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
+    background: var(--ink); color: var(--bg); font-size: 12.5px; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.35; pointer-events: none; z-index: 6; }
 
   /* The toolbar floats: on the page it sticks while a long pad scrolls past (clear of the site's sticky header and
      tab bar, --ip-head / --ip-foot), and it can sit on any side (inkPrefs.bar): above or below the sheet, or down
@@ -1086,7 +1086,7 @@
   .ip-side { display: contents; }
   .ip-pentip { order: -1; }
   .ip:not(.focus) .ip-bar { position: sticky; top: calc(var(--ip-head, 0px) + 6px); z-index: 5; margin: 0; padding: 4px; border-radius: 18px;
-    border: 1px solid var(--rim); background: color-mix(in srgb, var(--surf, #fff) 88%, transparent);
+    border: 1px solid var(--rim); background: color-mix(in srgb, var(--surf) 88%, transparent);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 8px 22px -14px rgba(0,0,0,.45); }
   .ip.side-bottom .ip-bar { order: 2; }
   .ip.side-bottom:not(.focus) .ip-bar { top: auto; bottom: calc(var(--ip-foot, 0px) + 6px); }
@@ -1109,7 +1109,7 @@
   .ip.upright .ip-zoom { min-width: 34px; font-size: 10.5px; }
 
   /* focus mode: the whole screen */
-  .ip.focus { position: fixed; inset: 0; z-index: 1000; gap: 0; background: var(--bg, #fff); }
+  .ip.focus { position: fixed; inset: 0; z-index: 1000; gap: 0; background: var(--bg); }
   .ip.focus .ip-bar { padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
     border-bottom: 1px solid var(--line); background: var(--surf); }
   .ip.focus .ip-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;

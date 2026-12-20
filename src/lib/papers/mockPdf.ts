@@ -55,8 +55,10 @@ async function load(c: MockCrop): Promise<HTMLCanvasElement> {
   return cv;
 }
 
-/** The printed question number at the top-left of a question's first crop, in pixels; undefined if unsure. */
-function findNumber(cv: HTMLCanvasElement) {
+/** The printed question number at the top-left of a question's first crop, in pixels; undefined if unsure.
+    `digits` is how many digits the original number has: Chemistry's type leaves as wide a gap after a '1' as some
+    papers leave before the text, so only knowing that a digit is still to come tells the two apart. */
+function findNumber(cv: HTMLCanvasElement, digits: number) {
   const { width: w, height: h } = cv;
   const px = cv.getContext('2d')!.getImageData(0, 0, w, Math.min(h, 120)).data;
   const H = Math.min(h, 120);
@@ -77,11 +79,77 @@ function findNumber(cv: HTMLCanvasElement) {
   for (let c = c0; c < w && c < c0 + 70; c++) {
     if (col(c)) { c1 = c; gap = 0; } else if (++gap >= 6) break;
   }
+  // What can follow within a few pixels and still belong to the number: the second digit, and a colon ('17:').
+  const rowsIn = (a: number, b: number) => {
+    const ys: number[] = [];
+    for (let y = top; y < bot; y++) for (let x = a; x <= b; x++) if (ink(x, y)) { ys.push(y); break; }
+    return ys;
+  };
+  const runEnd = (a: number) => { let b = a; while (b + 1 < w && col(b + 1)) b++; return b; };
+  let d0 = c0;                                        // where the digits start: after the asterisk, if there is one
+  const firstEnd = runEnd(c0);
+  if (firstEnd < c1 && Math.max(...rowsIn(c0, firstEnd)) < top + 13) {
+    d0 = firstEnd + 1;
+    while (!col(d0)) d0++;
+  }
+  for (let k = 0; k < 2; k++) {
+    let a = c1 + 1;
+    while (a < w && a <= c1 + 10 && !col(a)) a++;
+    if (a >= w || a > c1 + 10) break;
+    const b = runEnd(a), ys = rowsIn(a, b);
+    const colon = b - a < 6 && ys.length > 0 && ys.length <= 12 && ys[ys.length - 1] - ys[0] + 1 - ys.length >= 3;
+    if (colon || (digits === 2 && c1 - d0 < 13 && b - a < 18)) c1 = b; else break;
+  }
   const width = c1 - c0;
   // A number on its own (Maths prints '4.' alone above a centred instruction or a figure) counts too: it's the
   // first thing at the top-left of a question's first crop.
-  if (width < 3 || width > 45 || bot - top > 40) return undefined;
-  return { x0: c0, y0: top, x1: c1, y1: bot };
+  // (a few rows of ink are a speck, or the tip of a number beside a tall fraction, not the number)
+  const own = rowsIn(c0, c1);
+  if (width < 3 || width > 45 || bot - top > 40 || own.length < 9) return undefined;
+  // its own top and bottom, not the line's: the tail of a 'y' further along would put the new number too low
+  return { x0: c0, y0: own[0], x1: c1, y1: own[own.length - 1] + 1 };
+}
+
+/** The number again, for the crops findNumber can't read: tall maths beside a number makes
+    its line look too high, and in '20:This' the text starts right after the colon. This looks only at the strip down the left side, and reads one printed shape
+    after another: an asterisk, the digits, then a full stop or a colon. Letters aren't taken for a number, because
+    a number has a stop after it or a clear gap. */
+function findNumberAlone(cv: HTMLCanvasElement, digits: number) {
+  const w = cv.width, H = Math.min(cv.height, 120);
+  const px = cv.getContext('2d')!.getImageData(0, 0, w, H).data;
+  const ink = (x: number, y: number) => px[(y * w + x) * 4] < INK;
+  const count = (x: number) => { let n = 0; for (let y = 0; y < H; y++) if (ink(x, y)) n++; return n; };
+  let left = 0;                                                         // the number is the left-most print
+  while (left < 60 && !count(left)) left++;
+  const strip = left + (digits === 2 ? 30 : 20);
+  const inkIn = (x0: number, x1: number, y: number) => { for (let x = x0; x < x1; x++) if (ink(x, y)) return true; return false; };
+  let top = 0;
+  while (top < H && !inkIn(left, strip, top)) top++;
+  let bot = top;
+  while (bot < H && inkIn(left, strip, bot)) bot++;
+  if (bot - top < 9 || bot - top > 26) return undefined;                 // one line of print, not a drawing
+  const col = (x: number) => { for (let y = top; y < bot; y++) if (ink(x, y)) return true; return false; };
+  const next = (x: number) => {                                         // the next printed shape from x on
+    while (x < w && !col(x)) x++;
+    let end = x;
+    while (end + 1 < w && col(end + 1)) end++;
+    const ys: number[] = [];
+    for (let y = top; y < bot; y++) if (inkIn(x, end + 1, y)) ys.push(y);
+    return { x, end, ys, tall: ys.length ? ys[ys.length - 1] - ys[0] + 1 : 0 };
+  };
+  let s = next(left);
+  const x0 = s.x;
+  if (s.tall < 12 && s.ys[0] < top + 4 && s.ys[s.ys.length - 1] < bot - 4) s = next(s.end + 1);   // the asterisk
+  const d0 = s.x;
+  if (digits === 2 && s.end - d0 < 13) s = next(s.end + 1);
+  const wide = s.end - d0;
+  if (s.tall < 9 || wide < 3 || wide > (digits === 2 ? 30 : 14)) return undefined;
+  let x1 = s.end;
+  const after = next(x1 + 1);
+  const stop = after.x - x1 < 9 && after.end - after.x < 6
+    && (after.tall < 6 || (after.ys.length <= 12 && after.tall - after.ys.length >= 3));
+  if (stop) x1 = after.end; else if (after.x - x1 < 9) return undefined;
+  return { x0, y0: top, x1, y1: bot };
 }
 
 function paintOut(cv: HTMLCanvasElement, n: NonNullable<Img['number']>) {
@@ -134,16 +202,17 @@ class Writer {
   }
   /** wrapped paragraph; returns its height */
   para(s: string, x: number, width: number, size: number, font: PDFFont, lead = 1.35) {
-    const words = s.split(' ');
-    let line = '';
-    const lines: string[] = [];
-    for (const word of words) {
-      const t = line ? `${line} ${word}` : word;
-      if (font.widthOfTextAtSize(t, size) > width && line) { lines.push(line); line = word; } else line = t;
-    }
-    if (line) lines.push(line);
+    const lines = wrap(s, width, size, font);
     for (const l of lines) { this.need(size * lead); this.text(l, x, size, font); this.y += size * lead; }
     return lines.length * size * lead;
+  }
+  /** A heading that may be too long for one line (some unit titles are). It wraps at its own size, into lines of
+      about the same length, so a title never runs off the page or leaves one word alone on its second line. */
+  heading(s: string, x: number, width: number, size: number, font: PDFFont, opts: { grey?: boolean } = {}, lead = 1.2) {
+    const count = wrap(s, width, size, font).length;
+    let fit = width;
+    while (count > 1 && fit > width / 2 && wrap(s, fit - 4, size, font).length === count) fit -= 4;
+    wrap(s, fit, size, font).forEach((l, i) => { if (i > 0) this.y += size * lead; this.text(l, x, size, font, opts); });
   }
   /** an image at print size, split at a blank row if it can't fit on one page. An image that would fit on a fresh
       page moves to one whole, unless `split` says it must start here (right under its heading) */
@@ -168,6 +237,18 @@ class Writer {
       from += rows;
     }
   }
+}
+
+/** A paragraph broken into lines that fit the width. */
+function wrap(s: string, width: number, size: number, font: PDFFont) {
+  let line = '';
+  const lines: string[] = [];
+  for (const word of s.split(' ')) {
+    const t = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(t, size) > width && line) { lines.push(line); line = word; } else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
 let lib: typeof import('pdf-lib');
@@ -279,10 +360,10 @@ function footers(w: Writer, label: string, from: number, turnOver: boolean) {
   });
 }
 
-/** The site's black-and-white logo (assets/ial-arsenal-logo-bw, served from /brand/) and name, at the top of a
+/** The site's black-and-white logo (assets/ial-arsenal-logo2-bw, served from /brand/) and name, at the top of a
     cover. The colour logo is for screens; this one prints cleanly on any printer. */
 async function logo(w: Writer) {
-  const r = await fetch('/brand/ial-arsenal-logo-bw.png');
+  const r = await fetch('/brand/ial-arsenal-logo2-bw.png');
   const s = 40;
   if (r.ok) {
     const img = await w.doc.embedPng(await r.arrayBuffer());
@@ -308,13 +389,45 @@ async function pearson(w: Writer) {
   w.text('Not produced or endorsed by Pearson.', right, 6.2, w.f.text, { right: true, grey: true, y: top + h + 13.5 });
 }
 
-function credit(w: Writer, meta: MockMeta) {
-  if (w.y > A4.h - M.bottom - 70) w.newPage();
-  w.y = A4.h - M.bottom - 58;
-  w.page.drawLine({ start: { x: M.left, y: A4.h - w.y + 6 }, end: { x: A4.w - M.right, y: A4.h - w.y + 6 }, thickness: 0.5, color: grey(0.6) });
-  w.para(`Questions and mark schemes © Pearson Education Ltd, from Pearson Edexcel International A Level past papers (each question's paper is listed in the mark scheme), collected and shared for free by PaperLords and Physics & Maths Tutor. Put together with Edexcel IAL Arsenal (ial-arsenal.thecodeheist.is-a.dev), an independent, non-commercial revision site; not produced or endorsed by Pearson.`,
-    M.left, A4.w - M.left - M.right, 7.2, w.f.text, 1.45);
-  void meta;
+/** What the foot of a cover says and how tall it is, so that what's above it can be kept clear of it. */
+function creditBand(w: Writer, meta: MockMeta) {
+  const qs = 72, gap = 16, right = A4.w - M.right;
+  const width = A4.w - M.left - M.right - (meta.url ? qs + gap : 0);
+  const credit = `Questions and mark schemes © Pearson Education Ltd, from Pearson Edexcel International A Level past papers (each question's paper is listed in the mark scheme), collected and shared for free by PaperLords and Physics & Maths Tutor. Put together with Edexcel IAL Arsenal (ial-arsenal.thecodeheist.is-a.dev), an independent, non-commercial revision site; not produced or endorsed by Pearson.`;
+  const note = meta.headed
+    ? 'The same selection in the question bank, with each question\'s mark scheme and the paper it came from.'
+    : 'The same questions (the code holds this mock\'s seed), with each question\'s mark scheme and the paper it came from.';
+  const head = meta.url ? 17 + wrap(note, width, 7.6, w.f.text).length * 7.6 * 1.4 + 5 : 0;
+  // (+2: room for rounding, or the last line of the credit spills onto a page of its own)
+  const band = Math.max(meta.url ? qs + 2 : 0, head + wrap(credit, width, 7.2, w.f.text).length * 7.2 * 1.45) + 2;
+  return { qs, right, width, credit, note, band };
+}
+
+/** The foot of a cover: a QR code at the right that opens this exact mock (its seed and options are in the link) or
+    question-bank selection on the site, where each question's mark scheme is, and the credit beside it. A printed
+    paper often travels without its mark scheme; the code gets a student back to it. Drawn in vector squares, so it
+    stays sharp however it's printed. uqr (MIT, no dependencies) is loaded only when a PDF is made. */
+async function credit(w: Writer, meta: MockMeta) {
+  const { qs, right, width, credit, note, band } = creditBand(w, meta);
+  if (w.y > A4.h - M.bottom - band - 14) w.newPage();
+  const top = A4.h - M.bottom - band;
+  w.y = top;
+  w.page.drawLine({ start: { x: M.left, y: A4.h - top + 8 }, end: { x: right, y: A4.h - top + 8 }, thickness: 0.5, color: grey(0.6) });
+  if (meta.url) {
+    const { encode } = await import('uqr');
+    const qr = encode(meta.url, { ecc: 'M', border: 0 });
+    const k = qs / qr.size, x0 = right - qs, y0 = A4.h - top - 2;
+    qr.data.forEach((row, r) => row.forEach((on, c) => {
+      // a hair over a module wide, so neighbouring squares meet without a hairline gap in some viewers
+      if (on) w.page.drawRectangle({ x: x0 + c * k, y: y0 - (r + 1) * k, width: k + 0.02, height: k + 0.02, color: grey(0) });
+    }));
+    w.y += 4;
+    w.text(meta.headed ? 'Scan to open these questions online' : 'Scan to open this mock online', M.left, 9, w.f.semi);
+    w.y += 13;
+    w.para(note, M.left, width, 7.6, w.f.text, 1.4);
+    w.y += 5;
+  }
+  w.para(credit, M.left, width, 7.2, w.f.text, 1.45);
 }
 
 /* ---- the question paper ---- */
@@ -344,8 +457,8 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   box('Candidate name', M.left, 300); box('Class', M.left + 312, 90); box('Date', M.left + 414, width - 414);
   w.y += 64;
   w.text(meta.subjectName.toUpperCase(), M.left, 11, f.mono, { grey: true }); w.y += 20;
-  w.text(ascii(meta.coverTitle ?? `${meta.unitLabel}: ${meta.unitTitle}`), M.left, 22, f.display); w.y += 32;
-  w.text(ascii(meta.coverSub ?? `Mock paper made from past ${meta.unit} questions`), M.left, 14, f.serif); w.y += 34;
+  w.heading(ascii(meta.coverTitle ?? `${meta.unitLabel}: ${meta.unitTitle}`), M.left, width, 22, f.display); w.y += 32;
+  w.heading(ascii(meta.coverSub ?? `Mock paper made from past ${meta.unit} questions`), M.left, width, 14, f.serif); w.y += 34;
   w.page.drawLine({ start: { x: M.left, y: A4.h - w.y }, end: { x: A4.w - M.right, y: A4.h - w.y }, thickness: 1.2 });
   w.y += 14;
   w.text(`Time: ${duration(meta.minutes)}`, M.left, 12.5, f.semi);
@@ -364,26 +477,34 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   w.text('Information', M.left, 13, f.display); w.y += 18;
   for (const s of [
     `The total mark for this paper is ${total}.`,
-    'The marks for each question are shown in brackets: use this as a guide to how much time to spend on it.',
+    'The marks for each question are in brackets: use them as a guide to how long to spend on it.',
     ...(questions.some((q) => q.parts.some((p) => p.kind === 'extended'))
-      ? ['Questions marked with an asterisk (*) are where your answer is marked on how clear and well structured it is, as well as on its physics.'] : []),
+      ? [`Questions marked with an asterisk (*) are where your answer is marked on how clear and well structured it is, as well as on its ${meta.subjectName.toLowerCase()}.`] : []),
   ]) { w.text('•', M.left + 4, 10.5, f.text); w.para(s, M.left + 16, width - 16, 10.5, f.text); w.y += 3; }
   // a marks grid for the teacher (not for a long bank selection: it wouldn't fit on the cover)
   if (questions.length <= 40) {
-  w.y += 14;
-  w.text('FOR THE MARKER', M.left, 8.5, f.mono, { grey: true }); w.y += 14;
-  const cols = Math.min(10, questions.length + 1), cw = width / cols, rh = 16;
-  const cells = [...questions.map((q, i) => [`Q${i + 1}`, `/${q.marks}`]), ['Total', `/${total}`]];
-  for (let i = 0; i < cells.length; i++) {
-    const r = Math.floor(i / cols), c = i % cols;
-    const x = M.left + c * cw, y = w.y + r * rh * 2.4;
-    w.page.drawRectangle({ x, y: A4.h - y - rh, width: cw, height: rh, borderColor: grey(0.4), borderWidth: 0.6, color: grey(0.93) });
-    w.page.drawRectangle({ x, y: A4.h - y - rh * 2.2, width: cw, height: rh * 1.2, borderColor: grey(0.4), borderWidth: 0.6 });
-    w.text(cells[i][0], x + 4, 8.5, f.semi, { y: y + 4 });
-    w.text(cells[i][1], x + cw - 4, 8.5, f.mono, { right: true, grey: true, y: y + rh + 8 });
+    const cells = [...questions.map((q, i) => [`Q${i + 1}`, `/${q.marks}`]), ['Total', `/${total}`]];
+    const rh = 16, step = rh * 2.4;
+    const tall = (cols: number) => Math.ceil(cells.length / cols) * step - rh * 0.2;
+    // it must end above the credit at the foot: with many questions, narrower columns make fewer rows, and if
+    // that isn't enough the grid and the credit go on a page of their own
+    const room = A4.h - M.bottom - creditBand(w, meta).band - 14 - (w.y + 28);
+    let cols = Math.min(10, cells.length);
+    while (cols < Math.min(14, cells.length) && tall(cols) > room) cols++;
+    if (tall(cols) > room) { w.newPage(); cols = Math.min(10, cells.length); } else w.y += 14;
+    w.text('FOR THE MARKER', M.left, 8.5, f.mono, { grey: true }); w.y += 14;
+    const cw = width / cols;
+    for (let i = 0; i < cells.length; i++) {
+      const r = Math.floor(i / cols), c = i % cols;
+      const x = M.left + c * cw, y = w.y + r * step;
+      w.page.drawRectangle({ x, y: A4.h - y - rh, width: cw, height: rh, borderColor: grey(0.4), borderWidth: 0.6, color: grey(0.93) });
+      w.page.drawRectangle({ x, y: A4.h - y - rh * 2.2, width: cw, height: rh * 1.2, borderColor: grey(0.4), borderWidth: 0.6 });
+      w.text(cells[i][0], x + 4, 8.5, f.semi, { y: y + 4 });
+      w.text(cells[i][1], x + cw - 4, 8.5, f.mono, { right: true, grey: true, y: y + rh + 8 });
+    }
+    w.y += tall(cols);
   }
-  }
-  credit(w, meta);
+  await credit(w, meta);
 
   // questions
   w.newPage();
@@ -416,7 +537,8 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
       const cv = imgs.get(c.src)!;
       if (!numbered && !c.src.endsWith('_lead.webp')) {
         numbered = true;
-        const num = findNumber(cv);
+        const digits = String(q.number).length;
+        const num = findNumber(cv, digits) ?? findNumberAlone(cv, digits);
         const k = cv.width * SCALE > FRAME.x1 - 3 - M.left ? (FRAME.x1 - 3 - M.left) / (cv.width * SCALE) : 1;
         if (num) {
           const own = cloneCanvas(cv);
@@ -486,7 +608,7 @@ export async function questionPaper(questions: MockQuestion[], meta: MockMeta, p
   }
   w.need(60); w.y += 20;
   w.text(`TOTAL FOR PAPER = ${total} MARKS`, A4.w - M.right, 12, f.bold, { right: true }); w.y += 30;
-  w.text('END', A4.w / 2, 12, f.bold, { right: false });
+  w.text('END', (A4.w - f.bold.widthOfTextAtSize('END', 12)) / 2, 12, f.bold);
   footers(w, `${meta.name ?? `${meta.unit} mock paper`} · Edexcel IAL Arsenal`, 1, true);
   return doc.save();
 }
@@ -516,8 +638,8 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
 
   w.newPage();
   await logo(w);
-  w.text(meta.coverTitle ? `${meta.subjectName.toUpperCase()} · ${ascii(meta.coverTitle).toUpperCase()}`
-    : `${meta.subjectName.toUpperCase()} · ${meta.unitLabel.toUpperCase()}: ${ascii(meta.unitTitle)}`, M.left, 10, f.mono, { grey: true }); w.y += 20;
+  w.heading(meta.coverTitle ? `${meta.subjectName.toUpperCase()} · ${ascii(meta.coverTitle).toUpperCase()}`
+    : `${meta.subjectName.toUpperCase()} · ${meta.unitLabel.toUpperCase()}: ${ascii(meta.unitTitle)}`, M.left, width, 10, f.mono, { grey: true }, 1.4); w.y += 20;
   w.text(`${meta.name ?? 'Mock paper'}: mark scheme`, M.left, 22, f.display); w.y += 30;
   w.text(`Total marks: ${total}    Time: ${duration(meta.minutes)}`, M.left, 12, f.semi); w.y += 26;
   w.para(meta.headed
@@ -531,7 +653,7 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
   };
   head(w.y); w.y += 16;
   for (const [i, q] of questions.entries()) {
-    w.need(16);
+    if (w.left < 16) { w.newPage(); head(w.y); w.y += 16; }   // the column names again on each page
     const mcq = q.parts.length === 1 && q.parts[0].kind === 'mcq' ? q.parts[0].answer ?? '' : '';
     w.text(String(i + 1), M.left, 9.5, f.mono);
     w.text(longSource(q.source), M.left + 70, 9.5, f.text);
@@ -540,9 +662,9 @@ export async function markScheme(questions: MockQuestion[], meta: MockMeta, prog
     w.text(mcq, M.left + 420, 9.5, f.semi);
     w.y += 15;
   }
-  w.y += 8;
-  w.text(`Total: ${total}`, M.left + 370, 9.5, f.semi);
-  credit(w, meta);
+  w.y += 8; w.need(14);
+  w.text(`Total: ${total}`, M.left + 370, 9.5, f.semi); w.y += 14;
+  await credit(w, meta);
 
   /* A heading must sit on the same page as the start of what it heads: a question's title left at the foot of one
      page with its rows on the next confused students. So before a heading, make room for it and for the first crop

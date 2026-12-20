@@ -38,7 +38,7 @@ The site has no server, database or accounts of its own, so the problems that ma
 - **secrets** committed to the repository by mistake.
 
 These aren't security problems, but please still report them through the
-[suggestion forms](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/new/choose):
+[Contribute page](https://ial-arsenal.thecodeheist.is-a.dev/contribute/):
 
 - a wrong answer, mark scheme or explanation on a past paper (to students this matters just as much!);
 - broken links, or a resource that has gone bad.

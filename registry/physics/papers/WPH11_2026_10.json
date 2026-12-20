@@ -329,7 +329,7 @@
       }
      ],
      "ms": [],
-     "text": "9 The graph shows the relationship between force and extension for a metal wire. 15 10 Force / N 5 0 0.000 0.002 0.004 0.006 0.008 0.010 Extension / m Which of the following expressions gives the change in elastic strain energy in J when the force increases from 5 N to 10 N? 10 − 5 A 0 008 . − 0 004 . 0 008 . − 0 004 . B 10 − 5 5 1 10 \u001b . / C \u001a\u0019 \u0018 0 008 . 3 0 004 . 2 D (10 × 0.008) – (5 × 0.004)",
+     "text": "9 The graph shows the relationship between force and extension for a metal wire. 15 10 Force / N 5 0 0.000 0.002 0.004 0.006 0.008 0.010 Extension / m Which of the following expressions gives the change in elastic strain energy in J when the force increases from 5 N to 10 N? 10 − 5 A 0 008 . − 0 004 . 0 008 . − 0 004 . B 10 − 5 ( 5 + 10 ) ( ) C × 0 008 . − 0 004 . 2 D (10 × 0.008) – (5 × 0.004)",
      "kindGuessed": "mcq"
     }
    ],
@@ -977,7 +977,7 @@
       }
      ],
      "ms": [],
-     "text": "(c) As the dog jumps, the force F of the paddleboard on the dog is 410 N. The force acts at an angle of 56° to the horizontal, as shown. 410 N Not to scale 56 The weight of the dog is 177 N. Determine the magnitude of the resultant force on the dog using a scaled vector diagram. (4)",
+     "text": "(c) As the dog jumps, the force F of the paddleboard on the dog is 410 N. The force acts at an angle of 56° to the horizontal, as shown. 410 N Not to scale 56° The weight of the dog is 177 N. Determine the magnitude of the resultant force on the dog using a scaled vector diagram. (4)",
      "kindGuessed": "calc"
     }
    ],

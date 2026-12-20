@@ -524,7 +524,7 @@
        }
       }
      ],
-     "text": "9 The equation for the complete combustion of propan-1-ol is shown. C3H7OH(l) + 4½O2(g) ® 3CO2(g) + 4H2O(l) 2.00 × 10−3 mol of propan-1-ol undergoes complete combustion. What mass of carbon dioxide is formed? A 0.0293 g B 0.0880 g C 0.132 g D 0.264 g",
+     "text": "9 The equation for the complete combustion of propan-1-ol is shown. C3H7OH(l) + 4½O2(g) → 3CO2(g) + 4H2O(l) 2.00 × 10−3 mol of propan-1-ol undergoes complete combustion. What mass of carbon dioxide is formed? A 0.0293 g B 0.0880 g C 0.132 g D 0.264 g",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -730,7 +730,7 @@
        }
       }
      ],
-     "text": "12 Which reaction is not a redox reaction? A 4KClO3(s) ® 3KClO4(s) + KCl(s) B 2HCl(aq) + Ba(OH)2(aq) ® BaCl2(aq) + 2H2O(l) C Zn(s) + CuSO4(aq) ® ZnSO4(aq) + Cu(s) D Cl2(g) + H2O(l) ® HCl(aq) + HClO(aq)",
+     "text": "12 Which reaction is not a redox reaction? A 4KClO3(s) → 3KClO4(s) + KCl(s) B 2HCl(aq) + Ba(OH)2(aq) → BaCl2(aq) + 2H2O(l) C Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s) D Cl2(g) + H2O(l) → HCl(aq) + HClO(aq)",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1374,7 +1374,7 @@
        }
       }
      ],
-     "text": "(ii) Calculate a value for the enthalpy change of combustion of methanol, using the information in the table and the equation shown. (3) CH3OH + 1½O2 ® CO2 + 2H2O C–H C–O O–H O=O C=O Mean bond enthalpy 413 358 464 498 805 / kJ mol−1",
+     "text": "(ii) Calculate a value for the enthalpy change of combustion of methanol, using the information in the table and the equation shown. (3) CH3OH + 1½O2 → CO2 + 2H2O C–H C–O O–H O=O C=O Mean bond enthalpy 413 358 464 498 805 / kJ mol−1",
      "kindGuessed": "calc"
     },
     {
@@ -1414,7 +1414,7 @@
        }
       }
      ],
-     "text": "(c) Enthalpy changes of combustion can be used to calculate the enthalpy change of formation of a compound. Standard enthalpy change of combustion, Substance ∆c H / kJ mol−1 C(s,graphite) –394 H2(g) –286 CH3CHO(g) –1167 Complete the Hess cycle and use it to calculate the standard enthalpy change of formation for ethanal, CH3CHO. (3) 2C(s, graphite) + 2H2(g) + ½O2(g) ® CH3CHO(g)",
+     "text": "(c) Enthalpy changes of combustion can be used to calculate the enthalpy change of formation of a compound. Standard enthalpy change of combustion, Substance ∆c H / kJ mol−1 C(s,graphite) –394 H2(g) –286 CH3CHO(g) –1167 Complete the Hess cycle and use it to calculate the standard enthalpy change of formation for ethanal, CH3CHO. (3) 2C(s, graphite) + 2H2(g) + ½O2(g) → CH3CHO(g)",
      "kindGuessed": "short"
     }
    ],
@@ -1588,7 +1588,7 @@
        }
       }
      ],
-     "text": "(b) The equation for the hydrolysis of 1-chloropropane by aqueous hydroxide ions is shown. CH3CH2CH2Cl + OH− ® CH3CH2CH2OH + Cl− Give the mechanism for this hydrolysis. Include curly arrows, and relevant dipoles and lone pairs. (2)",
+     "text": "(b) The equation for the hydrolysis of 1-chloropropane by aqueous hydroxide ions is shown. CH3CH2CH2Cl + OH− → CH3CH2CH2OH + Cl− Give the mechanism for this hydrolysis. Include curly arrows, and relevant dipoles and lone pairs. (2)",
      "kindGuessed": "short"
     },
     {

@@ -268,7 +268,7 @@
        }
       }
      ],
-     "text": "5 The enthalpy change of solution of sodium sulfate, Na2SO4 , may be calculated using three pieces of data. Which of these pieces of data is not required? A lattice energy of Na2SO4 B enthalpy change of formation of Na2SO4 C enthalpy change of hydration of Na+ D 2− enthalpy change of hydration of SO4",
+     "text": "5 The enthalpy change of solution of sodium sulfate, Na2SO4 , may be calculated using three pieces of data. Which of these pieces of data is not required? A lattice energy of Na2SO4 B enthalpy change of formation of Na2SO4 C enthalpy change of hydration of Na+ D enthalpy change of hydration of SO4 2−",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -523,7 +523,7 @@
        }
       }
      ],
-     "text": "9 Which of these structures is not identical to the others? OH H3C OH OH CH2CH3 Cl C C C Cl CH2CH3 C CH2CH3 Cl Cl H3CH2C CH3 CH3 H3C OH Structure A Structure B Structure C Structure D A Structure A B Structure B C Structure C D Structure D",
+     "text": "9 Which of these structures is not identical to the others? OH H3C OH OH Cl CH2CH3 C C C Cl CH2CH3 C Cl CH2CH3 Cl H3CH2C CH3 CH3 H3C OH Structure A Structure B Structure C Structure D A Structure A B Structure B C Structure C D Structure D",
      "answerRead": "D",
      "kindGuessed": "mcq"
     }
@@ -629,7 +629,7 @@
        }
       }
      ],
-     "text": "(b) Four groups of students warmed samples of menthol with sodium dichromate(VI) in acid. They purified the reaction mixture and carried out a series of tests on the organic product. The findings of each group are shown. Qualitative test Add Warm with Add Group 2,4-dinitrophenylhydrazine Fehling’s solution PCl5 One    Two    Three    Four    A tick shows a positive result; a cross shows a negative result. Which group recorded the results expected? (1) A One B Two C Three D Four",
+     "text": "(b) Four groups of students warmed samples of menthol with sodium dichromate(VI) in acid. They purified the reaction mixture and carried out a series of tests on the organic product. The findings of each group are shown. Qualitative test Add Warm with Add Group 2,4-dinitrophenylhydrazine Fehling’s solution PCl5 One ✓ ✗ ✓ Two ✓ ✗ ✗ Three ✓ ✓ ✗ Four ✗ ✗ ✓ A tick shows a positive result; a cross shows a negative result. Which group recorded the results expected? (1) A One B Two C Three D Four",
      "answerRead": "B",
      "kindGuessed": "mcq"
     }
@@ -1317,7 +1317,7 @@
        }
       }
      ],
-     "text": "(ii) Determine the activation energy, Ea , in kJ mol–1, by plotting a graph of ln (1 ÷ t) against 1 ÷ T on the grid in your Answer Book. You should include the value of the gradient of the line and its units. The Arrhenius equation for this experiment can be expressed as E a \u001b 1 R = 8.31 J K–1 mol–1 ln( 1 t ) O 3 1 constant R T (7)",
+     "text": "(ii) Determine the activation energy, Ea , in kJ mol–1, by plotting a graph of ln (1 ÷ t) against 1 ÷ T on the grid in your Answer Book. You should include the value of the gradient of the line and its units. The Arrhenius equation for this experiment can be expressed as E a × 1 ln( 1 ÷ t ) = − + constant R = 8.31 J K–1 mol–1 R T (7)",
      "kindGuessed": "calc"
     },
     {
@@ -1796,7 +1796,7 @@
        }
       }
      ],
-     "text": "(iii) Calculate the minimum temperature, in kelvin, to which the nitrosyl chloride must be heated for the reaction to be feasible. d [Data: ΔS system , = +40.4 J K–1 mol–1] (2)",
+     "text": "(iii) Calculate the minimum temperature, in kelvin, to which the nitrosyl chloride must be heated for the reaction to be feasible. [Data: ΔS ⦵ system , = +40.4 J K–1 mol–1] (2)",
      "kindGuessed": "calc"
     }
    ],
