@@ -17,6 +17,8 @@
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   type DrawerPane = 'stock' | 'notebook';
   let drawerOpen = $state(false), pane = $state<DrawerPane>('stock');
+  type PaneSwitch = { card: string; lastEntry: Bench['entries'][number] | undefined };
+  let peerSwitch = $state.raw<PaneSwitch>();
   let viewportHeight = $state(720);
   let openingPane = $state<DrawerPane>('stock');
   const peekHeight = $derived.by(() => {
@@ -47,7 +49,16 @@
     // Keep this opening height while switching content in the already open
     // drawer. Neither opening nor switching moves or scales the bench.
     openingPane = next;
+    peerSwitch = undefined;
     measureDrawer();
+  }
+
+  function setDrawerPane(next: DrawerPane) {
+    if (next === pane) return;
+    // On a peer switch, animate the pane once rather than replaying the
+    // notebook card/entry intros. A genuinely new observation can still animate.
+    peerSwitch = drawerOpen ? { card: notebookCard, lastEntry: bench.entries.at(-1) } : undefined;
+    pane = next;
   }
 
   function chooseStock(id: string, e: MouseEvent) {
@@ -78,6 +89,7 @@
   });
 
   const H = $derived(bench.hidden);
+  const notebookCard = $derived(bench.cur + H + bench.entries.length);
   const S = $derived(SP[bench.cur]);
   const d = $derived(dOf(S));
   const rgLabel = (r: ReagentId, amt: Amount) => `${chem(RG[r].f)}${AMT[amt] ? ` <em>${AMT[amt]}</em>` : ''}`;
@@ -187,10 +199,10 @@
   {/if}
 </main>
 
-{#snippet notebookContent()}
+{#snippet notebookContent(switching?: PaneSwitch)}
   <div class="ph"><h2>In the tube</h2></div>
-  {#key bench.cur + H + bench.entries.length}
-    <div class="spcard swap">
+  {#key notebookCard}
+    <div class="spcard" class:swap={switching?.card !== notebookCard}>
       {#if H}
         <div class="sp-f">Unknown</div>
         <p class="sp-n">Formula, oxidation state and equations stay hidden until you identify the ion.</p>
@@ -212,7 +224,7 @@
   <ol class="log" bind:this={log}>
     {#each newestFirst as { e, i } (i + ':' + e.kind + e.sp)}
       {@const ES = SP[e.sp]}
-      <li class="entry" class:fresh={i === bench.entries.length - 1}>
+      <li class="entry" class:fresh={i === bench.entries.length - 1 && e !== switching?.lastEntry}>
         <div class="e-head">
           <span class="e-n">{String(i + 1).padStart(2, '0')}</span>
           {#if e.kind === 'start'}
@@ -238,14 +250,14 @@
 {/snippet}
 
 {#if mobileDrawer}
-  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane snapPoints
+  <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane={() => pane, setDrawerPane} snapPoints
     external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, showDock: true, persistentDock: true, beforeOpen: prepareBench }}
     panes={drawerPanes}>
     {#snippet content(p)}
       {#if p === 'stock'}
-        <div class="dblock-stock-choices">{@render stockChoices()}</div>
+        <div class="dblock-stock-choices" class:dblock-peer-enter={peerSwitch}>{@render stockChoices()}</div>
       {:else}
-        <div class="dblock-notebook-reading">{@render notebookContent()}</div>
+        <div class="dblock-notebook-reading" class:dblock-peer-enter={peerSwitch}>{@render notebookContent(peerSwitch)}</div>
       {/if}
     {/snippet}
   </BottomDrawer>
