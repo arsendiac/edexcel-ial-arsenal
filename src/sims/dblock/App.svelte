@@ -54,8 +54,13 @@
       const stage = benchEl?.querySelector<HTMLElement>(':scope > .layout[data-dblock-drawer]');
       if (!stage) { fadeIn(benchEl); return; }
       fadeIn(stage);
-      const pill = stage.nextElementSibling?.querySelector<HTMLElement>('.drawer-dock-tabs');
-      if (!isReducedMotion() && pill?.animate) {
+      const dock = stage.nextElementSibling?.querySelector<HTMLElement>('.drawer-persistent-dock');
+      const pill = dock?.querySelector<HTMLElement>('.drawer-dock-tabs');
+      // An MPA fallback may already be bringing back this same dock.
+      const restoring = dock?.getAnimations?.().some((animation) =>
+        'animationName' in animation && animation.animationName === 'dblock-dock-restore',
+      );
+      if (!isReducedMotion() && pill?.animate && !restoring) {
         const motion = pill.animate(
           [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: 250, easing: 'cubic-bezier(.2,.8,.25,1)' },
