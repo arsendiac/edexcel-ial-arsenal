@@ -16,6 +16,9 @@
 .kinetics-drawer.kn-collide .collision-mb-layout{padding-inline:0}
 .kinetics-drawer.kn-collide .sheet-body .collision-mb-layout>.plotbox{margin-inline:0;padding-inline:0;min-width:0}
 .kinetics-drawer.kn-collide .collision-mb-layout :is(.mbctl,.t2ctl){margin-inline:12px}
+/* These three chart toggles should wrap instead of using the shared phone picker carousel. */
+.kinetics-drawer.kn-collide .sheet-body .collision-mb-layout .mbctl{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
+.kinetics-drawer.kn-collide .sheet-body .collision-mb-layout .mbctl>button{max-width:100%;white-space:normal;overflow-wrap:anywhere;scroll-snap-align:none}
 .kinetics-drawer.kn-collide .collision-mb-summary{padding-inline:12px}
 
 .kn-collide .factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:0 16px 16px}
