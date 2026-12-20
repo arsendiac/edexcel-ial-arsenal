@@ -56,6 +56,8 @@
   /* phones: on Lab and Synthesis the compounds and reagents move into a bottom drawer */
   let phone = $state(false), beta = $state(false), phoneSurface = $state(false);
   const snapDrawer = $derived(beta && phoneSurface);
+  // Preview-only A/B: keep the full inventory as the control on the same build.
+  const fewCards = new URLSearchParams(location.search).get('drawer-test') === 'six';
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   let drawerOpen = $state(false), pane = $state<'c' | 'r'>('c');
   let viewportHeight = $state(720);
@@ -113,7 +115,7 @@
     } : undefined}
     panes={[['c', 'Compounds', ICON_C, count || undefined], ['r', 'Reagents', ICON_R]]}>
     {#snippet content(p)}
-      {#if p === 'c'}{#if app.tab === 'lab'}<Inventory />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}
+      {#if p === 'c'}{#if app.tab === 'lab'}<Inventory cardLimit={snapDrawer && fewCards ? 6 : undefined} />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}
     {/snippet}
   </BottomDrawer>
 {/if}

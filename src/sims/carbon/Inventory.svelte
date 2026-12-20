@@ -8,6 +8,7 @@
   import { useCarbon } from './app.svelte';
   import CompoundCard from './CompoundCard.svelte';
 
+  let { cardLimit }: { cardLimit?: number } = $props();
   const app = useCarbon();
   let group = $state('all'), q = $state('');
   let grid: HTMLElement;
@@ -21,6 +22,7 @@
     return ORDER.filter((id) => found.has(id) || (app.prefs.free && LABSET.has(id)))
       .filter((id) => (!g || g.includes(CP[id].cls)) && (!s || CP[id].n.toLowerCase().includes(s) || CP[id].st.toLowerCase().includes(s) || CLASSN[CP[id].cls].toLowerCase().includes(s)));
   });
+  const visibleList = $derived(cardLimit === undefined ? list : list.slice(0, cardLimit));
   const left = $derived(LABSET.size - app.labFound);
   async function redraw() { await tick(); enter(grid, '.cc', '--i', 14); }
   // new discoveries pop into the grid
@@ -39,7 +41,7 @@
   </div>
 </div>
 <div class="inv-grid" bind:this={grid}>
-  {#each list as id (id)}<CompoundCard {id} fresh={app.freshIds.includes(id)} />{/each}
+  {#each visibleList as id (id)}<CompoundCard {id} fresh={app.freshIds.includes(id)} />{/each}
   {#if !list.length}<p class="lockmsg">Nothing here yet{q ? ` matching “${q}”` : ''}. {app.prefs.free ? '' : 'React compounds to discover more.'}</p>{/if}
   {#if !app.prefs.free && !q && group === 'all' && left > 0}<div class="cc cc-ghost">{left} more<br />to discover</div>{/if}
 </div>
