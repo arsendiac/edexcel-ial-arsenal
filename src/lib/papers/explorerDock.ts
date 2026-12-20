@@ -10,6 +10,7 @@
    The choices are shared by all four pages and applied before first paint by explorerBoot.ts. */
 import { store } from '../util';
 import { onSurface } from '../surface';
+import { paperQuestionsSheet } from './paperQuestionsSheet';
 
 type Mode = 'side' | 'drop';
 
@@ -27,7 +28,7 @@ let bringBack: (() => boolean) | null = null;
 export function toggleExplorer(open: boolean): boolean {
   if (open) return false;
   if (bringBack?.()) return false;
-  placeDrop();
+  if (!paperQuestionsSheet()) placeDrop();
   return true;
 }
 

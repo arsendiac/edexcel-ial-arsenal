@@ -19,6 +19,8 @@
   } from '../../lib/kernel/voice';
   import { store } from '../../lib/util';
   import { getLayout, mapHrefToLayout } from '../../lib/layoutChoice';
+  import { focusTrap } from '../../lib/a11y';
+  import { panelVisualViewport, watchMobileBetaPanel } from '../../lib/ui/mobileBetaPanels';
   import { onScreen } from '../../lib/kernel/view';
   import { getPaper } from '../../lib/kernel/data';
   import { side, startSide, sideReady, takeSide, leaveSide, lineUp, sideDrag, sideKey } from '../../lib/ui/sideWindow.svelte';
@@ -211,6 +213,16 @@
   let win = $state({ w: 0, h: 0, sheet: false });
   let resizing = $state(false);
   let panel = $state<HTMLElement>();
+  let mobileBeta = $state(false);
+  onMount(() => watchMobileBetaPanel((value) => (mobileBeta = value)));
+  $effect(() => {
+    if (!mobileBeta || !kernel.open || !panel) return;
+    const node = panel;
+    const viewport = panelVisualViewport(node);
+    const trap = focusTrap(node);
+    void tick().then(() => { if (kernel.open && !node.contains(document.activeElement)) node.focus({ preventScroll: true }); });
+    return () => { viewport(); trap.destroy(); };
+  });
   const maxed = $derived(!!size && size.w >= 9999);
   const placed = $derived.by(() => {
     if (!size || maxed || size.x === undefined || size.y === undefined || win.sheet || !win.w) return null;
@@ -222,7 +234,7 @@
 
   /** A drag of the window: 'move', or the edges being pulled ('n', 'se', …). */
   function startDrag(e: PointerEvent, what: string) {
-    if (e.button !== 0 || !panel || docked || win.sheet) return;
+    if (e.button !== 0 || !panel || docked || win.sheet || mobileBeta) return;
     if (what === 'move' && (e.target as Element).closest('button')) return;
     e.preventDefault();
     measure();
@@ -340,7 +352,7 @@
   $effect(() => { if (kernel.open && input) untrack(grow); });
   $effect(() => {
     // (once signed in: until then the box is disabled and can't take the focus)
-    if (kernel.open && ready && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
+    if (!mobileBeta && kernel.open && ready && kernel.view === 'chat' && matchMedia('(min-width: 761px)').matches) tick().then(() => input?.focus());
   });
 
   function onScroll() {
@@ -456,7 +468,7 @@
   function onLink(e: MouseEvent) {
     const a = (e.target as Element).closest?.<HTMLAnchorElement>('.kx-md a[href]');
     if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (win.sheet) closeKernel();
+    if (win.sheet || mobileBeta) closeKernel();
   }
   // a deleted chat can be brought back until the list is left
   let gone = $state.raw<KChat | null>(null);
@@ -544,8 +556,14 @@
   {#if kernel.busy && !kernel.open}<i class="kx-fab-dot" aria-hidden="true"></i>{/if}
 </button>
 
+{#if mobileBeta && kernel.open}
+  <div class="beta-kernel-scrim" role="presentation" onclick={closeKernel}></div>
+{/if}
+
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_interactive_supports_focus -->
-<div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!docked && !!placed} class:resizing role="dialog" aria-label="Kernel, the AI helper" inert={!kernel.open}
+<div id="kernel-panel" class="kx-panel" class:open={kernel.open} class:docked class:placed={!mobileBeta && !docked && !!placed} class:resizing class:mobile-beta-kernel={mobileBeta}
+  role="dialog" aria-modal={mobileBeta && kernel.open ? true : undefined} aria-label="Kernel, the AI helper"
+  tabindex={mobileBeta ? -1 : undefined} inert={!kernel.open}
   onpointerenter={lookAround} onfocusin={lookAround}
   ondragover={dragOver} ondragleave={dragLeave} ondrop={drop}
   bind:this={panel} style:--kx-w={size ? size.w + 'px' : null} style:--kx-h={size ? size.h + 'px' : null}
@@ -562,7 +580,7 @@
     {/each}
   {/if}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <header class="kx-head" onpointerdown={(e) => startDrag(e, 'move')} ondblclick={(e) => { if (!(e.target as Element).closest('button')) toggleMax(); }}>
+  <header class="kx-head" onpointerdown={(e) => startDrag(e, 'move')} ondblclick={(e) => { if (!mobileBeta && !(e.target as Element).closest('button')) toggleMax(); }}>
     {#if docked}<SideTabs me="kernel" />{/if}
     <div class="kx-title" class:sr-only={docked}>
       <span class="kx-logo">{@render sparkle()}<i class="kx-online" class:off={!ready} aria-hidden="true"></i></span>
@@ -889,3 +907,20 @@
   {/if}
   {#if dropping}<div class="kx-drop" aria-hidden="true"><b>Drop your pictures here</b></div>{/if}
 </div>
+
+<style>
+  .beta-kernel-scrim{position:fixed;inset:0;z-index:124;background:color-mix(in srgb,var(--shadow) 48%,transparent)}
+  .kx-panel.mobile-beta-kernel{inset:var(--beta-panel-top,0px) 0 auto;width:100%;
+    height:min(90dvh,var(--beta-panel-vh,100dvh));z-index:125;box-sizing:border-box;
+    border:0;border-bottom:1px solid var(--rim);border-radius:0 0 var(--r-xl) var(--r-xl);
+    padding-top:env(safe-area-inset-top,0px);transform-origin:50% 0;transform:translateY(-20px);
+    transition:transform 180ms var(--ease-out),opacity 180ms,visibility 0s 180ms}
+  .kx-panel.mobile-beta-kernel.open{transform:none;transition-delay:0s}
+  .kx-panel.mobile-beta-kernel .kx-head{cursor:auto;touch-action:auto}
+  .mobile-beta-kernel :is(.kx-grip,.kx-maxbtn){display:none}
+  .mobile-beta-kernel .kx-body{min-height:0;overscroll-behavior:contain;scrollbar-width:none}
+  .mobile-beta-kernel .kx-body::-webkit-scrollbar{display:none}
+  .mobile-beta-kernel .kx-composer textarea{font-size:16px}
+  :global(:root[data-motion="reduced"]) .kx-panel.mobile-beta-kernel{transition:none}
+  @media(prefers-reduced-motion:reduce){.kx-panel.mobile-beta-kernel{transition:none}}
+</style>

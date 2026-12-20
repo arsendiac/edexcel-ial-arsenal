@@ -72,8 +72,8 @@
 {#if open && summary}
   {@const acc = summary.totalAttempted > 0 ? Math.round((summary.totalRight / summary.totalAttempted) * 100) : 0}
   {@const labs = summary.labs}
-  <div class="modal-bg" role="presentation" onclick={close}>
-    <div class="modal-box glass pr-modal" role="dialog" aria-modal="true" aria-label="Revision progress and backup" tabindex="-1" use:focusTrap={close} onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
+  <div class="modal-bg beta-reference-scrim" role="presentation" onclick={close}>
+    <div class="modal-box glass pr-modal beta-reference-sheet" role="dialog" aria-modal="true" aria-label="Revision progress and backup" tabindex="-1" use:focusTrap={close} onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.key === 'Escape' && close()}>
       <div class="modal-head">
         <div>
           <span class="eyebrow">Stored locally · Zero accounts</span>
@@ -89,7 +89,7 @@
         <div class="pr-stat"><small>Best streak</small><b>{summary.bestStreak}</b></div>
       </div>
 
-      <div class="modal-body pr-body">
+      <div class="modal-body pr-body beta-reference-scroll">
         {#each SUBJECTS.filter((s) => labs.some((l) => l.subject === s.id)) as subj}
           <div class="pr-sec">
             <span class="pp-lbl">{subj.name}</span>

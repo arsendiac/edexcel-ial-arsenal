@@ -15,6 +15,8 @@
   import { checkVersion, refresh } from '../../lib/update';
   import ProgressModal from './ProgressModal.svelte';
   import KeyboardHelp from './KeyboardHelp.svelte';
+  import { isPhoneBeta } from './settingsHelpSheet';
+  import '../../styles/settings-help-sheet.css';
 
   let t = $state<ThemeState | null>(null);
   let p = $state<PerfState | null>(null);
@@ -126,6 +128,13 @@
     a11yHeading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
+  async function openReference(name: 'arsenal-progress' | 'arsenal-shortcuts') {
+    open = false;
+    // Release this sheet's focus trap before focusing the next one.
+    if (isPhoneBeta()) await tick();
+    window.dispatchEvent(new CustomEvent(name));
+  }
+
   function pickLayout(next: LayoutChoice) {
     if (ly === next && document.documentElement.hasAttribute('data-ui') === (next === 'next')) {
       if (!setLayout(next, { navigate: false })) {
@@ -205,8 +214,13 @@
 
   {#if open && p && t && a}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <div class="perf-scrim" onclick={() => (open = false)}></div>
-    <div class="perf-pop" role="dialog" aria-modal="true" aria-label="Settings and accessibility" tabindex="-1" use:focusTrap={() => (open = false)}>
+    <div class="perf-scrim beta-settings-scrim" onclick={() => (open = false)}></div>
+    <div class="perf-pop beta-settings-sheet" role="dialog" aria-modal="true" aria-label="Settings and accessibility" tabindex="-1" use:focusTrap={() => (open = false)}>
+      <div class="beta-reference-head">
+        <h2>Settings &amp; Accessibility</h2>
+        <button type="button" class="btn" onclick={() => (open = false)}>Done</button>
+      </div>
+      <div class="beta-reference-content">
       <div class="tp-h">
         <b>Site design</b>
         <b class="tp-note">{ly === 'next' ? 'New · Beta' : 'Classic'}</b>
@@ -347,7 +361,7 @@
       </div>
 
       <div class="pp-a11y-links">
-        <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-shortcuts')); }}>Keyboard shortcuts (?)</button>
+        <button type="button" class="pp-reset" onclick={() => openReference('arsenal-shortcuts')}>Keyboard shortcuts (?)</button>
         <a class="pp-reset" href={mapHrefToLayout('/accessibility/', ly)}>Accessibility statement</a>
       </div>
 
@@ -445,8 +459,9 @@
       </div>
 
       <div class="pp-foot">
-        <button type="button" class="pp-reset" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-progress')); }}>Progress &amp; backup</button>
+        <button type="button" class="pp-reset" onclick={() => openReference('arsenal-progress')}>Progress &amp; backup</button>
         <button type="button" class="pp-reset" onclick={resetAll}>Reset defaults</button>
+      </div>
       </div>
     </div>
   {/if}

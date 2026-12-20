@@ -4,6 +4,8 @@
    card .on and the stylesheet shows only that card (flat.css .pq-one). The pick is kept in the URL hash (#q3), the
    same links the live page uses, so links to a question, Back and the Continue chip all land on it. */
 
+import { questionsBarBottom } from './paperQuestionsSheet';
+
 export const qnav = $state({
   q: 0,                         // the open question's number (0 until the tree has started)
   order: [] as number[],        // every question's number, in order
@@ -27,7 +29,7 @@ function scrollBy(dy: number) {
 function covered(): number {
   let y = document.querySelector('.flat .bar')?.getBoundingClientRect().bottom ?? 0;
   const top = document.querySelector<HTMLElement>('.pq-top');
-  if (top && top.offsetParent) y = Math.max(y, top.getBoundingClientRect().bottom);
+  if (top && top.offsetParent) y = Math.max(y, questionsBarBottom(top));
   return y + 12;
 }
 
