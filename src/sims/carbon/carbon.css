@@ -15,6 +15,13 @@
 ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
 .dragging-on,.dragging-on *{-webkit-user-select:none!important;user-select:none!important}
 .wrap{overflow-x:clip}
+/* Beta phone: the bar bleeds past the wrap's content inset, while its controls keep the safe padding.
+   The body still clips at the viewport; clipping the wrap also cut off the bar's outer edges. */
+:root[data-lab-ui="flat"][data-surface="phone"] body.sim[data-tool="carbon-alchemy"]>.wrap{overflow-x:visible}
+:root[data-lab-ui="flat"][data-surface="phone"] body.sim[data-tool="carbon-alchemy"]>.wrap .top{
+  margin-left:calc(-1 * max(10px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(10px,env(safe-area-inset-right,0px)));
+}
 
 
 /* three-bay layouts */

@@ -1,6 +1,9 @@
 <script lang="ts">
   /* The transmutation circle panel: header with the formula switch, the vessel (sigil, three slots, React button,
      result, toast, particles), the bench conditions and, unless the phone drawer holds it, the reagent rack. */
+  import { onMount } from 'svelte';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, onSurface } from '../../lib/surface';
   import { chem, esc } from '../../lib/chem';
   import Seg from '../../components/ui/Seg.svelte';
   import CopyButton from '../../components/ui/CopyButton.svelte';
@@ -13,6 +16,13 @@
 
   let { circle }: { circle: Circle } = $props();
   const app = useCarbon();
+  let phoneBeta = $state(false);
+  onMount(() => {
+    const sync = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const stopLayout = onLayout(sync), stopSurface = onSurface(sync);
+    return () => { stopLayout(); stopSurface(); };
+  });
   const FMTS = [['skeletal', 'Skeletal', 'Skel.'], ['displayed', 'Displayed', 'Disp.'], ['structural', 'Structural', 'Struct.']] as const;
 
   let vessel: HTMLElement, fx: HTMLCanvasElement, flash: HTMLElement;
@@ -102,7 +112,16 @@
 <div class="bench" role="group" aria-label="Bench conditions">
   <div class="bench-row">
     <span class="bench-k">Temperature</span>
-    <Seg label="Temperature" cls="tempseg" options={TEMP_OPTS} bind:value={circle.bench.temp} />
+    {#if phoneBeta}
+      <div class="chiprow bench-chips temp-choices" role="group" aria-label="Temperature">
+        {#each TEMPS as [temp, name, short] (temp)}
+          <button class="fchip" type="button" aria-pressed={B.temp === temp} aria-label={name}
+            onclick={() => (circle.bench.temp = temp)}>{temp === 'ice' ? 'Ice' : short}</button>
+        {/each}
+      </div>
+    {:else}
+      <Seg label="Temperature" cls="tempseg" options={TEMP_OPTS} bind:value={circle.bench.temp} />
+    {/if}
   </div>
   <div class="bench-row">
     <span class="bench-k">Catalyst</span>
@@ -116,9 +135,22 @@
     <div class="chiprow bench-chips" role="group" aria-label="Other conditions">
       <button class="fchip" type="button" aria-pressed={B.uv} onclick={() => (circle.bench.uv = !B.uv)}>UV light</button>
       <button class="fchip" type="button" aria-pressed={B.dry} onclick={() => (circle.bench.dry = !B.dry)}>Dry (anhydrous)</button>
-      <button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button>
+      {#if !phoneBeta}
+        <button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button>
+      {/if}
     </div>
   </div>
+  {#if phoneBeta}
+    <div class="bench-reset-row">
+      <button class="btn bench-reset" type="button" disabled={!benchSet} onclick={() => circle.resetBench()}>Reset conditions</button>
+    </div>
+  {/if}
   <p class="bench-note">Conditions are mandatory for every reaction. Choose the temperature, catalyst, UV light or dryness above, then press <b>React</b>.</p>
 </div>
 {#if !app.docked}<ReagentRack />{/if}
+
+
+<style>
+  .bench-reset-row { display:flex; justify-content:center; }
+  .bench-reset-row .bench-reset { margin:0; min-height:44px; }
+</style>

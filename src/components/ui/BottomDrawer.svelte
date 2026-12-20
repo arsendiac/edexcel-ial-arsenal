@@ -6,6 +6,7 @@
   import { slideOffset, slideStop } from '../../lib/simDrawerMotion';
   import { focusDrawerGrip, focusTrap } from '../../lib/a11y';
   import Seg from './Seg.svelte';
+  import '../../styles/sim-persistent-drawer.css';
 
   let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, external, content }: {
     panes: readonly (readonly [P, string, string, (string | number)?])[];
@@ -13,7 +14,7 @@
     external?: {
       id: string; title: string; compactHeight: number; startExpanded?: P;
       showDock?: boolean; persistentDock?: boolean; beforeOpen?: (next: P) => void; keepMountedForPartDrag?: boolean;
-      switcherLabel?: string;
+      switcherLabel?: string; preservePanes?: boolean;
     }; content: Snippet<[P]>;
   } = $props();
 
@@ -30,6 +31,7 @@
   let restoreTicket = 0;
   let trigger: HTMLButtonElement | undefined;
   let pointerEntry = false;
+  let peerEntering = $state(false);
   let suspended = $state(false);
   const holdingPart = $derived(!!external?.keepMountedForPartDrag && suspended);
   const presented = $derived(open && !holdingPart);
@@ -57,7 +59,7 @@
   export function close(fast = false, fromPointer = false) {
     if (external && open) rememberScroll();
     restoreTicket++;
-    suspended = false; away = fast; open = false;
+    suspended = false; away = fast; open = false; peerEntering = false;
     // Keep the last presented geometry for the reverse pill morph. The next
     // open still picks its own default stop in showFrom().
     if (!persistentDock) snap = 'compact';
@@ -72,8 +74,12 @@
   // An inventory drag needs the bench visible. Keep its drawer state until the drop is accepted.
   export function hideForItemDrag() {
     if (!open || !snapPoints) { close(true); return; }
-    // Circuit's real touch capture lives on a Parts button. Keep open and its scroll box
-    // mounted during a placement gesture; visually suspend it without making that button inert.
+    // The touched item remains connected during physical placement. Temporarily
+    // suspend the dialog/backdrop and keep the physical snap, pane, and scroll.
+    if (persistentDock) {
+      rememberScroll();
+      peerEntering = false;
+    }
     suspended = true; away = true;
     if (!external?.keepMountedForPartDrag) open = false;
     resetDrag();
@@ -82,11 +88,15 @@
     if (!suspended) return;
     suspended = false;
     if (placed) close(true);
-    else { away = false; open = true; }
+    else {
+      away = false; open = true;
+      if (persistentDock) restoreScroll(pane);
+    }
   }
   export function showFrom(button: HTMLButtonElement, next: string = pane, fromPointer = false) {
     const selected = panes.find(([id]) => id === next)?.[0] ?? pane;
     const wasOpen = open;
+    peerEntering = persistentDock && wasOpen && selected !== pane;
     if (!wasOpen) {
       pointerEntry = fromPointer;
       external?.beforeOpen?.(selected);
@@ -118,11 +128,11 @@
   function down(e: PointerEvent) {
     if (!open || (snapPoints && (sw || !e.isPrimary || e.button !== 0 || e.target instanceof Element
       && e.target.closest('button:not(.sheet-grab), a, input, select, textarea')))) return;
-    // The persistent d-Block shell's height changes as it rises, but the
-    // gesture still uses the same fixed full-height track as the other drawers.
+    // The persistent shell changes height as it rises, but gestures still
+    // use a fixed full-height track rather than the changing painted box.
     const height = (persistentDock ? snapMeasure?.offsetHeight : sheet?.offsetHeight) ?? 0;
     if (persistentDock && !height) return;
-    // Carbon's established stops stay the default; d-Block measures its own compact pane.
+    // Legacy Beta keeps its old default; persistent callers measure their compact pane.
     const compact = height - (external ? external.compactHeight : Math.min(496, height * .64));
     const from = snap === 'compact' ? compact : 0;
     sw = { y: e.clientY, id: e.pointerId, moving: false, from, compact, height, last: e.clientY, at: e.timeStamp, velocity: 0 };
@@ -199,7 +209,7 @@
 
 {#snippet launchTabs()}
   {#each panes as [id, label, icon, count] (id)}
-    <button type="button" class:nudge={nudge === id && !open}
+    <button type="button" class:nudge={!persistentDock && nudge === id && !open}
       data-active={persistentDock && presented && pane === id ? '' : undefined}
       aria-haspopup={external ? 'dialog' : undefined} aria-controls={persistentDock && external ? `${external.id}-dialog` : external?.id}
       aria-expanded={external ? open && pane === id : undefined} onclick={(e) => toggle(id, e)}>{@html icon}<span>{label}</span>{#if count}<b>{count}</b>{/if}</button>
@@ -220,6 +230,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="sheet-bg" class:on={presented} onclick={(e) => close(false, wasPointer(e))}></div>
 <section bind:this={sheet} id={external?.id} class="sheet" class:open={presented} class:dragging class:away class:snap-sheet={snapPoints}
+  class:drawer-persistent-sheet={persistentDock}
   data-snap={snapPoints && presented ? snap : undefined} data-dock-snap={persistentDock ? snap : undefined}
   data-holding-part={holdingPart ? snap : undefined} style:--dy="{dy}px"
   style:--dock-pill-width={persistentDock && dockSize.width ? `${dockSize.width}px` : undefined}
@@ -248,7 +259,21 @@
     <button class="btn" type="button" onclick={() => close()}>Done</button>
   </div>
   {/if}
-  <div class="sheet-body" bind:this={body}>{@render content(pane)}</div>
+  <div class="sheet-body" bind:this={body}>
+    {#if persistentDock && external?.preservePanes}
+      {#each panes as [id] (id)}
+        <div class="drawer-pane" hidden={pane !== id} class:drawer-peer-enter={peerEntering && pane === id}>
+          {@render content(id)}
+        </div>
+      {/each}
+    {:else if persistentDock}
+      {#key pane}
+        <div class="drawer-pane" class:drawer-peer-enter={peerEntering}>{@render content(pane)}</div>
+      {/key}
+    {:else}
+      {@render content(pane)}
+    {/if}
+  </div>
 </section>
 {/snippet}
 

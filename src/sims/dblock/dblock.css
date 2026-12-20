@@ -122,110 +122,11 @@
 }
 #dblock-bench-sheet .dblock-stock-choices .shelf-list{padding-bottom:16px}
 #dblock-bench-sheet .dblock-notebook-reading .log{max-height:none;overflow:visible}
-/* A single centered launcher stays fixed above the drawer in every state. */
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock{
-  z-index:72;transform:translateX(-50%);opacity:1;gap:0;align-items:center;
-  left:50dvw;top:calc(100dvh - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));bottom:auto;
-  padding:0;background:none;border:0;box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-dock-tabs{
-  display:flex;gap:3px;padding:3px;border:1px solid var(--rim);border-radius:999px;
-  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button{
-  min-height:44px;height:44px;pointer-events:auto;
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button[data-active]{
-  background:var(--accent);color:var(--accent-ink);
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .drawer-persistent-dock button[data-pointer-drawer-focus]:focus-visible{
-  outline:none;box-shadow:none;
-}
-.layout[data-dblock-drawer] + .persistent-drawer-scope .sheet-bg{background:transparent}
-
-/* One actual rounded box, not a clipped outline. A percentage translate
-   anchors its changing height at the fixed launcher, with a small lower lip
-   only while open. Keep the snap top and content space independent of the lip. */
-#dblock-bench-sheet.snap-sheet{
-  --dock-pill-bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  --dock-sheet-lip:0px;
-  --dock-sheet-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-  --dock-sheet-width:calc(100dvw - 2 * var(--dock-sheet-side));
-  --dock-pill-size:var(--dock-pill-height,52px);
-  --dock-morph-time:.36s;
-  --dock-morph-ease:cubic-bezier(.2,.8,.23,1);
-  left:50dvw;right:auto;top:calc(100dvh - var(--dock-pill-bottom) + var(--dock-sheet-lip));bottom:auto;
-  width:var(--dock-pill-width,232px);height:var(--dock-pill-size);
-  transform:translate(-50%,-100%);
-  padding-bottom:var(--dock-sheet-lip);align-items:center;overflow:hidden;overflow:clip;
-  border:0;border-radius:calc(var(--dock-pill-size) / 2);box-shadow:none;
-  pointer-events:none;
-  transition:width var(--dock-morph-time) var(--dock-morph-ease),
-    height var(--dock-morph-time) var(--dock-morph-ease),
-    top var(--dock-morph-time) var(--dock-morph-ease),
-    padding-bottom var(--dock-morph-time) var(--dock-morph-ease),
-    border-radius var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
-}
-#dblock-bench-sheet.snap-sheet[data-dock-snap="compact"]{
-  --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height,min(496px,62.08dvh)));
-}
-#dblock-bench-sheet.snap-sheet.open{
-  --dock-sheet-lip:4px;
-  width:var(--dock-sheet-width);
-  height:calc(max(var(--dock-pill-size),var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom)) + var(--dock-sheet-lip));
-  border-radius:24px;pointer-events:auto;transition-delay:0s;
-}
-#dblock-bench-sheet.snap-sheet.dragging{
-  --sheet-cut:var(--dy);transition:none;
-}
-/* The outline paints inside the real surface only after it stops. Distinct
-   animation names re-arm the fade for each snap, not for a pane switch. */
-#dblock-bench-sheet.snap-sheet::after{
-  content:"";position:absolute;inset:0;z-index:1;
-  border:1px solid var(--rim);border-radius:inherit;
-  opacity:0;pointer-events:none;
-}
-#dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap="compact"]::after{
-  animation:dblock-compact-outline .13s ease-out var(--dock-morph-time) both;
-}
-#dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap="expanded"]::after{
-  animation:dblock-expanded-outline .13s ease-out var(--dock-morph-time) both;
-}
-@keyframes dblock-compact-outline{from{opacity:0}to{opacity:1}}
-@keyframes dblock-expanded-outline{from{opacity:0}to{opacity:1}}
-#dblock-bench-sheet .drawer-snap-measure{
-  position:absolute;top:calc(-1 * var(--sheet-height));left:0;width:0;height:var(--sheet-height);
-  visibility:hidden;pointer-events:none;
-}
-/* The content keeps its reading width and existing end-of-scroll clearance;
-   the enclosing surface reveals it without stretching or reflowing its text. */
-#dblock-bench-sheet .sheet-body{
-  width:calc(var(--dock-sheet-width) - 2px);
-  margin-bottom:60px;
-}
-@media (prefers-reduced-motion:no-preference){
-  :root:not([data-motion="reduced"]) #dblock-bench-sheet.open .dblock-peer-enter{
-    animation:dblock-peer-enter .45s var(--ease-out);
-  }
-  @keyframes dblock-peer-enter{from{opacity:.25;translate:0 5px}}
-}
-:root[data-motion="reduced"] #dblock-bench-sheet.snap-sheet{transition:none}
-:root[data-motion="reduced"] #dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{
-  animation:none;opacity:1;
-}
-@media (prefers-reduced-motion:reduce){
-  #dblock-bench-sheet.snap-sheet{transition:none}
-  #dblock-bench-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{animation:none;opacity:1}
-}
-
 /* Leave enough document scroll below the final bench control to clear the floating dock.
    Atlas, Classic and larger screens have no floating d-Block dock and keep their spacing. */
 :root[data-surface="phone"] body.sim:has(.layout[data-dblock-drawer]){
   padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
 }
-/* Keep the open drawer above other fixed page controls, including the last Stock row. */
-:root[data-surface="phone"] body.sim .wrap:has(#dblock-bench-sheet.open){z-index:110}
 /* Short landscape needs room for one entire row at maximum scroll. The sheet
    owns the safe area; the list reduces its extra clearance as that inset grows. */
 @media (orientation:landscape) and (max-height:500px){

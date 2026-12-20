@@ -1,0 +1,110 @@
+/* The opt-in persistent simulation drawer. Legacy drawers never match its scope. */
+/* A single centered launcher stays fixed above the drawer in every state. */
+html body.sim .persistent-drawer-scope > .drawer-persistent-dock{
+  z-index:72;transform:translateX(-50%);opacity:1;gap:0;align-items:center;
+  left:50dvw;top:calc(100dvh - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));bottom:auto;
+  padding:0;background:none;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;
+}
+.persistent-drawer-scope .drawer-dock-tabs{
+  display:flex;gap:3px;padding:3px;border:1px solid var(--rim);border-radius:999px;
+  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
+}
+html body.sim .persistent-drawer-scope > .drawer-persistent-dock button{
+  min-height:44px;height:44px;pointer-events:auto;
+}
+html body.sim .persistent-drawer-scope > .drawer-persistent-dock button[data-active]{
+  background:var(--accent);color:var(--accent-ink);
+}
+.drawer-persistent-dock button[data-active] b{
+  background:color-mix(in srgb,var(--accent-ink) 22%,transparent);color:var(--accent-ink);
+}
+html body.sim .persistent-drawer-scope > .drawer-persistent-dock button[data-pointer-drawer-focus]:focus-visible{
+  outline:none;box-shadow:none;
+}
+.persistent-drawer-scope > .sheet-bg{background:transparent}
+
+/* One actual rounded box, not a clipped outline. A percentage translate
+   anchors its changing height at the fixed launcher, with a small lower lip
+   only while open. Keep the snap top and content space independent of the lip. */
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --dock-pill-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  --dock-sheet-lip:0px;
+  --dock-sheet-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --dock-sheet-width:calc(100dvw - 2 * var(--dock-sheet-side));
+  --dock-pill-size:var(--dock-pill-height,52px);
+  --dock-morph-time:.36s;
+  --dock-morph-ease:cubic-bezier(.2,.8,.23,1);
+  left:50dvw;right:auto;top:calc(100dvh - var(--dock-pill-bottom) + var(--dock-sheet-lip));bottom:auto;
+  width:var(--dock-pill-width,232px);height:var(--dock-pill-size);
+  transform:translate(-50%,-100%);
+  padding-bottom:var(--dock-sheet-lip);align-items:center;overflow:hidden;overflow:clip;
+  border:0;border-radius:calc(var(--dock-pill-size) / 2);box-shadow:none;
+  pointer-events:none;
+  transition:width var(--dock-morph-time) var(--dock-morph-ease),
+    height var(--dock-morph-time) var(--dock-morph-ease),
+    top var(--dock-morph-time) var(--dock-morph-ease),
+    padding-bottom var(--dock-morph-time) var(--dock-morph-ease),
+    border-radius var(--dock-morph-time) var(--dock-morph-ease),visibility 0s var(--dock-morph-time);
+}
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet[data-dock-snap="compact"]{
+  --sheet-cut:calc(var(--sheet-height) - var(--sheet-compact-height,min(496px,62.08dvh)));
+}
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet:is(.open,[data-holding-part]){
+  --dock-sheet-lip:4px;
+  width:var(--dock-sheet-width);
+  height:calc(max(var(--dock-pill-size),var(--sheet-height) - var(--sheet-cut) - var(--dock-pill-bottom)) + var(--dock-sheet-lip));
+  border-radius:24px;pointer-events:auto;transition-delay:0s;
+}
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.dragging{
+  --sheet-cut:var(--dy);transition:none;
+}
+/* Suspend the presentation without shrinking/inerting a touched inventory row.
+   Hit testing the exposed bench must work before the first drag move. */
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet[data-holding-part]{
+  opacity:0;transition:none;pointer-events:none;
+}
+.drawer-persistent-sheet .drawer-pane[hidden]{display:none}
+body.sim .wrap:has(.persistent-drawer-scope > .drawer-persistent-sheet.open){z-index:110}
+
+/* The outline paints inside the real surface only after it stops. Distinct
+   names re-arm the fade for each snap, not for a tab switch. Keep the
+   already positioned outline underneath an invisible held-item drawer:
+   cancellation should restore it, not start another animation. */
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  border:1px solid var(--rim);border-radius:inherit;
+  opacity:0;pointer-events:none;
+}
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet:is(.open,[data-holding-part]):not(.dragging)[data-dock-snap="compact"]::after{
+  animation:sim-drawer-compact-outline .13s ease-out var(--dock-morph-time) both;
+}
+.persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet:is(.open,[data-holding-part]):not(.dragging)[data-dock-snap="expanded"]::after{
+  animation:sim-drawer-expanded-outline .13s ease-out var(--dock-morph-time) both;
+}
+@keyframes sim-drawer-compact-outline{from{opacity:0}to{opacity:1}}
+@keyframes sim-drawer-expanded-outline{from{opacity:0}to{opacity:1}}
+.drawer-persistent-sheet .drawer-snap-measure{
+  position:absolute;top:calc(-1 * var(--sheet-height));left:0;width:0;height:var(--sheet-height);
+  visibility:hidden;pointer-events:none;
+}
+/* The content keeps its reading width and existing end-of-scroll clearance;
+   the enclosing surface reveals it without stretching or reflowing its text. */
+.drawer-persistent-sheet .sheet-body{
+  width:calc(var(--dock-sheet-width) - 2px);
+  margin-bottom:60px;
+}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-motion="reduced"]) .drawer-persistent-sheet.open .drawer-peer-enter:not([hidden]){
+    animation:sim-drawer-peer-enter .45s var(--ease-out);
+  }
+  @keyframes sim-drawer-peer-enter{from{opacity:.25;translate:0 5px}}
+}
+:root[data-motion="reduced"] .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{transition:none}
+:root[data-motion="reduced"] .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{
+  animation:none;opacity:1;
+}
+@media (prefers-reduced-motion:reduce){
+  .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{transition:none}
+  .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open:not(.dragging)[data-dock-snap]::after{animation:none;opacity:1}
+}

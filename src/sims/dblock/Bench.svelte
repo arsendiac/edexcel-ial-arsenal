@@ -255,9 +255,9 @@
     panes={drawerPanes}>
     {#snippet content(p)}
       {#if p === 'stock'}
-        <div class="dblock-stock-choices" class:dblock-peer-enter={peerSwitch}>{@render stockChoices()}</div>
+        <div class="dblock-stock-choices">{@render stockChoices()}</div>
       {:else}
-        <div class="dblock-notebook-reading" class:dblock-peer-enter={peerSwitch}>{@render notebookContent(peerSwitch)}</div>
+        <div class="dblock-notebook-reading">{@render notebookContent(peerSwitch)}</div>
       {/if}
     {/snippet}
   </BottomDrawer>

@@ -58,6 +58,14 @@
   const snapDrawer = $derived(beta && phoneSurface);
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   let drawerOpen = $state(false), pane = $state<'c' | 'r'>('c');
+  let viewportHeight = $state(720);
+  const compactHeight = $derived(Math.round(Math.min(
+    Math.max(viewportHeight < 480 ? 195 : 280, viewportHeight * .54), viewportHeight * .67, 500
+  )));
+  function measureDrawer() {
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    if (height) viewportHeight = height;
+  }
   $effect(() => { app.docked = (phone || snapDrawer) && (app.tab === 'lab' || app.tab === 'synthesis'); if (!app.docked) drawerOpen = false; });
   $effect(() => { document.documentElement.classList.toggle('docked', app.docked); });
   const ICON_C = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.6"/></svg>';
@@ -68,6 +76,8 @@
     const mq = matchMedia('(max-width: 760px)');
     const set = () => (phone = mq.matches); set(); mq.addEventListener('change', set);
     initLayout(); initSurface();
+    measureDrawer(); window.addEventListener('resize', measureDrawer);
+    window.visualViewport?.addEventListener('resize', measureDrawer);
     beta = getLayout() === 'next'; phoneSurface = getSurface().surface === 'phone';
     const offLayout = onLayout((layout) => (beta = layout === 'next'));
     const offSurface = onSurface(({ surface }) => (phoneSurface = surface === 'phone'));
@@ -78,7 +88,11 @@
       hideDrawer: () => drawer?.hideForItemDrag(), finishDrawer: (placed) => drawer?.finishItemDrag(placed),
     });
     const offKernel = provideCarbonTools(app, setTab);   // Kernel, the site's AI tutor, can drive the lab while it is open
-    return () => { mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash); off(); offKernel(); offLayout(); offSurface(); document.documentElement.classList.remove('docked'); };
+    return () => {
+      window.removeEventListener('resize', measureDrawer); window.visualViewport?.removeEventListener('resize', measureDrawer);
+      mq.removeEventListener('change', set); removeEventListener('hashchange', fromHash);
+      off(); offKernel(); offLayout(); offSurface(); document.documentElement.classList.remove('docked');
+    };
   });
 </script>
 
@@ -93,6 +107,10 @@
 
 {#if app.docked}
   <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane snapPoints={snapDrawer} tip="Tap to add · hold to drag" nudge={app.active?.needs ?? null}
+    external={snapDrawer ? {
+      id: 'carbon-inventory-sheet', title: pane === 'c' ? 'Compounds' : 'Reagents', compactHeight,
+      showDock: true, persistentDock: true, preservePanes: true, keepMountedForPartDrag: true, beforeOpen: measureDrawer,
+    } : undefined}
     panes={[['c', 'Compounds', ICON_C, count || undefined], ['r', 'Reagents', ICON_R]]}>
     {#snippet content(p)}
       {#if p === 'c'}{#if app.tab === 'lab'}<Inventory />{:else}<SynItems />{/if}{:else}<ReagentRack />{/if}
