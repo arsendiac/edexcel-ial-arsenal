@@ -79,6 +79,7 @@ html:has(.kinetics-drawer) body.sim .top:has(.beta-mode-sheet){
 .layout.kn-catalyst[data-shared-sim-drawer]>.stage>.playbar>.step[aria-label="Next stage"]{
   grid-column:3;
 }
+.layout.kn-cp[data-shared-sim-drawer]>.stage>.playbar,
 .layout.kn-measure[data-shared-sim-drawer]>.stage>.playbar{
   justify-content:center;
 }
