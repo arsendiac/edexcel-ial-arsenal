@@ -76,8 +76,9 @@
 /* Only Shapes opts in. Controls and mode navigation share the measured
    left capsule; the separate Presets/Builder capsule remains on the right. */
 .atoms-shapes-drawer{
-  --atoms-dock-left:max(12px,env(safe-area-inset-left,0px));
-  --atoms-dock-right:max(12px,env(safe-area-inset-right,0px));
+  --atoms-dock-gutter:12px;
+  --atoms-dock-left:max(var(--atoms-dock-gutter),env(safe-area-inset-left,0px));
+  --atoms-dock-right:max(var(--atoms-dock-gutter),env(safe-area-inset-right,0px));
   --atoms-dock-bottom:calc(12px + env(safe-area-inset-bottom,0px));
 }
 :root[data-lab-ui="flat"] body.sim .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-dock{
@@ -131,8 +132,17 @@ html body.sim .atoms-shapes-mode-slot .app-mode-pill{
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .ab-shapes[data-shared-sim-drawer] > .stage{padding-bottom:24px}
 @media (max-width:360px){
-  .atoms-shapes-drawer{--atoms-dock-left:max(8px,env(safe-area-inset-left,0px));--atoms-dock-right:max(8px,env(safe-area-inset-right,0px))}
+  .atoms-shapes-drawer{--atoms-dock-gutter:8px}
   html body.sim .atoms-shapes-drawer .drawer-dock-tabs button{gap:4px;padding-inline:7px;font-size:12px}
   html body.sim .atoms-shapes-drawer .drawer-dock-tabs button svg{width:15px}
   html body.sim .atoms-shapes-build-pill .seg button,:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill{padding-inline:7px}
+}
+
+/* The shell is centered within symmetrical safe insets. In landscape,
+   keep both rails within its sides regardless of which side has a notch. */
+@media (orientation:landscape){
+  .atoms-shapes-drawer{
+    --atoms-rail-inset:max(var(--atoms-dock-gutter),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    --atoms-dock-left:var(--atoms-rail-inset);--atoms-dock-right:var(--atoms-rail-inset);
+  }
 }
