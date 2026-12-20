@@ -1,0 +1,18 @@
+/* Only opted-in phone Beta workspaces own this floating layer. */
+.sim-workspace-layer{display:contents}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout[data-shared-sim-drawer]{
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 72px - env(safe-area-inset-bottom,0px));
+}
+:root[data-surface="phone"] body.sim .wrap:has(#sim-workspace-sheet.open){z-index:110}
+#sim-workspace-sheet{--sheet-height:min(97dvh,var(--sim-keyboard-height,97dvh));bottom:var(--sim-keyboard-bottom,0px)}
+#sim-workspace-sheet .sheet-body{padding:6px 10px 18px;overflow-anchor:none}
+#sim-workspace-sheet .sheet-head h2{margin:0;font-size:15px;color:var(--ink)}
+#sim-workspace-sheet .sim-workspace-controls>.side{min-width:0;max-width:100%}
+#sim-workspace-sheet .sim-workspace-controls>.side.panel{border:0;box-shadow:none;background:transparent}
+@media (orientation:landscape) and (max-height:510px){
+  #sim-workspace-sheet .sheet-grab{height:22px}
+  #sim-workspace-sheet .sheet-head{padding-bottom:4px}
+  #sim-workspace-sheet .sheet-body{padding:5px 9px 12px}
+}
+@media (prefers-reduced-motion:reduce){.sim-workspace-layer .dock{transition:none}}
+:root[data-motion="reduced"] .sim-workspace-layer .dock{transition:none}

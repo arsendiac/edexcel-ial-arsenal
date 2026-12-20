@@ -3,6 +3,7 @@
      opens a bottom sheet holding the items. Swipe the sheet down, tap outside, press Escape or Done to close.
      panes: [id, label, icon SVG, count?]. nudge: the pane to pulse (what the student needs next). */
   import { tick, type Snippet } from 'svelte';
+  import { slideOffset, slideStop } from '../../lib/simDrawerMotion';
   import { focusTrap } from '../../lib/a11y';
   import Seg from './Seg.svelte';
 
@@ -100,7 +101,7 @@
     if (!sw.moving && (snapPoints ? Math.abs(d) : d) > 6) { sw.moving = true; dragging = true; }
     if (!sw.moving) return;
     if (snapPoints) {
-      dy = Math.max(0, Math.min(sw.height, sw.from + d));
+      dy = slideOffset(sw.from, d, sw.height);
       if (e.timeStamp > sw.at) sw.velocity = (e.clientY - sw.last) / (e.timeStamp - sw.at);
       sw.last = e.clientY; sw.at = e.timeStamp;
     } else dy = Math.max(0, d);
@@ -111,11 +112,9 @@
     if (!s.moving) return;
     if (!snapPoints) { if (pos > 80) close(); return; }
     skipClickUntil = performance.now() + 350;
-    // A flick nudges the release point, but a slow pull settles at the closest stop.
-    const v = e.timeStamp - s.at < 70 ? Math.max(-1.5, Math.min(1.5, s.velocity)) : 0;
-    const projected = pos + (Math.abs(pos - s.from) > 18 ? v * 100 : 0);
-    if (projected > (s.compact + s.height) / 2) close();
-    else snap = projected > s.compact / 2 ? 'compact' : 'expanded';
+    const stop = slideStop(s.from, pos, s.compact, s.height, s.velocity, e.timeStamp - s.at);
+    if (stop === 'closed') close();
+    else snap = stop;
   }
   function cancel(e: PointerEvent) {
     if (!snapPoints) { up(e); return; }
@@ -160,7 +159,7 @@
     <div class="sheet-grab" role="presentation" onpointerdown={down}><i></i></div>
   {/if}
   <div class="sheet-head" role="group" aria-label="Drawer controls" onpointerdown={down}>
-    {#if external?.keepMountedForPartDrag && panes.length === 1}
+    {#if external && panes.length === 1}
       <h2 class="part-drawer-title">{external.title}</h2>
     {:else if external}
       <Seg label={external.switcherLabel ?? 'Bench panels'} options={panes.map(([id, label]) => [id, label] as const)} value={pane} onchange={switchExternalPane} />

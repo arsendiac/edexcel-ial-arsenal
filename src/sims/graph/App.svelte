@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SimDrawerWorkspace from '../../components/ui/SimDrawerWorkspace.svelte';
   /* Graph Lab: Edexcel IAL Mathematics 2D & 3D graphing calculator powered by GeoGebra through GraphEngine,
      with inline sliders, P1–FP3 presets, lazy exact feature inspection, exact equation testing, live KaTeX preview,
      and Kernel AI tools. Hash routes: #2d, #3d. */
@@ -508,9 +509,16 @@
     await syncExpressions();
   }
 
+  let graphWorkspace: ReturnType<typeof SimDrawerWorkspace>;
+  function openFunctionsGuide() {
+    graphWorkspace?.dismissControls();
+    guideOpen = true;
+  }
+
   function insertFromGuide(cmd: string) {
     sideTab = 'equations';
     newCmd = cmd;
+    graphWorkspace?.showControls();
     tick().then(() => {
       if (!addInputEl) return;
       addInputEl.focus();
@@ -833,7 +841,7 @@
 />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} {stats} />
 
-<div class="layout gl-two">
+{#snippet workspaceStage()}
   <section class="panel stage" aria-label="Graph canvas">
     <div class="stage-head">
       <div class="label-chip">
@@ -891,13 +899,15 @@
       <span class="gl-attrib">Powered by <a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">GeoGebra</a></span>
     </div>
   </section>
+{/snippet}
 
+{#snippet workspaceControls()}
   <aside class="panel side" aria-label="Graph controls">
     <div class="ph">
       <h2>Graph Controls</h2>
       <div class="gl-ph-right">
         <span class="score">{mode.toUpperCase()} · {visibleCount} item{visibleCount === 1 ? '' : 's'}</span>
-        <button type="button" class="btn sm" onclick={() => (guideOpen = true)}>Functions</button>
+        <button type="button" class="btn sm" onclick={openFunctionsGuide}>Functions</button>
       </div>
     </div>
 
@@ -930,7 +940,7 @@
           {#each SYMBOLS as sym (sym)}
             <button type="button" class="gl-sym" onclick={() => insertSymbol(sym)}>{sym}</button>
           {/each}
-          <button type="button" class="gl-sym more" onclick={() => (guideOpen = true)}>All functions…</button>
+          <button type="button" class="gl-sym more" onclick={openFunctionsGuide}>All functions…</button>
         </div>
 
         {#if activeStore().items.length}
@@ -1204,6 +1214,10 @@
       </div>
     {/if}
   </aside>
-</div>
+{/snippet}
+
+<SimDrawerWorkspace tag="div" layout="layout gl-two" controls={workspaceControls} controlsLabel="Equations" keyboardAware bind:this={graphWorkspace}>
+  {@render workspaceStage()}
+</SimDrawerWorkspace>
 
 <FunctionsGuide bind:open={guideOpen} oninsert={insertFromGuide} onplot={plotFromGuide} />

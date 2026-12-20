@@ -1,0 +1,41 @@
+/* Phone New Beta's separate Functions Guide. Classic, tablets, and desktop keep the legacy dialog. */
+.graph-guide-grab{display:none}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-backdrop{
+  position:fixed;inset:0;background:rgba(10,12,20,.28);overflow:hidden;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-backdrop .gl-guide-modal{
+  width:100%;height:92dvh;max-height:92dvh;
+  background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none;
+  translate:0 var(--graph-guide-offset,0px);
+  transition:translate .19s cubic-bezier(.2,.7,.2,1);
+  animation:graphGuideRise .20s cubic-bezier(.2,.7,.2,1) both;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .gl-guide-modal.guide-dragging{
+  transition:none;
+  animation:none;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-handle{
+  position:relative;touch-action:none;padding-top:22px;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-grab{
+  display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  width:38px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 29%,transparent);
+  pointer-events:none;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-handle .modal-x{
+  min-width:44px;min-height:44px;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-body{
+  min-height:0;overscroll-behavior:contain;scrollbar-width:none;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .gl-guide-cats{
+  flex-wrap:nowrap;overflow:auto;scrollbar-width:none;
+}
+:root[data-lab-ui="flat"][data-surface="phone"] .gl-guide-cats .fchip{flex:none}
+:root[data-lab-ui="flat"][data-surface="phone"] :is(.graph-guide-body,.gl-guide-cats)::-webkit-scrollbar{display:none}
+@keyframes graphGuideRise{from{transform:translateY(24px);opacity:.76}to{transform:translateY(0);opacity:1}}
+:root[data-lab-ui="flat"][data-surface="phone"][data-motion="reduced"] .gl-guide-modal{animation:none;transition:none}
+@media (prefers-reduced-motion:reduce){
+  :root[data-lab-ui="flat"][data-surface="phone"] .graph-guide-backdrop .gl-guide-modal{animation:none;transition:none}
+}

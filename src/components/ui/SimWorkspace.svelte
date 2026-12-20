@@ -5,8 +5,10 @@
      Parts, Inspector, Stock, Notebook, Equations) raises an elevated, rounded-top, draggable
      native bottom sheet with a tactile grabber and dismiss button — zero arrow toggle, zero
      fused panels, zero DOM reparenting. */
-  import { onMount } from 'svelte';
-  import { getLayout } from '../../lib/layoutChoice';
+  import { onMount, tick } from 'svelte';
+  import { slideOffset, slideStop } from '../../lib/simDrawerMotion';
+  import './sim-legacy-drawer.css';
+  import { getLayout, onLayout } from '../../lib/layoutChoice';
 
   type PaneId = 'controls' | 'learn' | 'parts' | 'inspector' | 'stock' | 'notebook';
   type PaneIcon = 'stage' | 'sliders' | 'book' | 'grid' | 'flask';
@@ -19,7 +21,153 @@
   let openPane = $state<PaneId | null>(null);
   let sheetH = $state(48); // percentage of workspace height (28..80)
   let dragging = $state(false);
-  let circuitDrawer = false;
+  let ownedDrawer = false;
+  let modern = $state(false), snap = $state<'compact' | 'expanded'>('compact');
+  let cap = $state<HTMLElement>();
+  let nav = $state<HTMLElement>();
+  let opener: HTMLButtonElement | undefined;
+  let view: HTMLElement | null = null;
+  let styledView: HTMLElement | null = null;
+  const paneOffsets = new WeakMap<HTMLElement, Map<PaneId, number>>();
+  let captured: { id: number; y: number; from: number; compact: number; height: number;
+    last: number; at: number; velocity: number; moving: boolean } | null = null;
+  let stage: HTMLElement | undefined;
+  let activeBodies: HTMLElement[] = [];
+  let generatedIds: HTMLElement[] = [];
+  let screenHeight = 0;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  let closing = $state(false);
+  let suppressHandleUntil = 0;
+  let motionFrame = 0, visibleHeight = 0, targetHeight = 0;
+  const motionDuration = 260;
+
+  function bounds() {
+    // Existing dock and bottom safe area remain reserved. Compact differs for reading versus controls.
+    const navHeight = nav?.getBoundingClientRect().height || 54;
+    const h = Math.max(120, (screenHeight || window.innerHeight) - navHeight - 9);
+    const short = window.innerHeight < 510;
+    // Reserve a real stage preview on short phones in landscape, even with the
+    // full-width legacy navigation bar and a home-indicator inset underneath.
+    const factor = openPane === 'learn' ? (short ? .49 : .64) : (short ? .46 : .52);
+    const compact = Math.min(h - 22, Math.max(138, Math.min(470, window.innerHeight * factor)));
+    return { h, c: h - Math.max(0, compact) };
+  }
+
+  function prefersStill() {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced';
+  }
+
+  // The cap and the preserved panel read one interpolated coordinate, so input,
+  // geometry and the visible seam stay aligned even while WebGL is repainting.
+  function writeVisible(visible: number, animate = false) {
+    const next = Math.max(0, visible);
+    if (animate && targetHeight === next && motionFrame) return;
+    cancelAnimationFrame(motionFrame); motionFrame = 0; targetHeight = next;
+    const draw = (value: number) => {
+      visibleHeight = value;
+      document.documentElement.style.setProperty('--legacy-drawer-height', `${value}px`);
+    };
+    if (!animate || prefersStill() || next === visibleHeight) { draw(next); return; }
+    const from = visibleHeight, start = performance.now();
+    const frame = (now: number) => {
+      const t = Math.max(0, Math.min(1, (now - start) / motionDuration));
+      draw(from + (next - from) * (1 - Math.pow(1 - t, 3)));
+      motionFrame = t < 1 ? requestAnimationFrame(frame) : 0;
+    };
+    motionFrame = requestAnimationFrame(frame);
+  }
+
+  function rememberPanelScroll() {
+    if (!view || !openPane) return;
+    const scroll = openPane === 'learn' ? view : activeBodies[0];
+    if (!scroll) return;
+    const saved = paneOffsets.get(view) ?? new Map<PaneId, number>();
+    saved.set(openPane, scroll.scrollTop); paneOffsets.set(view, saved);
+  }
+
+  function clearPanelFocus() {
+    stage = undefined;
+    activeBodies = [];
+    for (const el of generatedIds) el.removeAttribute('id');
+    generatedIds = [];
+    cap?.removeAttribute('aria-owns');
+  }
+
+  function assignPanelFocus(enter = true) {
+    if (!modern || !openPane || closing || !view || !cap) return;
+    const children = Array.from(view.children).filter((e): e is HTMLElement => e instanceof HTMLElement && !e.hidden);
+    const nextStage = children.find(e => e.classList.contains('stage'));
+    const panelClass: Record<Exclude<PaneId, 'learn'>, string> = {
+      controls: 'side', parts: 'tray', inspector: 'inspector', stock: 'shelf', notebook: 'nb',
+    };
+    const pane = openPane;
+    const bodies = pane === 'learn'
+      ? children.filter(e => e !== nextStage && !e.classList.contains('side') && e.tagName !== 'STYLE' && e.tagName !== 'SCRIPT')
+      : children.filter(e => e.classList.contains(panelClass[pane]));
+    if (!enter && stage === nextStage && bodies.length === activeBodies.length && bodies.every((el, i) => el === activeBodies[i])) return;
+    clearPanelFocus();
+    stage = nextStage; activeBodies = bodies;
+    activeBodies.forEach((el, i) => {
+      if (!el.id) { el.id = `sim-legacy-active-${i}`; generatedIds.push(el); }
+    });
+    cap.setAttribute('aria-owns', [...activeBodies.map(e => e.id), ...(nav?.id ? [nav.id] : [])].join(' '));
+    const scroll = pane === 'learn' ? view : activeBodies[0];
+    if (enter && scroll) scroll.scrollTop = paneOffsets.get(view)?.get(pane) ?? 0;
+    if (enter) cap.querySelector<HTMLElement>('.app-deck-handle')?.focus({ preventScroll: true });
+  }
+
+  function keyboard(e: KeyboardEvent) {
+    if (!modern || !openPane || closing || e.key !== 'Escape') return;
+    if (document.querySelector('.modal-bg:not([hidden]), .sheet-bg.on')) return;
+    e.preventDefault(); e.stopPropagation(); closeModern();
+  }
+
+  let insidePress = false;
+  let pressAt = 0;
+  function admittedTarget(target: EventTarget | null) {
+    if (!(target instanceof Node)) return false;
+    if ([cap, nav, ...activeBodies].some(el => el?.contains(target))) return true;
+    if (!(target instanceof Element)) return false;
+    if (openPane === 'learn'
+      && target.closest('.layout[data-legacy-workspace] > :not(.stage):not(.side)')?.parentElement === view) return true;
+    return !!stage?.contains(target)
+      && !!target.closest('button, a, input, select, textarea, canvas, svg, [role="button"], [role="slider"], [data-stage-interactive]');
+  }
+
+  function beginPress(e: PointerEvent) {
+    if (!e.isPrimary) return;
+    pressAt = performance.now();
+    insidePress = modern && !!openPane && admittedTarget(e.target);
+  }
+
+  function outside(e: MouseEvent) {
+    const continuedInside = e.detail > 0 && insidePress && performance.now() - pressAt < 1200;
+    insidePress = false;
+    if (!modern || !openPane || closing || admittedTarget(e.target)) return;
+    if (document.querySelector('.modal-bg:not([hidden]), .sheet-bg.on')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    // A native range or a grab can retarget its release; never close or click through
+    // when the gesture began on an actual control.
+    if (!continuedInside) closeModern();
+  }
+
+  function closeModern(instant = false, restoreFocus = true) {
+    if (!openPane) return;
+    clearTimeout(closeTimer);
+    if (!closing) rememberPanelScroll();
+    captured = null; dragging = false; closing = true;
+    const r = document.documentElement;
+    r.removeAttribute('data-legacy-drawer-dragging');
+    writeVisible(0, !instant);
+    const finish = () => {
+      closing = false; openPane = null; snap = 'compact'; clearPanelFocus(); applyAttrs(); fireResize();
+      if (restoreFocus && opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+      opener = undefined;
+    };
+    if (instant || prefersStill()) finish();
+    else closeTimer = setTimeout(finish, motionDuration + 30);
+  }
+
 
   const activePane = $derived(openPane ? panes.find((p) => p.id === openPane) ?? null : null);
 
@@ -32,7 +180,7 @@
 
   function applyAttrs() {
     const r = document.documentElement;
-    if (active && (panes.length > 0 || circuitDrawer)) {
+    if (active && (panes.length > 0 || ownedDrawer)) {
       r.setAttribute('data-app-workspace', '1');
       r.setAttribute('data-app-deck', openPane ?? 'stage');
       r.style.setProperty('--app-sheet-h', openPane ? `${sheetH}dvh` : '0px');
@@ -41,16 +189,42 @@
       r.removeAttribute('data-app-deck');
       r.style.removeProperty('--app-sheet-h');
     }
+    const presented = active && modern && !ownedDrawer && !!openPane;
+    r.toggleAttribute('data-legacy-drawer-open', presented);
+    const nextView = presented ? view : null;
+    if (styledView !== nextView) {
+      styledView?.removeAttribute('data-legacy-workspace');
+      styledView = nextView;
+      styledView?.setAttribute('data-legacy-workspace', '');
+    }
+    if (presented && !closing && !captured) {
+      const { h, c } = bounds();
+      writeVisible(snap === 'compact' ? h - c : h, true);
+    } else if (!presented) {
+      cancelAnimationFrame(motionFrame); motionFrame = 0; visibleHeight = 0; targetHeight = 0;
+      r.removeAttribute('data-legacy-drawer-dragging');
+      r.style.removeProperty('--legacy-drawer-height');
+    }
   }
 
   function showStage() {
     if (openPane === null) return;
+    if (modern) { closeModern(); return; }
     openPane = null;
     applyAttrs();
     fireResize();
   }
 
-  function togglePane(p: Pane) {
+  function togglePane(p: Pane, button: HTMLButtonElement) {
+    if (modern) {
+      if (openPane === p.id && !closing) { closeModern(); return; }
+      if (!closing) rememberPanelScroll();
+      clearTimeout(closeTimer); closing = false;
+      opener = button; snap = 'compact'; openPane = p.id;
+      applyAttrs();
+      void tick().then(() => assignPanelFocus());
+      return;
+    }
     if (openPane === p.id) {
       openPane = null;
     } else {
@@ -66,6 +240,16 @@
   let dragStartH = 48;
 
   function onCapDown(e: PointerEvent) {
+    if (modern) {
+      const target = e.target as Element;
+      if (closing || captured || !e.isPrimary || e.button !== 0 || target.closest('button:not(.app-deck-handle)')) return;
+      const { h, c } = bounds();
+      const from = Math.max(0, h - visibleHeight);
+      writeVisible(visibleHeight);
+      captured = { id: e.pointerId, y: e.clientY, from, compact: c, height: h,
+        last: e.clientY, at: e.timeStamp, velocity: 0, moving: false };
+      return;
+    }
     if ((e.target as HTMLElement).closest('button')) return;
     dragging = true;
     dragStartY = e.clientY;
@@ -74,6 +258,18 @@
   }
 
   function onCapMove(e: PointerEvent) {
+    if (modern) {
+      const g = captured;
+      if (!g || g.id !== e.pointerId) return;
+      const d = e.clientY - g.y;
+      if (!g.moving && Math.abs(d) <= 6) return;
+      g.moving = true; dragging = true;
+      document.documentElement.setAttribute('data-legacy-drawer-dragging', '');
+      if (e.timeStamp > g.at) g.velocity = (e.clientY - g.last) / (e.timeStamp - g.at);
+      g.last = e.clientY; g.at = e.timeStamp;
+      writeVisible(g.height - slideOffset(g.from, d, g.height));
+      return;
+    }
     if (!dragging) return;
     const dy = dragStartY - e.clientY;
     const vh = window.innerHeight || 844;
@@ -83,6 +279,18 @@
   }
 
   function onCapUp(e: PointerEvent) {
+    if (modern) {
+      const g = captured;
+      if (!g || g.id !== e.pointerId) return;
+      captured = null; dragging = false;
+      document.documentElement.removeAttribute('data-legacy-drawer-dragging');
+      if (!g.moving || e.type === 'pointercancel') { applyAttrs(); return; }
+      suppressHandleUntil = performance.now() + 350;
+      const stop = slideStop(g.from, slideOffset(g.from, g.last - g.y, g.height), g.compact, g.height, g.velocity, e.timeStamp - g.at);
+      if (stop === 'closed') closeModern();
+      else { snap = stop; applyAttrs(); }
+      return;
+    }
     if (!dragging) return;
     dragging = false;
     try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch {}
@@ -124,6 +332,9 @@
 
     function scan() {
       syncTopHeight();
+      const wasModern = modern;
+      modern = r.dataset.surface === 'phone' && !r.classList.contains('docked') && getLayout() === 'next';
+      if (wasModern && !modern) closeModern(true, false);
       if (r.dataset.surface !== 'phone' || r.classList.contains('docked')) {
         if (active) {
           active = false;
@@ -136,9 +347,13 @@
 
       const layouts = Array.from(wrap!.querySelectorAll<HTMLElement>('.layout'));
       const vis = layouts.find((el) => !el.hidden && !el.classList.contains('practice') && !el.classList.contains('wide'));
-      circuitDrawer = vis?.hasAttribute('data-circuit-drawer') ?? false;
-      if (vis && circuitDrawer) {
-        // Keep the established full-screen Board geometry while Circuit owns its floating dock.
+      if (view !== (vis ?? null)) {
+        if (modern) closeModern(true, false);
+        view = vis ?? null;
+      }
+      ownedDrawer = !!vis?.matches('[data-circuit-drawer], [data-shared-sim-drawer]');
+      if (vis && ownedDrawer) {
+        // The app has its own dock; keep the same full-screen Stage geometry.
         r.style.setProperty('--app-layout-top', `${Math.max(0, Math.ceil(vis.getBoundingClientRect().top))}px`);
         active = true; panes = []; openPane = null;
         applyAttrs();
@@ -209,8 +424,11 @@
         return;
       }
 
-      const layoutTop = Math.max(0, Math.ceil(vis.getBoundingClientRect().top));
-      r.style.setProperty('--app-layout-top', `${layoutTop}px`);
+      // Learn's element becomes its fixed scrollport, so its top no longer represents the stage.
+      if (!modern || openPane !== 'learn' || styledView !== vis) {
+        const layoutTop = Math.max(0, Math.ceil(vis.getBoundingClientRect().top));
+        r.style.setProperty('--app-layout-top', `${layoutTop}px`);
+      }
 
       const changed = !active || panes.map((p) => p.id).join(',') !== next.map((p) => p.id).join(',');
       stageLabel = nextStageLabel;
@@ -221,6 +439,7 @@
         openPane = null;
       }
       applyAttrs();
+      if (modern && openPane) assignPanelFocus(false);
       if (changed) fireResize();
     }
 
@@ -231,11 +450,30 @@
     };
 
     const wrapMo = new MutationObserver(scheduleScan);
-    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-drawer', 'data-circuit-drawer'] });
+    wrapMo.observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-dblock-drawer', 'data-circuit-drawer', 'data-shared-sim-drawer'] });
 
+    const stopLayout = onLayout(scheduleScan);
     const rootMo = new MutationObserver(scheduleScan);
     rootMo.observe(r, { attributes: true, attributeFilter: ['data-surface', 'class'] });
 
+    const handleResize = () => {
+      screenHeight = window.innerHeight;
+      if (modern && openPane === 'learn') {
+        const bottom = observedTop?.getBoundingClientRect().bottom;
+        if (bottom !== undefined) r.style.setProperty('--app-layout-top', `${Math.ceil(bottom)}px`);
+      }
+      if (modern && openPane && !closing && !captured) applyAttrs();
+    };
+    screenHeight = window.innerHeight;
+    window.addEventListener('resize', handleResize);
+    const move = (e: PointerEvent) => { if (modern) onCapMove(e); };
+    const end = (e: PointerEvent) => { if (modern) onCapUp(e); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    window.addEventListener('keydown', keyboard, true);
+    window.addEventListener('pointerdown', beginPress, true);
+    window.addEventListener('click', outside, true);
     scan();
     const t1 = setTimeout(scan, 150);
     const t2 = setTimeout(scan, 500);
@@ -244,6 +482,21 @@
       if (timer) clearTimeout(timer);
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(closeTimer);
+      cancelAnimationFrame(motionFrame);
+      stopLayout();
+      clearPanelFocus();
+      styledView?.removeAttribute('data-legacy-workspace');
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      window.removeEventListener('keydown', keyboard, true);
+      window.removeEventListener('pointerdown', beginPress, true);
+      window.removeEventListener('click', outside, true);
+      r.removeAttribute('data-legacy-drawer-open');
+      r.removeAttribute('data-legacy-drawer-dragging');
+      r.style.removeProperty('--legacy-drawer-height');
       wrapMo.disconnect();
       rootMo.disconnect();
       topRo?.disconnect();
@@ -263,12 +516,24 @@
     <div
       class="app-deck-cap"
       class:dragging
+      bind:this={cap}
+      role={modern ? 'dialog' : undefined}
+      aria-label={modern ? activePane.label : undefined}
+      aria-hidden={modern && closing ? true : undefined}
+      inert={modern && closing}
+      data-snap={modern ? (closing ? 'closed' : snap) : undefined}
       onpointerdown={onCapDown}
-      onpointermove={onCapMove}
-      onpointerup={onCapUp}
-      onpointercancel={onCapUp}
+      onpointermove={modern ? undefined : onCapMove}
+      onpointerup={modern ? undefined : onCapUp}
+      onpointercancel={modern ? undefined : onCapUp}
     >
-      <div class="app-deck-grab" aria-hidden="true"><i></i></div>
+      {#if modern}
+        <button type="button" class="app-deck-grab app-deck-handle"
+          aria-label={snap === 'compact' ? 'Expand drawer' : 'Collapse drawer'}
+          onclick={(e) => { if (e.detail && performance.now() < suppressHandleUntil) return; snap = snap === 'compact' ? 'expanded' : 'compact'; applyAttrs(); }}><i></i></button>
+      {:else}
+        <div class="app-deck-grab" aria-hidden="true"><i></i></div>
+      {/if}
       <div class="app-deck-cap-row">
         <b>{activePane.label}</b>
         <button type="button" class="app-deck-close" aria-label={`Close ${activePane.label}`} onclick={showStage}>✕</button>
@@ -276,7 +541,7 @@
     </div>
   {/if}
 
-  <nav class="app-deck-bar" aria-label="Workspace panels">
+  <nav class="app-deck-bar" id={modern ? 'sim-legacy-dock' : undefined} bind:this={nav} aria-label="Workspace panels">
     <div class="app-deck-tabs" role="tablist">
       <button
         type="button"
@@ -304,7 +569,7 @@
           role="tab"
           class="app-deck-tab"
           aria-selected={openPane === p.id}
-          onclick={() => togglePane(p)}
+          onclick={(e) => togglePane(p, e.currentTarget)}
         >
           {#if p.icon === 'sliders'}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
