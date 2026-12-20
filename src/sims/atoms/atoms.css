@@ -73,51 +73,38 @@
 .abfig .ft.mid{text-anchor:middle}
 .ab-practice .big-glyph{font-size:46px}
 
-/* Only Shapes opts in. Controls and mode navigation share the measured
-   left capsule; the separate Presets/Builder capsule remains on the right. */
-.atoms-shapes-drawer{
-  --atoms-dock-gutter:12px;
-  --atoms-dock-left:max(var(--atoms-dock-gutter),env(safe-area-inset-left,0px));
-  --atoms-dock-right:max(var(--atoms-dock-gutter),env(safe-area-inset-right,0px));
-  --atoms-dock-bottom:calc(12px + env(safe-area-inset-bottom,0px));
-}
+/* Mobile Beta Shapes has one centered launcher and keeps mode navigation in the header. */
 :root[data-lab-ui="flat"] body.sim .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-dock{
-  display:flex;justify-content:flex-start;gap:6px;height:var(--dock-pill-height,52px);
-  left:var(--atoms-dock-left);right:var(--atoms-dock-right);
-  top:calc(var(--dock-viewport-bottom,100dvh) - var(--atoms-dock-bottom) - var(--dock-pill-height,52px));
-  transform:none;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  height:var(--dock-pill-height,52px);
+  top:calc(var(--dock-viewport-bottom,100dvh) - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .atoms-shapes-drawer .persistent-drawer-scope > .sheet-bg{pointer-events:none}
-.atoms-shapes-drawer .drawer-dock-companion{display:contents}
-.atoms-shapes-mode-slot{display:flex;min-width:0}
-.atoms-shapes-mode-slot:empty{display:none}
-.atoms-shapes-build-pill{
-  display:grid;place-items:center;height:var(--dock-pill-height,52px);min-width:0;
-  border:1px solid var(--rim);border-radius:999px;padding:3px;
-  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
-}
-.atoms-shapes-build-pill{margin-inline-start:auto}
-:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill{
-  padding-inline:10px;margin:0;border:0;background:none;box-shadow:none;
-}
-:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill span{
-  max-width:none;overflow:hidden;text-overflow:ellipsis;
-}
-html body.sim .atoms-shapes-build-pill .seg{
-  display:flex;flex-wrap:nowrap;justify-content:center;padding:0;
-  border:0;background:none;box-shadow:none;pointer-events:auto;
-}
-html body.sim .atoms-shapes-build-pill .seg button{
-  padding-inline:10px;margin:0;font-size:12px;white-space:nowrap;
-}
-html body.sim .atoms-shapes-mode-slot .app-mode-pill{
-  gap:4px;min-width:0;font-size:12px;
-}
-/* The shell grows from the full left capsule and continues behind the row. */
 .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
-  --dock-sheet-anchor:calc(var(--atoms-dock-left) + var(--dock-pill-width,105px) / 2);
   --sheet-height:min(97dvh,calc(var(--atoms-vh,100dvh) - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
 }
+/* Keep the launcher out of the top mode picker's paint, focus and hit order. */
+html:has(.atoms-shapes-drawer) body.sim .top:has(.beta-mode-sheet){z-index:120}
+:root[data-lab-ui="flat"]:has(.beta-mode-sheet:not(.mode-leaving)) body.sim .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  visibility:hidden;
+}
+/* Start as the picker starts dropping, including when it switches modes and
+   mounts a fresh dock. Allow taps only once the picker has finished leaving. */
+:root[data-lab-ui="flat"]:has(.beta-mode-sheet.mode-leaving) body.sim .atoms-shapes-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  animation:atoms-shapes-dock-rise .16s cubic-bezier(.2,.75,.3,1) both;
+}
+:root[data-lab-ui="flat"]:has(.beta-mode-sheet.mode-leaving) body.sim .atoms-shapes-drawer .drawer-dock-tabs,
+:root[data-lab-ui="flat"]:has(.beta-mode-sheet.mode-leaving) body.sim .atoms-shapes-drawer .drawer-dock-tabs button{
+  pointer-events:none;
+}
+@keyframes atoms-shapes-dock-rise{
+  from{translate:0 calc(var(--dock-pill-height,52px) + 12px + env(safe-area-inset-bottom,0px));opacity:0}
+  to{translate:0 0;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-lab-ui="flat"]:has(.beta-mode-sheet.mode-leaving) body.sim .atoms-shapes-drawer .drawer-persistent-dock{animation:none}
+}
+:root[data-motion="reduced"][data-lab-ui="flat"]:has(.beta-mode-sheet.mode-leaving) body.sim .atoms-shapes-drawer .drawer-persistent-dock{animation:none}
 .atoms-shapes-drawer .drawer-persistent-sheet .sheet-body{
   contain:layout paint;overflow-anchor:none;padding:8px 12px 16px;
 }
@@ -131,18 +118,6 @@ html body.sim .atoms-shapes-mode-slot .app-mode-pill{
   background:var(--accent);color:var(--accent-ink);
 }
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .ab-shapes[data-shared-sim-drawer] > .stage{padding-bottom:24px}
-@media (max-width:360px){
-  .atoms-shapes-drawer{--atoms-dock-gutter:8px}
-  html body.sim .atoms-shapes-drawer .drawer-dock-tabs button{gap:4px;padding-inline:7px;font-size:12px}
-  html body.sim .atoms-shapes-drawer .drawer-dock-tabs button svg{width:15px}
-  html body.sim .atoms-shapes-build-pill .seg button,:root[data-surface="phone"] body.sim .atoms-shapes-mode-slot .app-mode-pill{padding-inline:7px}
-}
-
-/* The shell is centered within symmetrical safe insets. In landscape,
-   keep both rails within its sides regardless of which side has a notch. */
-@media (orientation:landscape){
-  .atoms-shapes-drawer{
-    --atoms-rail-inset:max(var(--atoms-dock-gutter),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-    --atoms-dock-left:var(--atoms-rail-inset);--atoms-dock-right:var(--atoms-rail-inset);
-  }
-}
+/* Preserve the original chip sizing; center both independent stage rows. */
+.ab-shapes[data-shared-sim-drawer] .playbar{justify-content:center}
+.atoms-shapes-model-row{display:flex;justify-content:center;margin:8px 8px 0}

@@ -27,8 +27,8 @@
   import { EN } from './consts';
   import { chem } from '../../lib/chem';
 
-  let { prefs, hidden: off = false, stats = $bindable([]), mobileModeMount = $bindable() }: {
-    prefs: ShapesPrefs; hidden?: boolean; stats?: [string, string | number][]; mobileModeMount?: HTMLDivElement;
+  let { prefs, hidden: off = false, stats = $bindable([]) }: {
+    prefs: ShapesPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
 
   let beta = $state(false), phone = $state(false);
@@ -179,6 +179,11 @@
     </div>
 
     {@render switches()}
+    {#if mobileDrawer}
+      <div class="atoms-shapes-model-row">
+        <Seg label="Model mode" options={compactMode} bind:value={prefs.mode} />
+      </div>
+    {/if}
   </section>
 
   {#if !mobileDrawer}
@@ -189,14 +194,6 @@
 
 {#if mobileDrawer}
   <ShapesMobileDrawer bind:this={mobilePanel} mode={prefs.mode}>
-    {#snippet navigation()}
-      <div class="atoms-shapes-mode-slot" bind:this={mobileModeMount}></div>
-    {/snippet}
-    {#snippet companion()}
-      <div class="atoms-shapes-build-pill">
-        <Seg label="Model mode" options={compactMode} bind:value={prefs.mode} />
-      </div>
-    {/snippet}
     {#snippet controls()}
       <div class="atoms-shapes-controls">{@render sidePanels()}</div>
     {/snippet}

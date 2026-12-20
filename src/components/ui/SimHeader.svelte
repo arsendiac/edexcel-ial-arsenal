@@ -219,7 +219,7 @@
 
   async function toggleMode() {
     if (modeSheet) { closeMode(); return; }
-    if (quickEnabled && mobileModeMount && beforeMobileModeOpen) {
+    if (quickEnabled && beforeMobileModeOpen) {
       beforeMobileModeOpen();
       await tick(); // release the opted-in panel and restore focus before opening this picker
     }

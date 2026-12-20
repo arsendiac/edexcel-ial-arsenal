@@ -2,8 +2,8 @@
   import { tick, type Snippet } from 'svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
 
-  let { mode, controls, navigation, companion }: {
-    mode: 'preset' | 'build'; controls: Snippet; navigation: Snippet; companion: Snippet;
+  let { mode, controls }: {
+    mode: 'preset' | 'build'; controls: Snippet;
   } = $props();
 
   const sliders = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-6 1v4"/></svg>';
@@ -23,7 +23,7 @@
     height = h; bottom = (viewport?.offsetTop ?? 0) + h;
   }
 
-  export function dismiss() { if (open) drawer?.close(); }
+  export function dismiss() { if (open) drawer?.close(true); }
 
   function accepts(target: EventTarget | null) {
     if (!(target instanceof Element) || !host) return false;
@@ -40,6 +40,7 @@
     const continuedInside = event.isTrusted && event.detail > 0 && pressInside;
     pressInside = false;
     if (!open || !host || accepts(event.target)) return;
+    if (event.target instanceof Element && event.target.closest('.top .app-mode-pill')) return;
     if (document.querySelector('.modal-bg:not([hidden]), .perf-scrim, .cmd-modal')) return;
     event.preventDefault(); event.stopImmediatePropagation();
     if (!continuedInside) drawer?.close(false, event.isTrusted && event.detail > 0);
@@ -83,7 +84,7 @@
 <div class="atoms-shapes-drawer" bind:this={host} style:--atoms-vh="{height}px" style:--dock-viewport-bottom="{bottom}px">
   <BottomDrawer bind:this={drawer} bind:open pane="controls" {panes} snapPoints
     external={{ id: 'atoms-shapes-sheet', title: 'Shapes controls', compactHeight: compact, showDock: true,
-      persistentDock: true, nonModal: true, dockTabsCompanion: navigation, dockCompanion: companion, beforeOpen: measure }}>
+      persistentDock: true, nonModal: true, beforeOpen: measure }}>
     {#snippet content()}{@render controls()}{/snippet}
   </BottomDrawer>
 </div>
