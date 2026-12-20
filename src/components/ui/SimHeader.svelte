@@ -16,9 +16,10 @@
   import { askPrompt, hideCopyCard } from '../../lib/kernel/handoff';
   import { getSurface, initSurface, onSurface, type Surface } from '../../lib/surface';
 
-  let { title, accent = 1, eyebrow, back, tabs, value, onselect }: {
+  let { title, accent = 1, eyebrow, back, tabs, value, onselect, beforeMobileModeOpen }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
+    beforeMobileModeOpen?: () => void;
   } = $props();
 
   let tabEl = $state<HTMLElement>();
@@ -196,8 +197,12 @@
     } else clearModeMotion();
   }
 
-  function toggleMode() {
+  async function toggleMode() {
     if (modeSheet) { closeMode(); return; }
+    if (quickEnabled && beforeMobileModeOpen) {
+      beforeMobileModeOpen();
+      await tick();
+    }
     if (quickEnabled && (document.querySelector('.sheet-bg.on,.perf-scrim,.modal-bg') || kernel.open)) return;
     clearModeMotion();
     closeQuick(false, true);

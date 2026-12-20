@@ -91,9 +91,12 @@
         <div class="space"></div>
       {/if}
     </div>
-    <div class="playbar">
+    <div class="playbar" class:kn-experiment-row={phoneDrawer && !off}>
       <button class="btn primary big playbtn" type="button" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
       <button class="btn" type="button" onclick={() => seq++}>Start again</button>
+      {#if phoneDrawer && !off}
+        <div class="kn-experiment-switch">{@render experiment()}</div>
+      {/if}
       <label class="ctl scrub"><span class="ctl-l">Temperature <b>{prefs.T} K ({prefs.T - 273} °C)</b></span>
         <input class="slider" type="range" min="200" max="700" step="10" bind:value={prefs.T} /></label>
     </div>
@@ -226,7 +229,7 @@
   </section>
 {/snippet}
 
-<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-collide" {controls} {learn} companion={experiment} />
+<KineticsMobileDrawer active={phoneDrawer && !off} variant="kn-collide" {controls} {learn} />
 
 
 {#snippet experiment()}

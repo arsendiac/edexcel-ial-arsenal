@@ -10,37 +10,27 @@
 @import './industry.css';
 @import './practice.css';
 
-/* Phone Beta only. The actual persistent drawer paints and animates the same
-   rounded shell as d-Block; only its horizontal origin and available size differ. */
-.kinetics-drawer{
-  --kinetics-dock-left:max(12px,env(safe-area-inset-left,0px));
-  --kinetics-dock-right:max(12px,env(safe-area-inset-right,0px));
-  --kinetics-dock-bottom:calc(12px + env(safe-area-inset-bottom,0px));
-}
-html body.sim .kinetics-drawer .persistent-drawer-scope > .drawer-persistent-dock{
-  display:flex;justify-content:space-between;height:var(--dock-pill-height,52px);
-  left:var(--kinetics-dock-left);right:var(--kinetics-dock-right);
-  top:calc(var(--dock-viewport-bottom,100dvh) - var(--kinetics-dock-bottom) - var(--dock-pill-height,52px));
-  transform:none;
+/* Phone Beta only: one centered persistent launcher morphs in place. */
+:root[data-lab-ui="flat"] body.sim .kinetics-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  height:var(--dock-pill-height,52px);
+  top:calc(var(--dock-viewport-bottom,100dvh) - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .kinetics-drawer .persistent-drawer-scope > .sheet-bg{pointer-events:none}
-.kinetics-drawer .drawer-dock-companion{
-  display:grid;place-items:center;pointer-events:auto;height:var(--dock-pill-height,52px);
-  border:1px solid var(--rim);border-radius:999px;padding:3px;
-  background:var(--panel);box-shadow:0 8px 28px -16px var(--shadow);
-}
-html body.sim .kinetics-drawer .drawer-dock-companion .seg{
-  pointer-events:auto;flex-wrap:nowrap;justify-content:center;
-  padding:0;border:0;background:none;box-shadow:none;
-}
-html body.sim .kinetics-drawer .drawer-dock-companion .seg button{
-  margin:0;padding-inline:10px;font-size:12px;white-space:nowrap;
-}
-html body.sim .kinetics-drawer .drawer-dock-companion .seg .lg{display:none}
-html body.sim .kinetics-drawer .drawer-dock-companion .seg .sm{display:inline}
 .kinetics-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
-  --dock-sheet-anchor:calc(var(--kinetics-dock-left) + var(--dock-pill-width,235px) / 2);
   --sheet-height:min(97dvh,calc(var(--kinetics-vh,100dvh) - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
+}
+/* The stage and reserved home-indicator area use the same background.
+   The global flat page tint otherwise shows as a pale strip below the stage. */
+:root[data-lab-ui="flat"][data-surface="phone"] body.sim .wrap:has(.kinetics-drawer){
+  background:var(--bg);
+}
+/* The modal picker and the stage drawers never show competing launches. */
+html:has(.kinetics-drawer) body.sim .top:has(.beta-mode-sheet){
+  z-index:120;
+}
+html:has(.beta-mode-sheet) body.sim .kinetics-drawer .drawer-persistent-dock{
+  visibility:hidden;
 }
 .kinetics-drawer .sheet-body{contain:layout paint;overflow-anchor:none;padding:8px 12px 16px}
 .kinetics-drawer .drawer-pane{min-width:0;display:grid;gap:8px}
@@ -50,13 +40,5 @@ html body.sim .kinetics-drawer .drawer-dock-companion .seg .sm{display:inline}
   padding-bottom:24px;
 }
 @media (max-width:360px){
-  .kinetics-drawer{--kinetics-dock-left:max(8px,env(safe-area-inset-left,0px));--kinetics-dock-right:max(8px,env(safe-area-inset-right,0px))}
   html body.sim .kinetics-drawer .drawer-dock-tabs button{gap:5px;padding-inline:8px;font-size:12px}
-  html body.sim .kinetics-drawer .drawer-dock-companion .seg button{padding-inline:7px}
-}
-
-/* Flat lab chrome paints ordinary dock wrappers. In Collision only the two
-   individual capsules may paint, including during the shell morph. */
-:root[data-lab-ui="flat"] body.sim .kinetics-drawer.kn-collide .persistent-drawer-scope > .drawer-persistent-dock{
-  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }

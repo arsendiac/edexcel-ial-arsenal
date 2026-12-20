@@ -30,3 +30,22 @@
   .kn-collide .hud.tr{top:auto;bottom:10px;left:10px;right:auto;flex-direction:row;gap:10px;font-size:10.5px;padding:5px 8px}
   .kn-collide .hud.tl b{font-size:13px}
 }
+
+/* Collision's actual Experiment selector lives with the playback controls. */
+:root[data-surface="phone"] body.sim .kn-collide[data-shared-sim-drawer] .kn-experiment-row{
+  display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+}
+:root[data-surface="phone"] body.sim .kn-collide[data-shared-sim-drawer] .kn-experiment-row .btn{
+  min-height:44px;margin:0;white-space:nowrap;
+}
+.kn-experiment-row .scrub{grid-column:1/-1}
+.kn-experiment-switch{justify-self:end;min-width:0}
+html body.sim .kn-experiment-switch .seg{flex-wrap:nowrap;margin:0}
+html body.sim .kn-experiment-switch .seg button{
+  min-width:0;min-height:44px;margin:0;padding-inline:9px;font-size:12px;white-space:nowrap;
+}
+.kn-experiment-switch .seg .lg{display:none}
+.kn-experiment-switch .seg .sm{display:inline}
+@media(max-width:360px){
+  html body.sim .kn-experiment-switch .seg button{padding-inline:6px}
+}

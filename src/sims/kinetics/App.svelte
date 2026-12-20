@@ -661,7 +661,8 @@
 </script>
 
 <SimHeader title="Kinetics Lab" eyebrow="Edexcel IAL Chemistry · Units 2 and 4 · Kinetics and equilibria"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  beforeMobileModeOpen={phoneDrawer && mode !== 'practice' ? () => window.dispatchEvent(new Event('arsenal-kinetics-dismiss-drawer')) : undefined} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
 <div bind:this={views.collide}><Collide {phoneDrawer} bind:this={collideRef} prefs={collide} hidden={mode !== 'collide'} bind:stats={stats.collide} /></div>

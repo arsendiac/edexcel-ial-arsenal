@@ -2,8 +2,8 @@
   import type { Snippet } from 'svelte';
   import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
 
-  let { active, variant, controls, learn, companion }: {
-    active: boolean; variant: string; controls: Snippet; learn: Snippet; companion?: Snippet;
+  let { active, variant, controls, learn }: {
+    active: boolean; variant: string; controls: Snippet; learn: Snippet;
   } = $props();
 
   type Pane = 'controls' | 'learn';
@@ -41,6 +41,8 @@
     const continuedInside = event.isTrusted && event.detail > 0 && pressInside;
     pressInside = false;
     if (!open || !host || accepts(event.target)) return;
+    // Allow exactly the lab mode trigger to perform the explicit sheet handoff.
+    if (event.target instanceof Element && event.target.closest('.top .app-mode-pill')) return;
     // Don't let the light, transparent outside target click through to a
     // different panel. Exposed Stage controls are real click targets.
     if (document.querySelector('.modal-bg:not([hidden]), .perf-scrim, .cmd-modal')) return;
@@ -48,12 +50,16 @@
     if (!continuedInside) drawer?.close(false, event.isTrusted && event.detail > 0);
   }
 
+  function handoff() { drawer?.close(true); }
+
   $effect(() => {
     if (!open) return;
+    window.addEventListener('arsenal-kinetics-dismiss-drawer', handoff);
     window.addEventListener('pointerdown', press, true);
     window.addEventListener('click', outside, true);
     return () => {
       pressInside = false;
+      window.removeEventListener('arsenal-kinetics-dismiss-drawer', handoff);
       window.removeEventListener('pointerdown', press, true);
       window.removeEventListener('click', outside, true);
     };
@@ -78,7 +84,7 @@
     <BottomDrawer bind:this={drawer} bind:open bind:pane {panes} snapPoints
       external={{ id: 'kinetics-sheet', title: pane === 'controls' ? 'Kinetics controls' : 'Learn kinetics',
         compactHeight: compact, showDock: true, persistentDock: true, preservePanes: true, nonModal: true,
-        dockCompanion: companion, scrollPositions, beforeOpen: measure }}>
+        scrollPositions, beforeOpen: measure }}>
       {#snippet content(selected)}
         {#if selected === 'controls'}{@render controls()}{:else}{@render learn()}{/if}
       {/snippet}
