@@ -119,13 +119,17 @@
   export function getState() { return { p, playing, stage: [...stage], ex: ex.name, exOverall: ex.overall, exRate: ex.rate, iodTitle: iod.title, iodSpeed: iod.speed, iodSay: iod.say }; }
 </script>
 
+{#snippet mechanismSelector()}
+  <Seg label="Mechanism" options={[['sn2', 'SN2 · bromoethane', 'SN2'], ['sn1', 'SN1 · 2-bromo-2-methylpropane', 'SN1']]} bind:value={prefs.sn} />
+{/snippet}
+
 <main class="layout kn-mech" hidden={off} data-shared-sim-drawer={phoneDrawer && !off ? '' : undefined}>
   <section class="panel stage" aria-label="SN1 and SN2">
     <div class="stage-head">
       <div class="label-chip"><small>Spec 11.9</small><span>{prefs.sn === 'sn2' ? 'SN2: a primary halogenoalkane' : 'SN1: a tertiary halogenoalkane'}</span></div>
-      <div class="stage-tools">
-        <Seg label="Mechanism" options={[['sn2', 'SN2 · bromoethane', 'SN2'], ['sn1', 'SN1 · 2-bromo-2-methylpropane', 'SN1']]} bind:value={prefs.sn} />
-      </div>
+      {#if !phoneDrawer || off}
+        <div class="stage-tools">{@render mechanismSelector()}</div>
+      {/if}
     </div>
     <div class="spacebox">
       {#if seen}
@@ -146,6 +150,9 @@
         <Seg label="OH⁻ attacks" options={[['back', 'From the back'], ['front', 'From the front']]} bind:value={prefs.side} />
       {/if}
     </div>
+    {#if phoneDrawer && !off}
+      <div class="kn-mech-selector-row">{@render mechanismSelector()}</div>
+    {/if}
   </section>
 
   {#if !phoneDrawer || off}

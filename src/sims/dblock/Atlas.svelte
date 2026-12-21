@@ -1,6 +1,8 @@
 <script lang="ts">
   /* The colour atlas: every species (by metal) and every reaction (cards or flowcharts), with self-test. */
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import { chem, ox } from '../../lib/chem';
   import { enter, fadeIn } from '../../lib/motion';
   import SubTabs from '../../components/ui/SubTabs.svelte';
@@ -22,6 +24,16 @@
   let epoch = $state(0);            // bumps to clear every card's self-test state
   let grid = $state<HTMLElement>(), flows = $state<HTMLElement>();
   let speciesEl = $state<HTMLElement>(), rxEl = $state<HTMLElement>(), cardsEl = $state<HTMLElement>(), flowEl = $state<HTMLElement>();
+
+  let collapsible = $state(false);
+  let collapsed = $state<Partial<Record<MetalId, boolean>>>({});
+  onMount(() => {
+    initLayout(); initSurface();
+    const update = () => (collapsible = getLayout() === 'next' && getSurface().surface === 'phone');
+    update();
+    const stopLayout = onLayout(update), stopSurface = onSurface(update);
+    return () => { stopLayout(); stopSurface(); };
+  });
 
   const bySpecies = METALS.map((m) => [m, Object.keys(SP).filter((id) => SP[id].m === m)] as const);
   const list = $derived(T.map((t, i) => ({ t, i }))
@@ -75,8 +87,22 @@
   {#key epoch}
     <div hidden={sub !== 'species'} bind:this={speciesEl}>
       {#each bySpecies as [m, ids] (m)}
-        <section class="metal"><h3>{METAL[m]} <span>{m}</span></h3>
-          <div class="agrid">{#each ids as id (id)}<SpeciesCard {id} {quiz} onscore={score1} />{/each}</div>
+        <section class="metal">
+          <h3>
+            {#if collapsible}
+              <button type="button" class="atlas-metal-toggle" aria-expanded={!collapsed[m]} aria-controls={`dblock-atlas-${m}-species`}
+                onclick={() => (collapsed[m] = !collapsed[m])}>
+                {METAL[m]} <span>{m}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            {:else}
+              {METAL[m]} <span>{m}</span>
+            {/if}
+          </h3>
+          <div class="agrid" id={`dblock-atlas-${m}-species`} hidden={collapsible && !!collapsed[m]}>
+            {#each ids as id (id)}<SpeciesCard {id} {quiz} onscore={score1} />{/each}
+          </div>
         </section>
       {/each}
     </div>

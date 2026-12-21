@@ -35,3 +35,39 @@
 @media (max-width:560px){
   .ac-salts .ac-pairs{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Strength keeps the original stage and the original Ka/Kw mode action, now in one paired pill. */
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.ac-str[data-shared-sim-drawer]{
+  height:calc(100dvh - var(--app-layout-top,var(--app-top-h,52px)) - 54px - env(safe-area-inset-bottom,0px));
+}
+.acid-strength-dock{
+  --acid-paired-width:218px;
+}
+:root[data-lab-ui="flat"] body.sim .acid-strength-dock .persistent-drawer-scope > .drawer-persistent-dock{
+  width:var(--acid-paired-width);height:52px;gap:4px;padding:3px;
+  border:1px solid var(--rim);border-radius:999px;background:var(--panel);
+  box-shadow:0 8px 28px -16px var(--shadow);
+}
+.acid-strength-dock :is(.drawer-dock-tabs,.drawer-dock-companion,.acid-strength-mode-slot){display:contents}
+:root[data-surface="phone"] body.sim .acid-strength-dock .drawer-persistent-dock button{
+  flex:1 1 0;min-width:0;justify-content:center;
+}
+:root[data-surface="phone"] body.sim .acid-strength-mode-slot .app-mode-pill{
+  padding-inline:9px;margin:0;border:0;background:none;box-shadow:none;
+}
+:root[data-surface="phone"] body.sim .acid-strength-mode-slot .app-mode-pill span{max-width:none}
+.acid-strength-dock .persistent-drawer-scope > .sheet-bg{pointer-events:none}
+.acid-strength-dock .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --sheet-height:min(97dvh,calc(100dvh - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
+  width:var(--acid-paired-width);
+}
+.acid-strength-dock .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet.open{
+  width:var(--dock-sheet-width);
+}
+.acid-strength-dock #acid-base-controls-sheet .sheet-body{
+  contain:layout paint;overflow-anchor:none;
+}
+.acid-temperature-control{display:grid;gap:6px;min-width:0;width:100%;max-width:none}
+.acid-temperature-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acid-temperature-head .btn{min-height:44px;min-width:54px;flex:none}
+.acid-temperature-control>.slider{display:block;width:100%}

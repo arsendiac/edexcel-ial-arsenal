@@ -64,8 +64,9 @@ html:has(.kinetics-drawer) body.sim .top:has(.beta-mode-sheet){
 .layout.kn-catalyst[data-shared-sim-drawer]>.stage>.playbar{
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
 }
-.layout.kn-catalyst[data-shared-sim-drawer]>.stage>.playbar>.playbtn{
-  grid-column:1/-1;justify-self:center;
+.kn-catalyst .catalyst-action-row{display:contents}
+.layout.kn-catalyst[data-shared-sim-drawer]>.stage>.playbar>.catalyst-action-row{
+  grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
 }
 .layout.kn-catalyst[data-shared-sim-drawer]>.stage>.playbar>.stages{
   grid-column:2;grid-row:2;justify-content:center;margin-inline:0;
@@ -92,3 +93,16 @@ html:has(.kinetics-drawer) body.sim .top:has(.beta-mode-sheet){
 .layout.kn-cp[data-shared-sim-drawer]>.stage>.playbar:has(>.ctl)>.playbtn{
   grid-column:1/-1;justify-self:center;
 }
+
+/* Keep the Core Practicals selector in the stage header, centered on phones. */
+.layout.kn-cp[data-shared-sim-drawer]>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
+.layout.kn-cp[data-shared-sim-drawer]>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
+
+.layout.kn-mech[data-shared-sim-drawer]>.stage>.kn-mech-selector-row{display:flex;justify-content:center;padding:0 8px 10px}
+
+.layout:is(.kn-equil,.kn-k,.kn-industry)[data-shared-sim-drawer]>.stage>.stage-head{display:grid;grid-template-columns:minmax(0,1fr)}
+.layout:is(.kn-equil,.kn-k,.kn-industry)[data-shared-sim-drawer]>.stage>.stage-head>.stage-tools{justify-self:center;margin-inline:0}
+.layout.kn-k[data-shared-sim-drawer]>.stage>.stage-head>.stage-tools:empty{display:none}
+
+.layout.kn-industry[data-shared-sim-drawer]>.stage>.ctls.row{justify-content:center;align-items:flex-end}
+.layout.kn-industry[data-shared-sim-drawer]>.stage>.ctls.row>.ctl{flex:0 1 auto;min-width:0;align-items:center}

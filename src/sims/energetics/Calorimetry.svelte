@@ -12,7 +12,12 @@
 </script>
 
 <script lang="ts">
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   /* Calorimetry: 3D polystyrene cup & spirit burner apparatus + cooling-curve extrapolation back to t = 4 min (Topic 6). */
+  import { onMount } from 'svelte';
+  import BottomDrawer from '../../components/ui/BottomDrawer.svelte';
+  import { getLayout, initLayout, onLayout } from '../../lib/layoutChoice';
+  import { getSurface, initSurface, onSurface } from '../../lib/surface';
   import View3D from './View3D.svelte';
   import type { CalLook } from './calorimetry3d';
   import { CAL_REACTIONS, simulateCal } from './calorimetry';
@@ -23,6 +28,42 @@
   let { prefs, hidden: off = false, stats = $bindable([]) }: {
     prefs: CalPrefs; hidden?: boolean; stats?: [string, string | number][];
   } = $props();
+
+  let phoneBeta = $state(false), controlsOpen = $state(false);
+  const mobileDrawer = $derived(phoneBeta && !off);
+  let drawer = $state<ReturnType<typeof BottomDrawer>>();
+  let height = $state(720), bottom = $state(720);
+  const compact = $derived(Math.round(Math.min(height * .67, Math.max(height < 480 ? 196 : 280, height * .55), 500)));
+  const controlsIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-6 1v4"/></svg>';
+  const panes = [['controls', 'Controls', controlsIcon]] as const;
+
+  function measure() {
+    const viewport = window.visualViewport;
+    const measured = viewport?.height ?? window.innerHeight;
+    if (!measured) return;
+    height = measured;
+    bottom = measured + (viewport?.offsetTop ?? 0);
+  }
+
+  export function closeMobileControls() { if (controlsOpen) drawer?.close(true); }
+
+  $effect(() => { if (!mobileDrawer) controlsOpen = false; });
+  onMount(() => {
+    initLayout(); initSurface();
+    const sync = () => { phoneBeta = getLayout() === 'next' && getSurface().surface === 'phone'; };
+    sync();
+    const offLayout = onLayout(sync), offSurface = onSurface(sync);
+    measure();
+    window.addEventListener('resize', measure);
+    window.visualViewport?.addEventListener('resize', measure);
+    window.visualViewport?.addEventListener('scroll', measure);
+    return () => {
+      offLayout(); offSurface();
+      window.removeEventListener('resize', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
+      window.visualViewport?.removeEventListener('scroll', measure);
+    };
+  });
 
   let seen = $state(false);
   $effect(() => { if (!off) seen = true; });
@@ -137,27 +178,21 @@
   );
 </script>
 
-<main class="layout en-cal" hidden={off}>
+<main class="layout en-cal" hidden={off} data-shared-sim-drawer={mobileDrawer ? '' : undefined}>
   <section class="panel stage" aria-label="3D calorimeter and temperature data">
     <div class="stage-head">
       <div class="label-chip">
         <small>{rxn.mode === 'cup' ? 'Topic 6 · Polystyrene cup calorimetry' : 'Combustion calorimetry · Spirit burner'}</small>
         <span>{rxn.name}</span>
       </div>
-      <div class="stage-tools">
-        {#if rxn.mode === 'cup'}
-          <button type="button" class="chip" class:on={prefs.lid} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
-          <button type="button" class="btn" onclick={replay}>Replay mixing</button>
-        {/if}
-        <button type="button" class="btn" onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
-      </div>
+      {#if !mobileDrawer}<div class="stage-tools">{@render apparatusActions()}</div>{/if}
     </div>
 
-    <div class="picker" role="group" aria-label="Choose a reaction">
+    <OptionStrip label="Choose a reaction">
       {#each CAL_REACTIONS as r (r.id)}
         <button type="button" class="chip" class:on={prefs.rxn === r.id} onclick={() => pickRxn(r.id)}>{r.name}</button>
       {/each}
-    </div>
+    </OptionStrip>
 
     <div class="spacebox">
       {#if seen}
@@ -179,6 +214,9 @@
       {/if}
     </div>
 
+    {#if mobileDrawer}
+      <div class="en-cal-actions" role="group" aria-label="Calorimeter apparatus controls">{@render apparatusActions()}</div>
+    {/if}
     {#if rxn.mode === 'cup'}
       <div class="en-curve">
         <div class="ph"><h2>Temperature–time cooling curve (extrapolated to t = 4 min)</h2></div>
@@ -227,6 +265,18 @@
     {/if}
   </section>
 
+  {#if !mobileDrawer}{@render experimentControls()}{/if}
+</main>
+
+{#snippet apparatusActions()}
+  {#if rxn.mode === 'cup'}
+    <button type="button" class="chip en-cal-lid" class:on={prefs.lid} aria-pressed={mobileDrawer ? prefs.lid : undefined} onclick={() => (prefs.lid = !prefs.lid)}>Insulating lid</button>
+    <button type="button" class="btn" onclick={replay}>Replay mixing</button>
+  {/if}
+  <button type="button" class="btn" class:primary={mobileDrawer} onclick={() => (playing = !playing)}>{playing ? 'Pause' : 'Play'}</button>
+{/snippet}
+
+{#snippet experimentControls()}
   <aside class="side">
     <section class="panel" aria-label="Experiment controls">
       <div class="ph"><h2>Variables</h2></div>
@@ -277,4 +327,14 @@
       </div>
     </section>
   </aside>
-</main>
+{/snippet}
+
+{#if mobileDrawer}
+  <div class="energetics-cal-drawer" style:--energetics-vh="{height}px" style:--dock-viewport-bottom="{bottom}px">
+    <BottomDrawer bind:this={drawer} bind:open={controlsOpen} pane="controls" {panes} snapPoints
+      external={{ id: 'energetics-cal-sheet', title: 'Calorimetry controls', compactHeight: compact,
+        showDock: true, persistentDock: true, beforeOpen: measure }}>
+      {#snippet content()}{@render experimentControls()}{/snippet}
+    </BottomDrawer>
+  </div>
+{/if}

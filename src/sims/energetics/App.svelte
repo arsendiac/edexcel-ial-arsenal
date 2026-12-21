@@ -288,7 +288,8 @@
 </script>
 
 <SimHeader title="Energetics Lab" eyebrow="Edexcel IAL Chemistry · Units 2 & 4 · Energetics, Born–Haber & entropy"
-  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode} />
+  back={{ href: '/chemistry/', label: 'Arsenal' }} tabs={TABS} value={mode} onselect={setMode}
+  beforeMobileModeOpen={() => calRef?.closeMobileControls()} />
 <StatusLine label={INFO[mode][0]} hint={INFO[mode][1]} stats={shown} />
 
 <div bind:this={views.calorimetry}><Calorimetry bind:this={calRef} prefs={cal} hidden={mode !== 'calorimetry'} bind:stats={stats.calorimetry} /></div>

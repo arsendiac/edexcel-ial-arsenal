@@ -59,6 +59,12 @@
 .metal{margin-bottom:22px}
 .metal h3{font:750 22px/1 var(--f-display);margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
 .metal h3 span{font:600 11px/1 var(--f-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.atlas-metal-toggle{
+  display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;
+  padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.atlas-metal-toggle svg{align-self:center;flex:none;margin-inline-start:auto;color:var(--muted)}
+.atlas-metal-toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;align-items:start}
 .at{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:10px;min-width:0;position:relative}
 .at .mt{background:var(--tile);border-radius:var(--r-sm);height:86px;display:grid;place-items:center;position:relative}

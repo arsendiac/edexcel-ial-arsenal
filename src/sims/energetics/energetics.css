@@ -48,3 +48,40 @@
 @media (max-width:560px){
   .en-bonds .en-tally{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Phone Beta Calorimetry: keep apparatus actions between the view and graph. */
+.en-cal .en-cal-actions{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:10px 10px 0;
+}
+.en-cal .en-cal-actions button{min-height:44px;min-width:44px}
+.en-cal .en-cal-actions .en-cal-lid{background:var(--surf-2);color:var(--ink);border-color:var(--rim)}
+.en-cal .en-cal-actions .en-cal-lid[aria-pressed="true"]{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+}
+:root[data-lab-ui="flat"] body.sim .energetics-cal-drawer .persistent-drawer-scope > .drawer-persistent-dock{
+  height:var(--dock-pill-height,52px);
+  top:calc(var(--dock-viewport-bottom,100dvh) - 12px - env(safe-area-inset-bottom,0px) - var(--dock-pill-height,52px));
+  background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.energetics-cal-drawer .persistent-drawer-scope > .drawer-persistent-sheet.snap-sheet{
+  --sheet-height:min(97dvh,calc(var(--energetics-vh,100dvh) - max(10px,calc(env(safe-area-inset-top,0px) + 4px))));
+}
+.energetics-cal-drawer .sheet-body{contain:layout paint;overflow-anchor:none;padding:8px 12px 16px}
+.energetics-cal-drawer .sheet-body .side{display:grid;gap:8px;min-width:0}
+:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.en-cal[data-shared-sim-drawer]>.stage{padding-bottom:24px}
+
+.en-ent .en-phase-row{display:flex;justify-content:center;margin:10px 8px 0}
+
+/* Keep the top Modes button reachable while the Heat drawer is open. */
+:root[data-surface="phone"][data-lab-ui="flat"]:has(.energetics-cal-drawer .drawer-persistent-sheet.open) body.sim .top,
+html:has(.energetics-cal-drawer) body.sim .top:has(.beta-mode-sheet){z-index:120}
+
+/* New Beta phones: keep stage controls under their visual, in reading order. */
+.en-hess .en-hess-route-row{display:none}
+.en-bonds .en-bonds-stops{display:contents}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-hess .en-hess-route-header{display:none}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-hess .en-hess-route-row{display:flex;justify-content:center;padding:8px}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-hess .en-hess-custom-row{justify-content:center}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-bonds .en-bonds-progress{display:grid;grid-template-columns:minmax(0,1fr)}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-bonds .en-bonds-progress .scrub{width:100%;min-width:0}
+:root[data-surface="phone"][data-lab-ui="flat"] body.sim .en-bonds .en-bonds-stops{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}

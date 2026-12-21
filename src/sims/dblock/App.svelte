@@ -4,6 +4,7 @@
   import { onMount, tick } from 'svelte';
   import { persisted } from '../../lib/persist.svelte';
   import { glint, fadeIn } from '../../lib/motion';
+  import { isReducedMotion } from '../../lib/perf';
   import { RM } from '../../lib/util';
   import SimHeader from '../../components/ui/SimHeader.svelte';
   import StatusLine from '../../components/ui/StatusLine.svelte';
@@ -46,7 +47,27 @@
     if (bench.busy && m !== prev) return;
     bench.cancelAsk();
     bench.mode = m;
-    if ((prev === 'atlas') !== (m === 'atlas')) tick().then(() => fadeIn(m === 'atlas' ? atlasEl : benchEl));
+    if ((prev === 'atlas') !== (m === 'atlas')) void tick().then(() => {
+      if (bench.mode !== m) return;
+      if (m === 'atlas') { fadeIn(atlasEl); return; }
+      // Keep the fixed phone dock outside the Stage's translating view fade.
+      const stage = benchEl?.querySelector<HTMLElement>(':scope > .layout[data-dblock-drawer]');
+      if (!stage) { fadeIn(benchEl); return; }
+      fadeIn(stage);
+      const dock = stage.nextElementSibling?.querySelector<HTMLElement>('.drawer-persistent-dock');
+      const pill = dock?.querySelector<HTMLElement>('.drawer-dock-tabs');
+      // An MPA fallback may already be bringing back this same dock.
+      const restoring = dock?.getAnimations?.().some((animation) =>
+        'animationName' in animation && animation.animationName === 'dblock-dock-restore',
+      );
+      if (!isReducedMotion() && pill?.animate && !restoring) {
+        const motion = pill.animate(
+          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 250, easing: 'cubic-bezier(.2,.8,.25,1)' },
+        );
+        motion.id = 'dblock-atlas-return';
+      }
+    });
     if (m === 'unknown' && (prev !== 'unknown' || !bench.unknown)) bench.newUnknown();
     else if (m !== 'atlas' && prev === 'unknown') bench.fresh(bench.start);
   }

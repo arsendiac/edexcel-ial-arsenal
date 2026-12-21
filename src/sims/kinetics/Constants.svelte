@@ -19,6 +19,7 @@
      units, calculate it from experimental data with an initial / change / equilibrium table (13.3), and say what its
      size means (13.9). Plus the suggested esterification practical: find Kc by titration. */
   import View3D from './View3D.svelte';
+  import OptionStrip from '../../components/ui/OptionStrip.svelte';
   import Seg from '../../components/ui/Seg.svelte';
   import type { KLook } from './constants3d';
   import { RXNS, inKc, inKp, dnK, unitsKc, unitsKp, litK, quotient, solve, sf3, extent, sup, type KRx } from './constants';
@@ -141,9 +142,9 @@
         {/if}
       </div>
     </div>
-    <div class="picker flat" role="group" aria-label="Reaction">
-      {#each RXNS as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
-    </div>
+    <OptionStrip label="Reaction" pickerClass={phoneDrawer && !off ? '' : 'flat'}>
+      {#each RXNS as r (r.id)}<button type="button" class={phoneDrawer && !off ? 'chip' : 'fchip'} class:on={phoneDrawer && !off && prefs.rx === r.id} aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
+    </OptionStrip>
     <div class="spacebox">
       {#if seen}
         <View3D load={() => import('./constants3d').then((m) => m.KScene)} {look} label="3D view of the reaction mixture. Drag to turn it.">
