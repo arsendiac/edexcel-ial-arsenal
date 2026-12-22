@@ -162,9 +162,13 @@
     <div class="stage-head">
       <div class="label-chip"><small>Tube</small><span>{#if H}Unknown sample{:else}{@html chem(S.f)}{/if}</span></div>
       <div class="stage-tools">
-        <button class="btn" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()}>Undo</button>
+        <button class="btn" type="button" disabled={!bench.canUndo} onclick={() => bench.undo()} aria-label="Undo" title={mobileDrawer ? 'Undo' : undefined}>
+          {#if mobileDrawer}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5-5 5 5 5M3 10h11a5 5 0 0 1 0 10h-2"/></svg>{:else}Undo{/if}
+        </button>
         <button class="btn" type="button" disabled={bench.busy}
-          onclick={() => bench.fresh(bench.mode === 'unknown' && bench.unknown ? bench.unknown : bench.start)}>Fresh tube</button>
+          onclick={() => bench.fresh(bench.mode === 'unknown' && bench.unknown ? bench.unknown : bench.start)} aria-label="Fresh tube" title={mobileDrawer ? 'Fresh tube' : undefined}>
+          {#if mobileDrawer}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h9M5.5 3v14a3 3 0 0 0 6 0V3M5.5 12h6M17.5 6v8m-4-4h8"/></svg>{:else}Fresh tube{/if}
+        </button>
       </div>
     </div>
     <div class="tile" bind:this={tile}>

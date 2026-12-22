@@ -24,6 +24,17 @@
 
 /* stage: test tube on the white tile */
 .stage{padding-bottom:14px}
+.layout[data-dblock-drawer] .stage-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+}
+.layout[data-dblock-drawer] .stage-head .label-chip{
+  min-width:0;justify-self:start;white-space:normal;
+}
+.layout[data-dblock-drawer] .stage-head .label-chip span{min-width:0;overflow-wrap:anywhere}
+.layout[data-dblock-drawer] .stage-head .stage-tools{justify-content:flex-end;flex-wrap:nowrap;gap:6px}
+.layout[data-dblock-drawer] .stage-head .stage-tools .btn{
+  display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;
+}
 .stage .tile{margin:0 14px;min-height:470px;display:flex;justify-content:center;align-items:flex-start}
 .tile canvas{display:block}
 .tile-note{position:absolute;left:12px;bottom:10px;right:12px;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tile-muted);pointer-events:none}
