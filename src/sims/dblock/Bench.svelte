@@ -16,20 +16,34 @@
   let canvas: HTMLCanvasElement, tile: HTMLElement, log: HTMLElement;
   let drawer = $state<ReturnType<typeof BottomDrawer>>();
   type DrawerPane = 'stock' | 'notebook';
+  type Snap = 'compact' | 'expanded';
+  const drawerHeights: Partial<Record<DrawerPane, Snap>> = {};
+  const snapKey = (p: DrawerPane) => `arsenal:dblock:drawer-snap:${p}`;
+  function readDrawerSnap(p: DrawerPane): Snap {
+    if (drawerHeights[p]) return drawerHeights[p];
+    try {
+      const saved = localStorage.getItem(snapKey(p));
+      if (saved === 'compact' || saved === 'expanded') return saved;
+    } catch { /* The in-memory preference still works without storage. */ }
+    return p === 'stock' ? 'expanded' : 'compact';
+  }
+  function saveDrawerSnap(p: DrawerPane, snap: Snap) {
+    drawerHeights[p] = snap;
+    try { localStorage.setItem(snapKey(p), snap); } catch { /* Storage is optional. */ }
+  }
   let drawerOpen = $state(false), pane = $state<DrawerPane>('stock');
   type PaneSwitch = { card: string; lastEntry: Bench['entries'][number] | undefined };
   let peerSwitch = $state.raw<PaneSwitch>();
   let viewportHeight = $state(720);
-  let openingPane = $state<DrawerPane>('stock');
   const peekHeight = $derived.by(() => {
     const height = viewportHeight;
     // These are the bench's own reading and browsing stops, not the taller
     // Carbon Alchemy inventory or a fixed tube-sized sliver.
     const short = height < 480;
-    const wanted = openingPane === 'stock'
+    const wanted = pane === 'stock'
       ? Math.max(short ? 195 : 280, height * .54)
       : Math.max(short ? 210 : 310, height * .60);
-    return Math.round(Math.min(wanted, height * .67, openingPane === 'stock' ? 500 : 550));
+    return Math.round(Math.min(wanted, height * .67, pane === 'stock' ? 500 : 550));
   });
   const stockIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg>';
   const notebookIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-12h6m-6 4h6m-6 4h4"/></svg>';
@@ -45,10 +59,7 @@
     if (mobileDrawer && height) viewportHeight = height;
   }
 
-  function prepareBench(next: DrawerPane) {
-    // Keep this opening height while switching content in the already open
-    // drawer. Neither opening nor switching moves or scales the bench.
-    openingPane = next;
+  function prepareBench() {
     peerSwitch = undefined;
     measureDrawer();
   }
@@ -251,7 +262,7 @@
 
 {#if mobileDrawer}
   <BottomDrawer bind:this={drawer} bind:open={drawerOpen} bind:pane={() => pane, setDrawerPane} snapPoints
-    external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, showDock: true, persistentDock: true, beforeOpen: prepareBench }}
+    external={{ id: 'dblock-bench-sheet', title: pane === 'stock' ? stockTitle : 'Lab notebook', compactHeight: peekHeight, showDock: true, persistentDock: true, beforeOpen: prepareBench, readSnap: readDrawerSnap, saveSnap: saveDrawerSnap }}
     panes={drawerPanes}>
     {#snippet content(p)}
       {#if p === 'stock'}

@@ -8,18 +8,21 @@
   import Seg from './Seg.svelte';
   import '../../styles/sim-persistent-drawer.css';
 
+  type Snap = 'compact' | 'expanded';
+
   let { panes, open = $bindable(false), pane = $bindable(), nudge = null, tip, snapPoints = false, external, content }: {
     panes: readonly (readonly [P, string, string, (string | number)?])[];
     open: boolean; pane: P; nudge?: P | null; tip?: string; snapPoints?: boolean;
     external?: {
       id: string; title: string; compactHeight: number; startExpanded?: P;
+      readSnap?: (pane: P) => Snap; saveSnap?: (pane: P, snap: Snap) => void;
       showDock?: boolean; persistentDock?: boolean; beforeOpen?: (next: P) => void; keepMountedForPartDrag?: boolean;
       switcherLabel?: string; preservePanes?: boolean; dockCompanion?: Snippet; dockTabsCompanion?: Snippet; scrollPositions?: Map<P, number>; nonModal?: boolean;
     }; content: Snippet<[P]>;
   } = $props();
 
   let dy = $state(0), dragging = $state(false), away = $state(false);
-  let snap = $state<'compact' | 'expanded'>('compact');
+  let snap = $state<Snap>('compact');
   let sheet = $state<HTMLElement>();
   let snapMeasure = $state<HTMLElement>();
   let dialogScope = $state<HTMLDivElement>();
@@ -52,9 +55,16 @@
       }
     });
   }
+  function initialSnap(next: P): Snap {
+    return external?.readSnap?.(next) ?? (external?.startExpanded === next ? 'expanded' : 'compact');
+  }
+  function settleSnap(next: Snap) {
+    snap = next;
+    external?.saveSnap?.(pane, next);
+  }
   function switchExternalPane(next: P) {
     rememberScroll();
-    resetDrag(); pane = next; snap = external?.startExpanded === next ? 'expanded' : 'compact';
+    resetDrag(); pane = next; snap = initialSnap(next);
     restoreScroll(next);
   }
   export function close(fast = false, fromPointer = false) {
@@ -108,8 +118,8 @@
     trigger = button; suspended = false; away = false;
     if (external && wasOpen) rememberScroll();
     pane = selected;
-    if (!persistentDock || !wasOpen) snap = external?.startExpanded === selected ? 'expanded' : 'compact';
-    else {
+    if (!persistentDock || !wasOpen || (peerEntering && external?.readSnap)) snap = initialSnap(selected);
+    if (persistentDock && wasOpen) {
       resetDrag();
       if (fromPointer) focusDrawerGrip(button, true);
     }
@@ -123,7 +133,7 @@
   }
   function toggleSnap(e: MouseEvent) {
     if (e.detail && performance.now() < skipClickUntil) return;
-    snap = snap === 'compact' ? 'expanded' : 'compact';
+    settleSnap(snap === 'compact' ? 'expanded' : 'compact');
   }
 
   function down(e: PointerEvent) {
@@ -157,7 +167,7 @@
     skipClickUntil = performance.now() + 350;
     const stop = slideStop(s.from, pos, s.compact, s.height, s.velocity, e.timeStamp - s.at);
     if (stop === 'closed') close(false, e.isTrusted);
-    else snap = stop;
+    else settleSnap(stop);
   }
   function cancel(e: PointerEvent) {
     if (!snapPoints) { up(e); return; }
