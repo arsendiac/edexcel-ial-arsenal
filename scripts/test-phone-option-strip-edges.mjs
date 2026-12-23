@@ -46,7 +46,12 @@ async function measure(list){
     const b=a.getBoundingClientRect(), aa=getComputedStyle(a), pp=getComputedStyle(a,'::before');
     return {vis:aa.visibility==='visible'&&aa.pointerEvents!=='none',hit:a.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),x:b.x,y:b.y,w:b.width,h:b.height,paintWidth:pp.width,paintHeight:pp.height,paint:rgb(pp.backgroundColor),gradient:pp.backgroundImage,border:aa.borderTopWidth,radius:aa.borderRadius,shadow:aa.boxShadow,color:rgb(aa.color),tab:a.tabIndex,label:a.getAttribute('aria-label')};
    });
-   return {arrows,background,mask:s.maskImage,scrollbar:s.scrollbarWidth,max:el.scrollWidth-el.clientWidth,left:el.scrollLeft,h:tr.height,right:tr.right,rtl:s.direction==='rtl',scrollport:[lr.x,lr.y,lr.right,lr.height],geometry:[lr.x,lr.width,lr.height,el.scrollWidth,s.paddingInlineStart,s.paddingInlineEnd]};
+   const choices=[...el.querySelectorAll(':scope > :is(button.chip,button.fchip)[aria-pressed]:not(.right,.wrong,.tone,.outline,.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond)')].map(x=>{
+    const cs=getComputedStyle(x);
+    return {pressed:x.getAttribute('aria-pressed')==='true',height:x.getBoundingClientRect().height,font:cs.fontFamily,fontSize:cs.fontSize,padding:cs.padding,radius:cs.borderRadius,background:rgb(cs.backgroundColor),ink:rgb(cs.color),accent:rgb(cs.getPropertyValue('--accent').trim()),accentInk:rgb(cs.getPropertyValue('--accent-ink').trim())};
+   });
+   const stage=el.closest('.stage');
+   return {arrows,background,choices,stage:stage?rgb(getComputedStyle(stage).backgroundColor):null,flatPicker:el.classList.contains('flat'),mask:s.maskImage,scrollbar:s.scrollbarWidth,max:el.scrollWidth-el.clientWidth,left:el.scrollLeft,h:tr.height,right:tr.right,rtl:s.direction==='rtl',scrollport:[lr.x,lr.y,lr.right,lr.height],geometry:[lr.x,lr.width,lr.height,el.scrollWidth,s.paddingInlineStart,s.paddingInlineEnd]};
  });
 }
 async function state(p,list,label,expected){
@@ -83,6 +88,28 @@ async function active([slug,route,label,constant],options={}){
   const overflow=(await measure(l)).max>2;assert.equal(overflow,!options.fit,slug+' overflow expectation');
   const a=await state(p,l,label,[false,overflow]);
   assert.ok(a.right<=(options.w||390)+1);
+  if(slug==='graph-tools'){
+   assert.deepEqual(a.choices,[],'canvas actions must not acquire the option-chip treatment');
+  }else{
+   assert.ok(a.choices.length>1);assert.equal(a.choices.filter(x=>x.pressed).length,1);
+   for(const chip of a.choices){
+    assert.ok(chip.height>=38);assert.match(chip.font,/JetBrains Mono/);
+    assert.equal(chip.fontSize,'11.5px');assert.equal(chip.padding,'5px 8px');assert.notEqual(chip.radius,'999px');
+    if(chip.pressed){assert.deepEqual(chip.background,chip.accent);assert.deepEqual(chip.ink,chip.accentInk);}
+    else assert.notDeepEqual(chip.background,chip.accent);
+   }
+  }
+  if(constant){
+   assert.equal(a.flatPicker,false);assert.deepEqual(a.background,a.stage,'phone Kc/Kp strip must not inherit the shell frame');
+   const mode=p.getByRole('button',{name:constant,exact:true});
+   assert.equal(await mode.evaluate(el=>{
+    const s=getComputedStyle(el);
+    const probe=document.createElement('span');
+    probe.style.backgroundColor='var(--accent)';
+    el.append(probe);const accent=getComputedStyle(probe).backgroundColor;probe.remove();
+    return s.backgroundColor!==accent;
+   }),true,'constant Seg remains neutral');
+  }
   if(!overflow){assert.ok(await physicallyHits(first));assert.ok(await physicallyHits(last));}
   const save=async name=>{if(shots)await t.screenshot({path:join(shots,`candidate-${options.theme||'light'}-${slug}-${options.w||390}${options.rtl?'-rtl':''}-${name}.png`),scale:'css'});};
   await save('start');
@@ -99,7 +126,11 @@ async function active([slug,route,label,constant],options={}){
     }),{before,forward});
    };
    await tapPage(true);
-   const to=ratio=>l.evaluate((e,r)=>{e.scrollLeft=(getComputedStyle(e).direction==='rtl'?-1:1)*r*(e.scrollWidth-e.clientWidth);},ratio);
+   const to=ratio=>l.evaluate((e,r)=>{
+    // A short row can snap past the synthetic middle. Both real arrow taps use the original scrolling.
+    e.style.scrollSnapType=r===.5?'none':'';
+    e.scrollLeft=(getComputedStyle(e).direction==='rtl'?-1:1)*r*(e.scrollWidth-e.clientWidth);
+   },ratio);
    await to(.5);const middle=await state(p,l,label,[true,true]);assert.deepEqual(middle.geometry,a.geometry);
    if(slug==='energetics-heat')await save('middle');
    await to(1);const end=await state(p,l,label,[true,false]);assert.deepEqual(end.geometry,a.geometry);assert.ok(await physicallyHits(last));
@@ -110,6 +141,8 @@ async function active([slug,route,label,constant],options={}){
    if(slug==='energetics-heat'){
     await to(1);await state(p,l,label,[true,false]);
     await last.tap();assert.equal(await last.getAttribute('aria-pressed'),'true');
+    const on= (await measure(l)).choices.find(x=>x.pressed);
+    assert.deepEqual(on?.background,on?.accent);assert.deepEqual(on?.ink,on?.accentInk);
     await to(0);await state(p,l,label,[false,true]);
     await first.tap();assert.equal(await first.getAttribute('aria-pressed'),'true');
    }
@@ -134,6 +167,9 @@ async function scope(){
    const t=strip(p,cases[2][2]).locator('..');await t.waitFor({state:'attached',timeout:26000});
    assert.equal(await t.evaluate(e=>getComputedStyle(e).display),'contents');
    assert.equal(await t.locator('.car-arrow').first().evaluate(e=>getComputedStyle(e).display),'none');
+   await p.goto(url(cases[0][1],options.next!==false),{waitUntil:'domcontentloaded'});
+   const kc=strip(p,cases[0][2]);await kc.waitFor({timeout:26000});
+   assert.equal(await kc.evaluate(e=>e.classList.contains('flat')),true);
    assert.deepEqual(errors,[]);
   }finally{await p.close();}
  }
