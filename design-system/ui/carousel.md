@@ -45,6 +45,10 @@ At the start show only Later, in the middle both when both directions overflow, 
 when all choices fit show neither. Clamp the paint to the scrollport itself, including its exact top, bottom,
 and outside edges; never paint over its outer margins. Earlier/later follow reading direction in LTR and RTL. Keep naturally wrapped
 choices (including Shapes and Polarity) wrapped and leave non-lab carousels on the default treatment.
+Direct lab option buttons with `.chip`/`.fchip` and `aria-pressed` use the compact text-choice treatment:
+monospace labels, small rounded corners, a 38px minimum height, and a quiet neutral unselected fill.
+Selected colors still come from the owning toggle/preset treatment. Action, special-tone, and graded
+choices do not inherit the option-chip styling.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in phone
 portrait and landscape in the New Design, then switch to Classic and desktop. Verify the first and last
