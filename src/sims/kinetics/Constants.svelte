@@ -142,7 +142,7 @@
         {/if}
       </div>
     </div>
-    <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat" role="group" aria-label="Reaction">
+    <Carousel newDesignPhoneLab noun="reactions" listClass={phoneBeta && !off ? 'picker' : 'picker flat'} role="group" aria-label="Reaction">
       {#each RXNS as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
     </Carousel>
     <div class="spacebox">
@@ -218,7 +218,7 @@
           <input class="num" type="number" min="0.001" step="any" bind:value={prefs.P} /></label>
       {/if}
       <div class="ctl"><span class="ctl-l">Amount measured at equilibrium</span>
-        <Carousel newDesignPhoneLab noun="measured species" listClass="picker flat" role="group" aria-label="Measured species">
+        <Carousel newDesignPhoneLab noun="measured species" listClass={phoneBeta && !off ? 'picker' : 'picker flat'} role="group" aria-label="Measured species">
           {#each rx.sp as s, i (s.f)}<button type="button" class="fchip" aria-pressed={prefs.meas === i} onclick={() => { prefs.meas = i; prefs.neq = sf3(neqAll[i]); }}>{s.f}</button>{/each}
         </Carousel>
       </div>
