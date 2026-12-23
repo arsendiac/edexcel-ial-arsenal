@@ -47,8 +47,9 @@ and outside edges; never paint over its outer margins. Earlier/later follow read
 choices (including Shapes and Polarity) wrapped and leave non-lab carousels on the default treatment.
 Direct lab option buttons with `.chip`/`.fchip` and `aria-pressed` use the compact text-choice treatment:
 monospace labels, small rounded corners, a 38px minimum height, and a quiet neutral unselected fill.
-Selected colors still come from the owning toggle/preset treatment. Action, special-tone, and graded
-choices do not inherit the option-chip styling.
+A selected option uses the active theme's accent and contrasting ink. This is an exception for choices
+inside option strips, not a recoloring of neutral segmented controls. Action, themed-family, and
+graded choices retain their specific visual states.
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in phone
 portrait and landscape in the New Design, then switch to Classic and desktop. Verify the first and last

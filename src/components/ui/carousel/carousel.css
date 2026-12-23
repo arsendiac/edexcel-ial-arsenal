@@ -63,12 +63,15 @@
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-arrow svg{position:relative;width:16px;height:16px;margin-inline:4px}
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-arrow:active svg{color:var(--accent)}
 
-/* Compact text choices only. Keep canvas/tool actions and semantic feedback in
-   their existing styles; selected shades are owned by Toggle/preset palettes. */
+/* Compact text choices only. Keep canvas/tool actions and semantic feedback
+   in their own styles, and use the active theme to make selected options distinct. */
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>:is(button.chip,button.fchip)[aria-pressed]:not(.right,.wrong,.tone,.outline){
   display:inline-flex;align-items:center;gap:6px;padding:5px 8px;min-height:38px;
   border-radius:var(--r-sm);font:600 calc(11.5px * var(--ts,1))/1 var(--f-mono);white-space:nowrap
 }
-:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>:is(button.chip,button.fchip)[aria-pressed="false"]:not(.right,.wrong,.tone,.outline){
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>:is(button.chip,button.fchip)[aria-pressed="false"]:not(.right,.wrong,.tone,.outline,.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond){
   background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border-color:transparent;box-shadow:none
+}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>:is(button.chip,button.fchip)[aria-pressed="true"]:not(.right,.wrong,.tone,.outline,.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond){
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:none
 }
