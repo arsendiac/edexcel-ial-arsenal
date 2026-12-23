@@ -143,7 +143,7 @@
       </div>
     </div>
     <Carousel newDesignPhoneLab noun="reactions" listClass={phoneBeta && !off ? 'picker' : 'picker flat'} role="group" aria-label="Reaction">
-      {#each RXNS as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
+      {#each RXNS as r (r.id)}<button type="button" class={phoneBeta && !off ? 'chip' : 'fchip'} class:on={phoneBeta && !off && prefs.rx === r.id} aria-pressed={prefs.rx === r.id} onclick={() => pick(r.id)}>{r.name}</button>{/each}
     </Carousel>
     <div class="spacebox">
       {#if seen}

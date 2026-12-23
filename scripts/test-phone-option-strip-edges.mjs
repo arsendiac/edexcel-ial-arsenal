@@ -48,7 +48,7 @@ async function measure(list){
    });
    const choices=[...el.querySelectorAll(':scope > :is(button.chip,button.fchip)[aria-pressed]:not(.right,.wrong,.tone,.outline,.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond)')].map(x=>{
     const cs=getComputedStyle(x);
-    return {pressed:x.getAttribute('aria-pressed')==='true',height:x.getBoundingClientRect().height,font:cs.fontFamily,fontSize:cs.fontSize,padding:cs.padding,radius:cs.borderRadius,background:rgb(cs.backgroundColor),ink:rgb(cs.color),accent:rgb(cs.getPropertyValue('--accent').trim()),accentInk:rgb(cs.getPropertyValue('--accent-ink').trim())};
+    return {pressed:x.getAttribute('aria-pressed')==='true',height:x.getBoundingClientRect().height,font:cs.fontFamily,fontSize:cs.fontSize,padding:cs.padding,radius:cs.borderRadius,corner:cs.getPropertyValue('corner-shape'),nativeChip:x.classList.contains('chip'),background:rgb(cs.backgroundColor),ink:rgb(cs.color),accent:rgb(cs.getPropertyValue('--accent').trim()),accentInk:rgb(cs.getPropertyValue('--accent-ink').trim())};
    });
    const stage=el.closest('.stage');
    return {arrows,background,choices,stage:stage?rgb(getComputedStyle(stage).backgroundColor):null,flatPicker:el.classList.contains('flat'),mask:s.maskImage,scrollbar:s.scrollbarWidth,max:el.scrollWidth-el.clientWidth,left:el.scrollLeft,h:tr.height,right:tr.right,rtl:s.direction==='rtl',scrollport:[lr.x,lr.y,lr.right,lr.height],geometry:[lr.x,lr.width,lr.height,el.scrollWidth,s.paddingInlineStart,s.paddingInlineEnd]};
@@ -101,6 +101,11 @@ async function active([slug,route,label,constant],options={}){
   }
   if(constant){
    assert.equal(a.flatPicker,false);assert.deepEqual(a.background,a.stage,'phone Kc/Kp strip must not inherit the shell frame');
+   const supportsSquircle=await p.evaluate(()=>CSS.supports('corner-shape','squircle'));
+   for(const option of a.choices){
+    assert.equal(option.nativeChip,true,'phone reaction choices reuse the original chip class');
+    if(supportsSquircle)assert.match(option.corner,/squircle|superellipse\(2\)/,'use the original square-rounded corner, not a circular arc');
+   }
    const mode=p.getByRole('button',{name:constant,exact:true});
    assert.equal(await mode.evaluate(el=>{
     const s=getComputedStyle(el);
@@ -146,6 +151,14 @@ async function active([slug,route,label,constant],options={}){
     await to(0);await state(p,l,label,[false,true]);
     await first.tap();assert.equal(await first.getAttribute('aria-pressed'),'true');
    }
+   if(constant){
+    const alternate=l.locator(':scope>button').nth(1);
+    assert.ok(await physicallyHits(alternate));await alternate.tap();
+    assert.equal(await alternate.getAttribute('aria-pressed'),'true');
+    assert.equal(await first.getAttribute('aria-pressed'),'false');
+    const selected=(await measure(l)).choices.find(x=>x.pressed);
+    assert.deepEqual(selected?.background,selected?.accent);assert.deepEqual(selected?.ink,selected?.accentInk);
+   }
    if(slug==='acid-strength'&&options.theme==='light'){
     await p.evaluate(()=>document.documentElement.dataset.mode='dark');
     await p.waitForFunction(label=>{
@@ -169,7 +182,7 @@ async function scope(){
    assert.equal(await t.locator('.car-arrow').first().evaluate(e=>getComputedStyle(e).display),'none');
    await p.goto(url(cases[0][1],options.next!==false),{waitUntil:'domcontentloaded'});
    const kc=strip(p,cases[0][2]);await kc.waitFor({timeout:26000});
-   assert.equal(await kc.evaluate(e=>e.classList.contains('flat')),true);
+   assert.equal(await kc.evaluate(e=>e.classList.contains('flat')&&e.firstElementChild.classList.contains('fchip')),true);
    assert.deepEqual(errors,[]);
   }finally{await p.close();}
  }
